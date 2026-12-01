@@ -18,6 +18,9 @@ const howILead = [
   { title: 'Make with AI.', line: 'I create AI-assisted images and films, then direct and finish them by hand.' },
   { title: 'Build with AI.', line: 'Sites and working tools I design and build with AI, like Engine Room and Lalah Hathaway’s Made in Chicago.' },
   { title: 'Bring the team onto it.', line: 'I teach colleagues to use the same tools in their daily work, so the standard lives with the team and not only with me.' },
+  { title: 'Sit with Sales.', line: 'I work shoulder to shoulder with showroom teams and dealer territories: campaigns built on the sales CRM, every inquiry routed to a person, follow-up read next to spend.' },
+  { title: 'Build systems, not one-off posts.', line: 'From creator and influencer programs at Ingenia to a post and a story every day at Billiard Factory, the work runs as a system, and a person approves every piece.' },
+  { title: 'Approve, challenge, improve.', line: 'I’ve led the agency side and managed agencies and content partners from the client side, so I know what a clear brief and an honest review do for both.' },
 ] as const;
 
 /** The six stops on one grid: three across, two across on tablets, one on phones. Every row lines up on a subgrid. */
@@ -66,8 +69,9 @@ export const Home = () => {
 
     <section className="home-lead" id="how-i-lead" aria-labelledby="lead-title">
       <h2 id="lead-title">I lead the strategy.<br /><em>I stay to build.</em></h2>
+      <p className="home-lead-intro">I lead with clarity and curiosity. I build marketing teams that experiment boldly, learn fast and keep their focus on one thing: creating pipeline that drives growth.</p>
       <ul className="home-lead-list">
-        {howILead.map((item) => <li key={item.title}><strong>{item.title}</strong> {item.line}</li>)}
+        {howILead.map((item) => <li key={item.title}><strong>{item.title}</strong><span>{item.line}</span></li>)}
       </ul>
       <p className="home-lead-links"><Link className="pf-link" to="/about">More about me <span aria-hidden="true">→</span></Link><Link className="pf-link" to="/work/billiard-factory-and-c-l-bailey">Now: Billiard Factory &amp; C.L. Bailey <span aria-hidden="true">→</span></Link></p>
     </section>
