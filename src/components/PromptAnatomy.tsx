@@ -15,7 +15,7 @@ const layers = [
   },
   {
     label: 'Light',
-    prompt: 'Let soft daylight enter through tall windows at frame right, with a warm floor lamp beside the sofa. Keep the wood grain and metal finish readable, with gentle shadows and no blown-out highlights.',
+    prompt: 'Soft daylight enters through tall windows at frame right, with a warm floor lamp beside the sofa. Keep the wood grain and metal finish readable, with gentle shadows and no blown-out highlights.',
     adds: 'Choose where the light comes from and what it reveals.',
     why: 'Lighting direction does more than set a mood. It makes the finish readable, grounds the cart in the room and gives you a clear starting point for the next revision.',
   },

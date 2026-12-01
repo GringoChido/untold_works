@@ -1,6 +1,0 @@
-/* The art of prompting: page-level corrections on the shared creative-collection styles.
-   Display tracking no tighter than -.04em, a 12px text floor and 44px link targets. */
-.pf-site .prompting-page :is(.display, .name) { letter-spacing: -.035em; word-spacing: .08em; }
-.pf-site .prompting-page :is(.creative-collection-meta, .prompting-step-output, .showroom-film figcaption) { font-size: 12px; }
-.pf-site .prompting-page .text-link { position: relative; }
-.pf-site .prompting-page .text-link::before { content: ''; position: absolute; inset: -11px -6px; }

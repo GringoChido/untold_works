@@ -1,0 +1,39 @@
+/* PaperBoy for Big Al’s: the story beside the portrait film, then the four development frames. */
+.pf-site .pb-story {
+  position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  gap: 40px clamp(32px, 6vw, 104px); align-items: center; padding-block: clamp(44px, 6vw, 88px); color: #f2ebdd; --focus-ring: #f2ebdd;
+}
+.pf-site .pb-story::before { content: ''; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); background: #25231f; }
+.pf-site .pb-story .pf-meta { color: #d5a582; }
+.pf-site .pb-story .pf-meta span { color: #c8c0b3; }
+.pf-site .pb-story .cs-h1 { margin-top: 18px; color: #f2ebdd; }
+.pf-site .pb-story .cs-lead { color: #e2d9cc; }
+.pf-site .pb-direction { margin: 22px 0 0; font-size: 17px; line-height: 1.5; color: #c8c0b3; }
+.pf-site .pb-credit { margin: 26px 0 0; font-size: 13px; line-height: 1.55; color: #c8c0b3; }
+.pf-site .pb-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 20px; margin: 28px 0 0; padding-top: 14px; border-top: 1px solid #635d54; font-size: 14px; line-height: 1.45; }
+.pf-site .pb-facts dt { font-weight: 750; }
+.pf-site .pb-facts dd { margin: 3px 0 0; color: #e2d9cc; }
+.pf-site .pb-player { width: 100%; max-width: 380px; justify-self: center; }
+.pf-site .pb-player figcaption { border-color: #635d54; }
+.pf-site .pb-player figcaption a { color: #f2ebdd; }
+
+.pf-site .pb-frames { display: grid; grid-template-columns: .7fr 1.3fr 1fr 1fr; gap: 24px; align-items: start; }
+.pf-site .pb-frame { margin: 0; min-width: 0; }
+.pf-site .pb-frame-media { background: #25231f; }
+.pf-site .pb-frame img { display: block; width: 100%; height: 300px; object-fit: cover; object-position: center 30%; }
+.pf-site .pb-frame--reference img, .pf-site .pb-frame--artwork img { object-fit: contain; background: #fff; }
+.pf-site .pb-frame figcaption { padding-top: 16px; border-top: 1px solid var(--pf-rule); margin-top: 12px; }
+.pf-site .pb-frame figcaption > span { font-size: 12px; font-weight: 750; color: var(--orange-text); }
+.pf-site .pb-frame h3 { margin: 8px 0; font-size: clamp(21px, 1.8vw, 26px); font-weight: 800; font-stretch: 85%; line-height: 1.05; letter-spacing: -.025em; text-shadow: none; }
+.pf-site .pb-frame p { margin: 0; font-size: 15px; line-height: 1.5; }
+
+@media (max-width: 1100px) {
+  .pf-site .pb-frames { grid-template-columns: 1fr 1fr; gap: 32px 24px; }
+}
+@media (max-width: 760px) {
+  .pf-site .pb-story { grid-template-columns: minmax(0, 1fr); }
+  .pf-site .pb-player { max-width: 330px; }
+  .pf-site .pb-facts { grid-template-columns: minmax(0, 1fr); }
+  .pf-site .pb-frame img { height: 220px; }
+  .pf-site .pb-frame--artwork img { object-fit: cover; object-position: 0% center; }
+}
