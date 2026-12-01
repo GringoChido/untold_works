@@ -25,10 +25,10 @@
 .pf-site .studio-tour footer a { min-height:44px; display:flex; align-items:center; flex-wrap:wrap; gap:5px; text-underline-offset: 4px; }
 .pf-site .studio-shipped { padding: clamp(22px,2.4vw,34px); margin-top: 28px; background: #e9d9c3; border-top: 3px solid #823b2e; }
 .pf-site .studio-shipped h2 { font-size: clamp(30px,3.3vw,46px); line-height: 1.06; margin: 12px 0; }
-.pf-site .studio-shipped > p { max-width: 76ch; }
+.pf-site .studio-shipped > p { max-width: 76ch; text-wrap: pretty; }
 .pf-site .studio-shipped ol { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 26px; list-style: none; padding: 0; margin: 22px 0 14px; }
 .pf-site .studio-shipped li { border-top: 1px solid #a98d72; padding-top: 14px; }
-.pf-site .studio-shipped li p { margin-top: 10px; font-size: 16px; line-height: 1.55; }
+.pf-site .studio-shipped li p { margin-top: 10px; font-size: 16px; line-height: 1.55; text-wrap: pretty; }
 @media(max-width:700px) {
  .pf-site .studio-shipped ol { grid-template-columns: 1fr; gap: 20px; }
  .pf-site .studio-tour-buttons { grid-template-columns: repeat(2,minmax(0,1fr)); }

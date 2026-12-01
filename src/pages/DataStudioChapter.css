@@ -7,6 +7,12 @@
 .pf-site .dsc :is([data-area='marketing'], [data-area='sales']) { --area-swatch: linear-gradient(var(--area), var(--area)); }
 .pf-site .dsc :is([data-area='experience'], [data-area='leadership']) { --area-swatch: radial-gradient(circle, var(--area) 34%, transparent 40%) 0 0 / 4px 4px; }
 .pf-site .dsc-wf-tabs button[aria-selected='true']:is([data-area='sales'], [data-area='leadership']) { --area: #efa178; }
+.pf-site .dsc-more { margin-top: clamp(56px, 7vw, 104px); padding: 0; border-top: 1px solid currentColor; border-bottom: 1px solid currentColor; }
+.pf-site .dsc-more > summary { padding: 20px 0; font-size: clamp(23px, 2.2vw, 32px); font-weight: 600; line-height: .98; letter-spacing: -.045em; }
+.pf-site .dsc-more[open] { padding-bottom: clamp(48px, 6vw, 88px); }
+/* The folded detail sits in a <details>: cancel the older `.offer-site details p` spacing so each section keeps its own. */
+html .pf-site :where(.dsc-more) p { max-width: none; }
+html .pf-site :where(.dsc-more) p:not(p + p) { margin-top: 0; }
 .pf-site :where(.dsc-open, .dsc-views, .dsc-system, .dsc-trace-intro, .dsc-wf, .dsc-rules, .dsc-how) :is(p, p + p) { margin: 0; }
 .pf-site .dsc-dot { flex: none; display: inline-block; width: 12px; height: 12px; background: var(--area-swatch); }
 
@@ -52,7 +58,7 @@
 .pf-site .dsc-open-ai::before { content: ''; flex: none; width: 10px; height: 10px; background: var(--orange); transform: translateY(-1px); }
 .pf-site .dsc-open-aside { padding-top: 14px; border-top: 2px solid var(--ink); }
 .pf-site .dsc .thread { margin-top: clamp(48px, 5vw, 72px); }
-.pf-site .dsc-deeper { margin-top: clamp(64px, 8vw, 120px); padding-top: 18px; border-top: 2px solid var(--ink); }
+.pf-site .dsc-deeper { margin-top: 8px; padding-top: 18px; border-top: 2px solid var(--ink); }
 .pf-site .dsc-deeper-head { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr) minmax(0, .8fr); gap: 24px clamp(24px, 4vw, 64px); align-items: start; }
 .pf-site .dsc-deeper-head h2 { margin: 0; font-size: clamp(44px, 6vw, 88px); font-weight: 800; font-stretch: 78%; line-height: .92; letter-spacing: -.03em; }
 .pf-site .dsc-deeper-copy p + p { max-width: 58ch; margin-top: 16px; font-size: 17px; line-height: 1.6; }
@@ -121,7 +127,7 @@
 .pf-site .dsc-loop-register .dsc-loop-register-off { stroke: var(--riso-orange); transform: translate(4px, 3px); }
 
 .pf-site .dsc-loop-list { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid rgb(34 32 29 / 32%); }
-.pf-site .dsc-tool { display: grid; grid-template-columns: 56px minmax(0, 1.2fr) minmax(0, 1fr); gap: 10px clamp(18px, 2.2vw, 36px); padding: 20px 0 22px; border-top: 1px solid rgb(34 32 29 / 32%); }
+.pf-site .dsc-tool { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 10px clamp(18px, 2.2vw, 36px); padding: 20px 0 22px; border-top: 1px solid rgb(34 32 29 / 32%); }
 .pf-site .dsc-tool:first-child { border-top: 2px solid var(--riso-ink); }
 .pf-site .dsc-tool--orange { --plate: var(--riso-orange); --plate-under: var(--riso-oxblood); }
 .pf-site .dsc-tool--oxblood { --plate: var(--riso-oxblood); --plate-under: var(--riso-orange); }
@@ -134,17 +140,12 @@
 .pf-site .dsc-tool h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: clamp(24px, 2.1vw, 32px); font-weight: 850; font-stretch: 85%; line-height: 1; letter-spacing: -.02em; }
 .pf-site .dsc-tool-hub { padding: 4px 9px 3px; background: var(--riso-orange); color: var(--riso-ink); font-size: 12px; font-weight: 750; font-stretch: 100%; line-height: 1.3; letter-spacing: 0; word-spacing: normal; }
 .pf-site .dsc-tool-main p { max-width: 46ch; margin-top: 8px; font-size: 16px; line-height: 1.5; }
-.pf-site .dsc-tool-main .dsc-tool-reads { font-size: 15px; color: rgb(242 235 221 / 82%); }
 .pf-site .dsc-tool-link {
   display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 15px; font-weight: 700;
   text-decoration: underline; text-decoration-color: var(--plate); text-decoration-thickness: 2px; text-underline-offset: 5px;
 }
 .pf-site .dsc-tool-link span { transition: transform .25s var(--ease-out-quart); }
 .pf-site .dsc-tool-link:hover span { transform: translateX(4px); }
-.pf-site .dsc-tool-facts { display: grid; align-content: start; gap: 12px; margin: 0; padding-top: 4px; }
-.pf-site .dsc-tool-facts dt { font-size: 13px; font-weight: 750; line-height: 1.3; }
-.pf-site .dsc-tool-facts dd { margin: 2px 0 0; font-size: 15px; line-height: 1.5; }
-.pf-site .dsc-tool-facts div:last-child dd { font-weight: 650; }
 .pf-site .dsc-loop-return { display: flex; align-items: center; gap: 12px; margin-top: clamp(40px, 4.4vw, 64px); padding-top: 16px; border-top: 2px solid currentColor; font-size: 16px; font-weight: 700; }
 .pf-site .dsc-loop-return span { font-size: 22px; line-height: 1; color: var(--riso-oxblood); }
 @media (prefers-reduced-motion: no-preference) {
@@ -155,6 +156,19 @@
 }
 @keyframes dsc-print { from { opacity: 0; transform: translate(-18px, 14px) scale(.9); } }
 @keyframes dsc-rise { from { opacity: 0; transform: translateY(12px); } }
+
+/* Who runs each part: the system's seven parts in full, as ruled rows */
+.pf-site .dsc-credits { padding-top: clamp(72px, 9vw, 128px); }
+.pf-site .dsc-credit-rows { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--ink); }
+.pf-site .dsc-credit-rows > li { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr) minmax(0, 1.2fr); gap: 8px clamp(20px, 3vw, 48px); padding-block: 16px 18px; border-bottom: 1px solid var(--pf-rule); }
+.pf-site .dsc-credit-rows h3 { font-size: 20px; font-weight: 750; line-height: 1.2; letter-spacing: -.01em; }
+.pf-site .dsc-credit-rows h3 span { color: var(--orange-text); }
+.pf-site .dsc-credit-rows p { font-size: 15px; line-height: 1.5; }
+.pf-site .dsc-credit-rows dl { display: grid; gap: 8px; margin: 0; }
+.pf-site .dsc-credit-rows dt, .pf-site .dsc-notes dt { font-size: 13px; font-weight: 750; line-height: 1.3; }
+.pf-site .dsc-credit-rows dd { margin: 2px 0 0; font-size: 15px; line-height: 1.5; }
+.pf-site .dsc-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px clamp(24px, 4vw, 64px); margin: clamp(56px, 6vw, 88px) 0 0; padding-top: 16px; border-top: 2px solid var(--ink); }
+.pf-site .dsc-notes dd { max-width: 62ch; margin: 6px 0 0; font-size: 15px; line-height: 1.55; }
 
 /* 4. Fourteen views in four areas. The heading sits above its rule; each area is a column of question, views and workflows,
    with the name and question aligned across columns. */
@@ -302,6 +316,10 @@
 .pf-site .dsc-how-list li { padding-top: 14px; border-top: 1px solid var(--pf-rule); }
 .pf-site .dsc-how-list h3 { max-width: 20ch; font-size: clamp(24px, 2.2vw, 32px); font-weight: 800; font-stretch: 85%; line-height: 1.02; letter-spacing: -.025em; text-wrap: balance; }
 .pf-site .dsc-how-list p { max-width: 42ch; margin-top: 12px; font-size: 16px; line-height: 1.55; }
+/* On the page the principles show as titles only: the two rows span the column, top to bottom. */
+.pf-site .dsc > .dsc-how { align-items: stretch; }
+.pf-site .dsc > .dsc-how .dsc-how-list { align-content: space-between; }
+.pf-site .dsc > .dsc-how .dsc-how-list h3 { font-size: clamp(28px, 2.8vw, 42px); }
 
 /* Responsive */
 @media (max-width: 1100px) {
@@ -317,6 +335,8 @@
   .pf-site .dsc-rule-mark { grid-column: 1; grid-row: auto; padding-top: 8px; }
   .pf-site .dsc-rule-fresh { max-width: 340px; }
   .pf-site .dsc-how { grid-template-columns: minmax(0, 1fr); }
+  .pf-site .dsc-credit-rows > li { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+  .pf-site .dsc-credit-rows dl { grid-column: 2; }
 }
 @media (max-width: 900px) {
   .pf-site .dsc-head, .pf-site .dsc-system-head, .pf-site .dsc-open-body, .pf-site .dsc-views-head, .pf-site .dsc-deeper-head { grid-template-columns: 1fr; }
@@ -327,6 +347,8 @@
   .pf-site .dsc-rhythm { grid-template-columns: 1fr; }
   .pf-site .dsc-rhythm-note { grid-column: 1; }
   .pf-site .dsc-wf-panel { grid-template-columns: 1fr; }
+  .pf-site .dsc-credit-rows > li, .pf-site .dsc-notes { grid-template-columns: 1fr; }
+  .pf-site .dsc-credit-rows dl { grid-column: 1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 18px; }
   .pf-site .dsc-wf-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pf-site .dsc-wf-tabs button { min-height: 60px; padding: 12px; border-bottom: 1px solid var(--pf-rule); }
   .pf-site .dsc-wf-tabs button:nth-child(2n) { border-right: 0; }
@@ -343,7 +365,6 @@
   .pf-site .dsc-tool--ink { margin-inline: 0; padding-inline: 16px; box-shadow: 8px 8px 0 var(--riso-orange); }
   .pf-site .dsc-tool { grid-template-columns: 44px minmax(0, 1fr); }
   .pf-site .dsc-tool-n { font-size: 40px; }
-  .pf-site .dsc-tool-facts { grid-column: 2; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; }
   .pf-site .dsc-trace-intro { display: block; }
   .pf-site .dsc-trace-intro .dsc-legend { margin-top: 28px; }
   .pf-site .dsc-legend dl div { grid-template-columns: 1fr; }

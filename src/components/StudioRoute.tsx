@@ -2,27 +2,27 @@ import { useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { useLive } from '../hooks/useReveal';
 
-type Tool = { name: string; plate: 'orange' | 'oxblood' | 'ink'; role: string; reads?: string; credit: string; hands: string; hub?: boolean; link?: { to: string; label: string } };
+type Tool = { name: string; plate: 'orange' | 'oxblood' | 'ink'; line: string; role: string; reads?: string; credit: string; hands: string; hub?: boolean; link?: { to: string; label: string } };
 
 const tools: readonly Tool[] = [
-  { name: 'Engine Room', plate: 'orange', role: 'Organizes campaign briefs, assets, owners, approvals and schedules.',
+  { name: 'Engine Room', plate: 'orange', line: 'Briefs, assets, owners, approvals and schedules.', role: 'Organizes campaign briefs, assets, owners, approvals and schedules.',
     credit: 'I designed and built it with Claude Code.', hands: 'An approved brief and its assets',
     link: { to: '/work/engine-room', label: 'Engine Room case' } },
-  { name: 'Content Factory', plate: 'oxblood', role: 'Supports the approved social publishing workflow. A post goes out only after a person approves it.',
+  { name: 'Content Factory', plate: 'oxblood', line: 'Social posts go out after a person approves them.', role: 'Supports the approved social publishing workflow. A post goes out only after a person approves it.',
     credit: 'I designed and directed it. The team built it.', hands: 'Published posts that point people somewhere',
     link: { to: '/work/content-factory', label: 'Content Factory case' } },
-  { name: 'Websites & commerce', plate: 'orange', role: 'Give people somewhere to act: landing pages, inquiry forms and the Shopify store.',
+  { name: 'Websites & commerce', plate: 'orange', line: 'Pages, forms and the store, where people act.', role: 'Give people somewhere to act: landing pages, inquiry forms and the Shopify store.',
     credit: 'I directed the rebuild and the Shopify transition. The team implemented it.', hands: 'An inquiry or an order',
     link: { to: '/work/off-storis', label: 'The Shopify transition' } },
-  { name: 'CRM', plate: 'oxblood', role: 'Retains relationships, ownership, conversations and recorded sales status.',
+  { name: 'CRM', plate: 'oxblood', line: 'Customers, owners, conversations and recorded sales.', role: 'Retains relationships, ownership, conversations and recorded sales status.',
     credit: 'The sales team, in GoHighLevel.', hands: 'Owners, timestamps and recorded status',
     link: { to: '/work/landing-pages', label: 'The sales handoff' } },
-  { name: 'Data Studio', plate: 'ink', role: 'Brings supported evidence together and helps people prioritize decisions.',
+  { name: 'Data Studio', plate: 'ink', line: 'Puts the evidence side by side and hands a priority to a person.', role: 'Brings supported evidence together and helps people prioritize decisions.',
     reads: 'Reads campaign dates, post results, site behavior, orders and CRM status, each on its own schedule.',
     credit: 'Built through Untold.works for the Billiard Factory team.', hands: 'A priority, its evidence and its limits', hub: true },
-  { name: 'People act', plate: 'orange', role: 'In the relevant tools. Sales replies in the CRM; marketing revises the brief, page or send; leadership approves a test.',
+  { name: 'People act', plate: 'orange', line: 'In their own tools. Data Studio does not act for them.', role: 'In the relevant tools. Sales replies in the CRM; marketing revises the brief, page or send; leadership approves a test.',
     credit: 'The team. Data Studio does not act for them.', hands: 'What was done, and by whom' },
-  { name: 'Review', plate: 'oxblood', role: 'Compare what was expected with what happened, then keep, change or stop the work.',
+  { name: 'Review', plate: 'oxblood', line: 'Compare what was expected with what happened.', role: 'Compare what was expected with what happened, then keep, change or stop the work.',
     credit: 'Marketing, sales and leadership. The Notes view keeps the decision record.', hands: 'The next brief, back to Engine Room' },
 ];
 
@@ -39,7 +39,7 @@ export function StudioRoute() {
   return <section className="dsc-system" id="system" aria-labelledby="system-title">
     <div className="dsc-system-head">
       <h2 id="system-title" className="pf-print">One part of the system, <em>not the whole system.</em></h2>
-      <p>The work moves through tools that each have a job. Data Studio reads what they record, puts the evidence side by side and hands a priority to a person. The decision, and the work, happen back in the tool where they belong.</p>
+      <p>Each tool has a job. Data Studio reads what they record. People decide and act.</p>
     </div>
     <div className="dsc-loop" ref={loop}>
       <div className="dsc-loop-art" aria-hidden="true">
@@ -66,17 +66,32 @@ export function StudioRoute() {
           <span className="dsc-tool-n" aria-hidden="true">{i + 1}</span>
           <div className="dsc-tool-main">
             <h3>{tool.name}{tool.hub && <>{' '}<span className="dsc-tool-hub">Evidence meets here</span></>}</h3>
-            <p>{tool.role}</p>
-            {tool.reads && <p className="dsc-tool-reads">{tool.reads}</p>}
+            <p>{tool.line}</p>
             {tool.link && <Link className="dsc-tool-link" to={tool.link.to}>{tool.link.label} <span aria-hidden="true">→</span></Link>}
           </div>
-          <dl className="dsc-tool-facts">
-            <div><dt>Who</dt><dd>{tool.credit}</dd></div>
-            <div><dt>Hands on</dt><dd>{tool.hands}</dd></div>
-          </dl>
         </li>)}
       </ol>
     </div>
     <p className="dsc-loop-return"><span aria-hidden="true">↺</span> Review feeds the next brief, and the sequence starts again.</p>
+  </section>;
+}
+
+/** The same seven parts in full: what each does, who runs it and what it hands on. */
+export function StudioCredits() {
+  return <section className="dsc-credits" id="credits" aria-labelledby="credits-title">
+    <div className="dsc-head">
+      <h2 id="credits-title">Who runs each part.</h2>
+      <p>The work moves through tools that each have a job. Data Studio reads what they record, puts the evidence side by side and hands a priority to a person. The decision, and the work, happen back in the tool where they belong.</p>
+    </div>
+    <ol className="dsc-credit-rows">
+      {tools.map((tool, i) => <li key={tool.name}>
+        <h3><span>{i + 1}</span> {tool.name}</h3>
+        <p>{tool.role}{tool.reads && ` ${tool.reads}`}</p>
+        <dl>
+          <div><dt>Who</dt><dd>{tool.credit}</dd></div>
+          <div><dt>Hands on</dt><dd>{tool.hands}</dd></div>
+        </dl>
+      </li>)}
+    </ol>
   </section>;
 }

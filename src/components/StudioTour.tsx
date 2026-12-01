@@ -31,11 +31,11 @@ export function StudioShipped() {
   return <section className="studio-shipped" id="change-shipped" aria-labelledby="studio-shipped-title">
     <p className="pf-meta">A change shipped <span>November 2026</span></p>
     <h2 id="studio-shipped-title">Keep the campaign attached to the purchase.</h2>
-    <p>One example from the commerce program I directed: when customers moved from the BF site into Shopify checkout, the original campaign source was getting lost.</p>
+    <p>In the commerce work I directed, checkout was dropping the campaign source.</p>
     <ol>
-      <li><strong>The evidence</strong><p>Order journeys pointed back to the store homepage without the campaign tags needed to understand which work brought the customer there.</p></li>
-      <li><strong>The change</strong><p>The team carried the first and latest campaign sources into the cart and through to the order, while respecting visitor opt-outs. The change was merged November 9.</p></li>
-      <li><strong>The next decision</strong><p>Compare creative and channels against recorded purchases with a better source trail. Older, offline and unmatched orders remain unattributed; this is a measurement improvement, not a claimed sales lift.</p></li>
+      <li><strong>The evidence</strong><p>Orders traced back to the homepage, with no campaign tag.</p></li>
+      <li><strong>The change</strong><p>The team carried the source through to the order. Merged November 9.</p></li>
+      <li><strong>The next decision</strong><p>Compare creative and channels against recorded purchases. A measurement fix, not a sales claim.</p></li>
     </ol>
     <Link className="pf-link" to="/work/off-storis">See the commerce work <span aria-hidden="true">→</span></Link>
   </section>;
