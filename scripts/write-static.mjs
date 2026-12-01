@@ -63,7 +63,7 @@ This file is a supplementary content index. The linked pages are the primary sou
 ## Pages
 
 - [Home](${SITE}/): Joshua Semolik, the six-stop chain, one campaign followed from start to finish, the first six months at Billiard Factory and C.L. Bailey, how he leads, and contact.
-- [Work](${SITE}/work): All forty projects on the chain, stop by stop.
+- [Work](${SITE}/work): All ${stops.reduce((total, stop) => total + stop.projects.length, 0)} projects on the chain, stop by stop.
 - [Billiard Factory & C.L. Bailey](${SITE}/work/billiard-factory-and-c-l-bailey): An overview of Joshua's current role, since June 2026: the first six months, the projects at each stop, and the decisions, tradeoffs and open work. He directed the storefront rebuild and Shopify transition, which Brady Stick and the Billiard Factory web team built. Shopify checkout launched October 16, 2026; the XoroERP migration continues.
 - [About](${SITE}/about): Joshua's path from NBA Entertainment and broadcast production (two regional Emmy nominations) through global product launches, brand and growth roles and agency strategy to integrated marketing and applied AI. MIT Sloan Executive Education.
 - [Résumé](${SITE}/resume): Roles, dates and responsibilities.

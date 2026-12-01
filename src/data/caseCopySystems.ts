@@ -92,7 +92,6 @@ export const caseCopySystems = {
   },
   '/work/casa-schuck-ops-dashboard': {
     value: "In a single daily view, the hotel team assesses room, arrival and alert workflows together before funding integrations. The demo makes the operating design reviewable without presenting sample records as live data.",
-    links: [{ label: 'See the guest experience at Casa Schuck', href: '/work/casa-schuck' }],
     headline: 'The day in one view.',
     lead: 'A working dashboard demo for Casa Schuck, bringing the hotel’s rooms, arrivals, reservations and daily signals into one interface.',
     storyTitle: 'What does the front desk need this morning?',

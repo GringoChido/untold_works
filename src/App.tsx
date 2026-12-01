@@ -30,6 +30,12 @@ const FirstSixMonths = pageComponent('FirstSixMonths');
 
 /** Retired routes, each to the place its content now lives (mirrored as 301s in scripts/legacy-redirects.txt). */
 const retired: [string, string][] = [
+  ['/work/kibok-coffee', '/experience'],
+  ['/work/casa-schuck', '/experience'],
+  ['/work/regal-billiards', '/experience'],
+  ['/work/lexington-billiards-and-spas', '/experience'],
+  ['/work/voztre', '/experience'],
+  ['/work/village-tenders', '/experience'],
   ['/marketing-intelligence', '/data-studio'],
   ['/work-together', '/contact'],
   ['/for-your-business', '/'],

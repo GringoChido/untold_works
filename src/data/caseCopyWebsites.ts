@@ -2,22 +2,6 @@ import type { CaseOpenerProps } from '../components/CaseOpener';
 
 /** Project copy grounded in the shipped sites, local source and portfolio handoff. */
 export const caseCopyWebsites = {
-  '/work/kibok-coffee': {
-    value: "Visitors can check the menu, understand the beans and find the café in English, Spanish or Japanese. Keeping those paths in the same structure reduces the chance that practical visit information disappears in translation.",
-    headline: 'A café you can find, taste and understand in three languages.',
-    lead: "A digital home for Ki'bok Coffee in San Miguel de Allende, with English, Spanish and Japanese paths through the menu, beans, story and visit information.",
-    storyTitle: 'One café. Three ways in.',
-    story: "A visitor reading in Japanese can check the menu and find the café in San Miguel de Allende. Someone buying beans gets the same route in English or Spanish.",
-    focus: [
-      { label: 'Audience', text: 'Locals and visitors to San Miguel de Allende.' },
-      { label: 'Languages', text: 'English · Spanish · Japanese.' },
-      { label: 'Inside', text: 'Menu · beans · café story · journal · visit.' },
-    ],
-    details: [
-      { eyebrow: 'Place', title: 'Bring the café into view.', body: 'The homepage moves between the menu, food, the café story and practical location details. A dedicated visit page carries the address, map and contact information, turning atmosphere into an actual visit.' },
-      { eyebrow: 'Structure', title: 'Give the coffee its own chapter.', body: 'A separate beans section introduces origin and blends, while the journal adds room for longer stories about coffee and San Miguel. All three language versions share the same navigation structure.' },
-    ],
-  },
   '/work/savor': {
     value: "The site connects a novel production process to familiar food and culinary use. That sequence gives visitors a way to understand what Savor makes before deciding whether to explore the science or contact the company.",
     headline: 'Explain fats made from carbon through familiar food.',
@@ -55,23 +39,6 @@ export const caseCopyWebsites = {
     links: [
       { label: 'Visit the trade showroom website', href: 'https://gameroomfurniturepartners.com/' },
       { label: 'Browse the collections and catalog', href: 'https://gameroomfurniturepartners.com/products/' },
-    ],
-  },
-  '/work/casa-schuck': {
-    value: "Suite details and local experiences help guests picture a specific stay. English and Spanish paths, together with reservation or WhatsApp actions, connect that interest to an inquiry.",
-    links: [{ label: 'Explore the staff dashboard demo', href: '/work/casa-schuck-ops-dashboard' }],
-    headline: 'A hotel told room by room, in two languages.',
-    lead: 'Thirteen English and Spanish site pages for Casa Schuck, a boutique hotel in San Miguel de Allende, built between February and June 2026.',
-    storyTitle: 'Make the stay imaginable before the inquiry.',
-    story: 'The site pairs the character of the property with the practical paths a guest needs: suites, services, experiences and the possibility of gathering there. English and Spanish versions carry the same hospitality story.',
-    focus: [
-      { label: 'Scope', text: 'Thirteen hotel site pages.' },
-      { label: 'Languages', text: 'English and Spanish.' },
-      { label: 'Inside', text: 'Suite details · experiences · weddings · retreats · journal.' },
-    ],
-    details: [
-      { eyebrow: 'Guest journey', title: 'Show the stay from several angles.', body: 'Individual suite pages pair photographs and room details. Separate sections make space for services, local experiences, weddings, groups and retreats, so different kinds of guests can find their route.' },
-      { eyebrow: 'Booking path', title: 'Keep interest moving toward a conversation.', body: 'Availability prompts and room-level calls to action direct visitors toward a reservation link when configured, or a WhatsApp inquiry. The journey stays usable across both paths.' },
     ],
   },
   '/work/derrick-hodge': {
@@ -120,71 +87,6 @@ export const caseCopyWebsites = {
     details: [
       { eyebrow: 'Editorial structure', title: 'Give every artist more than a thumbnail.', body: 'The roster opens into pages with biographies, recordings, visuals and links. With that depth, the company speaks as one organization while each artist retains a distinct profile.' },
       { eyebrow: 'Current information', title: 'Keep the touring story useful.', body: 'The site requests event data from Bandsintown for supported artists and offers a fallback link when dates are unavailable. Visitors can move from the artist profile toward the next live show.' },
-    ],
-  },
-  '/work/regal-billiards': {
-    value: "New and used tables, filters and product pages help buyers narrow choices before contacting the showroom. Service and installation inquiry paths support customers who need help beyond a product purchase.",
-    headline: 'Make a showroom easier to shop and contact.',
-    lead: 'A bilingual retail site for Regal Billiards, a C.L. Bailey dealer, built March 24–25, 2026.',
-    storyTitle: 'From the room to the right table.',
-    story: 'In English or Spanish, a shopper can browse used tables, narrow the choices by manufacturer and style, then ask the showroom about installation.',
-    focus: [
-      { label: 'Client context', text: 'A C.L. Bailey dealer.' },
-      { label: 'Languages', text: 'English and Spanish.' },
-      { label: 'Inside', text: 'Product categories · filters · gallery · service inquiry.' },
-      { label: 'Build', text: 'March 24–25, 2026.' },
-    ],
-    details: [
-      { eyebrow: 'Catalog', title: 'Help buyers narrow the field.', body: 'Category pages separate new tables, used tables and the rest of the game room. Pool-table browsing includes manufacturer and style filters, plus individual product pages.' },
-      { eyebrow: 'Service', title: 'Give the showroom a useful second route.', body: 'Alongside products, the site has service-center and contact pages, an installation-oriented quote form, a gallery and buying guidance. Shoppers can browse, then ask for the help they need.' },
-    ],
-  },
-  '/work/lexington-billiards-and-spas': {
-    value: "A broad showroom needs clear entrances for different products. Category pages, local service information and structured FAQs help visitors move from search or AI discovery to a relevant product, service or visit.",
-    headline: 'One retail site for an entire home experience.',
-    lead: 'A website for Lexington Billiards & Spas that brings pool tables, hot tubs, grills, arcade machines and services into one browseable system.',
-    storyTitle: 'Connect a broad product range to the next visit.',
-    story: 'Someone shopping for a spa can go straight to that category, compare brands and find the showroom’s financing and service information. Untold.works also reviewed how search engines could discover those pages.',
-    focus: [
-      { label: 'Format', text: 'Multi-category retail website.' },
-      { label: 'Inside', text: 'Pool tables · spas · grills · arcade machines · services.' },
-      { label: 'Additional work', text: 'Search and AI-search visibility audit.' },
-    ],
-    details: [
-      { eyebrow: 'Discovery', title: 'Give each category a clear entrance.', body: 'The site uses separate browse routes for pool tables, spas, Big Green Egg grills, arcade machines and billiard accessories. Brand pages and product details support the deeper comparison.' },
-      { eyebrow: 'Local intent', title: 'Answer the practical questions.', body: 'Service, financing, contact and blog pages sit alongside product browsing. The homepage also includes structured FAQ data addressing products, installation, history, financing and the showroom.' },
-    ],
-  },
-  '/work/voztre': {
-    value: "Restaurant operators first see the calls and messages the assistant handles, then a way to request a conversation. The bilingual page connects an AI capability to an operational problem and a lead path.",
-    headline: 'Make an AI service easy to grasp and act on.',
-    lead: 'A bilingual landing page with lead capture for Voztre, FoodTech AI’s phone and messaging assistant for restaurant operations.',
-    storyTitle: 'A new service needs a clear first conversation.',
-    story: 'When a restaurant gets a call during service, Voztre can answer it, classify the request and follow up. The bilingual page explains that sequence and gives operators a way to ask for a demo.',
-    focus: [
-      { label: 'Client', text: 'FoodTech AI.' },
-      { label: 'Format', text: 'Bilingual product landing page.' },
-      { label: 'Function', text: 'Lead capture and demo interest.' },
-    ],
-    details: [
-      { eyebrow: 'Message', title: 'Translate the technology into a service.', body: 'The page leads with the operating problem and explains what Voztre handles for a restaurant. That puts the customer journey before the underlying AI terminology.' },
-      { eyebrow: 'Action', title: 'Close with a clear next step.', body: 'The landing-page scope includes lead capture, connecting the product explanation to a sales conversation. The client’s public product site also offers a demo-booking route.' },
-    ],
-  },
-  '/work/village-tenders': {
-    value: "In a live web proposal, stakeholders review layout, pacing and interaction in the medium being proposed. It makes the concept tangible at the decision stage; the documented deliverable is the proposal, not a launched product.",
-    headline: 'A proposal people could actually explore.',
-    lead: 'A Village Tenders proposal delivered in April–May 2026 as a live website instead of a presentation deck.',
-    storyTitle: 'Show the experience in its own medium.',
-    story: 'The April–May 2026 deliverable was a deployed HTML proposal. Stakeholders could review the actual page structure and interaction in a browser while deciding whether to commission the work.',
-    focus: [
-      { label: 'Format', text: 'Live web proposal.' },
-      { label: 'Delivery', text: 'A deployed site rather than a deck.' },
-      { label: 'Date', text: 'April–May 2026.' },
-    ],
-    details: [
-      { eyebrow: 'Approach', title: 'Put the pitch inside the product.', body: 'A live page can demonstrate pacing, hierarchy and interaction directly. Village Tenders used that format for the proposal itself.' },
-      { eyebrow: 'Deliverable', title: 'An address instead of an attachment.', body: 'The documented deliverable was a single HTML proposal deployed to the web. It was ready to open and explore in a browser.' },
     ],
   },
   '/work/coca-cola-femsa': {

@@ -48,7 +48,7 @@ for (const [route, page] of html) {
 // 2. Every project is filed once: a card on its home stop page only, and listed on /work.
 const cardsOn = (page) => [...page.matchAll(/data-card="([^"]+)"/g)].map((m) => m[1]);
 const work = html.get('/work') ?? '';
-if (projects.length !== 40) fail('projects: expected 40, found ' + projects.length);
+if (projects.length !== 34) fail('projects: expected 34, found ' + projects.length);
 for (const project of projects) {
   const page = html.get(project.projectPage);
   if (!page) continue;
