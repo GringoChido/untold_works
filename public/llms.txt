@@ -21,7 +21,7 @@ This file is a supplementary content index. The linked pages are the primary sou
 
 ### 01. Concept (https://untold.works/concept)
 
-Brands, products and places. Tierra was designed with AI, from the first pattern to factory artwork. Room concepts are visualized with AI before anything is built.
+Brands, products and places. Tierra was designed with AI, and room concepts are visualized with it.
 
 - [Tierra cue line](https://untold.works/work/tierra-cue-line): Three cue designs, from first pattern to factory. Billiard Factory, 2026. Client: Billiard Factory; Role: I designed the line, pitch and factory artwork with AI; What it is: Three designs for Billiard Factory’s own cue line; Status: All three approved · launching February. AI: Designed with AI. Reached: Concept.
 - [Spring Gallery](https://untold.works/work/spring-stuebner-store): A showroom plan, carried online as room stories. Billiard Factory, 2026. Client: Billiard Factory; Showroom: 34-station design system; Online: 27 live shoppable room stories; Status: Gallery open; redesign progressing. AI: Room concepts visualized with AI. Reached: Concept, Experience.
@@ -31,7 +31,7 @@ Brands, products and places. Tierra was designed with AI, from the first pattern
 
 ### 02. Story (https://untold.works/story)
 
-Photography and film. The Factory Event film, the Holiday TV spot and PaperBoy were made with AI. The music films were made before it, with a camera.
+Photography and film. PaperBoy, the Factory Event and the Holiday spot were made with AI.
 
 - [Robert Glasper & Blue Note](https://untold.works/work/robert-glasper-blue-note): Records, films and the rooms where the music lives. Robert Glasper · Blue Note, Ongoing. Artist: Robert Glasper; With: Second Son Productions; Roles: Release team, release films, residency, venue and festival content. AI: Release films made before AI. Reached: Story.
 - [PaperBoy for Big Al’s](https://untold.works/work/paperboy): An arcade classic, reimagined as a launch film. Big Al’s, 2026. Client: Big Al’s; Film: 0:56 launch film; Credit: Concept, creative direction & AI-assisted film. AI: AI-assisted film. Reached: Concept, Story.
@@ -40,7 +40,7 @@ Photography and film. The Factory Event film, the Holiday TV spot and PaperBoy w
 
 ### 03. Experience (https://untold.works/experience)
 
-Websites, stores and rooms people can shop. Lalah Hathaway’s site was designed and built with AI. Three of the four buying guides were built with Claude Code.
+Websites, stores and rooms people can shop. Lalah Hathaway’s site and three buying guides were built with AI.
 
 - [Lalah Hathaway](https://untold.works/work/lalah-hathaway): An album you explore like a room. Lalah Hathaway, 2026. Role: Creative development · Design · Build; Connected work: Artist website · Newsletter · Merchandise operations; Audience migration: Over 5,000 audience records reviewed; Status: Website live; public merch checkout awaiting launch (https://lalahhathaway.com). AI: Designed and built with AI. Reached: Concept, Experience.
 - [Shopify transition](https://untold.works/work/off-storis): A new storefront and checkout. Billiard Factory, 2026. Client: Billiard Factory; Shopify Plus: October 16, 2026 checkout launch documented; ERP: Xorosoft XoroERP, signed Sep 30, 2026; Status: Checkout launched; ERP transition continues. AI: AI-assisted catalog and search development. Reached: Experience, Systems.
@@ -56,7 +56,7 @@ Websites, stores and rooms people can shop. Lalah Hathaway’s site was designed
 
 ### 04. Campaign (https://untold.works/campaign)
 
-Social, TV, paid media and the showroom floor. Campaign imagery and TV creative are made with AI, then directed and finished by hand.
+Social, TV, paid media and the showroom floor. Campaign images and films are made with AI and finished by hand.
 
 - [Holiday Gift Guide](https://untold.works/work/holiday-gift-guide): Three shoppable editions and a TV spot. Billiard Factory, 2026. Client: Billiard Factory; Editions: Black Friday · Cyber Week · Holiday; Role: Campaign concept, creative direction, AI imagery, social and streaming TV. AI: Imagery and TV spot made with AI. Reached: Concept, Story, Experience, Campaign, Systems, Results.
 - [Home Field](https://untold.works/work/home-field): A fall campaign, from rooms and film to leads. Billiard Factory, 2026. Runs: Sep 14–Oct 11, 2026; Line: This year, everyone comes to you.; Made in: Higgsfield; Shipped through: Engine Room, Content Factory. AI: Imagery and film made with AI in Higgsfield. Reached: Story, Experience, Campaign, Systems.
@@ -68,7 +68,7 @@ Social, TV, paid media and the showroom floor. Campaign imagery and TV creative 
 
 ### 05. Systems (https://untold.works/systems)
 
-The tools that run the work. Engine Room was designed and built with Claude Code.
+The tools that run the work. Engine Room was designed and built with AI.
 
 - [Engine Room](https://untold.works/work/engine-room): Briefs, assets and approvals in one place. Billiard Factory, 2026. Client: Billiard Factory; Role: Platform design, build and campaign direction; Connects: Briefs, assets, review, schedules and channels; Built with: Claude Code. AI: Built with Claude Code. Reached: Systems.
 - [Content Factory](https://untold.works/work/content-factory): A post and a story, every day. Billiard Factory, 2026. Client: Billiard Factory; Target cadence: A post and a story every day; Credit: Designed and directed; Built by: The team. AI: AI-assisted posts, approved by people. Reached: Systems.
