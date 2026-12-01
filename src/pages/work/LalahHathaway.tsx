@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { CaseNext } from '../../components/CaseNext';
 import { CaseOpener } from '../../components/CaseOpener';
 import { Footer } from '../../components/Footer';
@@ -22,9 +23,9 @@ const paths = [
 ];
 
 const opened = [
-  { name: 'lalah-mic-object-tour', object: 'The speaker', text: 'opens Tour, with upcoming dates.', alt: 'The Tour page: a dark green panel listing an upcoming show with a Tickets button, over a softened photograph' },
+  { name: 'lalah-mic-object-tour', object: 'The speaker', text: 'opens Tour.', alt: 'The Tour page: a dark green panel listing an upcoming show with a Tickets button, over a softened photograph' },
   { name: 'lalah-mic-object-bio', object: 'The books', text: 'open Bio.', alt: 'The Bio page: Lalah Hathaway smiling on a bus seat beside the opening of her biography' },
-  { name: 'lalah-mic-object-videos', object: 'The neon light', text: 'opens Music videos and the films behind the album.', alt: 'The Music videos page: two film cards about Made In Chicago on a warm brown page' },
+  { name: 'lalah-mic-object-videos', object: 'The neon light', text: 'opens Music videos.', alt: 'The Music videos page: two film cards about Made In Chicago on a warm brown page' },
 ];
 
 const orderFlow = [
@@ -32,6 +33,32 @@ const orderFlow = [
   { step: 'Confirmation', text: 'When payment clears, the buyer gets a confirmation and the team gets the order.' },
   { step: 'Packing', text: 'Staff pack the order from a private order screen.' },
   { step: 'Handoff', text: 'They record the FedEx handoff and send tracking to the buyer.' },
+];
+
+const details: { label: string; value: ReactNode }[] = [
+  { label: 'The challenge', value: 'Introduce Made in Chicago with an experience that feels like the artist’s own room, then carry her existing audience and merchandise into the new site.' },
+  { label: 'My role · 2026', value: 'I designed and built the Made in Chicago site with AI around the artist’s supplied photography, video and music. Through Untold.works, the project also moved the newsletter and set up merchandise operations.' },
+  { label: 'With', value: 'Lalah Hathaway’s team supplied the original media, room concept and creative feedback.' },
+  { label: 'Scope', value: 'Interactive artist site · Newsletter migration · Merchandise operations · Staff order tools.' },
+  { label: 'Status', value: 'Artist site live at lalahhathaway.com. Staff order tools deployed. Public vinyl and T-shirt checkout awaits launch.' },
+  { label: 'AI in the work', value: 'The site was designed and built with AI. The photography, video and music are the artist’s own.' },
+  {
+    label: 'Where each object leads',
+    value: (
+      <div className="lh-paths">
+        <ol>
+          {paths.map((path) => (
+            <li key={path.n}><span className="lh-paths-n">{path.n}</span><span>{path.object}</span><span className="lh-paths-to"><span className="sr-only">leads to </span>{path.to}</span></li>
+          ))}
+        </ol>
+        <p className="lh-paths-note">Numbered as in the site menu. Two more objects, the amplifier and the record shelves, open the album inspiration film and Lalah’s Chicago playlist. A pointer or the keyboard lights each object and names where it leads.</p>
+      </div>
+    ),
+  },
+  { label: 'How it was made', value: 'I built the first working version in ChatGPT in about five days, so the artist’s team and I could try it together. I then refined the light and movement around each object. A mobile menu and keyboard controls give fans another way to find the music, films and live dates. I extended the visual language into vinyl and T-shirt mockups, social video cards and sharing artwork, adapting the supplied media and approved product references for each format.' },
+  { label: 'The audience', value: 'Untold.works reviewed over 5,000 audience records, moved the subscribed contacts to MailerLite and tested the new signup through email confirmation. Every file of addresses was checked, and duplicates and conflicting records were reconciled. Unsubscribed, never-subscribed and unknown-status contacts stayed outside the active import.' },
+  { label: 'The store', value: 'Untold.works built the checkout for vinyl and T-shirts and the staff side that follows it, with a practice environment and instructions for the artist’s team. The artist site is live. Staff tools are deployed, and public vinyl and T-shirt checkout remains closed pending launch.' },
+  { label: 'Screenshots', value: 'Live site, captured November 2026. On a phone the room crops to Lalah, and the menu lists the same seven paths.' },
 ];
 
 export const LalahHathaway = () => {
@@ -51,7 +78,7 @@ export const LalahHathaway = () => {
           <p className="pf-meta">Lalah Hathaway <span>Made in Chicago · 2026</span></p>
           <div className="cs-hero-grid">
             <h1 id="lalah-title" className="cs-h1">One room.<br />A whole world.</h1>
-            <p className="cs-lead">Objects hidden in a portrait invite fans to explore Lalah Hathaway’s new album. A record, a speaker and a turntable each take you somewhere different.</p>
+            <p className="cs-lead">Objects hidden in a portrait lead fans into Lalah Hathaway’s new album.</p>
           </div>
         </section>
 
@@ -69,48 +96,40 @@ export const LalahHathaway = () => {
               <Img src="lalah-made-in-chicago-live.png" alt="The same room as the Made in Chicago home page, with the album title, a listen button and room navigation over the photograph" sizes="(min-width: 1440px) 650px, (min-width: 620px) 50vw, 100vw" eager />
             </div>
             <figcaption className="cs-cap">
-              <span>The live site. Light and movement mark each object; a menu offers the same paths.</span>
+              <span>The live site.</span>
               <a href="https://lalahhathaway.com" target="_blank" rel="noopener noreferrer">Explore lalahhathaway.com ↗</a>
             </figcaption>
           </figure>
         </div>
 
         <CaseOpener
-          challenge="Introduce Made in Chicago with an experience that feels like the artist’s own room, then carry her existing audience and merchandise into the new site."
-          role="I designed and built the Made in Chicago site with AI around the artist’s supplied photography, video and music. Through Untold.works, the project also moved the newsletter and set up merchandise operations."
+          challenge="Make a new album feel like the artist’s own room."
+          role="I designed and built the site with AI."
           collaborators={['Lalah Hathaway’s team supplied the original media, room concept and creative feedback']}
-          scope={['Interactive artist site', 'Newsletter migration', 'Merchandise operations', 'Staff order tools']}
+          scope={['Artist site', 'Newsletter move', 'Merch and order tools']}
           status={[
-            { label: 'Artist site at lalahhathaway.com', kind: 'live' },
-            { label: 'Staff order tools deployed', kind: 'complete' },
-            { label: 'Public vinyl and T-shirt checkout awaits launch', kind: 'in-progress' },
+            { label: 'Artist site', kind: 'live' },
+            { label: 'Staff order tools', kind: 'complete' },
+            { label: 'Public merch checkout', kind: 'in-progress' },
           ]}
           period="2026"
-          ai="The site was designed and built with AI. The photography, video and music are the artist’s own."
+          ai="The photography, video and music are the artist’s own."
         />
 
         <section className="cs-section" aria-labelledby="lalah-idea-title">
-          <div className="cs-head">
-            <h2 id="lalah-idea-title" className="cs-h2">The photograph became the interface.</h2>
-            <p>Lalah Hathaway’s team brought the original media, room concept and creative feedback. My idea was to hide the navigation inside the photograph, so the objects in her room became the way into the album.</p>
-          </div>
-
           <div className="lh-room">
+            <div className="lh-room-text">
+              <h2 id="lalah-idea-title" className="cs-h2">The photograph became the interface.</h2>
+              <p>My idea: hide the navigation in her photograph, so each object in the room leads somewhere.</p>
+              <h3 className="cs-h3">Try it together, then refine.</h3>
+              <p>A first working version took about five days. Then I refined the light and movement.</p>
+            </div>
             <figure className="cs-figure">
               <div className="cs-frame">
                 <img src="/images/lalah-mic-room-speaker-lit-1200.webp" srcSet={srcSet('lalah-mic-room-speaker-lit', [800, 1200, 1600])} sizes="(min-width: 1440px) 860px, (min-width: 1001px) 62vw, 100vw" width="1600" height="1067" loading="lazy" decoding="async" alt="Detail of the Made in Chicago home page: the speaker behind Lalah Hathaway outlined in warm light, with a Tour label beside it" />
               </div>
-              <figcaption className="cs-cap"><span><strong>The speaker, lit.</strong> A pointer or the keyboard lights each object and names where it leads. Detail of the home page; live site, captured November 2026.</span></figcaption>
+              <figcaption className="cs-cap"><span><strong>The speaker, lit.</strong> Each object lights up and names where it leads.</span></figcaption>
             </figure>
-            <div className="lh-paths">
-              <h3 className="lh-paths-title">Where each object leads</h3>
-              <ol>
-                {paths.map((path) => (
-                  <li key={path.n}><span className="lh-paths-n">{path.n}</span><span>{path.object}</span><span className="lh-paths-to"><span className="sr-only">leads to </span>{path.to}</span></li>
-                ))}
-              </ol>
-              <p className="lh-paths-note">Numbered as in the site menu. Two more objects, the amplifier and the record shelves, open the album inspiration film and Lalah’s Chicago playlist.</p>
-            </div>
           </div>
 
           <div className="cs-trio lh-opened">
@@ -123,15 +142,7 @@ export const LalahHathaway = () => {
               </figure>
             ))}
           </div>
-          <p className="cs-cap lh-credit">Live site, captured November 2026. Photography and music supplied by the artist’s team.</p>
-
-          <div className="cs-split">
-            <h3 className="cs-h3">Try it together, then refine.</h3>
-            <div className="cs-prose">
-              <p>I built the first working version in ChatGPT in about five days, so the artist’s team and I could try it together. I then refined the light and movement around each object. A mobile menu and keyboard controls give fans another way to find the music, films and live dates.</p>
-              <p>I extended the visual language into vinyl and T-shirt mockups, social video cards and sharing artwork, adapting the supplied media and approved product references for each format.</p>
-            </div>
-          </div>
+          <p className="cs-cap lh-credit">Live site, November 2026. Photography and music supplied by the artist’s team.</p>
 
           <figure className="cs-figure lh-devices" data-reveal>
             <div className="lh-devices-set">
@@ -145,44 +156,49 @@ export const LalahHathaway = () => {
                 <img src="/images/lalah-mic-mobile-menu-480.webp" srcSet={srcSet('lalah-mic-mobile-menu', [480, 800])} sizes="(min-width: 1440px) 250px, (min-width: 861px) 17vw, (min-width: 500px) 230px, 46vw" width="800" height="1731" loading="lazy" decoding="async" alt="The phone menu open over the room, listing the same seven sections" />
               </div>
             </div>
-            <figcaption className="cs-cap"><span><strong>Desktop and phone.</strong> The menu lists the same seven paths. On a phone the room crops to Lalah, and the menu becomes the way in. Live site, captured November 2026.</span></figcaption>
+            <figcaption className="cs-cap"><span><strong>Desktop and phone.</strong> On a phone, the menu becomes the way in.</span></figcaption>
           </figure>
         </section>
 
         <section className="cs-section cs-section--flush" aria-labelledby="lalah-behind-title">
           <div className="cs-head">
             <h2 id="lalah-behind-title" className="cs-h2">Behind the site: an audience and a store.</h2>
-            <p>The experience had to bring existing fans along and hand real orders to real people. Both pieces sit behind the room.</p>
+            <p>Existing fans came along, and real orders reach real people.</p>
           </div>
-          <div className="cs-split">
-            <h3 className="cs-h3">Bring the existing audience with you.</h3>
-            <div>
-              <div className="cs-prose">
-                <p>Untold.works reviewed over 5,000 audience records, moved the subscribed contacts to MailerLite and tested the new signup through email confirmation.</p>
-                <details>
-                  <summary>How the audience records were reconciled</summary>
-                  <p>Every file of addresses was checked, and duplicates and conflicting records were reconciled. Unsubscribed, never-subscribed and unknown-status contacts stayed outside the active import.</p>
-                </details>
+          <div className="lh-behind">
+            <div className="lh-behind-text">
+              <div>
+                <h3 className="cs-h3">Bring the existing audience with you.</h3>
+                <p>Untold.works moved the subscribed contacts to a new list and tested the sign-up.</p>
               </div>
-              <figure className="cs-figure lh-signup" data-reveal>
-                <div className="cs-frame">
-                  <img src="/images/lalah-mic-signup-1200.webp" srcSet={srcSet('lalah-mic-signup', [800, 1200, 1600])} sizes="(min-width: 1440px) 720px, (min-width: 861px) 50vw, 100vw" width="1600" height="1067" loading="lazy" decoding="async" alt="The Socials & sign up page: links to Instagram, Facebook, TikTok and YouTube beside an email sign-up form" />
-                </div>
-                <figcaption className="cs-cap"><span><strong>Socials &amp; sign up.</strong> New subscribers confirm by email. Live site, captured November 2026.</span></figcaption>
-              </figure>
+              <div>
+                <h3 className="cs-h3">Build the process behind the purchase.</h3>
+                <p>Untold.works built the merch checkout and staff order tools. Public vinyl and T-shirt checkout remains closed until launch.</p>
+              </div>
             </div>
+            <figure className="cs-figure" data-reveal>
+              <div className="cs-frame">
+                <img src="/images/lalah-mic-signup-1200.webp" srcSet={srcSet('lalah-mic-signup', [800, 1200, 1600])} sizes="(min-width: 1440px) 740px, (min-width: 861px) 55vw, 100vw" width="1600" height="1067" loading="lazy" decoding="async" alt="The Socials & sign up page: links to Instagram, Facebook, TikTok and YouTube beside an email sign-up form" />
+              </div>
+              <figcaption className="cs-cap"><span><strong>Socials &amp; sign up.</strong> New subscribers confirm by email.</span></figcaption>
+            </figure>
           </div>
-          <div className="cs-split mt-[clamp(48px,6vw,88px)]">
-            <h3 className="cs-h3">Build the process behind the purchase.</h3>
-            <div className="cs-prose">
-              <p>Untold.works built the checkout for vinyl and T-shirts and the staff side that follows it, with a practice environment and instructions for the artist’s team.</p>
-              <p>The artist site is live. Staff tools are deployed, and public vinyl and T-shirt checkout remains closed pending launch.</p>
-            </div>
-          </div>
-          <ol className="cs-flow mt-[clamp(32px,4vw,56px)]" aria-label="How a merchandise order moves">
+        </section>
+
+        <details className="mb-12 border-y border-current md:mb-16">
+          <summary className="name cursor-pointer py-5 text-[clamp(23px,2.2vw,32px)]">Project details &amp; credits</summary>
+          <dl className="m-0 grid gap-x-16 md:grid-cols-2">
+            {details.map((item) => (
+              <div key={item.label} className="border-t border-current py-4">
+                <dt className="lbl text-[13px]">{item.label}</dt>
+                <dd className="m-0 mt-2 text-[17px] leading-[1.45]">{item.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <ol className="cs-flow mb-8 mt-4" aria-label="How a merchandise order moves">
             {orderFlow.map((item) => <li key={item.step}><strong>{item.step}</strong>{item.text}</li>)}
           </ol>
-        </section>
+        </details>
 
         <CaseNext />
       </main>

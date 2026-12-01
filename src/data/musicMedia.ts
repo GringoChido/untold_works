@@ -8,7 +8,7 @@ export const blackRadioRecap: CaseFilmProps = {
   width: 1920,
   height: 1080,
   title: 'Black Radio Experience / Festival recap',
-  caption: 'The full film: performances, conversations and community in Napa Valley.',
+  caption: 'I was Content Director. No filming or editing credit is claimed.',
 };
 
 export const rRNowFilm: CaseFilmProps = {
@@ -19,7 +19,7 @@ export const rRNowFilm: CaseFilmProps = {
   width: 1920,
   height: 1080,
   title: 'Robert Glasper / R+R=NOW',
-  caption: 'I directed, shot and edited the release film. This silent preview runs 27 seconds.',
+  caption: 'A silent 27-second preview.',
   sourceHref: 'https://www.youtube.com/watch?v=xxGPdk9Yj_U',
-  sourceLabel: 'Watch the full film with sound on YouTube',
+  sourceLabel: 'Full film on YouTube',
 };

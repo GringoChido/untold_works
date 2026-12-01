@@ -1,14 +1,19 @@
-/* Made in Chicago case: the lit room and its paths, opened states and the desktop/phone set.
+/* Made in Chicago case: the lit room beside its idea, opened states, the desktop/phone set and the audience and store.
    Builds on CasePages.css (cs-*); scoped under .pf-site like the rest of the case system. */
 
-.pf-site .lh-room { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); align-items: start; gap: 32px clamp(24px, 3vw, 48px); margin-bottom: clamp(48px, 6vw, 88px); }
-.pf-site .lh-paths { padding-top: 14px; border-top: 2px solid var(--ink); }
-.pf-site .lh-paths-title { font-size: clamp(24px, 2vw, 30px); font-weight: 800; font-stretch: 85%; line-height: 1.04; letter-spacing: -.02em; word-spacing: .08em; text-wrap: balance; }
-.pf-site .lh-paths ol { margin: 16px 0 0; padding: 0; list-style: none; border-bottom: 1px solid var(--pf-rule); }
-.pf-site .lh-paths li { display: grid; grid-template-columns: 28px auto minmax(0, 1fr); align-items: baseline; gap: 10px; padding-block: 11px; border-top: 1px solid var(--pf-rule); font-size: 16px; line-height: 1.4; }
+/* The lit speaker on the left, the idea on the right, both ending on one line */
+.pf-site .lh-room { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); grid-template-areas: 'shot text'; align-items: end; gap: 32px clamp(24px, 3vw, 48px); margin-bottom: clamp(48px, 6vw, 88px); }
+.pf-site .lh-room > figure { grid-area: shot; }
+.pf-site .lh-room-text { grid-area: text; display: grid; gap: 16px; padding-top: 16px; border-top: 2px solid var(--ink); }
+.pf-site .lh-room-text p { margin: 0 0 8px; font-size: 18px; line-height: 1.55; }
+.pf-site .lh-room-text .cs-h3 { margin-top: 12px; }
+
+/* The object list, folded into the details panel */
+.pf-site .lh-paths ol { margin: 4px 0 0; padding: 0; list-style: none; border-bottom: 1px solid var(--pf-rule); }
+.pf-site .lh-paths li { display: grid; grid-template-columns: 28px auto minmax(0, 1fr); align-items: baseline; gap: 10px; padding-block: 9px; border-top: 1px solid var(--pf-rule); font-size: 16px; line-height: 1.4; }
 .pf-site .lh-paths-n { font-size: 13px; font-weight: 650; color: var(--pf-muted); font-variant-numeric: tabular-nums; }
 .pf-site .lh-paths-to { font-weight: 750; text-align: right; }
-.pf-site .lh-paths-note { margin-top: 14px; font-size: 15px; line-height: 1.5; color: var(--pf-muted); }
+.pf-site .lh-paths-note { margin-top: 12px; font-size: 15px; line-height: 1.5; color: var(--pf-muted); }
 
 .pf-site .lh-opened { margin-bottom: 0; }
 .pf-site .lh-credit { margin-bottom: clamp(56px, 7vw, 104px); }
@@ -19,19 +24,18 @@
 .pf-site .lh-phone { overflow: hidden; background: var(--ink); }
 .pf-site .lh-phone img { display: block; width: 100%; height: auto; aspect-ratio: 390 / 844; object-fit: cover; }
 
-.pf-site .lh-signup { margin-top: clamp(24px, 2.4vw, 32px); }
+/* Audience and store beside the sign-up page, on the shared column template */
+.pf-site .lh-behind { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: end; gap: 32px clamp(32px, 5.4vw, 96px); }
+.pf-site .lh-behind-text { display: grid; gap: clamp(28px, 3vw, 44px); }
+.pf-site .lh-behind-text p { margin: 12px 0 0; font-size: 18px; line-height: 1.55; }
 
 @media (max-width: 1000px) {
-  .pf-site .lh-room { grid-template-columns: minmax(0, 1fr); }
-  .pf-site .lh-paths ol { columns: 2; column-gap: clamp(24px, 4vw, 48px); border-bottom: 0; }
-  .pf-site .lh-paths li { break-inside: avoid; border-bottom: 1px solid var(--pf-rule); border-top: 0; }
+  .pf-site .lh-room { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'text' 'shot'; }
 }
 @media (max-width: 860px) {
+  .pf-site .lh-behind { grid-template-columns: minmax(0, 1fr); }
   .pf-site .lh-devices-set { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pf-site .lh-devices-set > .cs-frame { grid-column: 1 / -1; }
   .pf-site .lh-phone { width: 100%; max-width: 230px; justify-self: end; }
   .pf-site .lh-phone + .lh-phone { justify-self: start; }
-}
-@media (max-width: 560px) {
-  .pf-site .lh-paths ol { columns: 1; border-top: 1px solid var(--pf-rule); }
 }

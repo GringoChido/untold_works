@@ -11,7 +11,14 @@ import { useReveal } from '../../hooks/useReveal';
 import './CasePages.css';
 
 const [liveSite, journal] = succaboneCase.links;
-const credits = succaboneCase.focus.filter((item) => item.label !== 'Role');
+const { opener } = succaboneCase;
+const statusKinds = { live: 'Live', prepared: 'Prepared', 'in-progress': 'In progress' } as const;
+const glance = [
+  { label: 'The challenge', text: opener.challenge },
+  { label: 'With', text: opener.collaborators.join('. ') + '.' },
+  { label: 'Scope', text: opener.scope.join(' · ') },
+  { label: 'AI in the work', text: opener.ai },
+];
 
 type Shot = { src: string; alt: string; step: string; note: string; caption: string };
 
@@ -38,7 +45,7 @@ export const Succabone = () => {
       <Header crumbs={[{ label: 'Work', to: '/work' }, { label: 'Experience', to: '/experience' }, { label: 'Succabone Supper Club' }]} />
       <main id="main" ref={reveal} className="cs-page flex flex-col">
         <section className="cs-hero" aria-labelledby="succabone-title">
-          <p className="pf-meta">Succabone Supper Club <span>{succaboneSections.meta} · {succaboneCase.opener.period}</span></p>
+          <p className="pf-meta">Succabone Supper Club <span>{succaboneSections.meta} · {opener.period}</span></p>
           <div className="cs-hero-grid">
             <h1 id="succabone-title" className="cs-h1">{succaboneCase.headline}</h1>
             <p className="cs-lead">{succaboneCase.lead}</p>
@@ -55,17 +62,14 @@ export const Succabone = () => {
           </figcaption>
         </figure>
 
-        <CaseOpener {...succaboneCase.opener} />
+        <CaseOpener {...succaboneSections.opener} />
 
         <section className="cs-section" aria-labelledby="succabone-invitation-title">
-          <div className="cs-head">
-            <h2 id="succabone-invitation-title" className="cs-h2">{succaboneCase.storyTitle}</h2>
-            <p>{succaboneCase.value}</p>
-          </div>
-          <div className="cs-split">
-            <div className="cs-prose">
-              <h3 className="cs-h3">{succaboneSections.invitation.title}</h3>
-              <p>{succaboneCase.story}</p>
+          <div className="cs-head !mb-0">
+            <div className="flex flex-col gap-4">
+              <h2 id="succabone-invitation-title" className="cs-h2">{succaboneCase.storyTitle}</h2>
+              <h3 className="cs-h3 mt-2">{succaboneSections.invitation.title}</h3>
+              <p className="m-0 max-w-[52ch] text-[18px] leading-[1.55]">{succaboneCase.story}</p>
             </div>
             <figure className="cs-figure" data-reveal>
               <div className="cs-frame cs-frame--screen">
@@ -88,45 +92,63 @@ export const Succabone = () => {
         </section>
 
         <section className="cs-section cs-section--flush" aria-labelledby="succabone-launch-title">
-          <div className="cs-head">
-            <h2 id="succabone-launch-title" className="cs-h2">{succaboneSections.launch.title}</h2>
-            <p>{succaboneSections.launch.text}</p>
-          </div>
-          <div className="cs-right">
+          <div className="cs-head !mb-0">
+            <div className="flex flex-col gap-4">
+              <h2 id="succabone-launch-title" className="cs-h2">{succaboneSections.launch.title}</h2>
+              <p className="m-0 max-w-[52ch] text-[18px] leading-[1.55]">{succaboneSections.launch.text}</p>
+              <p className="cs-cap m-0 border-t border-[var(--pf-rule)]">{succaboneSections.launch.note}</p>
+            </div>
             <div className="cs-pair cs-pair--aligned" role="group" aria-label="Two social posts prepared for launch">
               <PairFigure shot={cocktails} frame="cs-frame--portrait" />
               <PairFigure shot={carousel} frame="cs-frame--portrait" />
             </div>
-            <p className="cs-cap mt-4 border-t border-[var(--pf-rule)]">{succaboneSections.launch.note}</p>
           </div>
         </section>
 
-        <section className="cs-section cs-section--flush" aria-labelledby="succabone-closer-title">
-          <div className="cs-head">
-            <h2 id="succabone-closer-title" className="cs-h2">{succaboneSections.closer.title}</h2>
-            <p>{succaboneSections.closer.text}</p>
-          </div>
-          <dl className="cs-rows">
-            {succaboneCase.details.map((detail) => (
-              <div key={detail.eyebrow}>
-                <dt>{detail.eyebrow}</dt>
-                <dd><strong className="cs-rows-title">{detail.title}</strong> {detail.body}</dd>
+        <details className="mb-12 border-y border-current md:mb-16">
+          <summary className="name cursor-pointer py-5 text-[clamp(23px,2.2vw,32px)]">Project details &amp; credits</summary>
+          <h3 className="cs-h3 mb-4">{succaboneSections.credits.title}</h3>
+          <div className="grid gap-8 pb-8 md:grid-cols-2 md:gap-16">
+            <dl className="m-0">
+              {succaboneCase.focus.map((item) => (
+                <div key={item.label} className="border-t border-current py-4">
+                  <dt className="lbl text-[13px]">{item.label}</dt>
+                  <dd className="m-0 mt-2 max-w-prose text-[17px] leading-[1.45]">{item.text}</dd>
+                </div>
+              ))}
+            </dl>
+            <dl className="m-0">
+              {glance.map((item) => (
+                <div key={item.label} className="border-t border-current py-4">
+                  <dt className="lbl text-[13px]">{item.label}</dt>
+                  <dd className="m-0 mt-2 max-w-prose text-[17px] leading-[1.45]">{item.text}</dd>
+                </div>
+              ))}
+              <div className="border-t border-current py-4">
+                <dt className="lbl text-[13px]">Status</dt>
+                <dd className="m-0 mt-2">
+                  <ul className="m-0 list-none p-0 text-[17px] leading-[1.45]">
+                    {opener.status.map((item) => <li key={item.label}><strong>{statusKinds[item.kind]}:</strong> {item.label}</li>)}
+                  </ul>
+                </dd>
               </div>
+            </dl>
+          </div>
+          <div className="mb-8 border-b border-current">
+            {succaboneCase.details.map((detail) => (
+              <article key={detail.eyebrow} className="grid gap-3 border-t border-current py-6 md:grid-cols-[minmax(0,0.38fr)_minmax(0,0.82fr)_minmax(0,1.1fr)] md:gap-10">
+                <span className="lbl pt-1 text-[13px]">{detail.eyebrow}</span>
+                <h4 className="name m-0 text-[clamp(22px,2vw,30px)] leading-[1.08]">{detail.title}</h4>
+                <p className="m-0 max-w-[620px] text-[17px] leading-[1.55]">{detail.body}</p>
+              </article>
             ))}
-          </dl>
-        </section>
-
-        <section className="cs-section cs-section--flush" aria-labelledby="succabone-credits-title">
-          <h2 id="succabone-credits-title" className="cs-h3">{succaboneSections.credits.title}</h2>
-          <dl className="cs-credits cs-credits--full">
-            {credits.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.text}</dd></div>)}
-          </dl>
-          <div className="cs-links mt-4">
+          </div>
+          <div className="cs-links mb-8">
             {succaboneCase.links.map((link) => (
               <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="pf-link">{link.label} <span aria-hidden="true">↗</span></a>
             ))}
           </div>
-        </section>
+        </details>
 
         <CaseNext />
       </main>

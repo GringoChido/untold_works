@@ -10,7 +10,7 @@
 .pf-site .pb-story .cs-lead { color: #e2d9cc; }
 .pf-site .pb-direction { margin: 22px 0 0; font-size: 17px; line-height: 1.5; color: #c8c0b3; }
 .pf-site .pb-credit { margin: 26px 0 0; font-size: 13px; line-height: 1.55; color: #c8c0b3; }
-.pf-site .pb-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 20px; margin: 28px 0 0; padding-top: 14px; border-top: 1px solid #635d54; font-size: 14px; line-height: 1.45; }
+.pf-site .pb-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; max-width: 520px; margin: 28px 0 0; padding-top: 14px; border-top: 1px solid #635d54; font-size: 14px; line-height: 1.45; }
 .pf-site .pb-facts dt { font-weight: 750; }
 .pf-site .pb-facts dd { margin: 3px 0 0; color: #e2d9cc; }
 .pf-site .pb-player { width: 100%; max-width: 380px; justify-self: center; }
