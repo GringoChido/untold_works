@@ -1,3 +1,7 @@
+## December 1, 2026: superseded by the chain rebuild
+
+This plan is superseded. The site is now organized as one six-stop chain (Concept, Story, Experience, Campaign, Systems, Data Studio) for one audience, hiring teams. The build spec is `CLAUDE-CODE-PROMPT-PORTFOLIO-2026.md` in the repo root (kept out of git by `.gitignore`), and the rebuild lives on branch `rebuild/chain-2026`. The claim ledger below still applies, with the Billiard Factory start date corrected to June 2026 (Joshua, November 30, 2026).
+
 # Untold.works portfolio transformation plan
 
 November 22, 2026. Branch `claude/portfolio-leadership`, cut from `claude/review-refinements` at `55d795d` (clean). Brief: `outputs/Claude-Code-Portfolio-Transformation-Prompt.txt`. Local review only; nothing is published or pushed.
@@ -50,7 +54,7 @@ Redirects: `/work-together` → `/contact` (301), `/consulting` → `/contact`; 
 
 | Claim | Status | Source |
 |---|---|---|
-| Head of Brand & Concept (contract), Billiard Factory, Jan 2025–present | Established | Résumé |
+| Head of Brand & Concept (contract), Billiard Factory, Jun 2026–present | Established | Joshua, November 30, 2026 |
 | Directed website rebuild and Shopify transition; team implemented; checkout launch documented Oct 16, 2026; ERP transition continues | Established | Résumé, `caseCopySystems.ts` |
 | Leads paid media and SEO/AEO, manages contractor team; directs Vibe CTV campaign and builds its ads | Established | Résumé |
 | Designed and built Engine Room with Claude Code; one plan held 131 deliverables (scale, not ROI) | Established | Résumé, Engine Room source notes |

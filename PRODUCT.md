@@ -6,35 +6,58 @@ brand
 
 ## Users
 
-Two audiences: brands seeking creative and technology help through Untold.works, and employers considering Joshua Semolik for a full-time leadership role. Both need a clear first impression of his eye, breadth and ability to solve problems. Distinguish project and employment conversations briefly on Contact; keep one inbox. Austin, Texas only. English only.
+One audience: hiring teams (ECDs, CMOs, agency and brand leaders, recruiters) considering Joshua Semolik for a full-time leadership role. They need a fast, honest read of what he does, how far his work runs and what he personally made. Contact keeps one line that separates a project conversation from a leadership role; one inbox. "Austin, Texas" appears on Contact and the Résumé only, plus the existing structured data. English only.
 
 ## Product Purpose
 
-Untold.works helps brands find their story, build what’s next and make what they have work better. Creative direction, integrated marketing, storytelling, websites, Shopify, applied AI and Data Studio are connected capabilities. Lead with what they make possible, not a menu of tools or proof for every claim.
+The site exists to get Joshua a full-time job. Who he is on the site: **Joshua Semolik, Director of Integrated Marketing | Creative Direction & Applied AI**. The claim it proves: he takes a project from the first concept to Data Studio and works in everything in between. AI runs through all of it.
 
-The homepage is an introduction: a clear promise, a small selection of varied work, how Joshua leads and builds, a film and one invitation to talk. Keep the full projects and detailed evidence available through Work. Do not add another services section, duplicate project grid, process diagram or audience landing page to explain the positioning.
+The site is one chain of six stops, and the chain is the navigation:
+
+| # | Stop | Route |
+|---|---|---|
+| 01 | Concept | `/concept` |
+| 02 | Story | `/story` |
+| 03 | Experience | `/experience` |
+| 04 | Campaign | `/campaign` |
+| 05 | Systems | `/systems` |
+| 06 | Data Studio | `/data-studio` |
+
+A slim chain rail sits under the header on every page. Primary nav: Work · About · Résumé · Contact. Every project has exactly one home stop and one page; `src/data/projects.json` is the single source of truth.
+
+Home has five sections, in order: the masthead (orange field; `Joshua Semolik` as the h1 at wordmark scale; title line, lede, "See the work" and "Résumé"; a silent film loop in a framed panel), the chain (six stops in a scroll-snap row with the Holiday Gift Guide through-line), the first six months at Billiard Factory & C.L. Bailey, how I lead (three lines and the logo scroller, one row), and the close (Blue Note Los Angeles photograph, "What's next?", "Let's talk about your team."). Target height 4,600px or less at 1440 × 900.
+
+## Cards
+
+Every project card is a small poster: artwork, stop number and name, title, one line, client and year, the AI line and a six-dot chain marker (filled for each stop reached, larger at the home stop). Lead projects get the large card; records get the compact card.
+
+- Artwork is `image` (a full-bleed crop of the work itself) or `poster` (the name on a solid colour plate with at most one inset crop). No browser chrome and no device mockups, except Joshua's supplied laptop photographs for Coca-Cola FEMSA and TekniPlex.
+- One image belongs to one project; no image appears twice on one page. `scripts/verify-cards.mjs` enforces this.
+- A card looks the same wherever it appears, and appears only on its stop page, `/work`, and for lead projects the home page and "next case" links.
+- Plates: orange `#C96E48`, ember `#954126`, burgundy `#6B1E2F`, ochre `#D8B47F`, sage `#8B9E82`, teal `#2A5C5F`, ink `#1F1F1B`. Cream text on burgundy, teal, ink and ember; ink text on ochre, sage and orange. Never two cards with the same plate side by side.
+- Billiards accuracy: any pool table shown has one cue ball, a correct ball count, a real cue and bridge, and real pockets. Same standard for every game.
+- Never place a label, badge, plate or dot marker over a face. No image generation.
 
 ## Brand Personality
 
-Authored, cinematic, exacting. Confident without inflation; warm and direct. Use “we” for the practice and “I” for Joshua’s own contribution. AI is a major tool that carries established creative judgment further, never a replacement for colleagues. Precise credits and honest status labels are part of the voice. Emotional goals: recognition of taste, trust in judgment, curiosity to talk.
+Authored, cinematic, exacting. Confident without inflation; warm and direct. The site speaks as "I". AI is prominent in the words and the receipts, not in the look: it carries established creative judgment further and never replaces colleagues. Precise credits and honest status labels are part of the voice. Say "almost three decades", never "30 years". Do not use "let"/"lets" as a verb, "small" or "dead". Keep em dashes rare.
 
 ## Anti-references
 
-- Long service menus, pricing-style engagement tiers and promotional offers competing with the main introduction.
-- Generic SaaS/AI landing pages: gradient text, hero-metric blocks, decorative dashboard mockups, tool-logo walls, glassmorphism.
+- Generic AI-made pages: gradient text, glass panels, decorative dashboard mockups, tool-logo walls, hero-metric blocks.
 - Repetitive gray blocks, endless identical cards, long undifferentiated galleries, walls of process text.
-- Stock team imagery presented as Joshua's team; invented metrics, ROI, awards, direct-report counts or budgets.
-- Scroll hijacking, long loading sequences, endless pinned sections, required custom cursors, animation on every paragraph.
-- The rejected overlapping interior collage and the interactive topographic U.
+- Invented metrics, ROI, revenue, budgets, headcount or direct-report counts; franchise language.
+- Scroll hijacking, WebGL, chatbots, long loading sequences, pinned sections, custom cursors.
+- Libre Caslon Text italic and IBM Plex Mono.
 
 ## Design Principles
 
 1. Show the work before the biography. Real artifacts carry the argument; copy frames them.
 2. Name the contribution. Every case says what Joshua led, personally made, built with AI or directed others to implement, with collaborators credited near the opening.
-3. Connection is the signature. Explain how story, building, AI and learning work together in plain language. Detailed evidence belongs in the project and Data Studio pages.
-4. Honest status over polish. Live, prototype, in progress, illustrative and supplied media are labeled plainly; sample data never reads as a result.
-5. Keep the brand, change the hierarchy. The orange masthead, risograph leadership block, film poster, logo strip and photographic close stay; their order and copy serve a clear introduction for clients and employers. Connection is drawn in the risograph and overprint language, never as a subway or transit map. The palette is Untold orange, paper, ink and warm tones; cobalt is approved within “How I lead,” with warm accents elsewhere.
+3. The chain is the signature. Every project shows where it sits and every stop it reached.
+4. Honest status over polish. Live, prototype, prepared, illustrative and supplied media are labeled plainly; sample data never reads as a result.
+5. Keep the brand. Archivo with the condensed display treatment, the orange / paper / ink palette and the offset print plates.
 
 ## Accessibility & Inclusion
 
-WCAG 2.2 AA: text contrast ≥ 4.5:1 (ink on Untold orange already darkened to pass), visible keyboard focus on every surface including orange and dark sections, 44px minimum targets on touch, full keyboard and touch access to the logo scroller, film controls and Data Studio scenarios. Every animation has a prefers-reduced-motion alternative that preserves all information. No sound autoplay; film playback is user-controlled. Real, selectable text (no rasterized sections). English only for this portfolio build.
+WCAG 2.2 AA: text contrast ≥ 4.5:1, visible keyboard focus on every surface including orange and dark sections, 44px targets on the chain rail and touch controls, full keyboard access to the stop row, film pause control and every card. Every animation has a prefers-reduced-motion alternative that preserves all information; the home film loop shows its poster only. No sound autoplay. Real, selectable text.
