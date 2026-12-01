@@ -11,7 +11,6 @@ const MarketingIntelligence = pageComponent('MarketingIntelligence');
 const Contact = pageComponent('Contact');
 const Resume = pageComponent('Resume');
 const NotFound = pageComponent('NotFound');
-const CardsReview = pageComponent('CardsReview');
 const ElenaPinderhughes = pageComponent('ElenaPinderhughes');
 const EngineRoom = pageComponent('EngineRoom');
 const GlasperBlueNote = pageComponent('GlasperBlueNote');
@@ -148,7 +147,6 @@ export const App = () => (
         <Route path="/work/paperboy" element={<PaperBoy />} />
         <Route path="/work/buying-guides" element={<BuyingGuides />} />
         <Route path="/work/:slug" element={<ProjectDetail />} />
-        <Route path="/cards-review" element={<CardsReview />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/resume" element={<Resume />} />
         <Route path="/about" element={<About />} />

@@ -38,10 +38,6 @@ npm run verify:seo   # validate metadata, schema, links, assets and crawl struct
 npm run preview      # serve dist/ on http://localhost:4175
 ```
 
-## Card review
-
-`/cards-review` shows every card and the six stop headers on one page, grouped by stop, with each card's art kind, source file, plate and orientation. It is `noindex`, outside the sitemap, `llms.txt` and every navigation, and exempt from the orphan check. Remove it (route, page, `reviewRoutes` in `scripts/routes.mjs`) before production.
-
 ## Where things live
 
 - `scripts/routes.mjs` lists every public route (from `projects.json`) and the review route. Prerender, sitemap, llms.txt and both verify scripts read it.

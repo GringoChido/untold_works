@@ -156,18 +156,6 @@
 .six-months-strip a:hover { text-decoration-thickness: 2px; }
 @media (max-width: 760px) { .six-months-head { grid-template-columns: minmax(0, 1fr); } }
 
-/* /cards-review: approval sheet */
-.cr-head { padding: clamp(32px, 4vw, 56px) 0; }
-.cr-head h1 { margin: 0; font-size: clamp(56px, 8vw, 120px); font-weight: 900; font-stretch: 62%; line-height: .84; }
-.cr-head p { max-width: 64ch; margin: 16px 0 0; font-size: 17px; line-height: 1.5; }
-.cr-stop { padding-bottom: clamp(40px, 5vw, 72px); }
-.cr-grid { display: grid; gap: 48px 28px; align-items: start; margin-top: 36px; }
-.cr-grid--lead { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.cr-grid--record { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.cr-note { margin: 10px 0 0; padding: 6px 8px; background: rgb(31 31 27 / 6%); font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
-@media (max-width: 1000px) { .cr-grid--lead { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cr-grid--record { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .cr-grid--lead, .cr-grid--record { grid-template-columns: minmax(0, 1fr); } }
-
 @media print { .chain-rail { display: none; } }
 
 /* Focus inside scroll containers: draw the ring inside so overflow cannot clip it. */

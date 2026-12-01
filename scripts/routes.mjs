@@ -24,5 +24,3 @@ export const routes = [...new Set([
   '/contact',
 ])];
 
-/** Prerendered for review only: noindex, outside the sitemap, llms.txt and every navigation. */
-export const reviewRoutes = ['/cards-review'];

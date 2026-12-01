@@ -2,7 +2,7 @@
 // the hiring journey, and the claims that must stay out.
 import { readdir, readFile, stat } from 'fs/promises';
 import { basename, join, resolve } from 'path';
-import { projects, reviewRoutes, routes, stopRoutes, stops } from './routes.mjs';
+import { projects, routes, stopRoutes, stops } from './routes.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const DIST = process.env.UNTOLD_DIST ? resolve(process.env.UNTOLD_DIST) : join(ROOT, 'dist');
@@ -33,7 +33,7 @@ const expectIn = (text, needle, where) => {
 const STOP_ORDER = ['/concept', '/story', '/experience', '/campaign', '/systems', '/data-studio'];
 if (JSON.stringify(stopRoutes) !== JSON.stringify(STOP_ORDER)) fail('stops: expected ' + STOP_ORDER.join(' ') + ', got ' + stopRoutes.join(' '));
 const html = new Map();
-for (const route of [...routes, ...reviewRoutes]) {
+for (const route of routes) {
   try { html.set(route, await pageHtml(route)); } catch { fail(route + ': not prerendered'); }
 }
 for (const [route, page] of html) {
@@ -78,7 +78,7 @@ for (const stop of stops) {
   if (first && !cardsOn(home).includes(first.projectPage)) fail('home: first lead card missing for ' + stop.name);
 }
 for (const [route, page] of html) {
-  if (route === '/work' || stopRoutes.includes(route) || reviewRoutes.includes(route)) continue;
+  if (route === '/work' || stopRoutes.includes(route)) continue;
   const records = cardsOn(page).filter((card) => projects.find((project) => project.projectPage === card)?.tier === 'record');
   if (records.length) fail(route + ': record card outside its stop page and /work: ' + records.join(', '));
 }
@@ -110,7 +110,6 @@ const imagesIn = (fragment) => {
     .map(base)));
 };
 for (const [route, page] of html) {
-  if (reviewRoutes.includes(route)) continue;
   const seen = new Map();
   // The logo scroller repeats its list, hidden from assistive tech, so the loop is seamless.
   const visible = mainOf(page).replace(/<li\b[^>]*aria-hidden="true"[^>]*>[\s\S]*?<\/li>/g, '');
@@ -200,15 +199,8 @@ for (const [route, page] of html) {
 }
 expectIn(home, '"addressLocality":"Austin"', 'structured data location');
 
-// 7. The review page stays out of the public site.
-for (const route of reviewRoutes) {
-  const page = html.get(route) ?? '';
-  if (!/<meta name="robots" content="noindex/.test(page)) fail(route + ': must be noindex');
-  for (const [other, otherHtml] of html) if (other !== route && otherHtml.includes('href="' + route + '"')) fail(route + ': linked from ' + other);
-}
+// 7. The sitemap and published media.
 const sitemap = await readFile(join(DIST, 'sitemap.xml'), 'utf-8');
-const llms = await readFile(join(DIST, 'llms.txt'), 'utf-8');
-for (const route of reviewRoutes) if (sitemap.includes(route) || llms.includes(route)) fail(route + ': listed in the sitemap or llms.txt');
 if (/\/(blog|portfolio|solutions|network-systems|brand-and-product|platforms|websites|campaigns|photography-and-video|art-of-prompting)\b/.test(sitemap)) fail('retired routes in sitemap');
 for (const route of routes) if (!sitemap.includes('https://untold.works' + (route === '/' ? '/' : route) + '<')) fail(route + ': missing from sitemap');
 
@@ -228,7 +220,7 @@ const walk = async (dir) => (await Promise.all((await readdir(dir)).map(async (e
 // Films selected from Joshua's supplied and verified sources, plus the 16:9 home loop cut from seven of them.
 const approvedVideos = new Set(['home-loop.mp4', 'gift-guide-social.mp4', 'bf-holiday-tv.mp4', 'bf-gift-list.mp4', 'cl-bailey-factory-event.mp4', 'cl-bailey-factory-event-mobile.mp4', 'bf-storefront.mp4', 'bf-storefront-mobile.mp4', 'glasper-r-r-now.mp4', 'glasper-r-r-now-mobile.mp4', 'robert-glasper-birthday.mp4', 'robert-glasper-birthday-mobile.mp4', 'black-radio-experience-recap.mp4', 'black-radio-experience-recap-mobile.mp4', 'savor-food.mp4', 'savor-food-mobile.mp4', 'velocity-ball-launch.mp4', 'velocity-ball-launch-mobile.mp4', 'photo-video/paperboy-final.mp4'].map((name) => join(DIST, 'video', name)));
 const approvedMedia = new Set(['home-loop-poster.webp'].map((name) => join(DIST, 'video', name)));
-const approvedHtml = new Set([...[...routes, ...reviewRoutes].map((route) => pageFile(route)), join(DIST, '404.html')]);
+const approvedHtml = new Set([...routes.map((route) => pageFile(route)), join(DIST, '404.html')]);
 for (const file of await walk(DIST)) {
   if (file.endsWith('.html') && !approvedHtml.has(file)) fail('unexpected HTML page in dist: ' + file.replace(DIST, 'dist'));
   if (/\.(mp4|webm|mov)$/i.test(file) && !approvedVideos.has(file)) fail('unapproved video file in dist: ' + file);

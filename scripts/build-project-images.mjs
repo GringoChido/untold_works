@@ -73,7 +73,7 @@ const images = [
   ['assets/concepts/blue-note-la-concept.png', 'blue-note-la-concept'],
   ['assets/spring-gallery/collections-live.jpg', 'spring-gallery-collections-live', 'spring-gallery-collections-live.jpg'],
   ['assets/spring-gallery/skylar-pit-lane-live.jpg', 'spring-gallery-skylar-live', 'spring-gallery-skylar-live.jpg'],
-  // Card art: crops and film frames chosen for the chain cards (see /cards-review).
+  // Card art: crops and film frames chosen for the chain cards.
   ['assets/cards/brand-hub-card.jpg', 'brand-hub-card', 'brand-hub-card.jpg'],
   ['assets/cards/buying-guides-card.jpg', 'buying-guides-card', 'buying-guides-card.jpg'],
   ['assets/cards/c-l-bailey-portal-and-concierge-card.jpg', 'c-l-bailey-portal-and-concierge-card', 'c-l-bailey-portal-and-concierge-card.jpg'],
