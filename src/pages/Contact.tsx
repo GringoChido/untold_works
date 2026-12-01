@@ -10,8 +10,8 @@ import './ConnectedOffer.css';
 import './Contact.css';
 
 const helpful = [
-  ['A project', 'Tell me what you’re trying to solve, what’s already in place and where you want to take it.'],
-  ['A leadership role', 'Tell me about the team and what you need from a full-time leader in creative direction, integrated marketing or applied AI.'],
+  ['A project', 'Tell me what you’re trying to solve and where you want to take it.'],
+  ['A leadership role', 'Tell me about the team and what you need from a full-time leader.'],
 ] as const;
 
 export const Contact = () => {

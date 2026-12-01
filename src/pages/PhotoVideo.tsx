@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { CaseNext } from '../components/CaseNext';
 import { Footer } from '../components/Footer';
@@ -19,10 +19,10 @@ import './PhotoVideo.css';
 const assets = '/images/photo-video/';
 
 const photographs = [
-  { slug: 'tomahawk', title: 'Make the arrival the moment.', type: 'Food & hospitality', copy: 'Hands, scale and a dark background turn a dish into an entrance.', credit: 'Succabone Supper Club · Image direction', alt: 'A chef carrying a tomahawk steak to the table, its long bone rising above the board against a dark background', width: 1124, height: 1399 },
-  { slug: 'pit-lane', title: 'Give the room a character.', type: 'Set design & atmosphere', copy: 'Blue-violet tweed, graphite and warm bronze. A racing reference becomes an entire room.', credit: 'Billiard Factory · AI-created imagery', alt: 'A graphite Skylar pool table beneath a sculptural bronze light, surrounded by blue-violet plaid walls and a Le Mans racing photograph', width: 2400, height: 1340 },
-  { slug: 'terracotta', title: 'The light tells it.', type: 'Color & composition', copy: 'Terracotta walls, repeating arches and a low shaft of sun give a shuffleboard a different presence.', credit: 'C.L. Bailey · AI-created imagery', alt: 'A Skylar shuffleboard in a terracotta room with arched windows, warm patterned rugs and late afternoon sunlight', width: 2000, height: 1493 },
-  { slug: 'shared-table', title: 'Put us in the middle of it.', type: 'Editorial storytelling', copy: 'An overhead frame full of reaching hands, shared plates and the energy of a dinner together.', credit: 'Succabone Supper Club · Image direction', alt: 'An overhead view of hands reaching across a table filled with colorful dishes and wine', width: 1025, height: 1535 },
+  { slug: 'tomahawk', title: 'Make the arrival the moment.', credit: 'Succabone Supper Club · Image direction', alt: 'A chef carrying a tomahawk steak to the table, its long bone rising above the board against a dark background', width: 1124, height: 1399 },
+  { slug: 'pit-lane', title: 'Give the room a character.', credit: 'Billiard Factory · AI-created imagery', alt: 'A graphite Skylar pool table beneath a sculptural bronze light, surrounded by blue-violet plaid walls and a Le Mans racing photograph', width: 2400, height: 1340 },
+  { slug: 'terracotta', title: 'The light tells it.', credit: 'C.L. Bailey · AI-created imagery', alt: 'A Skylar shuffleboard in a terracotta room with arched windows, warm patterned rugs and late afternoon sunlight', width: 2000, height: 1493 },
+  { slug: 'shared-table', title: 'Put us in the middle of it.', credit: 'Succabone Supper Club · Image direction', alt: 'An overhead view of hands reaching across a table filled with colorful dishes and wine', width: 1025, height: 1535 },
 ] as const;
 
 const process = [
@@ -35,10 +35,22 @@ const process = [
 ] as const;
 
 const studies = [
-  { id: 'aberdeen', src: 'prompting-aberdeen-kitchen.jpg', alt: 'Three pale upholstered Aberdeen stools beside a kitchen island, with white timber walls, brass lighting and soft daylight', kind: 'Furniture / AI lifestyle study', title: 'Aberdeen / Morning light.', detail: 'Upholstery, pale oak and daylight give a stool a setting around everyday use.', to: '/work/billiard-factory-and-c-l-bailey', action: 'Explore the furniture work' },
-  { id: 'astra', src: 'prompting-astra-bar.jpg', alt: 'A wood Astra home bar in a richly layered room with dark paneling, brass pendants, green seating and a checkerboard floor', kind: 'Furniture / AI lifestyle study', title: 'Astra / After hours.', detail: 'Wood, brass, velvet and warm light build the atmosphere around a home bar.', to: '/work/billiard-factory-and-c-l-bailey', action: 'Explore the furniture work' },
-  { id: 'shelf', src: 'prompting-industrial-shelf.jpg', alt: 'An industrial wall shelf in a warm living room with concrete, timber, lounge seating and a green terrace beyond', kind: 'Furniture / AI lifestyle study', title: 'A shelf in the life of a room.', detail: 'Placement, materials and the surrounding furniture make a product feel at home.', to: '/work/billiard-factory-and-c-l-bailey', action: 'Explore the furniture work' },
+  { id: 'aberdeen', src: 'prompting-aberdeen-kitchen.jpg', alt: 'Three pale upholstered Aberdeen stools beside a kitchen island, with white timber walls, brass lighting and soft daylight', title: 'Aberdeen / Morning light.', detail: 'Upholstery, pale oak and daylight give a stool a setting around everyday use.' },
+  { id: 'astra', src: 'prompting-astra-bar.jpg', alt: 'A wood Astra home bar in a richly layered room with dark paneling, brass pendants, green seating and a checkerboard floor', title: 'Astra / After hours.', detail: 'Wood, brass, velvet and warm light build the atmosphere around a home bar.' },
+  { id: 'shelf', src: 'prompting-industrial-shelf.jpg', alt: 'An industrial wall shelf in a warm living room with concrete, timber, lounge seating and a green terrace beyond', title: 'A shelf in the life of a room.', detail: 'Placement, materials and the surrounding furniture make a product feel at home.' },
 ] as const;
+
+/** Folded detail for the Story page: process, tools, credits and caveats. */
+const details: { label: string; text: ReactNode }[] = [
+  { label: 'How it’s made', text: 'I start with the actual product. My years behind a camera guide where the light falls, what the lens sees and when to cut. Creative direction carries through the making, editing and delivery, then the response informs the next brief.' },
+  { label: 'Bar cart study', text: 'The brief called for a bar cart someone might actually reach for. The room brief places it at the end of a black leather sofa, where it can be used, and I checked the shelves, metalwork and casters against the original. The quote is an excerpt from the furniture study’s room brief.' },
+  { label: 'Tierra cue line', text: <>The factory’s first renders shifted clay toward burgundy and lost fine details in the patterns. Untold.works supplied full-scale artwork and color targets for the next round. <Link to="/work/tierra-cue-line" className="underline underline-offset-4">See the three cue designs</Link>.</> },
+  { label: 'Room studies', text: <>Selected AI-made and AI-assisted room studies and campaign scenes. {studies.map((study) => `${study.title} ${study.detail}`).join(' ')} <Link to="/work/billiard-factory-and-c-l-bailey" className="underline underline-offset-4">Explore the furniture work</Link>.</> },
+  { label: 'Velocity', text: 'An AI-created product concept film for Billiard Factory’s Velocity Premium Billiard Ball Set, 0:28, vertical. A branded shipping container establishes the scale; when the doors open, the first billiard ball fills the frame.' },
+  { label: 'Tools', text: 'Room and lifestyle imagery for the Holiday Gift Guide was made with AI in Higgsfield.' },
+  { label: 'Credits', text: 'The Factory Event: concept, creative direction and AI production by Joshua Semolik. The Holiday Gift Guide spot: directed by Joshua Semolik. Product films: film and creative direction for Billiard Factory.' },
+  { label: 'Before AI', text: 'The Robert Glasper music films were made before AI, with a camera.' },
+];
 
 function Photograph({ slug, alt, width, height, eager = false }: { slug: string; alt: string; width: number; height: number; eager?: boolean }) {
   return <img src={`${assets}${slug}-900.webp`} srcSet={`${assets}${slug}-480.webp 480w, ${assets}${slug}-900.webp 900w, ${assets}${slug}-1600.webp 1600w`} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 60vw, 800px" width={width} height={height} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} decoding="async" />;
@@ -84,7 +96,7 @@ export const PhotoVideo = () => {
             <p className="stop-head-ai">{story.aiLine}</p>
             <StopLead stop={story} />
             <p className="stop-head-count">{story.projects.length} projects</p>
-            <p className="pv-byline">Directed by Joshua Semolik<br /><span>Photography. Film. Brand. A new set of tools.</span></p>
+            <p className="pv-byline">Directed by Joshua Semolik</p>
           </div>
         </header>
         <div className="pv-opening-scenes">
@@ -103,18 +115,18 @@ export const PhotoVideo = () => {
       </section>
 
       <section id="films" className="pv-films pv-section" aria-labelledby="pv-films-title">
-        <div className="pv-section-heading" data-reveal><div><p className="pv-kicker">Selected films</p><h2 id="pv-films-title">Give the story<br />somewhere to go.</h2></div><p>Across a city. Into a living room.<br />One direction, carried through a campaign.</p></div>
+        <div className="pv-section-heading" data-reveal><div><p className="pv-kicker">Selected films</p><h2 id="pv-films-title">Give the story<br />somewhere to go.</h2></div><p>Across a city. Into a living room.</p></div>
         <article className="pv-feature-film" data-reveal>
           <Film src="/video/cl-bailey-factory-event.mp4" poster="factory-character.webp" title="C.L. Bailey — The Factory Event" />
-          <div className="pv-film-info"><div><p className="pv-kicker">C.L. Bailey · 1:05 · AI-created film</p><h3>The table keeps finding you.</h3></div><div><p>A newspaper. A subway ride. A city full of reminders. A campaign idea carried all the way to the game room.</p><p className="pv-credit">Concept, creative direction &amp; AI production: Joshua Semolik. Outdoor and transit scenes are creative visualizations.</p><Link className="pv-text-link" to="/work/c-l-bailey-factory-event">Explore the campaign</Link></div></div>
+          <div className="pv-film-info"><div><p className="pv-kicker">C.L. Bailey · 1:05 · AI-created film</p><h3>The table keeps finding you.</h3></div><div><p>A city full of reminders, all the way to the game room.</p><p className="pv-credit">Concept, creative direction &amp; AI production: Joshua Semolik. Outdoor and transit scenes are creative visualizations.</p><Link className="pv-text-link" to="/work/c-l-bailey-factory-event">Explore the campaign</Link></div></div>
         </article>
 
         <div className="pv-film-duo">
           <article className="pv-holiday" data-reveal>
             <Film src="/video/bf-holiday-tv.mp4" poster="holiday-family.webp" title="Billiard Factory — Holiday Gift Guide" />
-            <p className="pv-kicker">Billiard Factory · 0:30 · AI-created film</p><h3>One idea. More ways to use it.</h3><p>The Holiday Gift Guide, cut for streaming TV. The same direction across imagery, shoppable editorial, social and film.</p><p className="pv-credit">Directed by Joshua Semolik.</p><Link className="pv-text-link" to="/work/holiday-gift-guide">Explore the campaign</Link>
+            <p className="pv-kicker">Billiard Factory · 0:30 · AI-created film</p><h3>One idea. More ways to use it.</h3><p>The Holiday Gift Guide, cut for streaming TV.</p><p className="pv-credit">Directed by Joshua Semolik.</p><Link className="pv-text-link" to="/work/holiday-gift-guide">Explore the campaign</Link>
           </article>
-          <div className="pv-more-films" data-reveal><p className="pv-kicker">More ways to tell the story</p>
+          <div className="pv-more-films" data-reveal><p className="pv-kicker">Product films</p>
             {[
               { id: 'a6SBB8zyits', title: 'New Arrivals', line: 'A new collection, seen in a new light.', time: '0:31' },
               { id: 'PQPKLvWnTHc', title: 'Shoot Pool, Not People!', line: 'The people and the moments around the table.', time: '0:42' },
@@ -128,71 +140,74 @@ export const PhotoVideo = () => {
       </section>
 
       <section id="imagery" className="pv-imagery pv-section" aria-labelledby="pv-imagery-title">
-        <div className="pv-section-heading" data-reveal><div><p className="pv-kicker">Photography &amp; imagery</p><h2 id="pv-imagery-title">Every frame<br />has a job.</h2></div><p>Create an appetite. Set a mood. Invite someone in.<br />The choices in the image do the talking.</p></div>
-        <div className="pv-photo-grid">{photographs.map((photo) => <figure key={photo.slug} className={`pv-photo pv-photo--${photo.slug}`} data-reveal><Photograph {...photo} /><figcaption><span>{photo.type}</span><h3>{photo.title}</h3><p>{photo.copy}</p><small>{photo.credit}</small></figcaption></figure>)}</div>
-        <div className="pv-library-note" data-reveal><h3>A complete visual language.</h3><p>Every photograph and video on the C.L. Bailey website was created with AI. One direction, carried across an entire site.</p><a className="pv-text-link" href="https://clbailey.com/" target="_blank" rel="noopener noreferrer">Explore C.L. Bailey</a></div>
-        <p className="pv-related">Succabone combines supplied photography, AI-assisted image work and finishing. <Link to="/work/succabone-supper-club">Explore the creative direction</Link>.</p>
+        <div className="pv-section-heading" data-reveal><div><p className="pv-kicker">Photography &amp; imagery</p><h2 id="pv-imagery-title">Every frame<br />has a job.</h2></div><p>Create an appetite. Set a mood. Invite someone in.</p></div>
+        <div className="pv-photo-grid">{photographs.map((photo) => <figure key={photo.slug} className={`pv-photo pv-photo--${photo.slug}`} data-reveal><Photograph {...photo} /><figcaption><h3>{photo.title}</h3><small>{photo.credit}</small></figcaption></figure>)}</div>
+        <div className="pv-library-note" data-reveal><h3>A complete visual language.</h3><p>Every photograph and video on the C.L. Bailey website was created with AI.</p><a className="pv-text-link" href="https://clbailey.com/" target="_blank" rel="noopener noreferrer">Explore C.L. Bailey</a></div>
+        <p className="pv-related">Succabone combines supplied photography, AI-assisted image work and finishing. <Link to="/work/succabone-supper-club">See Succabone</Link>.</p>
       </section>
 
       <section id="how-its-made" className="pv-made pv-section creative-collection" aria-labelledby="pv-made-title">
         <div className="pv-section-heading" data-reveal>
-          <div><p className="pv-kicker">Creative practice <span>Image making with AI</span></p><h2 id="pv-made-title">How the images and films are made.</h2></div>
-          <p>I start with the actual product. My years behind a camera guide where the light falls, what the lens sees and when to cut. Here’s how those choices shape an AI-made campaign. Creative direction carries through the making, editing and delivery, then the response informs the next brief.</p>
+          <div><p className="pv-kicker">Creative practice</p><h2 id="pv-made-title">How the images and films are made.</h2></div>
+          <p>I start with the real product, then direct the light, the lens and the cut.</p>
         </div>
 
-        <div className="prompting-practice-intro">
-          <h3 className="name">From an idea to an image.<br />Then into motion.</h3>
-          <div><p>The brief called for a bar cart someone might actually reach for. I placed it beside the sofa and checked the shelves, metalwork and casters against the original.</p><p>On the Tierra cue line, the factory’s first renders shifted clay toward burgundy and lost fine details in the patterns. Untold.works supplied full-scale artwork and color targets for the next round.</p><Link to="/work/tierra-cue-line" className="text-link">See the three cue designs ↗</Link></div>
-        </div>
-        <div className="prompting-furniture-study" aria-label="Industrial Bar Cart: product reference, written scene direction and AI lifestyle image">
-          <figure>
-            <Img src="prompting-bar-cart-reference.jpg" alt="Industrial Bar Cart product reference with three wood shelves, metal pipe uprights, bottle cradles and casters on a plain background" sizes="(max-width: 899px) 100vw, 35vw" />
-            <figcaption><span className="lbl">Product reference</span><strong>Industrial Bar Cart</strong></figcaption>
-          </figure>
-          <div className="prompting-furniture-direction">
-            <p className="lbl">Written scene direction</p>
-            <blockquote>“Pale grey veined marble panels on one wall, smooth grey plaster elsewhere, a herringbone oak floor, tall steel-framed windows.”</blockquote>
-            <p>The room brief places the cart at the end of a black leather sofa, where it can be used. Materials, light and placement give the product a setting.</p>
-            <span className="prompting-furniture-source">Excerpt from the furniture study’s room brief.</span>
+        <div className="pv-made-pair" id="velocity">
+          <div className="creative-collection-film creative-collection-film--portrait pv-velocity-film">
+            <div className="creative-collection-meta"><span className="lbl">Velocity / AI-created product concept film</span><span>0:28</span></div>
+            <PortfolioFilm id="story-velocity-ball-launch" src={velocityLaunchFilm.src} mobileSrc={velocityLaunchFilm.mobileSrc} poster={velocityLaunchFilm.poster} width={velocityLaunchFilm.width} height={velocityLaunchFilm.height} label={velocityLaunchFilm.label} controlLabel={velocityLaunchFilm.controlLabel} caption="Velocity / Ball-set reveal" nativeControls autoPlayWhenVisible={false} className="creative-collection-player" />
           </div>
-          <figure>
-            <Img src="prompting-bar-cart-lifestyle.jpg" alt="The Industrial Bar Cart stocked with bottles and glasses beside a black leather sofa in an AI-created marble and plaster living room" sizes="(max-width: 899px) 100vw, 35vw" />
-            <figcaption><span className="lbl">AI lifestyle image</span><strong>A place in the room</strong></figcaption>
-          </figure>
-        </div>
-        <ol className="creative-collection-process prompting-process" aria-label="Six steps from an idea to a finished film">
-          {process.map((step) => <li key={step.number} className="creative-collection-step"><span className="lbl">{step.number}</span><h3 className="name">{step.title}</h3><p>{step.detail}</p><span className="prompting-step-output">{step.output}</span></li>)}
-        </ol>
-
-        <div className="creative-collection-section" id="inside-the-prompt">
-          <div className="creative-collection-section-head"><div><p className="lbl">Inside the direction</p><h3 className="name">What a precise prompt carries.</h3></div><p>The eye for an image becomes a set of choices I can put into words, test and improve.</p></div>
-          <PromptAnatomy />
+          <div className="pv-made-side">
+            <div className="prompting-furniture-study" aria-label="Industrial Bar Cart: product reference, written scene direction and AI lifestyle image">
+              <figure>
+                <Img src="prompting-bar-cart-reference.jpg" alt="Industrial Bar Cart product reference with three wood shelves, metal pipe uprights, bottle cradles and casters on a plain background" sizes="(max-width: 1099px) 100vw, 25vw" />
+                <figcaption><span className="lbl">Product reference</span><strong>Industrial Bar Cart</strong></figcaption>
+              </figure>
+              <div className="prompting-furniture-direction">
+                <p className="lbl">Written scene direction</p>
+                <blockquote>“Pale grey veined marble panels on one wall, smooth grey plaster elsewhere, a herringbone oak floor, tall steel-framed windows.”</blockquote>
+              </div>
+              <figure>
+                <Img src="prompting-bar-cart-lifestyle.jpg" alt="The Industrial Bar Cart stocked with bottles and glasses beside a black leather sofa in an AI-created marble and plaster living room" sizes="(max-width: 1099px) 100vw, 25vw" />
+                <figcaption><span className="lbl">AI lifestyle image</span><strong>A place in the room</strong></figcaption>
+              </figure>
+            </div>
+            <div className="pv-velocity-copy">
+              <h3 id="story-velocity-title" className="name creative-collection-item-title">Velocity: a reveal at a different scale.</h3>
+              <p className="creative-collection-item-detail">A shipping container opens and oversized billiard balls roll out.</p>
+              <a href="https://billiardfactory.com/velocity-ball-set" className="text-link creative-collection-item-link">See the ball set<span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
         </div>
 
         <div className="creative-collection-section" id="product-to-place">
-          <div className="creative-collection-section-head"><div><p className="lbl">Image studies / Product and atmosphere</p><h3 className="name">From product to place.</h3></div><p>Selected AI-made and AI-assisted room studies and campaign scenes explore light, materials, composition and the life around a product.</p></div>
+          <div className="creative-collection-section-head"><div><p className="lbl">Image studies</p><h3 className="name">From product to place.</h3></div><p>AI room studies: light, materials and the life around a product.</p></div>
           <div className="creative-collection-images">
-            {studies.map((item) => <figure key={item.id} className="creative-collection-image"><Img src={item.src} alt={item.alt} sizes="(max-width: 767px) 100vw, 50vw" className="creative-collection-image-media" /><figcaption className="creative-collection-image-caption"><span className="lbl">{item.kind}</span><h4 className="name creative-collection-item-title">{item.title}</h4><p className="creative-collection-item-detail">{item.detail}</p><Link to={item.to} className="text-link creative-collection-item-link">{item.action}<span aria-hidden="true">↗</span></Link></figcaption></figure>)}
+            {studies.map((item) => <figure key={item.id} className="creative-collection-image"><Img src={item.src} alt={item.alt} sizes="(max-width: 899px) 100vw, 33vw" className="creative-collection-image-media" /><figcaption className="creative-collection-image-caption"><h4 className="name creative-collection-item-title">{item.title}</h4></figcaption></figure>)}
           </div>
         </div>
 
-        <div className="creative-collection-section pv-velocity" id="velocity">
-          <div className="creative-collection-section-head"><div><p className="lbl">Product concept film</p><h3 className="name">The Velocity concept film.</h3></div><p>An AI-created product concept film for Billiard Factory’s Velocity Premium Billiard Ball Set.</p></div>
-          <article className="creative-collection-film creative-collection-film--portrait pv-velocity-film" aria-labelledby="story-velocity-title">
-            <div className="creative-collection-meta"><span className="lbl">Velocity / AI-created product concept film</span><span>0:28</span></div>
-            <PortfolioFilm id="story-velocity-ball-launch" src={velocityLaunchFilm.src} mobileSrc={velocityLaunchFilm.mobileSrc} poster={velocityLaunchFilm.poster} width={velocityLaunchFilm.width} height={velocityLaunchFilm.height} label={velocityLaunchFilm.label} controlLabel={velocityLaunchFilm.controlLabel} caption="Velocity / Ball-set reveal" nativeControls autoPlayWhenVisible={false} className="creative-collection-player" />
-            <div className="pv-velocity-copy">
-              <h4 id="story-velocity-title" className="name creative-collection-item-title">A reveal at a different scale.</h4>
-              <p className="creative-collection-item-detail">A branded shipping container opens and oversized billiard balls roll out one by one, so a product you can hold in one hand makes an entrance you can’t miss. The container establishes the scale; when the doors open, the first billiard ball fills the frame.</p>
-              <dl className="pv-velocity-facts">
-                <div><dt>Film</dt><dd>0:28, vertical</dd></div>
-                <div><dt>Type</dt><dd>AI-created product concept</dd></div>
-                <div><dt>Product</dt><dd>Velocity Premium Billiard Ball Set</dd></div>
-              </dl>
-              <a href="https://billiardfactory.com/velocity-ball-set" className="text-link creative-collection-item-link">See the ball set<span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-        </div>
+        <details className="pv-details mt-12 border-y border-current md:mt-16">
+          <summary className="name cursor-pointer py-5 text-[clamp(23px,2.2vw,32px)]">Project details &amp; credits</summary>
+          <dl className="m-0 grid gap-x-16 md:grid-cols-2">
+            {details.map((item) => (
+              <div key={item.label} className="border-t border-current py-4">
+                <dt className="lbl text-[13px]">{item.label}</dt>
+                <dd className="m-0 mt-2 max-w-prose text-[17px] leading-[1.45]">{item.text}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="border-t border-current pt-4" id="process">
+            <p className="lbl text-[13px]">From an idea to a finished film</p>
+            <ol className="creative-collection-process prompting-process mt-4" aria-label="Six steps from an idea to a finished film">
+              {process.map((step) => <li key={step.number} className="creative-collection-step"><span className="lbl">{step.number}</span><h3 className="name">{step.title}</h3><p>{step.detail}</p><span className="prompting-step-output">{step.output}</span></li>)}
+            </ol>
+          </div>
+          <div className="mt-8 border-t border-current pb-8 pt-4" id="inside-the-prompt">
+            <p className="lbl text-[13px]">What a precise prompt carries</p>
+            <PromptAnatomy />
+          </div>
+        </details>
       </section>
 
       <StopNav stop={story} />

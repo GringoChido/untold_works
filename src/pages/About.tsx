@@ -36,10 +36,10 @@ const glance = [
 ] as const;
 
 const systems = [
-  { to: '/work/engine-room', name: 'Engine Room', line: 'Campaign briefs, assets, owners and approvals in one place.', credit: 'Designed and built with Claude Code.' },
-  { to: '/work/content-factory', name: 'Content Factory', line: 'Social posts drafted, reviewed and scheduled, with a person approving each one.', credit: 'Designed and directed. Built by the team.' },
-  { to: '/data-studio', name: 'Data Studio', line: 'Campaign response, CRM follow-up and recorded sales in one working view.', credit: 'I direct Data Studio. It is built through Untold.works for the Billiard Factory team.' },
-  { to: '/work/lalah-hathaway', name: 'Made in Chicago', line: 'Lalah Hathaway’s explorable album site.', credit: 'Designed and built with AI around photography, video and music supplied by the artist’s team.' },
+  { to: '/work/engine-room', name: 'Engine Room', line: 'Briefs, assets and approvals in one place.', credit: 'Designed and built by me.' },
+  { to: '/work/content-factory', name: 'Content Factory', line: 'Daily posts, each approved by a person.', credit: 'Designed and directed. Built by the team.' },
+  { to: '/data-studio', name: 'Data Studio', line: 'Campaign, CRM and sales in one view.', credit: 'I direct Data Studio. It is built through Untold.works for the Billiard Factory team.' },
+  { to: '/work/lalah-hathaway', name: 'Made in Chicago', line: 'Lalah Hathaway’s album site.', credit: 'Designed and built with AI around the artist’s own media.' },
 ] as const;
 
 const chapters: Chapter[] = [
@@ -49,25 +49,13 @@ const chapters: Chapter[] = [
     to: '2010',
     title: 'Photography and film',
     lede: 'I learned to tell a story in the edit bay.',
-    body: <>
-      <p>At NBA Entertainment I produced and edited sports media and campaign work. At the Sacramento Kings I produced broadcast campaigns and the team’s stories, and received two regional Emmy nominations.</p>
-      <p>Years of producing and editing taught me to ask what someone should notice first. I still ask it of every image, page and campaign.</p>
-      <p>The camera stayed with me. I directed, shot and edited the Art Science and R+R=NOW release films for Robert Glasper, and served as Content Director across four years of Blue Note’s Napa festival.</p>
-    </>,
+    body: <p>I produced and edited sports media and broadcast campaigns, and received two regional Emmy nominations. Later I directed, shot and edited Robert Glasper’s release films.</p>,
     roles: [
       { org: 'NBA Entertainment', title: 'Senior Producer & Editor', when: '1999–2004' },
       { org: 'Sacramento Kings / Maloof Sports & Entertainment', title: 'Broadcast Producer', when: '2004–2010' },
     ],
-    aside: <div className="ab-nominations">
-      <h4>Two regional Emmy nominations</h4>
-      <ul>
-        <li><cite>Peja in Greece</cite><span>2006 · Production Supervisor</span></li>
-        <li><cite>The College Years: Kevin Martin</cite><span>2007 · Producer/Field Producer</span></li>
-      </ul>
-    </div>,
     evidence: [
-      { to: '/work/robert-glasper-blue-note#release-films', label: 'The release films' },
-      { to: '/work/robert-glasper-blue-note', label: 'Robert Glasper & Blue Note' },
+      { to: '/work/robert-glasper-blue-note#release-films', label: 'Robert Glasper & Blue Note' },
     ],
   },
   {
@@ -76,10 +64,7 @@ const chapters: Chapter[] = [
     to: '2019',
     title: 'Brand and product launches',
     lede: 'Then I learned to launch products around the world.',
-    body: <>
-      <p>At Lowepro and DayMen I led global product launch and go-to-market work across creative, product and regional teams. I supported the JOBY and Acme Made acquisitions on the creative and marketing side, then worked across both brands.</p>
-      <p>At NorCal Cannabis Company I led brand and go-to-market work in a regulated category, coordinating product positioning, creative, channel plans and compliance review.</p>
-    </>,
+    body: <p>I led global product launches at Lowepro and DayMen, then brand and go-to-market work at NorCal Cannabis Company.</p>,
     roles: [
       { org: 'Lowepro / DayMen', title: 'Global product launch and go-to-market work', when: '2010–2016' },
       { org: 'NorCal Cannabis Company', title: 'Senior Brand & Growth Manager', when: '2016–2019' },
@@ -93,8 +78,8 @@ const chapters: Chapter[] = [
     title: 'Integrated marketing',
     lede: 'Next I connected the story to the decisions around it.',
     body: <>
-      <p>At Ingenia I led brand and go-to-market strategy for clients entering the U.S. market, and developed KPI frameworks and executive reporting to guide marketing decisions and improve visibility into campaign performance. I was the agency’s project lead for Coca-Cola FEMSA’s digital redesign and TekniPlex’s digital business cards, and I ran creator and influencer programs with the agencies and content partners behind them.</p>
-      <p>Since June 2026 I’ve been Head of Brand & Concept (contract) at Billiard Factory, working across Billiard Factory and C.L. Bailey. One creative direction runs through room concepts, campaigns, the Shopify rebuild I directed, paid media, streaming TV and the sales team’s CRM.</p>
+      <p>At Ingenia I led brand and go-to-market strategy, and ran creator and influencer programs.</p>
+      <p>Since June 2026 I’ve been Head of Brand &amp; Concept (contract) at Billiard Factory and C.L. Bailey.</p>
     </>,
     roles: [
       { org: 'Ingenia Agency', title: 'Global Marketing & Growth Strategy Lead', when: '2020–2023' },
@@ -112,10 +97,7 @@ const chapters: Chapter[] = [
     to: 'now',
     title: 'Applied AI and working systems',
     lede: 'Now AI carries that judgment further.',
-    body: <>
-      <p>I founded Untold.works in 2017 as an independent practice for brands and artists in the U.S. and Mexico, alongside my other roles, and expanded it into applied AI work in 2024. MIT Sloan Executive Education in Artificial Intelligence: Implications for Business Strategy deepened the business side of that work.</p>
-      <p>The result is a set of working systems, each with a clear line between what I made and what the team built.</p>
-    </>,
+    body: <p>I founded Untold.works in 2017 and took it into applied AI in 2024. MIT Sloan Executive Education followed.</p>,
     roles: [
       { org: 'Untold.works', title: 'Founder & Principal; applied AI since 2024', when: '2017–present' },
       { org: 'MIT Sloan School of Management', title: 'Executive Education', when: 'Oct 2025–Jan 2026' },
@@ -133,43 +115,36 @@ const chapters: Chapter[] = [
 const leadParts: { title: string; body: string; proof: Evidence[] }[] = [
   {
     title: 'Strategy and detail.',
-    body: 'I set the direction and stay in the work: the brief, the edit, the page and the approval. Almost three decades of making things keeps the strategy honest.',
+    body: 'I set the direction and stay in the work. Almost three decades of making things keeps the strategy honest.',
     proof: [{ to: '/work', label: 'The work, stop by stop' }],
   },
   {
     title: 'Shoulder to shoulder with Sales.',
-    body: 'At Billiard Factory I work with showroom teams across 12 showrooms and with C.L. Bailey’s dealer territories. The sales team was in the CRM before the campaign pages went up, so every inquiry reaches a person. I help my team bring the same partnership to every engagement.',
+    body: 'I work side by side with showroom teams and dealers, and every inquiry reaches a person.',
     proof: [{ to: '/work/landing-pages', label: 'Landing pages' }, { to: '/work/c-l-bailey-portal-and-concierge', label: 'Dealer portal' }],
   },
   {
     title: 'Creators, agencies and partners.',
-    body: 'At Ingenia I ran creator and influencer programs and managed the agencies and content partners behind them. At Billiard Factory I manage the paid media and SEO/AEO contractor team. I approve, challenge and improve partner work against one brand voice, because I’ve also been the agency on the other side.',
+    body: 'At Ingenia I ran creator and influencer programs. At Billiard Factory I manage the paid media and SEO/AEO contractor team.',
     proof: [{ to: '/work/billiard-factory-and-c-l-bailey', label: 'Billiard Factory & C.L. Bailey' }, { to: '/work/coca-cola-femsa', label: 'Coca-Cola FEMSA' }],
   },
   {
     title: 'Systems, not one-off posts.',
-    body: 'Content Factory publishes a post and a story every day, and a person approves each one. Engine Room keeps briefs, assets, owners and approvals in one place, so a campaign is a system the team can run again.',
+    body: 'Content Factory and Engine Room turn a campaign into a system the team can run again.',
     proof: [{ to: '/work/content-factory', label: 'Content Factory' }, { to: '/work/engine-room', label: 'Engine Room' }],
   },
   {
     title: 'Test, read, change.',
-    body: 'Testing hooks, cuts and offers is part of the process, not a special project. Data Studio reads engagement, reach, conversion and follow-up together, so each test shapes the next brief.',
+    body: 'I test hooks, cuts and offers. Data Studio reads the results, so each test shapes the next brief.',
     proof: [{ to: '/data-studio', label: 'Data Studio' }],
   },
 ];
 
 /** Imagine it. Then make it: three parts, in the words used across the site. */
 const makeParts = [
-  { title: 'Make with AI.', body: 'I use it to research, write and develop imagery and film. It carries judgment I built long before these tools existed: in the edit bay, on global launches and in the KPI frameworks and executive reporting I developed at Ingenia.' },
-  { title: 'Build with AI.', body: 'I use AI to sketch the room, test the campaign or build a working tool, so the team can decide what deserves its time. I build it myself or direct the people who will.' },
-  { title: 'Bring the team onto it.', body: 'I create AI-assisted images and films, and I teach colleagues to use the same tools in their daily work, so the standard lives with the team and not only with me. It doesn’t replace the people I work with. It gets us to a first version sooner, so more of our time goes to the decisions that need us.' },
-] as const;
-
-const toolkit = [
-  { group: 'Think & write', tools: 'ChatGPT, Claude, Claude Cowork' },
-  { group: 'Design & build', tools: 'Claude Code, Codex' },
-  { group: 'Create & edit', tools: 'Higgsfield, Adobe Premiere' },
-  { group: 'Read & improve', tools: 'Analysis in Data Studio' },
+  { title: 'Make with AI.', body: 'Research, writing, imagery and film, guided by an eye trained in the edit bay.' },
+  { title: 'Build with AI.', body: 'Rooms, campaigns and working tools, sketched fast so the team can choose.' },
+  { title: 'Bring the team onto it.', body: 'I teach colleagues the same tools, so the standard lives with the team.' },
 ] as const;
 
 const record: { name: string; detail: ReactNode; when?: string }[] = [
@@ -177,6 +152,20 @@ const record: { name: string; detail: ReactNode; when?: string }[] = [
   { name: 'Arizona State University', detail: 'Broadcasting and Music' },
   { name: 'Two regional Emmy nominations', detail: <>At the Sacramento Kings, for <cite>Peja in Greece</cite> and <cite>The College Years: Kevin Martin</cite></>, when: '2006 and 2007' },
   { name: 'English and Spanish', detail: 'Languages' },
+];
+
+/** Folded detail: the longer career notes, how AI is used, the toolkit and the system credits. */
+const details: { label: string; text: ReactNode }[] = [
+  { label: 'NBA Entertainment & Sacramento Kings', text: 'At NBA Entertainment I produced and edited sports media and campaign work. At the Sacramento Kings I produced broadcast campaigns and the team’s stories. Regional Emmy nominations: Peja in Greece (2006, Production Supervisor) and The College Years: Kevin Martin (2007, Producer/Field Producer).' },
+  { label: 'Robert Glasper & Blue Note', text: 'I directed, shot and edited the Art Science and R+R=NOW release films, and served as Content Director across four years of Blue Note’s Napa festival.' },
+  { label: 'Lowepro / DayMen', text: 'Global product launch and go-to-market work across creative, product and regional teams. I supported the JOBY and Acme Made acquisitions on the creative and marketing side, then worked across both brands.' },
+  { label: 'NorCal Cannabis Company', text: 'Brand and go-to-market work in a regulated category, coordinating product positioning, creative, channel plans and compliance review.' },
+  { label: 'Ingenia', text: 'Brand and go-to-market strategy for clients entering the U.S. market, with KPI frameworks and executive reporting to guide marketing decisions. Agency project lead for Coca-Cola FEMSA’s digital redesign and TekniPlex’s digital business cards. I ran creator and influencer programs and managed the agencies and content partners behind them.' },
+  { label: 'Billiard Factory & C.L. Bailey', text: 'One creative direction runs through room concepts, campaigns, the Shopify rebuild I directed, paid media, streaming TV and the sales team’s CRM. I work with showroom teams across 12 showrooms and with C.L. Bailey’s dealer territories. The sales team was in the CRM before the campaign pages went up. I approve, challenge and improve partner work against one brand voice, because I’ve also been the agency on the other side.' },
+  { label: 'Untold.works & MIT Sloan', text: 'Untold.works began in 2017 as an independent practice for brands and artists in the U.S. and Mexico, alongside my other roles. MIT Sloan Executive Education in Artificial Intelligence: Implications for Business Strategy, October 2025 to January 2026, deepened the business side of the work.' },
+  { label: 'How I use AI', text: 'I use AI to research, write, develop imagery and film, build websites and working tools, and read how people respond. I build it myself or direct the people who will. It doesn’t replace the people I work with. It gets us to a first version sooner, so more of our time goes to the decisions that need us.' },
+  { label: 'Toolkit', text: 'Think & write: ChatGPT, Claude, Claude Cowork. Design & build: Claude Code, Codex. Create & edit: Higgsfield, Adobe Premiere. Read & improve: analysis in Data Studio.' },
+  { label: 'System credits', text: 'Engine Room: designed and built with Claude Code. Content Factory: designed and directed, built by the team; a person approves each post. Data Studio connects campaign, customer and sales performance. Made in Chicago: designed and built with AI around photography, video and music supplied by the artist’s team.' },
 ];
 
 export const About = () => {
@@ -205,9 +194,9 @@ export const About = () => {
             />
           </figure>
           <div className="ab-hero-copy">
-            <p className="ab-hero-lede">I’m looking for a full-time leadership role bringing together creative direction, integrated marketing and applied AI. I turn ideas into stories, campaigns and digital experiences across platforms: film and social, websites, Shopify and email.</p>
+            <p className="ab-hero-lede">I’m looking for a full-time leadership role bringing together creative direction, integrated marketing and applied AI. I turn ideas into stories, campaigns and digital experiences.</p>
             <div className="ab-hero-more">
-              <div><p>I lead the strategy, build and maintain the work, and use AI throughout the process.</p><p>I direct Data Studio. It is built through Untold.works for the Billiard Factory team, and connects campaign, customer and sales performance, so what the team learns shapes the next creative decision.</p></div>
+              <p>I lead the strategy and stay to build the work.</p>
               <div className="ab-hero-actions">
                 <Link className="pf-btn" to="/resume">Résumé <span aria-hidden="true">→</span></Link>
                 <Link className="pf-btn pf-btn--line" to="/contact">Contact <span aria-hidden="true">→</span></Link>
@@ -236,7 +225,7 @@ export const About = () => {
         <section className="pf-section ab-path" id="path" aria-labelledby="path-title" ref={path}>
           <header className="pf-head">
             <h2 id="path-title">The path.</h2>
-            <p>Four chapters, one through-line. Each added a discipline without dropping the last: the eye from the edit bay, the rigor of a global launch, the habit of asking what people actually did.</p>
+            <p>Four chapters. Each added a discipline without dropping the last.</p>
             <Link className="pf-link" to="/resume">The full résumé <span aria-hidden="true">→</span></Link>
           </header>
           <ol className="ab-chapters">
@@ -259,9 +248,8 @@ export const About = () => {
                     <dl className="ab-roles">
                       {chapter.roles.map((role) => <div key={role.org}><dt>{role.org}</dt><dd>{role.title}</dd><dd className="ab-roles-when">{role.when}</dd></div>)}
                     </dl>
-                    {chapter.aside && chapter.id !== 'applied-ai' && <div className="ab-chapter-aside">{chapter.aside}</div>}
                   </div>
-                  {chapter.aside && chapter.id === 'applied-ai' && <div className="ab-chapter-aside">{chapter.aside}</div>}
+                  {chapter.aside && <div className="ab-chapter-aside">{chapter.aside}</div>}
                 </div>
               </li>
             ))}
@@ -271,18 +259,12 @@ export const About = () => {
         <section className="ab-make" id="practice" aria-labelledby="make-title">
           <div className="ab-make-head">
             <h2 id="make-title">Imagine it. <em>Then make it.</em></h2>
-            <p className="ab-make-lede">AI is a major tool across my practice. I use it to research, write, develop imagery and film, build websites and working tools, and read how people respond.</p>
+            <p className="ab-make-lede">AI is a major tool across my practice. It gets the team to a first version sooner.</p>
+            <Link className="pf-link" to="/story#how-its-made">How the images and films are made <span aria-hidden="true">→</span></Link>
           </div>
           <ol className="ab-make-parts">
             {makeParts.map((part) => <li key={part.title}><h3>{part.title}</h3><p>{part.body}</p></li>)}
           </ol>
-          <div className="ab-make-kit" id="toolkit">
-            <h3>The toolkit</h3>
-            <dl>
-              {toolkit.map((item) => <div key={item.group}><dt>{item.group}</dt><dd>{item.tools}</dd></div>)}
-            </dl>
-            <Link className="pf-link" to="/story#how-its-made">How the images and films are made <span aria-hidden="true">→</span></Link>
-          </div>
         </section>
 
         <section className="pf-section ab-record" id="education" aria-labelledby="record-title">
@@ -297,6 +279,18 @@ export const About = () => {
             ))}
           </ul>
         </section>
+
+        <details id="toolkit" className="ab-details mb-12 border-y border-current md:mb-16">
+          <summary className="name cursor-pointer py-5 text-[clamp(23px,2.2vw,32px)]">Project details &amp; credits</summary>
+          <dl className="m-0 grid gap-x-16 pb-8 md:grid-cols-2">
+            {details.map((item) => (
+              <div key={item.label} className="border-t border-current py-4">
+                <dt className="lbl text-[13px]">{item.label}</dt>
+                <dd className="m-0 mt-2 max-w-prose text-[17px] leading-[1.45]">{item.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </details>
 
         <CaseNext />
       </main>

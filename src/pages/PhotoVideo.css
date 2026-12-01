@@ -138,17 +138,36 @@
 .pv-page .pv-made .creative-collection-item-detail, .pv-page .pv-made .creative-collection-section-head > p { font-size: 16px; line-height: 1.5; }
 .pv-page .pv-made .prompting-practice-intro p + p { margin-top: 14px; }
 .pv-page .pv-made .prompting-practice-intro .text-link { display: inline-flex; margin-top: 14px; }
-.pv-page .pv-velocity-film { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 0 clamp(28px, 5vw, 80px); align-items: end; }
-.pv-page .pv-velocity-film .creative-collection-meta { grid-column: 1 / -1; }
 .pv-page .pv-velocity-film .creative-collection-player video { height: auto; aspect-ratio: 9 / 16; max-height: 640px; }
 .pv-page .pv-velocity-copy .creative-collection-item-title { margin-top: 0; }
-.pv-page .pv-velocity-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 20px; margin: 22px 0 0; padding-top: 14px; border-top: 1px solid var(--pf-rule); font-size: 14px; line-height: 1.45; }
-.pv-page .pv-velocity-facts dt { font-weight: 750; }
-.pv-page .pv-velocity-facts dd { margin: 3px 0 0; }
 .pv-page .stop-nav { margin-top: clamp(40px, 5vw, 72px); }
 @media (max-width: 760px) {
-  .pv-page .pv-velocity-film { grid-template-columns: minmax(0, 1fr); }
   .pv-page .pv-velocity-film .creative-collection-player { max-width: 360px; }
-  .pv-page .pv-velocity-copy { margin-top: 20px; }
-  .pv-page .pv-velocity-facts { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* High-level pass: three room studies on one row, short captions, and the folded details panel. */
+@media (min-width: 900px) { .pv-page .pv-made .creative-collection-images { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.pv-page .pv-made .creative-collection-image-caption { padding: 14px 0 18px; }
+.pv-page .pv-made .creative-collection-image-caption .creative-collection-item-title { margin: 0; font-size: clamp(21px, 1.9vw, 27px); }
+.pv-page .pv-made .prompting-furniture-direction { align-self: center; }
+.pv-page .pv-made .prompting-furniture-study { margin: 0; }
+.pv-page .pv-made .creative-collection-image-media { aspect-ratio: 1; }
+/* The Velocity film beside the bar-cart study: stills on top, the film's line on its baseline. */
+.pv-page .pv-made-pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; scroll-margin-top: 30px; }
+.pv-page .pv-made-pair .pv-velocity-film { max-width: 360px; }
+.pv-page .pv-made-side { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; min-width: 0; }
+.pv-page .pv-velocity-copy .creative-collection-item-link { display: inline-flex; }
+@media (max-width: 759px) { .pv-page .pv-made-side .pv-velocity-copy { order: -1; } }
+@media (min-width: 760px) { .pv-page .pv-made-pair { grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 0 clamp(28px, 4vw, 56px); } }
+@media (min-width: 760px) and (max-width: 1099px) {
+  .pv-page .pv-made-pair .prompting-furniture-study { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .pv-page .pv-made-pair .prompting-furniture-direction { order: 3; grid-column: 1 / -1; }
+}
+@media (min-width: 1100px) {
+  .pv-page .pv-made-pair { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); }
+  .pv-page .pv-made-pair .prompting-furniture-study { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr) minmax(0, 1fr); }
+  .pv-page .pv-made-pair .prompting-furniture-direction blockquote { font-size: clamp(20px, 1.6vw, 24px); }
+}
+.pv-page .pv-details > summary { letter-spacing: -.02em; }
+.pv-page .pv-details dd a { text-underline-offset: 4px; }
+.pv-page .pv-details .creative-collection-process { margin-bottom: 0; }

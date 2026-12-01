@@ -4,9 +4,9 @@
     "index": "01",
     "name": "Concept",
     "line": "Brands, products and places.",
-    "aiLine": "Tierra was designed with AI, from the first pattern to factory artwork. Room concepts are visualized with AI before anything is built.",
-    "lead": "One voice and one set of rules, so every brand decision holds from the first concept to the last post.",
-    "thread": "“Who’s on your list?” Eight recipient stories, picked by the Stick family.",
+    "aiLine": "Tierra was designed with AI, and room concepts are visualized with it.",
+    "lead": "One voice and one set of rules for every brand.",
+    "thread": "“Who’s on your list?” Gift stories picked by the Stick family.",
     "projects": [
       {
         "name": "Tierra cue line",
@@ -251,9 +251,9 @@
     "index": "02",
     "name": "Story",
     "line": "Photography and film.",
-    "aiLine": "The Factory Event film, the Holiday TV spot and PaperBoy were made with AI. The music films were made before it, with a camera.",
-    "lead": "Stories about home, food, music and culture, cut for the platform where people meet them.",
-    "thread": "Room and lifestyle imagery made with AI in Higgsfield.",
+    "aiLine": "PaperBoy, the Factory Event and the Holiday spot were made with AI.",
+    "lead": "Home, food, music and culture, cut for each platform.",
+    "thread": "Room and lifestyle imagery, made with AI.",
     "projects": [
       {
         "name": "Robert Glasper & Blue Note",
@@ -449,9 +449,9 @@
     "index": "03",
     "name": "Experience",
     "line": "Websites, stores and rooms people can shop.",
-    "aiLine": "Lalah Hathaway’s site was designed and built with AI. Three of the four buying guides were built with Claude Code.",
-    "lead": "Pages and rooms that move a shopper from interest to a conversation with Sales.",
-    "thread": "Three shoppable guide editions: Black Friday, Cyber Week and Holiday.",
+    "aiLine": "Lalah Hathaway’s site and three buying guides were built with AI.",
+    "lead": "Pages that move a shopper to a conversation with Sales.",
+    "thread": "Shoppable guides for Black Friday, Cyber Week and Holiday.",
     "projects": [
       {
         "name": "Lalah Hathaway",
@@ -961,9 +961,9 @@
     "index": "04",
     "name": "Campaign",
     "line": "Social, TV, paid media and the showroom floor.",
-    "aiLine": "Campaign imagery and TV creative are made with AI, then directed and finished by hand.",
-    "lead": "Social, creator, paid and streaming work run as one plan, with agency and partner work held to one standard.",
-    "thread": "Social, email, showroom screens and a 30-second streaming TV spot.",
+    "aiLine": "Campaign images and films are made with AI and finished by hand.",
+    "lead": "Social, creators, paid and streaming TV, run as one plan.",
+    "thread": "Social, email, showroom screens and a streaming TV spot.",
     "projects": [
       {
         "name": "Holiday Gift Guide",
@@ -1296,9 +1296,9 @@
     "index": "05",
     "name": "Systems",
     "line": "The tools that run the work.",
-    "aiLine": "Engine Room was designed and built with Claude Code.",
-    "lead": "Systems for creators and for Sales, not one-off posts: briefs, approvals, publishing and lead follow-up.",
-    "thread": "The three editions run as Engine Room campaigns, with the eight recipient stories beneath them.",
+    "aiLine": "Engine Room was designed and built with AI.",
+    "lead": "Systems for creators and Sales, not one-off posts.",
+    "thread": "Each guide edition runs as an Engine Room campaign.",
     "projects": [
       {
         "name": "Engine Room",
