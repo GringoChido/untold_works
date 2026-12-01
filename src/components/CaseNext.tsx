@@ -10,7 +10,7 @@ export function CaseNext({ next, heading = 'Let’s talk about your team.' }: { 
   return <section className={`pf-next${item ? '' : ' pf-next--solo'}`} aria-labelledby="case-next-title">
     {item && <div className="pf-next-case">
       <p className="pf-next-kicker">Next case</p>
-      <ProjectCard project={item.project} stop={item.stop} />
+      <ProjectCard project={item.project} />
     </div>}
     <div className="pf-next-hire">
       <h2 id="case-next-title">{heading}</h2>

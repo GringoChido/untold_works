@@ -123,9 +123,7 @@
 .pv-page .pv-projects .pc--record .pc-title { font-size: 21px; }
 .pv-page .pv-projects .pc-line { font-size: 16px; line-height: 1.45; }
 .pv-page .pv-projects .pc--record .pc-line { font-size: 15px; }
-.pv-page .pv-projects :is(.pc-client, .pc-ai, .pc-meta) { font-size: 13px; line-height: 1.4; }
-.pv-page .pv-projects .pc-credit { font-size: 12px; line-height: 1.4; }
-.pv-page .pv-projects .pc-chapters a { font-size: 14px; }
+.pv-page .pv-projects .pc-client { font-size: 13px; line-height: 1.4; }
 .pv-page .pv-feature-film .pv-text-link { margin-top: 10px; }
 .pv-page .pv-made { border-top: 1px solid var(--pf-rule); padding-bottom: clamp(48px, 6vw, 88px); }
 .pv-page .pv-made .pv-section-heading > p { max-width: 46ch; }

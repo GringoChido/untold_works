@@ -14,8 +14,8 @@ const Note = ({ project }: { project: Project }) => (
 const Group = ({ stop }: { stop: Stop }) => (
   <section className="cr-stop" aria-labelledby={`stop-${stop.slug}-title`}>
     <StopHeader stop={stop} level="h2" />
-    <div className="cr-grid cr-grid--lead">{leads(stop).map((project) => <div key={project.projectPage}><ProjectCard project={project} stop={stop} /><Note project={project} /></div>)}</div>
-    {records(stop).length > 0 && <div className="cr-grid cr-grid--record">{records(stop).map((project) => <div key={project.projectPage}><ProjectCard project={project} stop={stop} /><Note project={project} /></div>)}</div>}
+    <div className="cr-grid cr-grid--lead">{leads(stop).map((project) => <div key={project.projectPage}><ProjectCard project={project} /><Note project={project} /></div>)}</div>
+    {records(stop).length > 0 && <div className="cr-grid cr-grid--record">{records(stop).map((project) => <div key={project.projectPage}><ProjectCard project={project} /><Note project={project} /></div>)}</div>}
   </section>
 );
 

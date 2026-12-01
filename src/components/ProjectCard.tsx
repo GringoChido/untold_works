@@ -1,11 +1,10 @@
 import type { CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
-import { ChainMarker } from './ChainMarker';
 import { Img } from './Img';
-import type { Project, Stop } from '../data/categories';
+import type { Project } from '../data/categories';
 
 type Span = { s2: number; s3: number; s4: number; solo: boolean };
-type Props = { project: Project; stop: Stop; heading?: 'h2' | 'h3' | 'h4'; eager?: boolean; span?: Span };
+type Props = { project: Project; heading?: 'h2' | 'h3' | 'h4'; eager?: boolean; span?: Span };
 
 /** Size the poster name so its longest word fits the plate and the whole name clears the inset. Units are cqi of the art. */
 const posterSize = (name: string, height: number, insetTop: number | null, max: number) => {
@@ -38,27 +37,16 @@ const Art = ({ project, eager }: { project: Project; eager?: boolean }) => {
   );
 };
 
-/**
- * Every project card has the same eight rows (art, credit, stop, title, line, client, AI line, chapters), empty or not,
- * so cards in a grid row line up on a subgrid.
- */
-export const ProjectCard = ({ project, stop, heading: Heading = 'h3', eager, span }: Props) => {
+/** Every project card has the same four rows (art, title, line, client and year), so cards in a grid row line up on a subgrid. Detail lives on the case page. */
+export const ProjectCard = ({ project, heading: Heading = 'h3', eager, span }: Props) => {
   const vars = span && ({ '--s2': span.s2, '--s3': span.s3, '--s4': span.s4 } as CSSProperties);
   return (
     <article className="pc" data-card={project.projectPage} style={vars || undefined}
       data-w2={span && (span.solo || span.s2 > 1) ? '' : undefined} data-w3={span && (span.solo || span.s3 > 1) ? '' : undefined} data-w4={span && (span.solo || span.s4 > 1) ? '' : undefined}>
       <Art project={project} eager={eager} />
-      <p className="pc-credit">{project.card.credit}</p>
-      <p className="pc-meta"><span className="pc-stop"><span>{stop.index}</span> {stop.name}</span><ChainMarker reached={project.stops} home={stop.slug} /></p>
       <Heading className="pc-title"><Link to={project.projectPage} className="pf-stretch">{project.name}{' '}<span aria-hidden="true">→</span></Link></Heading>
       <p className="pc-line">{project.line}</p>
       <p className="pc-client">{project.client}{project.year && <span>{project.year}</span>}</p>
-      <p className="pc-ai">{project.ai}</p>
-      {project.chapters
-        ? <ul className="pc-chapters" aria-label={`Inside ${project.name}`}>
-          {project.chapters.map((chapter) => <li key={chapter.id}><Link to={`${project.projectPage}#${chapter.id}`}>{chapter.name}</Link></li>)}
-        </ul>
-        : <div className="pc-chapters" />}
     </article>
   );
 };
@@ -74,14 +62,14 @@ const fit = (n: number, c: number) => {
  * One grid for every card row on the site. Columns follow the number of cards (one wide card, halves, thirds, quarters),
  * every card is the same size, and an odd last card (or a card on its own) turns sideways to fill its row instead of leaving a hole.
  */
-export const CardGrid = ({ projects, stop, heading, max = 3, eagerFirst = false }: { projects: Project[]; stop: Stop; heading?: 'h2' | 'h3'; max?: 3 | 4; eagerFirst?: boolean }) => {
+export const CardGrid = ({ projects, heading, max = 3, eagerFirst = false }: { projects: Project[]; heading?: 'h2' | 'h3'; max?: 3 | 4; eagerFirst?: boolean }) => {
   const n = projects.length;
   const [two, three, four] = [fit(n, 2), fit(n, 3), fit(n, max)];
   const vars = { '--c2': two.cols, '--c3': three.cols, '--c4': four.cols } as CSSProperties;
   return (
     <div className="cg" style={vars} data-n={n}>
       {projects.map((project, index) => (
-        <ProjectCard key={project.projectPage} project={project} stop={stop} heading={heading} eager={eagerFirst && index < 3}
+        <ProjectCard key={project.projectPage} project={project} heading={heading} eager={eagerFirst && index < 3}
           span={index === n - 1 ? { s2: two.last, s3: three.last, s4: four.last, solo: n === 1 } : undefined} />
       ))}
     </div>
