@@ -47,3 +47,6 @@
   .shopify-arrows button { width: 44px; height: 44px; }
   .shopify-links a { font-size: 14px; }
 }
+.pf-site .bf-story.shopify-more { padding-bottom: clamp(48px, 6vw, 88px); }
+.pf-site .bf-story.shopify-more .bf-shopify-logo { margin-bottom: 14px; }
+.pf-site .bf-story.shopify-more .bf-note { margin-top: 14px; font-size: 15px; font-weight: 650; }
