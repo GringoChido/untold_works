@@ -120,11 +120,11 @@ export const ProjectDetail = () => {
           </section>
         ) : (
         <section className="py-10 md:py-12" aria-labelledby="project-story-title">
-          <div className="grid gap-6 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-start md:gap-x-14">
+          <div className="grid gap-6 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-end md:gap-x-14">
             <h2 id="project-story-title" className="name m-0 text-[clamp(38px,4.2vw,64px)] leading-[0.98]">
               {copy.storyTitle}
             </h2>
-            <p className="voice m-0 text-[clamp(19px,1.8vw,24px)] leading-[1.48] md:pt-2">{copy.story}</p>
+            <p className="voice m-0 text-[clamp(19px,1.8vw,24px)] leading-[1.48]">{copy.story}</p>
           </div>
         </section>
         )}
@@ -176,23 +176,19 @@ export const ProjectDetail = () => {
           </section>
         )}
 
-        {copy.details && copy.details.length > 0 && (
-          <section className="flex flex-col gap-7 pb-20 md:pb-28" aria-labelledby="project-details-title">
-            <LabelRow left={<span id="project-details-title">A closer look</span>} />
-            <div className="border-b border-current">
+        <details className="mb-12 border-y border-current md:mb-16">
+          <summary id="project-record-title" className="name cursor-pointer py-5 text-[clamp(23px,2.2vw,32px)]">Project details &amp; credits</summary>
+          {copy.details && copy.details.length > 0 && (
+            <div className="mb-8 border-b border-current">
               {copy.details.map((detail, detailIndex) => (
-                <article key={`${detail.eyebrow}-${detailIndex}`} className="grid gap-5 border-t border-current py-8 first:border-t-0 first:pt-2 md:grid-cols-[minmax(0,0.38fr)_minmax(0,0.82fr)_minmax(0,1.1fr)] md:gap-10 md:py-10 md:first:pt-4">
+                <article key={`${detail.eyebrow}-${detailIndex}`} className="grid gap-3 border-t border-current py-6 md:grid-cols-[minmax(0,0.38fr)_minmax(0,0.82fr)_minmax(0,1.1fr)] md:gap-10">
                   <span className="lbl pt-1 text-[13px]">{detail.eyebrow}</span>
-                  <h3 className="name m-0 max-w-[440px] text-[clamp(28px,2.8vw,42px)] leading-[1.06]">{detail.title}</h3>
-                  <p className="m-0 max-w-[620px] text-[18px] leading-[1.55]">{detail.body}</p>
+                  <h3 className="name m-0 text-[clamp(22px,2vw,30px)] leading-[1.08]">{detail.title}</h3>
+                  <p className="m-0 max-w-[620px] text-[17px] leading-[1.55]">{detail.body}</p>
                 </article>
               ))}
             </div>
-          </section>
-        )}
-
-        <details className="mb-12 border-y border-current md:mb-16">
-          <summary id="project-record-title" className="name cursor-pointer py-5 text-[clamp(23px,2.2vw,32px)]">Project details &amp; credits</summary>
+          )}
           <div className="grid gap-8 pb-8 md:grid-cols-2 md:gap-16">
             <dl id="project-focus-title" className="m-0">
               {copy.focus.map((item) => (

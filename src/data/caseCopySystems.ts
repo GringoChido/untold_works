@@ -62,10 +62,12 @@ export const caseCopySystems = {
     headline: 'Connect brand, product discovery and ecommerce.',
     lead: 'Buying a pool table involves more than choosing a finish. I directed the storefront rebuild so shoppers could select the table, add the right accessories and arrange delivery in one order.',
     storyTitle: 'One order for the table, the extras and the installation.',
-    story: 'When a shopper picks premium felt, the cart keeps that upgrade with the table it belongs to. They can choose curbside delivery or have the table installed, then review the order in Shopify. The Billiard Factory team launched the new checkout on October 16, 2026. The next stage, the Xorosoft ERP migration, continues.',
+    story: 'Premium felt stays with its table. Shoppers choose curbside delivery or installation, then pay in one checkout.',
     focus: [
       { label: 'Role', text: 'Direction of the website rebuild and Shopify transition, spanning brand, customer experience and ecommerce.' },
       { label: 'Implementation', text: 'Brady Stick and the Billiard Factory web team built the storefront, integrated Shopify and brought the catalog online.' },
+      { label: 'Platform', text: 'A move from the STORIS cart and checkout to headless Shopify Plus. The team also built a four-question table finder. The Xorosoft ERP transition continues.' },
+      { label: 'AI', text: 'AI-assisted catalog and search development in the Billiard Factory website projects.' },
       { label: 'Project scale', text: '1,235 mapped product records and 16,366 variant mappings in the October 18 source snapshot, including active and draft products.' },
       { label: 'Status', text: 'October 16 checkout launch documented in project records; broader ERP and operational transition continues.' },
     ],
