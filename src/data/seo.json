@@ -155,6 +155,30 @@
    "type": "image/webp"
   }
  },
+ "/work/elena-pinderhughes": {
+  "title": "Elena Pinderhughes Debut Album Website | Untold.works",
+  "description": "A website for Elena Pinderhughes’ debut album, I Hope You Feel It Too, connecting music, credits, story and contact. Built by Untold.works.",
+  "type": "WebPage",
+  "image": {
+   "src": "/images/elena-home-1200.webp",
+   "alt": "The home page of elenapinderhughes.com",
+   "width": 1200,
+   "height": 750,
+   "type": "image/webp"
+  }
+ },
+ "/work/kibok-coffee": {
+  "title": "Ki’bok Coffee Multilingual Website | Untold.works",
+  "description": "A digital home for Ki'bok Coffee in San Miguel de Allende, with English, Spanish and Japanese paths through the menu, beans, story and visit information.",
+  "type": "WebPage",
+  "image": {
+   "src": "/images/kibok-home-1200.webp",
+   "alt": "The Ki'bok Coffee SMA home page",
+   "width": 1200,
+   "height": 750,
+   "type": "image/webp"
+  }
+ },
  "/work/savor": {
   "title": "Savor Website & Content Storytelling | Untold.works",
   "description": "Website and content storytelling for Savor through IDW Studio, including work alongside its Chef Series team.",
@@ -164,6 +188,114 @@
    "alt": "The live Savor home page introducing fats made from carbon",
    "width": 1200,
    "height": 750,
+   "type": "image/webp"
+  }
+ },
+ "/work/game-room-furniture-partners": {
+  "title": "Game Room Furniture Partners Trade Website | Untold.works",
+  "description": "A trade website for Billiard Factory’s Game Room Furniture Partners at Dallas Market Center, connecting designers with collections and showroom visits.",
+  "type": "WebPage",
+  "image": {
+   "src": "/images/grfp-home-live-1200.webp",
+   "alt": "Game Room Furniture Partners’ live website, identifying it as a Billiard Factory company and a trade-only showroom at Dallas Market Center",
+   "width": 1200,
+   "height": 750,
+   "type": "image/webp"
+  }
+ },
+ "/work/casa-schuck": {
+  "title": "Casa Schuck Bilingual Hotel Website | Untold.works",
+  "description": "Thirteen English and Spanish site pages for Casa Schuck, a boutique hotel in San Miguel de Allende, built between February and June 2026.",
+  "type": "WebPage",
+  "image": {
+   "src": "/images/casa-schuck-1200.webp",
+   "alt": "The Casa Schuck hotel site home page",
+   "width": 1200,
+   "height": 750,
+   "type": "image/webp"
+  }
+ },
+ "/work/derrick-hodge": {
+  "title": "Derrick Hodge Artist Website Preview | Untold.works",
+  "description": "An artist site preview for Derrick Hodge, connecting his recordings to composition, orchestration, film work and Color of Noize.",
+  "type": "WebPage",
+  "image": {
+   "src": "/images/derrick-hodge-site-1200.webp",
+   "alt": "The Derrick Hodge artist site preview home page",
+   "width": 1200,
+   "height": 750,
+   "type": "image/webp"
+  }
+ },
+ "/work/qmillion": {
+  "title": "Qmillion Music Portfolio Preview | Untold.works",
+  "description": "A portfolio preview for Qmillion that brings mixing, production and composition into one place, with a listening-led discography.",
+  "type": "WebPage",
+  "image": {
+   "src": "/images/qmillion-1200.webp",
+   "alt": "The Qmillion producer and mixer site preview",
+   "width": 1200,
+   "height": 750,
+   "type": "image/webp"
+  }
+ },
+ "/work/second-son-productions": {
+  "title": "Second Son Productions Website Preview | Untold.works",
+  "description": "A February–March 2026 site preview for Second Son Productions with dedicated artist pages, production context and tour-date lookups through Bandsintown.",
+  "type": "WebPage",
+  "image": {
+   "src": "/images/second-son-roster-1200.webp",
+   "alt": "The Second Son Productions roster page",
+   "width": 1200,
+   "height": 750,
+   "type": "image/webp"
+  }
+ },
+ "/work/regal-billiards": {
+  "title": "Regal Billiards Bilingual Retail Website | Untold.works",
+  "description": "A bilingual retail site for Regal Billiards, a C.L. Bailey dealer, built March 24–25, 2026.",
+  "type": "WebPage",
+  "image": {
+   "src": "/images/regal-billiards-1200.webp",
+   "alt": "A pool table in a loft, the Regal Billiards site hero",
+   "width": 1200,
+   "height": 750,
+   "type": "image/webp"
+  }
+ },
+ "/work/lexington-billiards-and-spas": {
+  "title": "Lexington Billiards & Spas Retail Website | Untold.works",
+  "description": "A website for Lexington Billiards & Spas that brings pool tables, hot tubs, grills, arcade machines and services into one browseable system.",
+  "type": "WebPage",
+  "image": {
+   "src": "/images/lexington-billiards-1200.webp",
+   "alt": "A family around a backyard grill, the Lexington site hero",
+   "width": 1200,
+   "height": 750,
+   "type": "image/webp"
+  }
+ },
+ "/work/voztre": {
+  "title": "Voztre Restaurant AI Landing Page | Untold.works",
+  "description": "A bilingual landing page with lead capture for Voztre, FoodTech AI’s phone and messaging assistant for restaurant operations.",
+  "type": "WebPage",
+  "image": {
+   "src": "/images/voztre-concept-1200.webp",
+   "alt": "Concept visualization of a restaurant host stand with a telephone connected to a reservation book by a line of light",
+   "width": 1200,
+   "height": 671,
+   "type": "image/webp"
+  }
+ },
+ "/work/village-tenders": {
+  "title": "Village Tenders Interactive Proposal | Untold.works",
+  "description": "A Village Tenders proposal delivered in April–May 2026 as a live website instead of a presentation deck.",
+  "type": "WebPage",
+  "image": {
+   "src": "/images/village-tenders-concept-1200.webp",
+   "alt": "Concept visualization of a paper proposal folded into three browsable architectural doorways",
+   "width": 1200,
+   "height": 671,
    "type": "image/webp"
   }
  },
@@ -373,7 +505,7 @@
  },
  "/work": {
   "title": "Work | Joshua Semolik, Creative Direction & Integrated Marketing",
-  "description": "Every project on one chain: concept, story, experience, campaign, systems and results. Twenty-nine projects, each filed once, with Joshua’s role in each.",
+  "description": "Every project on one chain: concept, story, experience, campaign, systems and Data Studio. Forty projects, each filed once, with Joshua’s role in each.",
   "type": "WebPage",
   "image": {
    "src": "/images/joshua-semolik-portfolio-og.png",

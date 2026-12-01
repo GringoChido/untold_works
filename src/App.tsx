@@ -12,6 +12,7 @@ const Contact = pageComponent('Contact');
 const Resume = pageComponent('Resume');
 const NotFound = pageComponent('NotFound');
 const CardsReview = pageComponent('CardsReview');
+const ElenaPinderhughes = pageComponent('ElenaPinderhughes');
 const EngineRoom = pageComponent('EngineRoom');
 const GlasperBlueNote = pageComponent('GlasperBlueNote');
 const LalahHathaway = pageComponent('LalahHathaway');
@@ -29,17 +30,6 @@ const FirstSixMonths = pageComponent('FirstSixMonths');
 
 /** Retired routes, each to the place its content now lives (mirrored as 301s in scripts/legacy-redirects.txt). */
 const retired: [string, string][] = [
-  ['/work/elena-pinderhughes', '/experience'],
-  ['/work/derrick-hodge', '/experience'],
-  ['/work/qmillion', '/experience'],
-  ['/work/second-son-productions', '/experience'],
-  ['/work/kibok-coffee', '/experience'],
-  ['/work/casa-schuck', '/experience'],
-  ['/work/regal-billiards', '/experience'],
-  ['/work/lexington-billiards-and-spas', '/experience'],
-  ['/work/voztre', '/experience'],
-  ['/work/village-tenders', '/experience'],
-  ['/work/game-room-furniture-partners', '/experience'],
   ['/marketing-intelligence', '/data-studio'],
   ['/work-together', '/contact'],
   ['/for-your-business', '/'],
@@ -146,6 +136,7 @@ export const App = () => (
         <Route path="/work/robert-glasper-blue-note" element={<GlasperBlueNote />} />
         <Route path="/work/savor" element={<Savor />} />
         <Route path="/work/lalah-hathaway" element={<LalahHathaway />} />
+        <Route path="/work/elena-pinderhughes" element={<ElenaPinderhughes />} />
         <Route path="/work/holiday-gift-guide" element={<HolidayGiftGuide />} />
         <Route path="/work/succabone-supper-club" element={<Succabone />} />
         <Route path="/work/paperboy" element={<PaperBoy />} />

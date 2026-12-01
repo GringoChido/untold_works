@@ -177,18 +177,19 @@ const chapters: Chapter[] = [
     kicker: 'Tour content · Derrick Hodge',
     title: 'An orchestra on the road.',
     intro: 'Tour content for Derrick Hodge’s Color of Noize project, where a Blue Note album and band idea expanded onto the orchestral stage.',
-    story: 'Color of Noize began as the name of Hodge’s 2020 Blue Note album and live-band concept, and later reached orchestral stages. I made tour content for the project.',
+    story: 'Color of Noize began as the name of Hodge’s 2020 Blue Note album and live-band concept, and later reached orchestral stages. I made tour content for the project. Separately, I built Hodge’s artist site preview as part of my work with the Second Son Productions roster.',
     figures: [{ src: 'color-of-noize.jpg', alt: 'Derrick Hodge conducting the Color of Noize orchestra on stage', caption: 'Derrick Hodge · Angélique Kidjo · Carnegie Hall. Color of Noize on stage. Supplied image.' }],
     facts: [
       { label: 'Artist', value: 'Derrick Hodge.' },
       { label: 'Orchestra', value: 'Color of Noize.' },
       { label: 'Role', value: 'Color of Noize tour content.' },
+      { label: 'Also', value: <Link to="/work/derrick-hodge">Derrick Hodge artist site</Link> },
     ],
     notes: [
       { eyebrow: 'The music', title: 'A project built to expand.', body: 'Blue Note released Color of Noize in 2020 as an album, band and concept by Hodge. Its cross-genre sound later expanded onto orchestral stages.' },
-      { eyebrow: 'The work', title: 'Content around the tour.', body: 'I made tour content for Color of Noize.' },
+      { eyebrow: 'The work', title: 'Content around the tour.', body: 'I made tour content for Color of Noize. That work connects to the Hodge artist site and the larger Second Son Productions roster.' },
     ],
-    boundary: 'Tour content helps audiences see how an album and band concept changes on stage, including its orchestral chapter.',
+    boundary: 'Tour content helps audiences see how an album and band concept changes on stage, including its orchestral chapter. The related artist site provides a separate place to explore Hodge’s broader work.',
     links: [
       { label: 'Watch the Color of Noize film', href: 'https://www.youtube.com/watch?v=ba3KhYBhMys' },
       { label: 'Explore Color of Noize at Blue Note', href: 'https://www.bluenote.com/derrick-hodge-returns-with-a-new-band-concept-album-color-of-noize-out-june-26/' },
@@ -202,6 +203,32 @@ const contextPhotos = [
   { src: 'blue-note-london-opening.jpg', alt: 'Opening remarks on stage beneath the Blue Note London sign', caption: 'Inside the London room.', credit: 'Rob Jones' },
   { src: 'chief-adjuah-live.jpg', alt: 'Chief Adjuah singing on stage with a gold-toned stringed instrument', caption: 'Chief Adjuah, on the Second Son Productions roster.', credit: 'Frédérique Ménard-Aubin' },
 ];
+
+const artistSites = [
+  { name: 'Second Son Productions', line: 'Company and roster site', status: 'Project preview', to: '/work/second-son-productions' },
+  { name: 'Lalah Hathaway', line: 'Made in Chicago artist experience', status: 'Live; merchandise checkout awaits launch', to: '/work/lalah-hathaway' },
+  { name: 'Derrick Hodge', line: 'Artist site and Color of Noize tour content', status: 'Site preview', to: '/work/derrick-hodge' },
+];
+
+const otherCollaborations = [
+  { name: 'Elena Pinderhughes', line: 'Site for her debut album and wider practice', status: 'Live', to: '/work/elena-pinderhughes' },
+  { name: 'Qmillion', line: 'Producer and mixer portfolio', status: 'Project preview', to: '/work/qmillion' },
+];
+
+const IndexList = ({ items }: { items: typeof artistSites }) => (
+  <ul className="pf-more">
+    {items.map((item) => (
+      <li key={item.name}>
+        <Link to={item.to}>
+          <strong>{item.name}</strong>
+          <span className="pf-more-line">{item.line}</span>
+          <span className="pf-more-role">{item.status}</span>
+          <span className="pf-more-arrow" aria-hidden="true">→</span>
+        </Link>
+      </li>
+    ))}
+  </ul>
+);
 
 const ChapterSection = ({ chapter, index }: { chapter: Chapter; index: number }) => (
   <section id={chapter.id} className="cs-section gl-chapter" aria-labelledby={`${chapter.id}-title`}>
@@ -324,6 +351,23 @@ export const GlasperBlueNote = () => {
                 <figcaption className="cs-cap"><span>{photo.caption} Photograph: {photo.credit}.</span></figcaption>
               </figure>
             ))}
+          </div>
+        </section>
+
+        <section className="cs-section" aria-labelledby="artist-sites-title">
+          <div className="cs-head">
+            <h2 id="artist-sites-title" className="cs-h2">Artist sites around the same circle.</h2>
+            <p>Artist and company sites built through Untold.works for people in the same musical circle. Each has its own scope and status.</p>
+          </div>
+          <div className="grid gap-y-12">
+            <div>
+              <h3 className="cs-kicker">Second Son Productions and roster artists</h3>
+              <IndexList items={artistSites} />
+            </div>
+            <div>
+              <h3 className="cs-kicker">Other artist collaborations</h3>
+              <IndexList items={otherCollaborations} />
+            </div>
           </div>
         </section>
 

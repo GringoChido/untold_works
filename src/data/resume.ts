@@ -70,7 +70,7 @@ export const experience: readonly Role[] = [
       'Founded a creative practice for brands and artists in the U.S. and Mexico; expanded into applied AI work in 2024.',
       'Worked with Second Son Productions and related teams across four Robert Glasper releases, release films and five years of Robtober content. Created Blue Note Los Angeles launch and opening content.',
       'Served as Content Director across four years of Blue Note’s Napa festival, including its evolution into the Black Radio Experience.',
-      'Designed and built Lalah Hathaway’s live Made in Chicago interactive site with AI around artist-supplied photography, video and music. Created Color of Noize tour content.',
+      'Designed and built Lalah Hathaway’s live Made in Chicago interactive site with AI around artist-supplied photography, video and music. Built a Derrick Hodge artist-site preview and created Color of Noize tour content.',
       'Delivered Noxguard’s rebrand, website, photo/video campaign and marketing-process work through Untold.works.',
     ],
     work: [
@@ -78,6 +78,7 @@ export const experience: readonly Role[] = [
       { to: '/work/robert-glasper-blue-note#blue-note-los-angeles', label: 'Blue Note Los Angeles' },
       { to: '/work/robert-glasper-blue-note#black-radio-experience', label: 'Black Radio Experience' },
       { to: '/work/lalah-hathaway', label: 'Lalah Hathaway' },
+      { to: '/work/derrick-hodge', label: 'Derrick Hodge' },
       { to: '/work/robert-glasper-blue-note#color-of-noize', label: 'Color of Noize' },
       { to: '/work/noxguard', label: 'Noxguard' },
     ],

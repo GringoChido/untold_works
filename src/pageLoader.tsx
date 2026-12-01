@@ -14,6 +14,7 @@ const loaders = {
   Contact: () => import('./pages/Contact').then((m) => m.Contact),
   Resume: () => import('./pages/Resume').then((m) => m.Resume),
   NotFound: () => import('./pages/NotFound').then((m) => m.NotFound),
+  ElenaPinderhughes: () => import('./pages/work/ElenaPinderhughes').then((m) => m.ElenaPinderhughes),
   EngineRoom: () => import('./pages/work/EngineRoom').then((m) => m.EngineRoom),
   GlasperBlueNote: () => import('./pages/work/GlasperBlueNote').then((m) => m.GlasperBlueNote),
   LalahHathaway: () => import('./pages/work/LalahHathaway').then((m) => m.LalahHathaway),
@@ -42,7 +43,7 @@ export const loadPage = (name: PageName) => {
 const routePages: Record<string, PageName> = {
   '/': 'Home', '/work': 'Work', '/about': 'About', '/contact': 'Contact', '/resume': 'Resume', '/cards-review': 'CardsReview', '/first-six-months': 'FirstSixMonths',
   '/concept': 'Category', '/story': 'PhotoVideo', '/experience': 'Category', '/campaign': 'Category', '/systems': 'Category', '/data-studio': 'MarketingIntelligence',
-  '/work/holiday-gift-guide': 'HolidayGiftGuide', '/work/engine-room': 'EngineRoom',
+  '/work/holiday-gift-guide': 'HolidayGiftGuide', '/work/elena-pinderhughes': 'ElenaPinderhughes', '/work/engine-room': 'EngineRoom',
   '/work/robert-glasper-blue-note': 'GlasperBlueNote', '/work/lalah-hathaway': 'LalahHathaway',
   '/work/landing-pages': 'LandingPages', '/work/noxguard': 'Noxguard',
   '/work/billiard-factory-and-c-l-bailey': 'BilliardFactoryEngagement', '/work/savor': 'Savor',
