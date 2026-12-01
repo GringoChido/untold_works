@@ -26,6 +26,7 @@ const Succabone = pageComponent('Succabone');
 const PhotoVideo = pageComponent('PhotoVideo');
 const PaperBoy = pageComponent('PaperBoy');
 const BuyingGuides = pageComponent('BuyingGuides');
+const FirstSixMonths = pageComponent('FirstSixMonths');
 
 /** Retired routes, each to the place its content now lives (mirrored as 301s in scripts/legacy-redirects.txt). */
 const retired: [string, string][] = [
@@ -121,6 +122,7 @@ export const App = () => (
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/work" element={<Work />} />
+        <Route path="/first-six-months" element={<FirstSixMonths />} />
         <Route path="/concept" element={<Category slug="concept" />} />
         <Route path="/story" element={<PhotoVideo />} />
         <Route path="/experience" element={<Category slug="experience" />} />

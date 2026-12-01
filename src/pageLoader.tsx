@@ -26,6 +26,7 @@ const loaders = {
   Succabone: () => import('./pages/work/Succabone').then((m) => m.Succabone),
   PaperBoy: () => import('./pages/work/PaperBoy').then((m) => m.PaperBoy),
   BuyingGuides: () => import('./pages/work/BuyingGuides').then((m) => m.BuyingGuides),
+  FirstSixMonths: () => import('./pages/FirstSixMonths').then((m) => m.FirstSixMonths),
 };
 type PageName = keyof typeof loaders;
 type PageProps = { slug?: string };
@@ -40,7 +41,7 @@ export const loadPage = (name: PageName) => {
 };
 
 const routePages: Record<string, PageName> = {
-  '/': 'Home', '/work': 'Work', '/about': 'About', '/contact': 'Contact', '/resume': 'Resume', '/cards-review': 'CardsReview',
+  '/': 'Home', '/work': 'Work', '/about': 'About', '/contact': 'Contact', '/resume': 'Resume', '/cards-review': 'CardsReview', '/first-six-months': 'FirstSixMonths',
   '/concept': 'Category', '/story': 'PhotoVideo', '/experience': 'Category', '/campaign': 'Category', '/systems': 'Category', '/data-studio': 'MarketingIntelligence',
   '/work/holiday-gift-guide': 'HolidayGiftGuide', '/work/elena-pinderhughes': 'ElenaPinderhughes', '/work/engine-room': 'EngineRoom',
   '/work/robert-glasper-blue-note': 'GlasperBlueNote', '/work/lalah-hathaway': 'LalahHathaway',

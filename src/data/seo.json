@@ -419,6 +419,18 @@
    "type": "image/webp"
   }
  },
+ "/first-six-months": {
+  "title": "The First Six Months at Billiard Factory | Joshua Semolik",
+  "description": "June 2026 to now, on one calendar: the storefront rebuild, the Shopify checkout, the buying guides, the campaigns and the Holiday Gift Guide, each on the date it shipped.",
+  "type": "WebPage",
+  "image": {
+   "src": "/images/joshua-semolik-portfolio-og.png",
+   "alt": "Untold.works portfolio of Joshua Semolik, Director of Integrated Marketing, Creative Direction and Applied AI",
+   "width": 1200,
+   "height": 630,
+   "type": "image/png"
+  }
+ },
  "/about": {
   "title": "About Joshua Semolik | Creative Direction & Integrated Marketing",
   "description": "Creative and marketing leader Joshua Semolik connects AI storytelling, websites, Shopify and Data Studio, from strategy through ongoing improvement.",

@@ -193,6 +193,10 @@
     <image:image><image:loc>https://untold.works/images/joshua-semolik-portfolio-og.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://untold.works/first-six-months</loc>
+    <image:image><image:loc>https://untold.works/images/joshua-semolik-portfolio-og.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://untold.works/about</loc>
     <image:image><image:loc>https://untold.works/images/about/joshua-thinking-1200.webp</image:loc></image:image>
   </url>

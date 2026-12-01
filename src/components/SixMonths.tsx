@@ -8,6 +8,7 @@ export const SixMonths = ({ id = 'first-six-months', children }: { id?: string; 
     <div className="six-months-head">
       <h2 id={`${id}-title`}>The first six months.</h2>
       {children}
+      <Link className="pf-link six-months-more" to="/first-six-months">See it on one calendar <span aria-hidden="true">→</span></Link>
     </div>
     <ol className="six-months-strip">
       {firstSixMonths.map((item) => (

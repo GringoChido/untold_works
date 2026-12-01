@@ -169,6 +169,8 @@ https://untoldworks1.netlify.app/* https://untold.works/:splat 301!
 /work/billiard-factory-and-c-l-bailey/ /work/billiard-factory-and-c-l-bailey 301
 /work.html /work 301!
 /work/ /work 301
+/first-six-months.html /first-six-months 301!
+/first-six-months/ /first-six-months 301
 /about.html /about 301!
 /about/ /about 301
 /resume.html /resume 301!
