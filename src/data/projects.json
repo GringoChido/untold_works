@@ -872,11 +872,10 @@
         "line": "A roster site for artists and tours.",
         "card": {
           "kind": "image",
-          "src": "/images/cards/second-son-productions-card.webp",
-          "alt": "A night crowd facing the lit stage of the Black Radio Experience at the Blue Note Jazz Festival",
+          "src": "chief-adjuah-live.jpg",
+          "alt": "Chief Adjuah singing on stage with a gold-toned stringed instrument",
           "plate": "teal",
-          "position": "60% 50%",
-          "credit": "Festival photograph from the project’s preview image."
+          "position": "56% 40%"
         },
         "color": "ink",
         "visual": {
@@ -1208,7 +1207,7 @@
           "kind": "graphic",
           "graphic": "labor-day-sale",
           "src": null,
-          "alt": "Up to $1,000 off, above a five-step savings ladder with the top step in orange",
+          "alt": "A five-step savings ladder, the top step in orange",
           "plate": "teal"
         },
         "color": "ochre",

@@ -111,10 +111,9 @@ const LandingPages = () => {
 
 /** The Labor Day offer and its savings ladder: five tiers up to $1,000. */
 const LaborDaySale = () => <>
-  <Label x={28} y={56} size={24}>Up to</Label>
-  <Label x={26} y={136} size={84}>$1,000 off</Label>
-  <path d="M28 272 V252 H96.8 V232 H165.6 V212 H234.4 V192 H303.2 V272 Z" fill="currentColor" />
-  <rect x={303.2} y={172} width={68.8} height={100} fill={ORANGE} />
+  <Label x={28} y={56} size={24}>Five savings tiers</Label>
+  <path d="M28 272 V238 H96.8 V204 H165.6 V170 H234.4 V136 H303.2 V272 Z" fill="currentColor" />
+  <rect x={303.2} y={96} width={68.8} height={176} fill={ORANGE} />
 </>;
 
 /** The countdown to October 15: six days out, then the day itself. */
