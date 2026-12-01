@@ -35,7 +35,7 @@ export const Succabone = () => {
 
   return (
     <Layout className="offer-site">
-      <Header crumbs={[{ label: 'Work', to: '/work' }, { label: 'Succabone Supper Club' }]} />
+      <Header crumbs={[{ label: 'Work', to: '/work' }, { label: 'Experience', to: '/experience' }, { label: 'Succabone Supper Club' }]} />
       <main id="main" ref={reveal} className="cs-page flex flex-col">
         <section className="cs-hero" aria-labelledby="succabone-title">
           <p className="pf-meta">Succabone Supper Club <span>{succaboneSections.meta} · {succaboneCase.opener.period}</span></p>

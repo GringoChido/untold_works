@@ -27,7 +27,7 @@ export const Noxguard = () => {
 
   return (
     <Layout>
-      <Header crumbs={[{ label: 'Work', to: '/work' }, { label: 'Noxguard' }]} />
+      <Header crumbs={[{ label: 'Work', to: '/work' }, { label: 'Concept', to: '/concept' }, { label: 'Noxguard' }]} />
       <main id="main" ref={reveal} className="cs-page flex flex-col">
         <section className="cs-hero" aria-labelledby="noxguard-title">
           <p className="pf-meta">Noxguard <span>Through Untold.works</span></p>

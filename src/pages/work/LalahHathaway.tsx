@@ -45,7 +45,7 @@ export const LalahHathaway = () => {
 
   return (
     <Layout>
-      <Header crumbs={[{ label: 'Work', to: '/work' }, { label: 'Lalah Hathaway' }]} />
+      <Header crumbs={[{ label: 'Work', to: '/work' }, { label: 'Experience', to: '/experience' }, { label: 'Lalah Hathaway' }]} />
       <main id="main" ref={reveal} className="cs-page flex flex-col">
         <section className="cs-hero" aria-labelledby="lalah-title">
           <p className="pf-meta">Lalah Hathaway <span>Made in Chicago · 2026</span></p>

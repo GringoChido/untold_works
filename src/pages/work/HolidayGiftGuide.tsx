@@ -12,7 +12,7 @@ import './HolidayGiftGuide.css';
 
 export function HolidayGiftGuide() {
   usePageMeta({ title: 'Holiday Gift Guide: Integrated Campaign | Untold.works', description: 'Joshua Semolik directed Billiard Factory’s Holiday Gift Guide: eight recipient stories, three seasonal editions, shoppable editorial, AI imagery, social, email and streaming TV.', path: '/work/holiday-gift-guide' });
-  return <Layout className="offer-site"><Header crumbs={[{label:'Work',to:'/work'},{label:'Billiard Factory',to:'/work/billiard-factory-and-c-l-bailey'},{label:'Holiday Gift Guide'}]} /><main id="main" className="bf-story holiday-case">
+  return <Layout className="offer-site"><Header crumbs={[{label:'Work',to:'/work'},{label:'Campaign',to:'/campaign'},{label:'Holiday Gift Guide'}]} /><main id="main" className="bf-story holiday-case">
     <header className="holiday-opening">
       <p className="pf-meta">Billiard Factory <span>Holiday 2026</span></p>
       <h1>Who’s on your list?</h1>
@@ -50,8 +50,8 @@ export function HolidayGiftGuide() {
       <PortfolioFilm id="holiday-case-film" src="/video/bf-holiday-tv.mp4" poster="/images/bf-holiday-tv-title.webp" width={1280} height={720} label="Holiday Gift Guide streaming TV spot" controlLabel="Holiday Gift Guide TV film" caption="Holiday Gift Guide · 30 seconds · AI-created film, directed by Joshua Semolik" nativeControls autoPlayWhenVisible={false} />
     </section>
     <section id="response" className="bf-chapter">
-      <div className="bf-head"><h2>Bring the response back into the next brief.</h2><div><p>The campaign continues in Data Studio: email sends and forecasts, social response by format and content pillar, TV creative and attributed response, landing-page behavior, lead follow-up and recorded sales. I directed the system that lets the team read those signals together.</p><p>The next decision may be a different recipient story, a clearer landing page or a better sales handoff. Platform attribution and recorded orders keep their own definitions.</p><Link className="pf-link" to="/data-studio#working-system">Inside the working Data Studio <span aria-hidden="true">→</span></Link></div></div>
+      <div className="bf-head"><h2>Bring the response back into the next brief.</h2><div><p>The campaign continues in Data Studio: email sends and forecasts, social response by format and content pillar, TV creative and attributed response, landing-page behavior, lead follow-up and recorded sales. I directed the system the team uses to read those signals together.</p><p>The next decision may be a different recipient story, a clearer landing page or a better sales handoff. Platform attribution and recorded orders keep their own definitions.</p><Link className="pf-link" to="/data-studio#working-system">Inside the working Data Studio <span aria-hidden="true">→</span></Link></div></div>
     </section>
-    <CaseNext next={{to:'/work/tierra-cue-line',label:'Tierra cue collection',line:'Three designs I created for Billiard Factory. All approved for February.',image:'/images/tierra-cover-1200.webp',credit:'AI-assisted product design. Design renders.'}} />
+    <CaseNext />
   </main><Footer /></Layout>;
 }

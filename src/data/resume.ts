@@ -37,7 +37,7 @@ export const experience: readonly Role[] = [
   {
     company: 'Billiard Factory',
     title: 'Head of Brand & Concept (Contract)',
-    period: 'Jan 2025 – Present',
+    period: 'Jun 2026 – Present',
     bullets: [
       'Direct brand, concept and AI-enabled creative work across Billiard Factory and C.L. Bailey, connecting retail experiences, campaigns, commerce and team workflows.',
       'Directed the website rebuild and Shopify transition, connecting brand, customer experience and configurable products. Project records document the October 2026 checkout launch; the broader ERP transition continues.',
@@ -74,11 +74,11 @@ export const experience: readonly Role[] = [
     ],
     work: [
       { to: '/work/robert-glasper-blue-note', label: 'Robert Glasper & Blue Note' },
-      { to: '/work/blue-note-los-angeles', label: 'Blue Note Los Angeles' },
-      { to: '/work/black-radio-experience', label: 'Black Radio Experience' },
+      { to: '/work/robert-glasper-blue-note#blue-note-los-angeles', label: 'Blue Note Los Angeles' },
+      { to: '/work/robert-glasper-blue-note#black-radio-experience', label: 'Black Radio Experience' },
       { to: '/work/lalah-hathaway', label: 'Lalah Hathaway' },
       { to: '/work/derrick-hodge', label: 'Derrick Hodge' },
-      { to: '/work/color-of-noize', label: 'Color of Noize' },
+      { to: '/work/robert-glasper-blue-note#color-of-noize', label: 'Color of Noize' },
       { to: '/work/noxguard', label: 'Noxguard' },
     ],
   },

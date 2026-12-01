@@ -89,7 +89,7 @@ export const LandingPages = () => {
 
   return (
     <div className="flex min-h-dvh flex-col bg-cream text-ink">
-      <div className="mx-auto w-full max-w-[1440px] px-5 md:px-14"><Header crumbs={[{ label: 'Work', to: '/work' }, { label: 'Billiard Factory', to: '/work/billiard-factory-and-c-l-bailey' }, { label: 'Landing pages' }]} /></div>
+      <div className="mx-auto w-full max-w-[1440px] px-5 md:px-14"><Header crumbs={[{ label: 'Work', to: '/work' }, { label: 'Campaign', to: '/campaign' }, { label: 'Landing pages' }]} /></div>
       <main id="main" className="mx-auto flex w-full max-w-[1440px] flex-col">
         {/* The spread */}
         <section className="grid bg-cream text-ink md:grid-cols-2" aria-label="Landing pages">

@@ -53,7 +53,7 @@ export const EngineRoom = () => {
 
   return (
     <Layout>
-      <Header crumbs={[{ label: 'Work', to: '/work' }, { label: 'Billiard Factory', to: '/work/billiard-factory-and-c-l-bailey' }, { label: 'Engine Room' }]} />
+      <Header crumbs={[{ label: 'Work', to: '/work' }, { label: 'Systems', to: '/systems' }, { label: 'Engine Room' }]} />
       <main id="main" ref={reveal} className="cs-page flex flex-col">
         <section className="cs-hero" aria-labelledby="engine-room-title">
           <p className="pf-meta">Billiard Factory <span>Campaign platform</span></p>
@@ -123,7 +123,7 @@ export const EngineRoom = () => {
           <div className="grid gap-12 md:grid-cols-2 md:gap-16">
             <div data-reveal>
               <h3 className="cs-h3">Engine Room coordinates. Content Factory publishes.</h3>
-              <p className="mb-0 mt-5 max-w-[56ch] text-[18px] leading-[1.55]">The Organic view shows published and scheduled Content Factory records beside the campaign plan. That lets the team see what actually went out without losing the brief and assets behind it. I designed and directed Content Factory; the Billiard Factory team built it. Posts still require human approval.</p>
+              <p className="mb-0 mt-5 max-w-[56ch] text-[18px] leading-[1.55]">The Organic view shows published and scheduled Content Factory records beside the campaign plan. The team can see what actually went out without losing the brief and assets behind it. I designed and directed Content Factory; the Billiard Factory team built it. Posts still require human approval.</p>
               <p className="mb-0 mt-4"><CaseLink to="/work/content-factory">Explore Content Factory</CaseLink></p>
             </div>
             <div data-reveal>

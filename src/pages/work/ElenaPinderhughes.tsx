@@ -5,7 +5,6 @@ import { Footer } from '../../components/Footer';
 import { Header } from '../../components/Header';
 import { Img } from '../../components/Img';
 import { Stamp } from '../../components/Stamp';
-import { caseSequence } from '../../data/portfolio';
 import { usePageMeta } from '../../hooks/usePageMeta';
 
 /** Open items, ask Joshua. The two rows stay out of the page until these have values. */
@@ -28,7 +27,7 @@ export const ElenaPinderhughes = () => {
 
   return (
     <div className="site-shell pf-site flex min-h-dvh flex-col bg-cream text-ink">
-      <div className="px-5 md:px-14"><Header crumbs={[{ label: 'Work', to: '/work' }, { label: 'Website and store', to: '/websites' }, { label: 'Elena Pinderhughes' }]} /></div>
+      <div className="px-5 md:px-14"><Header crumbs={[{ label: 'Work', to: '/work' }, { label: 'Experience', to: '/experience' }, { label: 'Elena Pinderhughes' }]} /></div>
       <main id="main" className="grow">
         <section className="grid md:min-h-[860px] md:grid-cols-2" aria-labelledby="elena-title">
           <div className="flex min-w-0 flex-col justify-between gap-8 px-5 py-10 md:px-14">
@@ -120,7 +119,7 @@ export const ElenaPinderhughes = () => {
             </div>
           </div>
         </section>
-        <div className="px-5 md:px-14"><CaseNext next={caseSequence.find((item) => item.to === '/work/lalah-hathaway')} /></div>
+        <div className="px-5 md:px-14"><CaseNext /></div>
       </main>
       <div className="px-5 md:px-14"><Footer /></div>
     </div>
