@@ -95,7 +95,7 @@ for (const project of projects) {
   }
   const exception = ['/work/coca-cola-femsa', '/work/tekniplex'].includes(project.projectPage);
   if (card.kind === 'image' && !exception && /laptop|mockup|screenshot/i.test(card.src ?? '')) fail(`card art: ${project.projectPage} uses ${card.src}`);
-  if (card.kind === 'image' && !card.src) fail(`card art: ${project.projectPage} is an image card without an image`);
+  if (card.kind !== 'poster' && !card.src) fail(`card art: ${project.projectPage} is an ${card.kind} card without an image`);
 }
 const imagesIn = (fragment) => {
   const elements = [];
@@ -121,8 +121,15 @@ for (const [route, page] of html) {
 if (!/<h1[^>]*>\s*Joshua Semolik\s*<\/h1>/.test(home)) fail('home: the h1 must be "Joshua Semolik"');
 const homeText = decode(home);
 if (homeText.includes('Austin')) fail('home: shows a location');
-['Open to full-time leadership roles', 'Director of Integrated Marketing | Creative Direction & Applied AI', 'Concept to Data Studio.', 'One campaign, start to finish: Holiday Gift Guide 2026', 'The first six months.', 'I lead the strategy.', 'What’s', 'Let’s talk about your team.'].forEach((phrase) => expectIn(homeText, phrase, 'home'));
-{ let last = -1; for (const id of ['chain', 'first-six-months', 'how-i-lead', 'contact']) { const at = home.indexOf('id="' + id + '"'); if (at <= last) fail('home: section missing or out of order: ' + id); last = at; } }
+['Director of Integrated Marketing | Creative Direction & Applied AI', 'Concept to Data Studio.', 'One campaign, start to finish: Holiday Gift Guide 2026', 'Employers, clients, artists & collaborators', 'I lead the strategy.', 'What’s', 'Let’s talk about your team.'].forEach((phrase) => expectIn(homeText, phrase, 'home'));
+{ let last = -1; for (const id of ['chain', 'collaborator-title', 'how-i-lead', 'contact']) { const at = home.indexOf('id="' + id + '"'); if (at <= last) fail('home: section missing or out of order: ' + id); last = at; } }
+// December 2026 review: no availability banner on Home or the case closes; the six months live on their own page.
+if (homeText.includes('Open to full-time') || home.includes('id="first-six-months"')) fail('home: shows the availability line or the six-months strip');
+for (const [route, page] of html) if (decode(page).includes('exploring full-time leadership roles')) fail(route + ': repeats the availability line');
+const six = await pageHtml('/first-six-months');
+if (!/<h1[^>]*>\s*The first six months\.\s*<\/h1>/.test(six)) fail('/first-six-months: the h1 must be "The first six months."');
+expectIn(await pageHtml('/work'), 'href="/first-six-months"', 'link to the six months from /work');
+if (!/<video\b[^>]*width="1280"[^>]*height="720"/.test(home)) fail('home: the hero loop must be 16:9 (1280 by 720)');
 const loop = home.match(/<video\b[^>]*>[\s\S]*?<\/video>/)?.[0] ?? '';
 if (!loop.includes('/video/home-loop.mp4') || !/\bmuted\b/.test(loop) || !/\bloop\b/.test(loop) || !/playsinline/i.test(loop)) fail('home: hero loop must be muted, looping and inline');
 if (/\bcontrols\b/.test(loop.match(/<video\b[^>]*>/)?.[0] ?? '')) fail('home: hero loop shows native controls');
@@ -216,7 +223,7 @@ const walk = async (dir) => (await Promise.all((await readdir(dir)).map(async (e
   const path = join(dir, entry);
   return (await stat(path)).isDirectory() ? walk(path) : [path];
 }))).flat();
-// Films selected from Joshua's supplied and verified sources, plus the home loop cut from five of them.
+// Films selected from Joshua's supplied and verified sources, plus the 16:9 home loop cut from seven of them.
 const approvedVideos = new Set(['home-loop.mp4', 'gift-guide-social.mp4', 'bf-holiday-tv.mp4', 'bf-gift-list.mp4', 'cl-bailey-factory-event.mp4', 'cl-bailey-factory-event-mobile.mp4', 'bf-storefront.mp4', 'bf-storefront-mobile.mp4', 'glasper-r-r-now.mp4', 'glasper-r-r-now-mobile.mp4', 'robert-glasper-birthday.mp4', 'robert-glasper-birthday-mobile.mp4', 'black-radio-experience-recap.mp4', 'black-radio-experience-recap-mobile.mp4', 'savor-food.mp4', 'savor-food-mobile.mp4', 'velocity-ball-launch.mp4', 'velocity-ball-launch-mobile.mp4', 'photo-video/paperboy-final.mp4'].map((name) => join(DIST, 'video', name)));
 const approvedMedia = new Set(['home-loop-poster.webp'].map((name) => join(DIST, 'video', name)));
 const approvedHtml = new Set([...[...routes, ...reviewRoutes].map((route) => pageFile(route)), join(DIST, '404.html')]);
