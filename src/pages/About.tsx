@@ -93,7 +93,7 @@ const chapters: Chapter[] = [
     title: 'Integrated marketing',
     lede: 'Next I connected the story to the decisions around it.',
     body: <>
-      <p>At Ingenia I led brand and go-to-market strategy for clients entering the U.S. market, and developed KPI frameworks and executive reporting to guide marketing decisions and improve visibility into campaign performance. I was the agency’s project lead for Coca-Cola FEMSA’s digital redesign and TekniPlex’s digital business cards.</p>
+      <p>At Ingenia I led brand and go-to-market strategy for clients entering the U.S. market, and developed KPI frameworks and executive reporting to guide marketing decisions and improve visibility into campaign performance. I was the agency’s project lead for Coca-Cola FEMSA’s digital redesign and TekniPlex’s digital business cards, and I ran creator and influencer programs with the agencies and content partners behind them.</p>
       <p>Since June 2026 I’ve been Head of Brand & Concept (contract) at Billiard Factory, working across Billiard Factory and C.L. Bailey. One creative direction runs through room concepts, campaigns, the Shopify rebuild I directed, paid media, streaming TV and the sales team’s CRM.</p>
     </>,
     roles: [
@@ -126,6 +126,35 @@ const chapters: Chapter[] = [
       </li>)}
     </ul>,
     evidence: [],
+  },
+];
+
+/** How I lead: the working habits behind the chain, each with the pages that show it. */
+const leadParts: { title: string; body: string; proof: Evidence[] }[] = [
+  {
+    title: 'Strategy and detail.',
+    body: 'I set the direction and stay in the work: the brief, the edit, the page and the approval. Almost three decades of making things keeps the strategy honest.',
+    proof: [{ to: '/work', label: 'The work, stop by stop' }],
+  },
+  {
+    title: 'Shoulder to shoulder with Sales.',
+    body: 'At Billiard Factory I work with showroom teams across 12 showrooms and with C.L. Bailey’s dealer territories. The sales team was in the CRM before the campaign pages went up, so every inquiry reaches a person. I help my team bring the same partnership to every engagement.',
+    proof: [{ to: '/work/landing-pages', label: 'Landing pages' }, { to: '/work/c-l-bailey-portal-and-concierge', label: 'Dealer portal' }],
+  },
+  {
+    title: 'Creators, agencies and partners.',
+    body: 'At Ingenia I ran creator and influencer programs and managed the agencies and content partners behind them. At Billiard Factory I manage the paid media and SEO/AEO contractor team. I approve, challenge and improve partner work against one brand voice, because I’ve also been the agency on the other side.',
+    proof: [{ to: '/work/billiard-factory-and-c-l-bailey', label: 'Billiard Factory & C.L. Bailey' }, { to: '/work/coca-cola-femsa', label: 'Coca-Cola FEMSA' }],
+  },
+  {
+    title: 'Systems, not one-off posts.',
+    body: 'Content Factory publishes a post and a story every day, and a person approves each one. Engine Room keeps briefs, assets, owners and approvals in one place, so a campaign is a system the team can run again.',
+    proof: [{ to: '/work/content-factory', label: 'Content Factory' }, { to: '/work/engine-room', label: 'Engine Room' }],
+  },
+  {
+    title: 'Test, read, change.',
+    body: 'Testing hooks, cuts and offers is part of the process, not a special project. Data Studio reads engagement, reach, conversion and follow-up together, so each test shapes the next brief.',
+    proof: [{ to: '/data-studio', label: 'Data Studio' }],
   },
 ];
 
@@ -188,6 +217,20 @@ export const About = () => {
           <dl className="ab-glance">
             {glance.map(([term, detail]) => <div key={term}><dt>{term}</dt><dd>{detail}</dd></div>)}
           </dl>
+        </section>
+
+        <section className="pf-section ab-lead" id="how-i-lead" aria-labelledby="lead-title">
+          <header className="ab-lead-head">
+            <h2 id="lead-title">How I lead.</h2>
+            <p>I lead with clarity and curiosity. I build marketing teams that experiment boldly, learn fast and keep their focus on one thing: creating pipeline that drives growth.</p>
+          </header>
+          <ol className="ab-lead-parts">
+            {leadParts.map((part) => <li key={part.title}>
+              <h3>{part.title}</h3>
+              <p>{part.body}</p>
+              <ul>{part.proof.map((item) => <li key={item.to}><Link className="pf-link" to={item.to}>{item.label} <span aria-hidden="true">→</span></Link></li>)}</ul>
+            </li>)}
+          </ol>
         </section>
 
         <section className="pf-section ab-path" id="path" aria-labelledby="path-title" ref={path}>
