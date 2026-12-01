@@ -4,7 +4,12 @@ import { CardGrid } from './ProjectCard';
 
 const count = (stop: Stop) => `${stop.projects.length} ${stop.projects.length === 1 ? 'project' : 'projects'}`;
 
-/** Number, name, line and AI line: how every stop opens. */
+/** How I lead the work at a stop, in one labelled line. */
+export const StopLead = ({ stop, className = 'stop-lead' }: { stop: Stop; className?: string }) => (
+  <p className={className}><span>How I lead it</span> {stop.lead}</p>
+);
+
+/** Number, name, line, AI line and how I lead it: how every stop opens. */
 export const StopHeader = ({ stop, level = 'h1', title }: { stop: Stop; level?: 'h1' | 'h2'; title?: string }) => {
   const Heading = level;
   return (
@@ -16,6 +21,7 @@ export const StopHeader = ({ stop, level = 'h1', title }: { stop: Stop; level?: 
       <div>
         <p className="stop-head-line">{stop.line}</p>
         <p className="stop-head-ai">{stop.aiLine}</p>
+        <StopLead stop={stop} />
         <p className="stop-head-count">{count(stop)}</p>
       </div>
     </header>

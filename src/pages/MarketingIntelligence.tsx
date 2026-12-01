@@ -8,7 +8,7 @@ import { StudioExplorer } from '../components/StudioExplorer';
 import { StudioRoute } from '../components/StudioRoute';
 import { EvidenceTrace } from '../components/EvidenceTrace';
 import { CaseNext } from '../components/CaseNext';
-import { StopNav } from '../components/Stop';
+import { StopLead, StopNav } from '../components/Stop';
 import { ThroughLine } from '../components/ThroughLine';
 import { stopBySlug } from '../data/categories';
 import { attributionLabels, studioScenarios, studioViews, type Attribution } from '../data/dataStudio';
@@ -65,6 +65,7 @@ export function MarketingIntelligence() {
         <div className="dsc-open-copy">
           <p className="dsc-open-lead">{stop.line}</p>
           <p className="dsc-open-ai">{stop.aiLine}</p>
+          <StopLead stop={stop} />
         </div>
         <div className="dsc-open-aside">
           <p className="dsc-open-credit">{credit}</p>

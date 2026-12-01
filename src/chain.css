@@ -189,3 +189,9 @@
 /* Focus inside scroll containers: draw the ring inside so overflow cannot clip it. */
 .chain-rail a:focus-visible { outline-offset: -4px; }
 .pf-home .chain-rail { --focus-ring: var(--ink); }
+
+/* How I lead it: one labelled line under each stop's description. */
+.stop-lead { margin: 12px 0 0; max-width: 60ch; font-size: 16px; font-weight: 600; line-height: 1.45; }
+.stop-lead > span { display: block; margin-bottom: 2px; font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--orange-text); }
+.wk-stop-head .stop-lead { margin-top: 10px; font-size: 15px; max-width: none; }
+.dsc-open .stop-lead { font-size: 17px; }

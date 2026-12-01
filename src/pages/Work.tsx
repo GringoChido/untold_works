@@ -4,6 +4,7 @@ import { Footer } from '../components/Footer';
 import { Header } from '../components/Header';
 import { Layout } from '../components/Layout';
 import { CardGrid } from '../components/ProjectCard';
+import { StopLead } from '../components/Stop';
 import { leads, projectEntries, records, stopPath, stops } from '../data/categories';
 import metadata from '../data/seo.json';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -33,7 +34,7 @@ export const Work = () => {
       return <section key={stop.slug} id={stop.slug} className="wk-stop" aria-labelledby={`wk-${stop.slug}-title`}>
         <header className="wk-stop-head">
           <div><p className="wk-stop-n">{stop.index}</p><h2 id={`wk-${stop.slug}-title`}><Link to={stopPath(stop.slug)}>{stop.name}</Link></h2></div>
-          <div><p className="wk-stop-line">{stop.line}</p><p className="wk-stop-ai">{stop.aiLine}</p></div>
+          <div><p className="wk-stop-line">{stop.line}</p><p className="wk-stop-ai">{stop.aiLine}</p><StopLead stop={stop} /></div>
         </header>
         <CardGrid projects={leads(stop)} stop={stop} />
         {rest.length > 0 && <ul className="wk-stop-records" aria-label={`More from ${stop.name}`}>

@@ -7,7 +7,7 @@ import { Img } from '../components/Img';
 import { Layout } from '../components/Layout';
 import { PortfolioFilm } from '../components/PortfolioFilm';
 import { PromptAnatomy } from '../components/PromptAnatomy';
-import { StopCards, StopNav } from '../components/Stop';
+import { StopCards, StopLead, StopNav } from '../components/Stop';
 import { ThroughLine } from '../components/ThroughLine';
 import { stopBySlug } from '../data/categories';
 import { velocityLaunchFilm } from '../data/campaignMedia';
@@ -82,6 +82,7 @@ export const PhotoVideo = () => {
           <div>
             <p className="stop-head-line">{story.line}</p>
             <p className="stop-head-ai">{story.aiLine}</p>
+            <StopLead stop={story} />
             <p className="stop-head-count">{story.projects.length} projects</p>
             <p className="pv-byline">Directed by Joshua Semolik<br /><span>Photography. Film. Brand. A new set of tools.</span></p>
           </div>

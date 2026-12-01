@@ -49,6 +49,8 @@ export type Stop = {
   name: string;
   line: string;
   aiLine: string;
+  /** How I lead the work at this stop, in one line. */
+  lead: string;
   /** The Holiday Gift Guide caption for this stop, on the orange through-line. */
   thread: string;
   projects: Project[];
