@@ -60,6 +60,8 @@ const images = [
   ['assets/platforms/engine-room-studio-artwork.png', 'engine-room-studio-artwork'],
   ['assets/campaigns/season-opener-artwork.png', 'season-opener-artwork'],
   ['assets/campaigns/messes-happen-production-frame.jpg', 'messes-happen-production-frame'],
+  ['assets/campaigns/warranty-page-desktop.png', 'warranty-page-desktop'],
+  ['assets/campaigns/warranty-page-mobile.png', 'warranty-page-mobile'],
   ['assets/campaigns/glasper-selected-cover-art.png', 'glasper-selected-cover-art'],
   ['assets/campaigns/glasper-let-go-cover.jpg', 'glasper-let-go-cover'],
   ['assets/campaigns/glasper-code-derivation-cover.jpg', 'glasper-code-derivation-cover'],

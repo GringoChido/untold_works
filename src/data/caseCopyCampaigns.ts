@@ -1,9 +1,8 @@
-import { blackRadioRecap, rRNowFilm } from './musicMedia';
 import { clBaileyFactoryFilm } from './campaignMedia';
 
-/** Copy for the individual Campaigns cards. Keys match `${category.slug}/${slugify(project.name)}`. */
+/** Copy for compact project pages rendered by ProjectDetail. Keys are project routes. */
 export const caseCopyCampaigns = {
-  'campaigns/home-field': {
+  '/work/home-field': {
     value: "One campaign idea connects AI-created visuals, the live landing page, social work and the CRM form. Engine Room keeps the 131-item working plan, files, owners and dates visible; Content Factory handles social review and scheduling, and GoHighLevel carries captured inquiries to the sales team.",
     parent: { label: 'Billiard Factory', to: '/work/billiard-factory-and-c-l-bailey' },
     next: { label: 'C.L. Bailey Factory Event', to: '/work/c-l-bailey-factory-event' },
@@ -29,7 +28,7 @@ export const caseCopyCampaigns = {
       { label: 'See the Home Field page ↗', href: 'https://billiardfactory.com/home-field' },
     ],
   },
-  'campaigns/c-l-bailey-factory-event': {
+  '/work/c-l-bailey-factory-event': {
     value: "The AI-made film gives the offer a recognizable story across video, the page and campaign visualizations. The landing page then brings three product categories into one destination and routes shoppers toward live store categories.",
     parent: { label: 'Billiard Factory', to: '/work/billiard-factory-and-c-l-bailey' },
     next: { label: 'Engine Room', to: '/work/engine-room' },
@@ -52,40 +51,18 @@ export const caseCopyCampaigns = {
       { label: 'Status', text: 'Film and page prepared ahead of the October 16 opening.' },
     ],
     details: [
-      { eyebrow: 'AI production', title: 'A complete film from one creative premise.', body: 'AI let me develop a consistent campaign world across city streets, print, transit and the game room. The film turns repeated encounters with the table into the story. My photography and filmmaking experience guided the framing, atmosphere and pacing; the finished film includes its soundtrack.' },
+      { eyebrow: 'AI production', title: 'A complete film from one creative premise.', body: 'With AI I developed a consistent campaign world across city streets, print, transit and the game room. The film turns repeated encounters with the table into the story. My photography and filmmaking experience guided the framing, atmosphere and pacing; the finished film includes its soundtrack.' },
       { eyebrow: 'The campaign system', title: 'Reuse the campaign structure for the next launch.', body: 'The Factory Event sits in the Engine Room calendar. The same structure holds its brief, production work and channel requirements, while ImageKit keeps the film and campaign artwork together.' },
       { eyebrow: 'One destination', title: 'A brand larger than one category.', body: 'The existing store split C.L. Bailey pool tables, shuffleboards and Velocity across separate destinations. This page brings those categories together with seating and accessories, then routes shoppers into the live store categories.' },
-      { eyebrow: 'The interaction', title: 'Show what can change.', body: 'The Long Game lane lets a shopper see cloth on the Orbis table and switch among Skylar, Tunbridge and Viking rooms. Each room moves between a game-night and dinner setting; the page also shows the materials and objects behind the image.' },
-      { eyebrow: 'The guardrails', title: 'Let the offer stay exact.', body: 'The page uses the confirmed 10% message without invented dollar prices or stacking it with sitewide savings. Product-level construction claims stay with eligible models rather than becoming a blanket promise across both brands.' },
+      { eyebrow: 'The interaction', title: 'Show what can change.', body: 'In The Long Game lane, a shopper sees cloth on the Orbis table and switches among Skylar, Tunbridge and Viking rooms. Each room moves between a game-night and dinner setting; the page also shows the materials and objects behind the image.' },
+      { eyebrow: 'The guardrails', title: 'Keep the offer exact.', body: 'The page uses the confirmed 10% message without invented dollar prices or stacking it with sitewide savings. Product-level construction claims stay with eligible models rather than becoming a blanket promise across both brands.' },
     ],
     links: [
       { label: 'Explore Engine Room', href: '/work/engine-room' },
       { label: 'View the prepared Factory Event page', href: 'https://bf-landing-pages.netlify.app/cl-bailey-factory-event/' },
     ],
   },
-  'campaigns/savor-chef-series': {
-    value: "Showing chefs work with the ingredient gives an unfamiliar food process a practical demonstration. Shorter social pieces can carry that proof beyond a full episode; the wider production belongs to IDW Studio’s team.",
-    headline: 'Let the kitchen lead.',
-    lead: 'Content and storytelling within IDW Studio’s Chef Series for Savor, showing a new food ingredient through the people who use it.',
-    visualCredit: 'Chef Series frames. Production by IDW Studio.',
-    storyTitle: 'The people and places behind the food.',
-    story: 'Savor makes fats from carbon rather than conventional agricultural inputs. The Chef Series shows the product in working kitchens rather than asking viewers to accept a technical claim on its own. IDW Studio led the brief, production and post; I worked on the website, content and storytelling.',
-    focus: [
-      { label: 'Kitchens', text: 'Atelier Crenn, SingleThread, ONE65 and Jane the Bakery.' },
-      { label: 'Role', text: 'Website and content storytelling, in close work with Savor.' },
-      { label: 'Credit', text: 'IDW Studio led the brief, production and post; I worked on the website, content and storytelling.' },
-    ],
-    details: [
-      { eyebrow: 'The format', title: 'Proof through preparation.', body: 'Each episode follows a chef’s own process, from interviews and kitchen footage to close views of demanding preparations such as laminated pastry, ganache and sabayon. The food gives the ingredient a tangible test.' },
-      { eyebrow: 'The series', title: 'Four kitchens, four voices.', body: 'The published series features Juan Contreras at Atelier Crenn, Kyle and Katina Connaughton at SingleThread, Clement Goyffon at ONE65, and Amanda Michael and Drake Jones at Jane the Bakery.' },
-      { eyebrow: 'The wider campaign', title: 'Built to travel beyond an episode.', body: 'IDW Studio’s case study also documents short social cuts, motion graphics and a color treatment for the wider series.' },
-    ],
-    links: [
-      { label: 'Explore the Savor brand story', href: '/work/savor' },
-      { label: 'See IDW Studio’s Savor case ↗', href: 'https://idw.studio/cs/savor' },
-    ],
-  },
-  'campaigns/preferred-customer-event': {
+  '/work/preferred-customer-event': {
     value: "The pitch put October 15 at the center of the artwork, countdown and route to the showroom.",
     visualCredit: 'Campaign artwork prepared for the Oct 15, 2026 event.',
     headline: 'Make a one-day showroom offer unmistakable.',
@@ -98,12 +75,12 @@ export const caseCopyCampaigns = {
       { label: 'Status', text: 'Prelaunch page and social countdown prepared; whether the event ran is not documented here.' },
     ],
     details: [
-      { eyebrow: 'The motion', title: 'A shot that writes the date.', body: 'On a black canvas, a cue strikes a ball toward the 15. The movement reveals the event name and the sales-tax message, then lets the date hold the frame. The page carries that idea without turning the offer into a discount countdown.' },
+      { eyebrow: 'The motion', title: 'A shot that writes the date.', body: 'On a black canvas, a cue strikes a ball toward the 15. The movement reveals the event name and the sales-tax message, then the date holds the frame. The page carries that idea without turning the offer into a discount countdown.' },
       { eyebrow: 'The path', title: 'Browse, then visit.', body: 'The page uses product departments to help people explore, then directs them to the showroom locator. A simple three-step explanation moves from choosing a showroom to buying there on October 15.' },
       { eyebrow: 'The social system', title: 'Six days to today.', body: 'Planned social pieces use numbered billiard balls from six days out through “Tomorrow” and “Today.” The count is to the event date; the offer itself lasts one day in store.' },
     ],
   },
-  'campaigns/messes-happen': {
+  '/work/messes-happen': {
     value: "A household accident gives shoppers a reason to consider protection when buying a pool table. The finished spot was prepared for Billiard Factory’s October 2026 TV plan; airing is not documented here.",
     headline: 'A TV spot made with AI, prepared for the October 2026 plan.',
     lead: 'A Billiard Factory TV spot for Allstate Protection Plans, produced and cut as a finished moving-image piece with music for the planned October 2026 TV window.',
@@ -118,8 +95,16 @@ export const caseCopyCampaigns = {
     details: [
       { eyebrow: 'Credit', title: 'Two brands, one message.', body: 'Billiard Factory is the retailer and Allstate Protection Plans is the protection-plan brand in the spot. The case credits both rather than treating the service as a Billiard Factory invention.' },
     ],
+    pageCapture: {
+      title: 'The page it lives on.',
+      caption: 'The warranty page, redesigned around the film. Site capture, December 2026. Page design: Joshua Semolik, on the storefront built by the Billiard Factory web team.',
+      images: [
+        { src: 'warranty-page-desktop.png', alt: 'The Billiard Factory warranty page at desktop width: a navy hero with the Allstate Protection Plans lockup and “Messes happen. You’re covered.” over a child’s hand tipping red juice onto a pool-table rail, three cards for stains, ink and juice, then the Messes Happen film beside “One plan, every piece in your game room.”' },
+        { src: 'warranty-page-mobile.png', alt: 'The same warranty page at phone width: the hero and its two buttons, the stains, ink and juice cards stacked, and the Messes Happen film at full width at the end of the navy band.' },
+      ],
+    },
   },
-  'campaigns/season-opener': {
+  '/work/season-opener': {
     value: "The home-gathering premise ties the campaign to the weeks before football returns. A defined brief and calendar window give the team a common direction for production rather than a collection of unrelated seasonal posts.",
     links: [{ label: 'See how the team ran the campaign in Engine Room', href: '/work/engine-room' }],
     headline: 'The season starts at home.',
@@ -136,7 +121,7 @@ export const caseCopyCampaigns = {
       { eyebrow: 'The delivery', title: 'From direction into the calendar.', body: 'Engine Room carried the campaign through its August 5–15 window. My contribution was the brief and creative direction; the team used the system to coordinate delivery.' },
     ],
   },
-  'campaigns/labor-day-sale': {
+  '/work/labor-day-sale': {
     value: "Visible savings tiers and automatic checkout pricing make the offer easier to understand. The lead form creates a separate path for shoppers who want help, with inquiries available to the connected sales team in GoHighLevel.",
     headline: 'Show the savings tiers and route leads to sales.',
     lead: 'A sitewide Labor Day campaign with a clear savings ladder, a lead capture and precise credit for the page team.',
@@ -154,7 +139,7 @@ export const caseCopyCampaigns = {
     ],
     links: [{ label: 'See the Labor Day page ↗', href: 'https://billiardfactory.com/labor-day-sale' }],
   },
-  'campaigns/product-films': {
+  '/work/product-films': {
     value: "The films sit inside the product journey where they can explain options and show use, then hand shoppers to a consultation or showroom visit. Their placement gives the motion a job beyond filling a video gallery.",
     headline: 'Place product films inside the shopping journey.',
     lead: 'Three product-led films for Billiard Factory, placed where shoppers can move from seeing a product to exploring it.',
@@ -172,137 +157,6 @@ export const caseCopyCampaigns = {
     links: [
       { label: 'See Custom Built ↗', href: 'https://billiardfactory.com/custom' },
       { label: 'See New Arrivals ↗', href: 'https://billiardfactory.com/new-arrivals' },
-    ],
-  },
-  'campaigns/robert-glasper-album-releases': {
-    value: "Distinct release stories and physical editions help each record meet its audience as its own project. This page documents my release-team role across four records; it does not assign unverified sales or production outcomes to me.",
-    headline: 'Four releases, one long collaboration.',
-    lead: 'Release-team work for four Robert Glasper records, spanning the Black Radio series, a meditative record, a jazz-and-hip-hop exchange and live Blue Note recordings.',
-    storyTitle: 'The records and the role.',
-    story: 'I was part of the release team for Black Radio III Supreme Edition, Let Go, Code Derivation and Keys to the City Volume One. The artist store presents them as colored 3LP, silver, gold and translucent-blue vinyl editions. Each release has its own musical premise and physical edition.',
-    focus: [
-      { label: 'Role', text: 'Part of the release team for all four records.' },
-      { label: 'Releases', text: 'Black Radio III Supreme Edition, Let Go, Code Derivation and Keys to the City Volume One.' },
-      { label: 'Physical editions', text: 'Colored 3LP · silver · gold · translucent blue vinyl.' },
-    ],
-    details: [
-      { eyebrow: 'The arc', title: 'Different projects, one artist.', body: 'Black Radio III extends Robert Glasper’s Grammy-winning series. Let Go turns toward reflective listening; Code Derivation pairs live jazz ideas with producer-led flips; Keys to the City Volume One draws performances from Glasper’s Robtober nights at Blue Note New York.' },
-      { eyebrow: 'The editions', title: 'A physical chapter for each release.', body: 'The public artist store lists Black Radio III Supreme Edition as a colored 3LP, Let Go on silver vinyl, Code Derivation on gold vinyl, and Keys to the City Volume One on translucent blue vinyl.' },
-    ],
-    links: [{ label: 'See Robert Glasper’s releases ↗', href: 'https://robertglasper.com/' }],
-  },
-  'campaigns/art-science-and-r-r-now-release-films': {
-    value: "A short release film can translate the sound and energy of a record into something audiences and promoters can share. I carried direction, camera and edit through both pieces, giving each project a coherent visual introduction.",
-    films: [{ ...rRNowFilm, caption: 'I directed, shot and edited the release film. This silent preview runs 27 seconds.' }],
-    visualCredit: 'Film frame / I directed, filmed and edited the release film.',
-    headline: 'Release films I directed, shot and edited.',
-    lead: 'Two release films from my earlier camera-led work with Robert Glasper: Art Science and R+R=NOW.',
-    storyTitle: 'A camera role from start to finish.',
-    story: 'I directed, shot and edited the release film for the Robert Glasper Experiment’s Art Science and the record-release-and-tour film for R+R=NOW. Those films are where you can see my camera and editing work within the longer Glasper collaboration.',
-    focus: [
-      { label: 'Films', text: 'Art Science and R+R=NOW.' },
-      { label: 'Role', text: 'Directed, shot and edited.' },
-      { label: 'Format', text: 'Record release and tour films.' },
-    ],
-    details: [
-      { eyebrow: 'Art Science', title: 'The Robert Glasper Experiment.', body: 'The Art Science piece is a concise release film for the Experiment. My role covered direction, camera and edit, covering the full path from what to shoot to what the final sequence communicates.' },
-      { eyebrow: 'R+R=NOW', title: 'A release built to move.', body: 'The R+R=NOW film connects a record release and tour in one short piece. I again directed, shot and edited, carrying the live energy of the project into its public announcement.' },
-    ],
-    links: [
-      { label: 'Watch Art Science ↗', href: 'https://www.youtube.com/watch?v=wxZb1zpfM7s' },
-      { label: 'Watch R+R=NOW ↗', href: 'https://www.youtube.com/watch?v=xxGPdk9Yj_U' },
-    ],
-  },
-  'campaigns/robtober': {
-    value: "A residency changes night by night. Returning content work can document collaborators and performances across the season, giving the series a visual record beyond a single announcement poster.",
-    headline: 'Robtober 2026.',
-    lead: 'Robert Glasper’s 2026 residency at Blue Note New York, part of five years of content work around Robtober.',
-    storyTitle: 'Season 8. A room with a changing cast.',
-    story: 'The 2026 poster announces Season 8: October 1–November 1, with 11 episodes at Blue Note New York. My content work around the residency is part of a longer collaboration with Robert Glasper.',
-    visualLayout: 'poster' as const,
-    visualCredit: 'Robtober NYC 2026 / Supplied Season 8 artwork, upscaled with AI.',
-    galleryNote: 'Residency archive',
-    gallery: [
-      { src: 'robtober-blue-note-nyc.jpg', alt: 'Robert Glasper and band on stage at Blue Note New York during Robtober', caption: 'From the Robtober archive / Blue Note New York / Supplied photograph', layout: 'wide' as const },
-    ],
-    focus: [
-      { label: 'Venue', text: 'Blue Note New York.' },
-      { label: '2026 season', text: 'Season 8 · October 1–November 1 · 11 episodes.' },
-      { label: 'Role', text: 'Residency content across five years, as part of an ongoing collaboration.' },
-      { label: 'Artist', text: 'Robert Glasper.' },
-    ],
-    details: [
-      { eyebrow: 'The season', title: 'Eleven episodes in New York.', body: 'The 2026 event artwork presents Robtober as Season 8, with 11 episodes across October 1–November 1. Each chapter brings a new combination of music and collaborators into the room.' },
-      { eyebrow: 'My part', title: 'Content around the room. An ongoing collaboration.', body: 'I have made content around the residency’s performances for five years. That work continues within my longer relationship with Glasper and sits alongside my release and film projects.' },
-    ],
-    links: [{ label: 'See Robtober at Blue Note ↗', href: 'https://www.bluenotejazz.com/nyc/tm-event/robert-glasper-9/' }],
-  },
-  'campaigns/blue-note-los-angeles': {
-    value: "Launch and opening content gave the new Hollywood venue a way to introduce its room and opening artist. This case documents my content role around the August 2025 opening without claiming responsibility for the venue launch itself.",
-    visualCredit: 'Photography: Todd Cooper / @toddcoop.',
-    galleryNote: 'Opening night · August 14, 2025 · Photography by Todd Cooper',
-    gallery: [
-      { src: 'blue-note-la-keys.jpg', alt: 'Robert Glasper at the keyboards under warm light at Blue Note Los Angeles', caption: 'At the keys / Todd Cooper', layout: 'landscape' as const },
-      { src: 'blue-note-la-glasper.jpg', alt: 'Black-and-white photograph of Robert Glasper performing at the keyboard with a DJ behind him', caption: 'On stage / Todd Cooper', layout: 'landscape' as const },
-      { src: 'blue-note-la-band.jpg', alt: 'Robert Glasper and his band on the red-curtained stage beneath the Blue Note Los Angeles sign', caption: 'Opening night / Todd Cooper', layout: 'landscape' as const },
-    ],
-    headline: 'A new room on Sunset.',
-    lead: 'Launch and opening content for Blue Note Los Angeles as the club opened its Sunset Boulevard room with Robert Glasper.',
-    storyTitle: 'Content for a new venue and its opening artist.',
-    story: 'Blue Note Los Angeles opened at 6372 Sunset Boulevard in Hollywood on August 14, 2025. Robert Glasper led the grand-opening celebration on August 14 and 15. I made launch and opening content for the new club.',
-    focus: [
-      { label: 'Opening', text: 'August 14, 2025, in Hollywood.' },
-      { label: 'Role', text: 'Launch and opening content.' },
-      { label: 'Opening artist', text: 'Robert Glasper.' },
-    ],
-    details: [
-      { eyebrow: 'The venue', title: 'A Blue Note room in Los Angeles.', body: 'The club’s Sunset Boulevard address gave Blue Note a Hollywood home. My content work followed the club from launch into its opening celebration.' },
-      { eyebrow: 'The event', title: 'Glasper opened the stage.', body: 'Blue Note’s own grand-opening listing names Glasper for August 14–15, 2025. My credited contribution is content for the club launch and opening.' },
-    ],
-    links: [{ label: 'See Blue Note’s opening listing ↗', href: 'https://www.bluenotejazz.com/la/tm-event/robert-glasper-grand-opening-celebration/' }],
-  },
-  'campaigns/black-radio-experience': {
-    value: "Four years as Content Director followed an evolving festival across performances, artists and audience experience. The recap film shows the scale and setting of the event; this case does not claim ticket or audience-growth metrics.",
-    visualCredit: 'Supplied festival photograph, upscaled with AI.',
-    films: [{ ...blackRadioRecap, caption: 'The festival recap: performances, conversations and community in Napa Valley. My role was Content Director; no filming or editing credit is claimed.' }],
-    headline: 'Four years with the festival.',
-    lead: 'Four years as Content Director for Blue Note’s Napa festival, now the Black Radio Experience. The festival is curated by Robert Glasper.',
-    storyTitle: 'From the festival to the experience.',
-    story: 'I served as Content Director for four years across Blue Note’s Napa Valley festival work. The Blue Note Jazz Festival took the Black Radio Experience name in 2024, with Glasper at the center of its musical direction.',
-    focus: [
-      { label: 'Festival', text: 'Blue Note Jazz Festival, Napa Valley / Black Radio Experience.' },
-      { label: 'Role', text: 'Content Director for four years.' },
-      { label: 'Curated by', text: 'Robert Glasper.' },
-    ],
-    details: [
-      { eyebrow: 'The change', title: 'A name with a wider frame.', body: 'In 2024 the Napa festival became the Black Radio Experience. Blue Note’s event now brings jazz, hip-hop, R&B and soul together with food and wine experiences at the Meritage Resort & Spa.' },
-      { eyebrow: 'The role', title: 'Content direction across four years.', body: 'I served as Content Director across multiple festival editions, including the chapter in which the Napa event took on the Black Radio Experience name.' },
-    ],
-    links: [
-      { label: 'Watch the 2024 recap ↗', href: 'https://www.youtube.com/watch?v=P9wOi_TjPWs&t=7s' },
-      { label: 'Watch the 2025 recap ↗', href: 'https://www.youtube.com/watch?v=000xjrlHSnQ' },
-      { label: 'See the Black Radio Experience ↗', href: 'https://www.bluenotejazz.com/black-radio-experience/' },
-    ],
-  },
-  'campaigns/color-of-noize': {
-    value: "Tour content helps audiences see how an album and band concept changes on stage, including its orchestral chapter. The related artist site provides a separate place to explore Hodge’s broader work.",
-    headline: 'An orchestra on the road.',
-    visualCredit: 'Color of Noize on stage. Supplied image.',
-    lead: 'Tour content for Derrick Hodge’s Color of Noize project, where a Blue Note album and band idea expanded onto the orchestral stage.',
-    storyTitle: 'Connect the album to its live interpretation.',
-    story: 'Color of Noize began as the name of Hodge’s 2020 Blue Note album and live-band concept, and later reached orchestral stages. I made tour content for the project. Separately, I built Hodge’s artist site preview as part of my work with the Second Son Productions roster.',
-    focus: [
-      { label: 'Artist', text: 'Derrick Hodge.' },
-      { label: 'Role', text: 'Color of Noize tour content.' },
-      { label: 'Also', text: 'Derrick Hodge artist site.' },
-    ],
-    details: [
-      { eyebrow: 'The music', title: 'A project built to expand.', body: 'Blue Note released Color of Noize in 2020 as an album, band and concept by Hodge. Its cross-genre sound later expanded onto orchestral stages.' },
-      { eyebrow: 'The work', title: 'Content around the tour.', body: 'I made tour content for Color of Noize. That work connects to the Hodge artist site and the larger Second Son Productions roster.' },
-    ],
-    links: [
-      { label: 'Watch the Color of Noize film ↗', href: 'https://www.youtube.com/watch?v=ba3KhYBhMys' },
-      { label: 'Explore Color of Noize at Blue Note ↗', href: 'https://www.bluenote.com/derrick-hodge-returns-with-a-new-band-concept-album-color-of-noize-out-june-26/' },
     ],
   },
 };

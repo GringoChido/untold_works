@@ -1,11 +1,9 @@
-import { Link } from 'react-router-dom';
 import { CaseNext } from '../../components/CaseNext';
 import { CaseOpener } from '../../components/CaseOpener';
 import { Footer } from '../../components/Footer';
 import { Header } from '../../components/Header';
 import { Img } from '../../components/Img';
 import { Layout } from '../../components/Layout';
-import { caseSequence } from '../../data/portfolio';
 import { usePageMeta } from '../../hooks/usePageMeta';
 import { useReveal } from '../../hooks/useReveal';
 import './CasePages.css';
@@ -15,7 +13,18 @@ const savorImagery = [
   { src: 'savor-plated-dish.webp', alt: 'A chef presenting a plated fish dish on a dark speckled ceramic plate', caption: 'A chef’s plate, from the same visual story.' },
 ];
 
-const succabone = caseSequence.find((item) => item.to === '/work/succabone-supper-club');
+const chefFacts = [
+  { label: 'Kitchens', value: 'Atelier Crenn · SingleThread · ONE65 · Jane the Bakery' },
+  { label: 'Role', value: 'Website and content storytelling, in close work with Savor.' },
+  { label: 'Hired through', value: 'IDW Studio' },
+  { label: 'Credit', value: 'IDW Studio led the brief, production and post; I worked on the website, content and storytelling.' },
+];
+
+const chefDetails = [
+  { eyebrow: 'The format', title: 'Proof through preparation.', body: 'Each episode follows a chef’s own process, from interviews and kitchen footage to close views of demanding preparations such as laminated pastry, ganache and sabayon. The food gives the ingredient a tangible test.' },
+  { eyebrow: 'The series', title: 'Four kitchens, four voices.', body: 'The published series features Juan Contreras at Atelier Crenn, Kyle and Katina Connaughton at SingleThread, Clement Goyffon at ONE65, and Amanda Michael and Drake Jones at Jane the Bakery.' },
+  { eyebrow: 'The wider campaign', title: 'Built to travel beyond an episode.', body: 'IDW Studio’s case study also documents short social cuts, motion graphics and a color treatment for the wider series.' },
+];
 
 export const Savor = () => {
   usePageMeta({
@@ -27,7 +36,7 @@ export const Savor = () => {
 
   return (
     <Layout>
-      <Header crumbs={[{ label: 'Work', to: '/work' }, { label: 'Savor' }]} />
+      <Header crumbs={[{ label: 'Work', to: '/work' }, { label: 'Experience', to: '/experience' }, { label: 'Savor' }]} />
       <main id="main" ref={reveal} className="cs-page flex flex-col">
         <section className="cs-hero" aria-labelledby="savor-title">
           <p className="pf-meta">Savor <span>Agency collaboration with IDW Studio</span></p>
@@ -75,29 +84,40 @@ export const Savor = () => {
           </div>
         </section>
 
-        <section className="cs-section cs-section--flush" aria-labelledby="chef-title">
+        <section id="chef-series" className="cs-section cs-section--flush" aria-labelledby="chef-title">
           <div className="cs-split">
             <figure className="cs-figure" data-reveal>
               <div className="cs-frame">
-                <Img src="savor-chef-series.jpg" alt="Three frames from the Savor Chef Series: croissants, a chef at work and a plated dish" sizes="(min-width: 860px) 45vw, 100vw" />
+                <Img src="savor-chef-series.jpg" alt="Three frames from the Savor Chef Series: croissants, Clement Goyffon at ONE65 and a plated dish" sizes="(min-width: 860px) 45vw, 100vw" />
               </div>
               <figcaption className="cs-cap"><span>Chef Series frames. Production by IDW Studio.</span></figcaption>
             </figure>
             <div>
-              <span className="cs-kicker">The wider story</span>
-              <h2 id="chef-title" className="cs-h2">Let the kitchen show the product.</h2>
+              <span className="cs-kicker">The Chef Series</span>
+              <h2 id="chef-title" className="cs-h2">The kitchen shows the product.</h2>
               <div className="cs-prose mt-6">
-                <p>The published Chef Series shows chefs using Savor in working kitchens at Atelier Crenn, SingleThread, ONE65 and Jane the Bakery. IDW Studio led the brief, production and post; I worked on the website, content and storytelling.</p>
+                <p>Savor makes fats from carbon rather than conventional agricultural inputs. The published Chef Series shows chefs using Savor in working kitchens at Atelier Crenn, SingleThread, ONE65 and Jane the Bakery, rather than asking viewers to accept a technical claim on its own. IDW Studio led the brief, production and post; I worked on the website, content and storytelling.</p>
               </div>
+              <dl className="cs-rows mt-6">
+                {chefFacts.map((fact) => <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}
+              </dl>
               <div className="cs-links mt-3">
-                <Link to="/work/savor-chef-series" className="pf-link">Explore the Chef Series work <span aria-hidden="true">→</span></Link>
-                <a href="https://idw.studio/cs/savor" target="_blank" rel="noopener noreferrer" className="pf-link">See IDW Studio’s case <span aria-hidden="true">↗</span></a>
+                <a href="https://idw.studio/cs/savor" target="_blank" rel="noopener noreferrer" className="pf-link">Watch: IDW Studio’s Savor case study <span aria-hidden="true">↗</span></a>
               </div>
             </div>
           </div>
+          <div className="gl-notes sv-chef-notes">
+            {chefDetails.map((detail) => (
+              <div key={detail.eyebrow}>
+                <h3><span>{detail.eyebrow}</span> {detail.title}</h3>
+                <p>{detail.body}</p>
+              </div>
+            ))}
+          </div>
+          <p className="gl-boundary sv-chef-boundary">Showing chefs work with the ingredient gives an unfamiliar food process a practical demonstration. Shorter social pieces can carry that proof beyond a full episode; the wider production belongs to IDW Studio’s team.</p>
         </section>
 
-        <CaseNext next={succabone} />
+        <CaseNext />
       </main>
       <Footer />
     </Layout>

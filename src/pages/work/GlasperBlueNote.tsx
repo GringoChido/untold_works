@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { CaseFilm } from '../../components/CaseFilm';
 import { CaseNext } from '../../components/CaseNext';
@@ -6,7 +7,6 @@ import { Footer } from '../../components/Footer';
 import { Header } from '../../components/Header';
 import { Img } from '../../components/Img';
 import { Layout } from '../../components/Layout';
-import { categoryBySlug } from '../../data/categories';
 import { blackRadioRecap, rRNowFilm } from '../../data/musicMedia';
 import { usePageMeta } from '../../hooks/usePageMeta';
 import { useReveal } from '../../hooks/useReveal';
@@ -19,62 +19,181 @@ const records = [
   { date: 'Oct 11, 2024', title: 'Keys to the City Volume One', edition: 'Limited edition translucent blue vinyl', note: 'Recorded at Blue Note New York during Robtober.' },
 ];
 
-const contentFilms = [
-  {
-    title: 'Behind the scenes of Code Derivation',
-    context: 'Robert Glasper · Los Angeles',
-    role: 'Release content, as part of the Code Derivation release team.',
-    image: 'glasper-code-derivation-cover.png',
-    alt: 'The Code Derivation album cover: a portrait of Robert Glasper surrounded by handwritten notation',
-    caption: 'Album artwork.',
-    href: 'https://www.youtube.com/watch?v=jQYjpCC3cyQ',
-    detail: '/work/robert-glasper-album-releases',
-  },
-  {
-    title: 'Color of Noize',
-    context: 'Derrick Hodge · Angélique Kidjo · Carnegie Hall',
-    role: 'Tour content for Derrick Hodge’s Color of Noize.',
-    image: 'color-of-noize.jpg',
-    alt: 'Derrick Hodge conducting the Color of Noize orchestra on stage',
-    caption: 'Color of Noize on stage. Supplied image.',
-    href: 'https://www.youtube.com/watch?v=ba3KhYBhMys',
-    detail: '/work/color-of-noize',
-  },
-];
+type Figure = { src: string; alt: string; caption: string; frame?: 'portrait' | 'wide' };
+type ExternalLink = { label: string; href: string };
+type Chapter = {
+  id: string;
+  name: string;
+  kicker: string;
+  title: string;
+  intro: string;
+  story?: string;
+  figures: Figure[];
+  extra?: ReactNode;
+  film?: ReactNode;
+  facts: { label: string; value: ReactNode }[];
+  notes: { eyebrow: string; title: string; body: string }[];
+  boundary: string;
+  links: ExternalLink[];
+};
 
-const rooms = [
+const chapters: Chapter[] = [
   {
+    id: 'releases',
+    name: 'Album releases',
+    kicker: 'Release team',
+    title: 'Four releases with distinct stories and editions.',
+    intro: 'I was part of the release team on four Robert Glasper records. Each needed its own identity and physical edition while staying legible as part of his wider catalog.',
+    story: 'The records span the Black Radio series, a meditative record, a jazz-and-hip-hop exchange and live Blue Note recordings. The artist store presents them as colored 3LP, silver, gold and translucent-blue vinyl editions. Each release has its own musical premise and physical edition.',
+    figures: [{ src: 'glasper-selected-cover-art.png', alt: 'Selected release artwork for Robert Glasper’s Let Go and Code Derivation, shown side by side', caption: 'Selected release artwork for Let Go and Code Derivation. The 2024 dates mark original album releases; the vinyl editions listed are separate physical issues.' }],
+    extra: (
+      <ol className="cs-records">
+        {records.map((record) => (
+          <li key={record.title}>
+            <span className="cs-records-date">{record.date}</span>
+            <span className="cs-records-title">{record.title}</span>
+            <span className="cs-records-edition">{record.edition}</span>
+            {record.note && <span className="cs-records-note">{record.note}</span>}
+          </li>
+        ))}
+      </ol>
+    ),
+    facts: [
+      { label: 'Artist', value: 'Robert Glasper' },
+      { label: 'Role', value: 'Part of the release team for all four records.' },
+      { label: 'Releases', value: 'Black Radio III Supreme Edition, Let Go, Code Derivation and Keys to the City Volume One.' },
+      { label: 'Physical editions', value: 'Colored 3LP · silver · gold · translucent blue vinyl.' },
+      { label: 'Release content', value: <>Behind the scenes of Code Derivation, Los Angeles: release content, as part of the Code Derivation release team. <a href="https://www.youtube.com/watch?v=jQYjpCC3cyQ" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></> },
+    ],
+    notes: [
+      { eyebrow: 'The arc', title: 'Different projects, one artist.', body: 'Black Radio III extends Robert Glasper’s Grammy-winning series. Let Go turns toward reflective listening; Code Derivation pairs live jazz ideas with producer-led flips; Keys to the City Volume One draws performances from Glasper’s Robtober nights at Blue Note New York.' },
+      { eyebrow: 'The editions', title: 'A physical chapter for each release.', body: 'The public artist store lists Black Radio III Supreme Edition as a colored 3LP, Let Go on silver vinyl, Code Derivation on gold vinyl, and Keys to the City Volume One on translucent blue vinyl.' },
+    ],
+    boundary: 'Distinct release stories and physical editions help each record meet its audience as its own project. This section documents my release-team role across four records; it does not assign unverified sales or production outcomes to me.',
+    links: [{ label: 'See Robert Glasper’s releases', href: 'https://robertglasper.com/' }],
+  },
+  {
+    id: 'release-films',
+    name: 'Art Science and R+R=NOW release films',
+    kicker: 'Directed, shot and edited',
+    title: 'Release films behind the camera.',
+    intro: 'I directed, shot and edited the release film for the Robert Glasper Experiment’s Art Science and the record-release-and-tour film for R+R=NOW.',
+    story: 'Two release films from my earlier camera-led work with Robert Glasper. They are where you can see my camera and editing work within the longer Glasper collaboration.',
+    figures: [],
+    film: <CaseFilm {...rRNowFilm} caption="I directed, shot and edited the release film. This silent preview runs 27 seconds." />,
+    facts: [
+      { label: 'Films', value: 'Art Science · R+R=NOW' },
+      { label: 'Role', value: 'Directed, shot and edited.' },
+      { label: 'Format', value: 'Record release and tour films.' },
+      { label: 'Made', value: 'Before AI, with a camera.' },
+    ],
+    notes: [
+      { eyebrow: 'Art Science', title: 'The Robert Glasper Experiment.', body: 'The Art Science piece is a concise release film for the Experiment. My role covered direction, camera and edit, covering the full path from what to shoot to what the final sequence communicates.' },
+      { eyebrow: 'R+R=NOW', title: 'A release built to move.', body: 'The R+R=NOW film connects a record release and tour in one short piece. I again directed, shot and edited, carrying the live energy of the project into its public announcement.' },
+    ],
+    boundary: 'A short release film can translate the sound and energy of a record into something audiences and promoters can share. I carried direction, camera and edit through both pieces, giving each project a coherent visual introduction.',
+    links: [
+      { label: 'Watch Art Science', href: 'https://www.youtube.com/watch?v=wxZb1zpfM7s' },
+      { label: 'Watch R+R=NOW', href: 'https://www.youtube.com/watch?v=xxGPdk9Yj_U' },
+    ],
+  },
+  {
+    id: 'robtober',
     name: 'Robtober',
-    place: 'Blue Note New York',
-    image: 'robtober-2026-poster-clean.png',
-    alt: 'Robtober NYC 2026 Season 8 event poster announcing October 1 through November 1 and 11 episodes',
-    credit: 'Supplied Season 8 artwork, upscaled with AI.',
-    text: 'Glasper’s October residency. The 2026 poster lists 11 episodes from October 1 to November 1. I have made content around the residency for five years, as part of my ongoing work with him.',
-    to: '/work/robtober',
-    link: 'Explore Robtober',
-    position: '50% 50%',
+    kicker: 'Residency content · Blue Note New York',
+    title: 'Robtober. A room with a changing cast.',
+    intro: 'Glasper’s October residency. The 2026 poster lists 11 episodes from October 1 to November 1. I have made content around the residency for five years, as part of my ongoing work with him.',
+    story: 'The 2026 poster announces Season 8: October 1–November 1, with 11 episodes at Blue Note New York. My content work around the residency is part of a longer collaboration with Robert Glasper.',
+    figures: [
+      { src: 'robtober-2026-poster-clean.png', alt: 'Robtober NYC 2026 Season 8 event poster announcing October 1 through November 1 and 11 episodes at Blue Note New York', caption: 'Robtober NYC 2026. Supplied Season 8 artwork, upscaled with AI.', frame: 'portrait' },
+      { src: 'robtober-blue-note-nyc.jpg', alt: 'Robert Glasper and band on stage at Blue Note New York during Robtober', caption: 'From the Robtober archive, Blue Note New York. Supplied photograph.' },
+    ],
+    facts: [
+      { label: 'What it is', value: 'Glasper’s annual October residency.' },
+      { label: 'Venue', value: 'Blue Note New York.' },
+      { label: '2026 season', value: 'Season 8 · October 1–November 1, 2026 · 11 episodes.' },
+      { label: 'Role', value: 'Residency content across five years, as part of an ongoing collaboration.' },
+      { label: 'Artist', value: 'Robert Glasper.' },
+    ],
+    notes: [
+      { eyebrow: 'The season', title: 'Eleven episodes in New York.', body: 'The 2026 event artwork presents Robtober as Season 8, with 11 episodes across October 1–November 1. Each chapter brings a new combination of music and collaborators into the room.' },
+      { eyebrow: 'My part', title: 'Content around the room. An ongoing collaboration.', body: 'I have made content around the residency’s performances for five years. That work continues within my longer relationship with Glasper and sits alongside my release and film projects.' },
+    ],
+    boundary: 'A residency changes night by night. Returning content work can document collaborators and performances across the season, giving the series a visual record beyond a single announcement poster.',
+    links: [{ label: 'See Robtober at Blue Note', href: 'https://www.bluenotejazz.com/nyc/tm-event/robert-glasper-9/' }],
   },
   {
+    id: 'blue-note-los-angeles',
     name: 'Blue Note Los Angeles',
-    place: 'Hollywood · August 2025',
-    image: 'blue-note-la-glasper.jpg',
-    alt: 'Black-and-white photograph of Robert Glasper at the keyboards on opening night at Blue Note Los Angeles',
-    credit: 'Photograph: Todd Cooper / @toddcoop.',
-    text: 'I made launch and opening content for the club. Glasper headlined its August 2025 grand opening.',
-    to: '/work/blue-note-los-angeles',
-    link: 'Explore the launch content',
-    position: '30% 50%',
+    kicker: 'Launch and opening content · Hollywood',
+    title: 'A new room on Sunset.',
+    intro: 'I made launch and opening content for the club. Glasper headlined its August 2025 grand opening.',
+    story: 'Blue Note Los Angeles opened at 6372 Sunset Boulevard in Hollywood on August 14, 2025. Robert Glasper led the grand-opening celebration on August 14 and 15. I made launch and opening content for the new club.',
+    figures: [
+      { src: 'blue-note-la-glasper.jpg', alt: 'Black-and-white photograph of Robert Glasper performing at the keyboard with a DJ behind him', caption: 'On stage, opening night. Photograph: Todd Cooper / @toddcoop.' },
+      { src: 'blue-note-la-keys.jpg', alt: 'Robert Glasper at the keyboards under warm light at Blue Note Los Angeles', caption: 'At the keys, opening night. Photograph: Todd Cooper / @toddcoop.' },
+    ],
+    facts: [
+      { label: 'Opened', value: 'August 14, 2025, in Hollywood.' },
+      { label: 'Grand opening', value: 'Robert Glasper, August 14–15, 2025.' },
+      { label: 'Role', value: 'Launch and opening content.' },
+      { label: 'Photography', value: 'Todd Cooper / @toddcoop.' },
+    ],
+    notes: [
+      { eyebrow: 'The venue', title: 'A Blue Note room in Los Angeles.', body: 'The club’s Sunset Boulevard address gave Blue Note a Hollywood home. My content work followed the club from launch into its opening celebration.' },
+      { eyebrow: 'The event', title: 'Glasper opened the stage.', body: 'Blue Note’s own grand-opening listing names Glasper for August 14–15, 2025. My credited contribution is content for the club launch and opening.' },
+    ],
+    boundary: 'Launch and opening content gave the new Hollywood venue a way to introduce its room and opening artist. This section documents my content role around the August 2025 opening without claiming responsibility for the venue launch itself.',
+    links: [{ label: 'See Blue Note’s opening listing', href: 'https://www.bluenotejazz.com/la/tm-event/robert-glasper-grand-opening-celebration/' }],
   },
   {
+    id: 'black-radio-experience',
     name: 'Black Radio Experience',
-    place: 'Napa Valley',
-    image: 'black-radio-experience-stage-clean.png',
-    alt: 'The Black Radio Experience festival stage at night with signage above the performers and a large audience',
-    credit: 'Supplied festival photograph, upscaled with AI.',
-    text: 'Four years as Content Director for Blue Note’s Napa festival, now the Black Radio Experience. Glasper curates the festival, which took the new name in 2024.',
-    to: '/work/black-radio-experience',
-    link: 'Explore the festival work',
-    position: '58% 50%',
+    kicker: 'Content Director · Napa Valley',
+    title: 'Four years with the festival.',
+    intro: 'Four years as Content Director for Blue Note’s Napa festival, now the Black Radio Experience. Glasper curates the festival, which took the new name in 2024.',
+    story: 'I served as Content Director for four years across Blue Note’s Napa Valley festival work. The Blue Note Jazz Festival took the Black Radio Experience name in 2024, with Glasper at the center of its musical direction.',
+    figures: [{ src: 'black-radio-experience-stage-clean.png', alt: 'The Black Radio Experience festival stage at night with signage above the performers and a large audience', caption: 'Napa Valley. Supplied festival photograph, upscaled with AI.' }],
+    film: <CaseFilm {...blackRadioRecap} caption="The festival recap: performances, conversations and community in Napa Valley. My role across the festival was Content Director; no filming or editing credit is claimed here." />,
+    facts: [
+      { label: 'Festival', value: 'Blue Note Jazz Festival, Napa Valley / Black Radio Experience.' },
+      { label: 'Role', value: 'Content Director for four years.' },
+      { label: 'Curated by', value: 'Robert Glasper.' },
+    ],
+    notes: [
+      { eyebrow: 'The change', title: 'A name with a wider frame.', body: 'In 2024 the Napa festival became the Black Radio Experience. Blue Note’s event now brings jazz, hip-hop, R&B and soul together with food and wine experiences at the Meritage Resort & Spa.' },
+      { eyebrow: 'The role', title: 'Content direction across four years.', body: 'I served as Content Director across multiple festival editions, including the chapter in which the Napa event took on the Black Radio Experience name.' },
+    ],
+    boundary: 'Four years as Content Director followed an evolving festival across performances, artists and audience experience. The recap film shows the scale and setting of the event; this section does not claim ticket or audience-growth metrics.',
+    links: [
+      { label: 'Watch the 2024 recap', href: 'https://www.youtube.com/watch?v=P9wOi_TjPWs&t=7s' },
+      { label: 'Watch the 2025 recap', href: 'https://www.youtube.com/watch?v=000xjrlHSnQ' },
+      { label: 'See the Black Radio Experience', href: 'https://www.bluenotejazz.com/black-radio-experience/' },
+    ],
+  },
+  {
+    id: 'color-of-noize',
+    name: 'Color of Noize',
+    kicker: 'Tour content · Derrick Hodge',
+    title: 'An orchestra on the road.',
+    intro: 'Tour content for Derrick Hodge’s Color of Noize project, where a Blue Note album and band idea expanded onto the orchestral stage.',
+    story: 'Color of Noize began as the name of Hodge’s 2020 Blue Note album and live-band concept, and later reached orchestral stages. I made tour content for the project. Separately, I built Hodge’s artist site preview as part of my work with the Second Son Productions roster.',
+    figures: [{ src: 'color-of-noize.jpg', alt: 'Derrick Hodge conducting the Color of Noize orchestra on stage', caption: 'Derrick Hodge · Angélique Kidjo · Carnegie Hall. Color of Noize on stage. Supplied image.' }],
+    facts: [
+      { label: 'Artist', value: 'Derrick Hodge.' },
+      { label: 'Orchestra', value: 'Color of Noize.' },
+      { label: 'Role', value: 'Color of Noize tour content.' },
+      { label: 'Also', value: <Link to="/work/derrick-hodge">Derrick Hodge artist site</Link> },
+    ],
+    notes: [
+      { eyebrow: 'The music', title: 'A project built to expand.', body: 'Blue Note released Color of Noize in 2020 as an album, band and concept by Hodge. Its cross-genre sound later expanded onto orchestral stages.' },
+      { eyebrow: 'The work', title: 'Content around the tour.', body: 'I made tour content for Color of Noize. That work connects to the Hodge artist site and the larger Second Son Productions roster.' },
+    ],
+    boundary: 'Tour content helps audiences see how an album and band concept changes on stage, including its orchestral chapter. The related artist site provides a separate place to explore Hodge’s broader work.',
+    links: [
+      { label: 'Watch the Color of Noize film', href: 'https://www.youtube.com/watch?v=ba3KhYBhMys' },
+      { label: 'Explore Color of Noize at Blue Note', href: 'https://www.bluenote.com/derrick-hodge-returns-with-a-new-band-concept-album-color-of-noize-out-june-26/' },
+    ],
   },
 ];
 
@@ -111,6 +230,52 @@ const IndexList = ({ items }: { items: typeof artistSites }) => (
   </ul>
 );
 
+const ChapterSection = ({ chapter, index }: { chapter: Chapter; index: number }) => (
+  <section id={chapter.id} className="cs-section gl-chapter" aria-labelledby={`${chapter.id}-title`}>
+    <div className="cs-head">
+      <div>
+        <span className="cs-kicker"><span className="gl-chapter-n">{String(index + 1).padStart(2, '0')}</span> {chapter.kicker}</span>
+        <h2 id={`${chapter.id}-title`} className="cs-h2">{chapter.title}</h2>
+      </div>
+      <p>{chapter.intro}</p>
+    </div>
+    <div className={`gl-chapter-body${chapter.figures.length ? '' : ' gl-chapter-body--text'}`}>
+      {chapter.figures.length > 0 && (
+        <div className="gl-media">
+          {chapter.figures.map((figure) => (
+            <figure key={figure.src} className="cs-figure" data-reveal>
+              <div className={`cs-frame${figure.frame ? ` cs-frame--${figure.frame}` : ''}`}>
+                <Img src={figure.src} alt={figure.alt} sizes="(min-width: 860px) 46vw, 100vw" />
+              </div>
+              <figcaption className="cs-cap"><span>{figure.caption}</span></figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
+      <div className="gl-text">
+        {chapter.story && <p className="gl-story">{chapter.story}</p>}
+        {chapter.extra}
+        <dl className="cs-rows gl-facts">
+          {chapter.facts.map((fact) => <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}
+        </dl>
+        <div className="gl-notes">
+          {chapter.notes.map((note) => (
+            <div key={note.eyebrow}>
+              <h3><span>{note.eyebrow}</span> {note.title}</h3>
+              <p>{note.body}</p>
+            </div>
+          ))}
+        </div>
+        <p className="gl-boundary">{chapter.boundary}</p>
+        <div className="cs-links">
+          {chapter.links.map((link) => <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="pf-link">{link.label} <span aria-hidden="true">↗</span></a>)}
+        </div>
+      </div>
+    </div>
+    {chapter.film && <div className="gl-film">{chapter.film}</div>}
+  </section>
+);
+
 export const GlasperBlueNote = () => {
   usePageMeta({
     title: 'Robert Glasper & Blue Note, Untold.works',
@@ -118,12 +283,11 @@ export const GlasperBlueNote = () => {
       'Release team on four Robert Glasper records, release films I directed, shot and edited, Robtober and Blue Note Los Angeles content, and four years as Content Director of Blue Note’s Napa festival.',
     path: '/work/robert-glasper-blue-note',
   });
-  const albumVisual = categoryBySlug('campaigns').music[0].visual;
   const reveal = useReveal<HTMLElement>();
 
   return (
     <Layout>
-      <Header crumbs={[{ label: 'Work', to: '/work' }, { label: 'Robert Glasper & Blue Note' }]} />
+      <Header crumbs={[{ label: 'Work', to: '/work' }, { label: 'Story', to: '/story' }, { label: 'Robert Glasper & Blue Note' }]} />
       <main id="main" ref={reveal} className="cs-page flex flex-col">
         <section className="cs-hero" aria-labelledby="music-work-title">
           <p className="pf-meta">Releases, films and festivals <span>With Second Son Productions</span></p>
@@ -131,10 +295,12 @@ export const GlasperBlueNote = () => {
             <h1 id="music-work-title" className="cs-h1">Robert Glasper &amp; Blue Note.</h1>
             <div>
               <p className="cs-lead">Records, films and the rooms where the music lives. I worked on four Robert Glasper releases with Second Son Productions, directed release films, and made or directed content for his residency, a new club and a festival.</p>
-              <nav aria-label="Explore the music work" className="cs-jump">
-                <a className="pf-link" href="#records-title">Records <span aria-hidden="true">↓</span></a>
-                <a className="pf-link" href="#films-title">Films <span aria-hidden="true">↓</span></a>
-                <a className="pf-link" href="#rooms-title">Rooms and festival <span aria-hidden="true">↓</span></a>
+              <nav aria-label="Six records on this page" className="gl-jump">
+                <ol>
+                  {chapters.map((chapter, index) => (
+                    <li key={chapter.id}><a href={`#${chapter.id}`}><span>{String(index + 1).padStart(2, '0')}</span> {chapter.name}</a></li>
+                  ))}
+                </ol>
               </nav>
             </div>
           </div>
@@ -144,7 +310,7 @@ export const GlasperBlueNote = () => {
           <div className="cs-frame cs-frame--wide">
             <Img src="blue-note-la-band.jpg" alt="Robert Glasper and his band on the red-curtained stage beneath the Blue Note Los Angeles sign" sizes="(min-width: 1440px) 1312px, 100vw" eager fetchPriority="high" />
           </div>
-          <figcaption className="cs-cap"><span><strong>Blue Note Los Angeles, opening night, August 2025.</strong> Robert Glasper and band. Photograph: Todd Cooper / @toddcoop.</span></figcaption>
+          <figcaption className="cs-cap"><span><strong>Blue Note Los Angeles, opening night, August 14, 2025.</strong> Robert Glasper and band. Photograph: Todd Cooper / @toddcoop.</span></figcaption>
         </figure>
 
         <CaseOpener
@@ -157,6 +323,7 @@ export const GlasperBlueNote = () => {
             'Content for five years of the Robtober residency',
             'Launch and opening content: Blue Note Los Angeles',
             'Content Director: four years of Blue Note’s Napa festival, now the Black Radio Experience',
+            'Tour content: Derrick Hodge’s Color of Noize',
           ]}
           status={[
             { label: 'Four records released, 2022–2024', kind: 'complete' },
@@ -165,100 +332,7 @@ export const GlasperBlueNote = () => {
           ]}
         />
 
-        <section className="cs-section" aria-labelledby="records-title">
-          <div className="cs-head">
-            <div>
-              <span className="cs-kicker">Release team</span>
-              <h2 id="records-title" className="cs-h2">Four releases with distinct stories and editions.</h2>
-            </div>
-            <p>I was part of the release team on four Robert Glasper records. Each needed its own identity and physical edition while staying legible as part of his wider catalog.</p>
-          </div>
-          <div className="grid items-start gap-x-12 gap-y-8 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
-            <ol className="cs-records">
-              {records.map((record) => (
-                <li key={record.title}>
-                  <span className="cs-records-date">{record.date}</span>
-                  <span className="cs-records-title">{record.title}</span>
-                  <span className="cs-records-edition">{record.edition}</span>
-                  {record.note && <span className="cs-records-note">{record.note}</span>}
-                </li>
-              ))}
-            </ol>
-            {albumVisual.type === 'image' && (
-              <figure className="cs-figure" data-reveal>
-                <div className="cs-frame">
-                  <Img src={albumVisual.src} alt={albumVisual.alt} sizes="(min-width: 768px) 40vw, 100vw" />
-                </div>
-                <figcaption className="cs-cap"><span>Selected release artwork for Let Go and Code Derivation. The 2024 dates mark original album releases; the vinyl editions listed are separate physical issues.</span></figcaption>
-              </figure>
-            )}
-          </div>
-          <div className="cs-links mt-6">
-            <Link to="/work/robert-glasper-album-releases" className="pf-link">Explore the four releases <span aria-hidden="true">→</span></Link>
-          </div>
-        </section>
-
-        <section className="cs-section cs-section--flush" aria-labelledby="films-title">
-          <div className="cs-head">
-            <div>
-              <span className="cs-kicker">Directed, shot and edited</span>
-              <h2 id="films-title" className="cs-h2">Release films behind the camera.</h2>
-            </div>
-            <p>I directed, shot and edited release films for the Robert Glasper Experiment’s <em>Art Science</em> and for R+R=NOW.</p>
-          </div>
-          <CaseFilm {...rRNowFilm} caption="I directed, shot and edited the release film. This silent preview runs 27 seconds." />
-          <div className="cs-links mt-4">
-            <a href="https://www.youtube.com/watch?v=wxZb1zpfM7s" target="_blank" rel="noopener noreferrer" className="pf-link">Watch Art Science <span aria-hidden="true">↗</span></a>
-            <Link to="/work/art-science-and-r-r-now-release-films" className="pf-link">Explore the film project <span aria-hidden="true">→</span></Link>
-          </div>
-
-          <div className="cs-split mt-[clamp(56px,7vw,104px)] border-t-2 border-ink pt-4">
-            <div>
-              <span className="cs-kicker">Release and tour content</span>
-              <h3 className="cs-h3">Material artists can use to introduce a record or a tour.</h3>
-              <p className="mt-4 max-w-[44ch] text-[17px] leading-[1.55]">Public pieces from the release and touring side of the work. The role on each differs from the films above, so each is credited on its own.</p>
-            </div>
-            <div className="cs-pair">
-              {contentFilms.map((film) => (
-                <article key={film.href} className="cs-figure" data-reveal>
-                  <a href={film.href} target="_blank" rel="noopener noreferrer" className="cs-frame" aria-label={`Watch ${film.title} on YouTube`}>
-                    <Img src={film.image} alt={film.alt} sizes="(min-width: 860px) 28vw, (min-width: 620px) 50vw, 100vw" />
-                  </a>
-                  <p className="cs-cap"><span>{film.context}. {film.caption}</span></p>
-                  <h4 className="cs-h3 mt-3 text-[clamp(22px,1.8vw,28px)]">{film.title}</h4>
-                  <p className="mt-2 text-[16px] leading-[1.5]">{film.role}</p>
-                  <div className="cs-links mt-2">
-                    <a href={film.href} target="_blank" rel="noopener noreferrer" className="pf-link">Watch on YouTube <span aria-hidden="true">↗</span></a>
-                    <Link to={film.detail} className="pf-link">Context <span aria-hidden="true">→</span></Link>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="cs-section cs-section--flush" aria-labelledby="rooms-title">
-          <div className="cs-head">
-            <h2 id="rooms-title" className="cs-h2">The rooms where the music lives.</h2>
-            <p>Three separate projects with Robert Glasper and Blue Note, each with its own role: residency content in New York, launch content in Los Angeles and content direction in Napa.</p>
-          </div>
-          <div className="cs-trio">
-            {rooms.map((room) => (
-              <article key={room.name} className="flex flex-col" data-reveal>
-                <div className="cs-frame cs-frame--portrait">
-                  <Img src={room.image} alt={room.alt} sizes="(min-width: 860px) 30vw, 100vw" style={{ objectPosition: room.position }} />
-                </div>
-                <p className="cs-cap"><span>{room.place}. {room.credit}</span></p>
-                <h3 className="cs-h3 mt-3">{room.name}</h3>
-                <p className="mt-3 text-[17px] leading-[1.55]">{room.text}</p>
-                <Link to={room.to} className="pf-link mt-auto self-start">{room.link} <span aria-hidden="true">→</span></Link>
-              </article>
-            ))}
-          </div>
-          <div className="mt-[clamp(48px,6vw,88px)]">
-            <CaseFilm {...blackRadioRecap} caption="The festival recap: performances, conversations and community in Napa Valley. My role across the festival was Content Director; no filming or editing credit is claimed here." />
-          </div>
-        </section>
+        {chapters.map((chapter, index) => <ChapterSection key={chapter.id} chapter={chapter} index={index} />)}
 
         <section className="cs-dark cs-section" aria-labelledby="context-title">
           <div className="cs-head">
