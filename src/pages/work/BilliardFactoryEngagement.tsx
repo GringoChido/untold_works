@@ -13,30 +13,43 @@ import '../ConnectedOffer.css';
 import './BilliardFactoryEngagement.css';
 
 const opener = {
-  challenge: 'Give two brands, Billiard Factory and C.L. Bailey, one connected creative direction across every touchpoint: showroom, storefront, campaign, sales follow-up and the review that shapes the next brief.',
+  challenge: 'One creative direction for two brands, from showroom to storefront to sales.',
   period: 'June 2026 – present',
-  role: 'Head of Brand & Concept (contract). I direct brand, concept and AI-assisted creative across Billiard Factory and C.L. Bailey, direct the website rebuild and Shopify transition, and lead paid media and SEO/AEO with a contractor team.',
+  role: 'Head of Brand & Concept (contract). I direct brand, concept, the website rebuild, paid media and search.',
   collaborators: [
-    'Billiard Factory’s marketing, sales and logistics teams',
-    'Brady Stick and the Billiard Factory web team, who built the Shopify storefront; the team also built Content Factory',
-    'A contractor team for paid media and SEO/AEO',
+    'Billiard Factory marketing, sales and logistics',
+    'Brady Stick and the web team, who built the storefront',
+    'Contractors for paid media and search',
   ],
-  scope: ['Brand and concept for two brands', 'Tierra cue collection', 'Holiday campaign', 'Showroom plan and room stories', 'Website rebuild and Shopify direction', 'Buying guide series', 'Campaigns, AI film and streaming TV', 'Paid media and SEO/AEO', 'Engine Room, Content Factory and Data Studio'],
+  scope: ['Brand and product design', 'Showrooms and room stories', 'Website and commerce', 'Campaigns, film and TV', 'Planning and reporting systems'],
   status: [
-    { label: 'Tierra: all three designs approved, launching February', kind: 'complete' },
-    { label: 'Shopify checkout launch documented October 16, 2026', kind: 'complete' },
-    { label: '27 room stories on billiardfactory.com', kind: 'live' },
+    { label: 'Tierra approved, launching February', kind: 'complete' },
+    { label: 'Checkout live October 16, 2026', kind: 'complete' },
+    { label: '27 room stories live', kind: 'live' },
     { label: 'ERP transition', kind: 'in-progress' },
-    { label: 'Physical showroom redesign', kind: 'in-progress' },
+    { label: 'Showroom redesign', kind: 'in-progress' },
   ],
-  ai: 'AI room visualizations, the C.L. Bailey Factory Event film, the Velocity launch concept film and Higgsfield campaign imagery. I also teach colleagues to use AI for images, film and daily work.',
+  ai: 'Room visualizations, campaign imagery and film. I also teach colleagues the tools.',
 } satisfies CaseOpenerProps;
 
 const decisions = [
-  { title: 'Sell the room, not only the table.', choice: 'Room concepts went online as shoppable collections while the Spring showroom redesign was still underway.', tradeoff: 'The rooms online are AI visualizations of the design direction, not finished installations.', status: 'Showroom redesign continues', kind: 'in-progress', tag: 'In progress' },
-  { title: 'Launch checkout, then move the ERP.', choice: 'Shopify checkout went live as its own stage; the Xorosoft ERP transition follows.', tradeoff: 'Until that transition is done, staff re-key Shopify orders into STORIS by hand.', status: 'ERP transition continues', kind: 'in-progress', tag: 'In progress' },
-  { title: 'Keep the evidence types apart.', choice: 'Data Studio shows platform attribution, recorded sales and tentative matches separately, with match quality visible.', tradeoff: 'There is no single blended number. The views are designed so people weigh the evidence and decide what changes.', status: 'Shown on this site with synthetic examples', kind: 'live', tag: 'Working, private' },
+  { title: 'Sell the room, not only the table.', choice: 'Room concepts went online before the showroom redesign.', tradeoff: 'The rooms online are AI visualizations, not installations.', status: 'Showroom redesign continues', kind: 'in-progress', tag: 'In progress' },
+  { title: 'Launch checkout, then move the ERP.', choice: 'Checkout went live as its own stage.', tradeoff: 'Until the ERP move, staff re-key orders by hand.', status: 'ERP transition continues', kind: 'in-progress', tag: 'In progress' },
+  { title: 'Keep the evidence types apart.', choice: 'Data Studio keeps platform attribution, recorded sales and tentative matches apart.', tradeoff: 'No single blended number. People weigh the evidence.', status: 'Shown here with synthetic examples', kind: 'live', tag: 'Working, private' },
 ] as const;
+
+const details = [
+  { label: 'Role', text: 'Head of Brand & Concept (contract). I direct brand, concept and AI-assisted creative across Billiard Factory and C.L. Bailey, direct the website rebuild and Shopify transition, and lead paid media and SEO/AEO with a contractor team.' },
+  { label: 'With', text: 'Billiard Factory’s marketing, sales and logistics teams. Brady Stick and the Billiard Factory web team built the Shopify storefront; the team also built Content Factory. A contractor team works on paid media and SEO/AEO.' },
+  { label: 'Scope', text: 'Brand and concept for two brands; the Tierra cue collection; the Holiday campaign; the showroom plan and room stories; website rebuild and Shopify direction; the buying guide series; campaigns, AI film and streaming TV; paid media and SEO/AEO; Engine Room, Content Factory and Data Studio.' },
+  { label: 'AI in the work', text: 'AI room visualizations, the C.L. Bailey Factory Event film, the Velocity launch concept film and campaign imagery made in Higgsfield. I also teach colleagues to use AI for images, film and daily work.' },
+  { label: 'The first six months', text: 'What the Billiard Factory and C.L. Bailey teams shipped and prepared since June 2026, dated as each project records it. The full calendar has its own page.' },
+  { label: 'Sell the room', text: 'Room concepts went online as shoppable collections while the Spring showroom redesign was still underway. The rooms online are AI visualizations of the design direction, not finished installations.' },
+  { label: 'Checkout, then ERP', text: 'Shopify checkout went live as its own stage; the Xorosoft ERP transition follows. Until that transition is done, staff re-key Shopify orders into STORIS by hand.' },
+  { label: 'Evidence types', text: 'Data Studio shows platform attribution, recorded sales and tentative matches separately, with match quality visible. There is no single blended number. The views are designed so people weigh the evidence and decide what changes.' },
+  { label: 'What I learned, in full', text: 'The sales team was working in the GoHighLevel CRM before the campaign pages went up, so interest had somewhere to go. A room visualization, a prepared campaign, a live page and a recorded sale are different things, and the team decides better when each one says which it is.' },
+  { label: 'Credits', text: 'Each project page credits what I made, what I directed and what the team built.' },
+];
 
 /** Every Billiard Factory and C.L. Bailey project, by the stop it calls home. */
 const byStop = stops
@@ -60,33 +73,33 @@ export const BilliardFactoryEngagement = () => {
   return (
     <Layout className="offer-site">
       <Header crumbs={[{ label: 'Work', to: '/work' }, { label: 'Billiard Factory & C.L. Bailey' }]} />
-      <main id="main" className="bf-story" ref={reveal}>
+      <main id="main" className="bf-story bf-engagement" ref={reveal}>
         <section className="bf-opening" aria-labelledby="engagement-title">
           <div className="bf-opening-copy">
             <p className="pf-meta">Billiard Factory &amp; C.L. Bailey <span>June 2026 – present</span></p>
             <h1 id="engagement-title">One direction. From product to customer.</h1>
-            <p>I direct the full creative and marketing program across Billiard Factory and C.L. Bailey: product design, room styling, campaigns, film, commerce and the systems behind the customer journey. I designed the Tierra cue collection, directed the Holiday Gift Guide and website experience, and lead the Data Studio work that brings the response into the team’s next decision.</p>
+            <p>I direct brand, product, campaigns, commerce and the systems behind them for two brands.</p>
             <CaseLink to="/resume">Résumé</CaseLink>
           </div>
-          <div className="bf-program-visual"><figure><Img src="tierra-line.png" alt="The three approved Tierra cues I designed for Billiard Factory, Cascabel, Brasa and Cauce, at full length" eager /><figcaption>Tierra · Product design · AI-assisted render · Approved for February</figcaption></figure><figure><img src="/images/holiday-teen.webp" width="864" height="1080" alt="Holiday Gift Guide social campaign: Warning, may cause rematches" /><figcaption>Holiday · Campaign direction · AI imagery</figcaption></figure></div>
+          <div className="bf-program-visual"><figure><Img src="tierra-line.png" alt="The three approved Tierra cues I designed for Billiard Factory, Cascabel, Brasa and Cauce, at full length" eager /><figcaption>Tierra cues · AI-assisted render · Approved for February</figcaption></figure><figure><img src="/images/holiday-teen.webp" width="864" height="1080" alt="Holiday Gift Guide social campaign: Warning, may cause rematches" /><figcaption>Holiday Gift Guide · AI imagery</figcaption></figure></div>
         </section>
 
         <CaseOpener {...opener} />
 
         <SixMonths>
-          <p>What the Billiard Factory and C.L. Bailey teams shipped and prepared since June 2026, dated as each project records it; Brady Stick and the Billiard Factory web team built the storefront I directed.</p>
+          <p>What the teams shipped and prepared since June 2026.</p>
         </SixMonths>
 
         <section id="by-stop" className="bf-chapter" aria-labelledby="by-stop-title">
           <div className="bf-head">
             <div><Chapter area="The work" role="Stop by stop" /><h2 id="by-stop-title">From the first concept to the results.</h2></div>
-            <p>Every Billiard Factory and C.L. Bailey project on this site, filed under the stop it calls home. Each page credits what I made, what I directed and what the team built.</p>
+            <p>Every Billiard Factory and C.L. Bailey project, by stop.</p>
           </div>
           <ol className="bf-stops">
             {byStop.map(({ stop, projects }) => <li key={stop.slug} className="bf-stop">
               <Link to={stopPath(stop.slug)} className="bf-stop-name"><span>{stop.index}</span> {stop.name}</Link>
               <ul>{projects.map((project) => <li key={project.projectPage}>
-                <Link to={project.projectPage}><strong>{project.name}</strong><span>{project.line}</span><span className="bf-stop-arrow" aria-hidden="true">→</span></Link>
+                <Link to={project.projectPage}><strong>{project.name}</strong><span className="bf-stop-arrow" aria-hidden="true">→</span></Link>
               </li>)}</ul>
             </li>)}
           </ol>
@@ -95,7 +108,7 @@ export const BilliardFactoryEngagement = () => {
         <section id="decisions" className="bf-chapter bf-decisions" aria-labelledby="decisions-title">
           <div className="bf-head">
             <h2 id="decisions-title">Decisions, tradeoffs and open work.</h2>
-            <p>The engagement is still moving. These choices shaped it, each one asked something of the team, and two of them are not finished.</p>
+            <p>Three choices shaped the work. Two are still open.</p>
           </div>
           <ol className="bf-decision-list">
             {decisions.map((item) => <li key={item.title} className="bf-decision">
@@ -109,9 +122,19 @@ export const BilliardFactoryEngagement = () => {
           </ol>
           <div className="bf-learned">
             <h3>What I learned</h3>
-            <p>Connect the people before the pages. The sales team was working in the GoHighLevel CRM before the campaign pages went up, so interest had somewhere to go. And label everything: a room visualization, a prepared campaign, a live page and a recorded sale are different things, and the team decides better when each one says which it is.</p>
+            <p>Connect the people before the pages: sales had the CRM before the first campaign page. And label everything, so a visualization never passes for a live page or a sale.</p>
           </div>
         </section>
+
+        <details className="bf-panel border-y border-current">
+          <summary className="name cursor-pointer py-5 text-[clamp(23px,2.2vw,32px)]">Project details &amp; credits</summary>
+          <dl className="m-0 grid gap-x-16 pb-8 md:grid-cols-2">
+            {details.map((item) => <div key={item.label} className="border-t border-current py-4">
+              <dt className="lbl text-[13px]">{item.label}</dt>
+              <dd className="m-0 pt-2 max-w-prose text-[17px] leading-[1.45]">{item.text}</dd>
+            </div>)}
+          </dl>
+        </details>
 
         <CaseNext next={entryFor('/work/tierra-cue-line')} />
       </main>

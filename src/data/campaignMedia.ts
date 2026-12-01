@@ -8,7 +8,7 @@ export const clBaileyFactoryFilm: CaseFilmProps = {
   width: 1280,
   height: 720,
   title: 'C.L. Bailey Factory Event / AI campaign film',
-  caption: 'A complete 1:05 campaign film I created with AI, prepared for the Factory Event, Oct 16–31, 2026. The outdoor and transit scenes are creative visualizations, not booked placements.',
+  caption: 'A 1:05 film I made with AI. Outdoor and transit scenes are visualizations, not booked placements.',
 };
 
 export const factoryFilmScenes = [

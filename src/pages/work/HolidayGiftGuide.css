@@ -31,3 +31,6 @@
  .pf-site .holiday-editorial, .pf-site .holiday-editions { grid-template-columns: 1fr; }
  .pf-site .holiday-editions article { padding-bottom: 22px; border-bottom: 1px solid var(--pf-rule); }
 }
+/* High-level pass: short lines sit on the heading's baseline. */
+.pf-site .holiday-case .bf-head { align-items: end; }
+.pf-site .holiday-case .holiday-stores { align-items: end; }
