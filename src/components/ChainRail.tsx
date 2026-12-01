@@ -13,7 +13,7 @@ export const ChainRail = () => {
           const filed = !here && stop.slug === home;
           return (
             <li key={stop.slug}>
-              <Link to={stopPath(stop.slug)} aria-current={here ? 'page' : filed ? 'true' : undefined} className={filed ? 'is-filed' : undefined}>
+              <Link to={stopPath(stop.slug)} aria-current={here ? 'page' : filed ? 'true' : undefined} className={filed ? 'is-filed relative' : 'relative'}>
                 <span className="chain-rail-n">{stop.index}</span> {stop.name}
                 {filed && <span className="sr-only"> (this project’s stop)</span>}
               </Link>
