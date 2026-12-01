@@ -14,7 +14,7 @@ export function FemsaNavigation() {
       <div className="navigation-tree">
         <div className="navigation-root">
           <strong className="display">Corporate <br />navigation</strong>
-          <span>One publishing system in MODX</span>
+          <span>One publishing system</span>
         </div>
         <ul>
           {destinations.map(({ audience, destination, task }) => (
@@ -43,7 +43,7 @@ const stages = [
     drawing: <><path d="M30 27V9h18m55 0h17v18m0 40v17h-17m-55 0H30V67" fill="none" stroke="var(--orange)" strokeWidth="4" /><g fill="none" stroke="currentColor" strokeWidth="4"><path d="M43 21h19v19H43zM86 21h19v19H86zM43 55h19v19H43z" /></g><path fill="currentColor" d="M49 27h7v7h-7zM92 27h7v7h-7zM49 61h7v7h-7zM69 21h8v13h-8zM67 40h14v8H67zM43 45h11v5H43zM69 54h8v13h-8zM77 68h13v7H77zM82 48h8v11h-8zM90 56h15v7H90zM99 66h6v9h-6z" /></>,
   },
   {
-    title: 'Wallet pass', caption: 'The rep can keep the pass in Apple Wallet or Google Wallet.',
+    title: 'Wallet pass', caption: 'The rep keeps the pass in their phone’s wallet.',
     drawing: <><rect x="49" y="3" width="54" height="85" rx="7" fill="currentColor" /><rect x="53" y="10" width="46" height="70" rx="3" fill="var(--paper)" /><path d="M57 32h38v24H57z" fill="var(--orange)" /><path d="M57 40h38v25H57z" fill="currentColor" /><path d="M62 48h20m-20 7h13" stroke="var(--paper)" strokeWidth="3" /><path d="M69 83h14" stroke="var(--paper)" strokeWidth="2" /></>,
   },
 ];

@@ -108,7 +108,7 @@ export const ProjectDetail = () => {
         {copy.opener && <CaseOpener {...copy.opener} />}
 
         {copy.photoStory && visual?.type === 'image' ? (
-          <section id="project-story" className="case-photo-story" aria-labelledby="project-story-title">
+          <section id="project-story" className="case-photo-story !items-end" aria-labelledby="project-story-title">
             <figure>
               <Img src={visual.src} alt={visual.alt} eager sizes="(max-width: 800px) 100vw, (min-width: 1440px) 830px, 62vw" />
               <figcaption className="lbl">{copy.photoStory.caption}</figcaption>
@@ -179,7 +179,7 @@ export const ProjectDetail = () => {
         <details className="mb-12 border-y border-current md:mb-16">
           <summary id="project-record-title" className="name cursor-pointer py-5 text-[clamp(23px,2.2vw,32px)]">Project details &amp; credits</summary>
           {copy.details && copy.details.length > 0 && (
-            <div className="mb-8 border-b border-current">
+            <div>
               {copy.details.map((detail, detailIndex) => (
                 <article key={`${detail.eyebrow}-${detailIndex}`} className="grid gap-3 border-t border-current py-6 md:grid-cols-[minmax(0,0.38fr)_minmax(0,0.82fr)_minmax(0,1.1fr)] md:gap-10">
                   <span className="lbl pt-1 text-[13px]">{detail.eyebrow}</span>
@@ -189,20 +189,20 @@ export const ProjectDetail = () => {
               ))}
             </div>
           )}
-          <div className="grid gap-8 pb-8 md:grid-cols-2 md:gap-16">
+          <div className="pb-6 md:columns-2 md:gap-16">
             <dl id="project-focus-title" className="m-0">
               {copy.focus.map((item) => (
-                <div key={item.label} className="border-t border-current py-4">
+                <div key={item.label} className="break-inside-avoid border-t border-current py-4">
                   <dt className="lbl text-[13px]">{item.label}</dt>
                   <dd className="m-0 mt-2 max-w-prose text-[17px] leading-[1.45]">{item.text}</dd>
                 </div>
               ))}
             </dl>
-            <dl className="m-0 border-b border-current">
-              {project.facts.map((fact) => (
-                <div key={fact.label} className="grid gap-2 border-t border-current py-4 sm:grid-cols-[minmax(130px,0.65fr)_minmax(0,1.35fr)] sm:gap-8">
+            <dl className="m-0">
+              {project.facts.filter((fact) => fact.href || !copy.focus.some((item) => item.label === fact.label)).map((fact) => (
+                <div key={fact.label} className="break-inside-avoid border-t border-current py-4">
                   <dt className="lbl text-[13px]">{fact.label}</dt>
-                  <dd className="m-0 text-[18px] leading-[1.4]">
+                  <dd className="m-0 mt-2 text-[17px] leading-[1.45]">
                     {fact.href ? (
                       isExternal(fact.href) ?
                         <a href={fact.href} target="_blank" rel="noopener noreferrer" className="-my-3 inline-flex min-h-11 items-center underline underline-offset-4">{fact.value}</a> :
@@ -220,11 +220,11 @@ export const ProjectDetail = () => {
             <LabelRow left={<span id="project-links-title">See the work</span>} right="Projects & destinations" />
             <div className="grid gap-x-12 md:grid-cols-2">
               {copy.links.map((link) => isExternal(link.href) ? (
-                <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="name flex items-baseline justify-between gap-6 border-b border-current py-4 text-[clamp(20px,2vw,28px)] leading-[1.08] no-underline">
+                <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="name flex items-baseline justify-between gap-6 border-b border-current py-4 text-[clamp(20px,2vw,28px)] leading-[1.08] no-underline md:last:odd:col-span-2">
                   <span>{link.label.replace(/\s*↗$/, '')}</span><span aria-hidden="true">↗</span>
                 </a>
               ) : (
-                <Link key={link.href} to={link.href} className="name flex items-baseline justify-between gap-6 border-b border-current py-4 text-[clamp(20px,2vw,28px)] leading-[1.08] no-underline">
+                <Link key={link.href} to={link.href} className="name flex items-baseline justify-between gap-6 border-b border-current py-4 text-[clamp(20px,2vw,28px)] leading-[1.08] no-underline md:last:odd:col-span-2">
                   <span>{link.label}</span><span aria-hidden="true">→</span>
                 </Link>
               ))}
