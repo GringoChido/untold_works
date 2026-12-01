@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
+import { CardGraphic } from './CardGraphic';
 import { Img } from './Img';
 import type { Project } from '../data/categories';
 
@@ -28,6 +29,7 @@ const Art = ({ project, eager }: { project: Project; eager?: boolean }) => {
     : <Img src={src} alt={alt} sizes={sizes} className={className} style={style} eager={eager} />;
   if (card.kind === 'image' && card.src) return <div className={`pc-art pc-art--image plate-${card.plate}`}>{image(card.src, card.alt)}</div>;
   if (card.kind === 'logo' && card.src) return <div className={`pc-art pc-art--logo plate-${card.plate}`}>{image(card.src, card.alt, 'pc-logo')}</div>;
+  if (card.kind === 'graphic' && card.graphic) return <div className={`pc-art pc-art--graphic plate-${card.plate}`} role="img" aria-label={card.alt}><CardGraphic name={card.graphic} /></div>;
   const nameSize = posterSize(project.name, 75, card.src ? 75 - 7 - 30 : null, 15);
   return (
     <div className={`pc-art pc-art--poster plate-${card.plate}${card.src ? ' has-inset' : ''}`}>

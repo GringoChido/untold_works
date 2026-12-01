@@ -14,9 +14,16 @@ export type StopSlug = 'concept' | 'story' | 'experience' | 'campaign' | 'system
 
 export type Plate = 'orange' | 'ember' | 'burgundy' | 'ochre' | 'sage' | 'teal' | 'ink';
 
-/** A card is a small poster: a crop of the work itself, the name set on a colour plate, or a platform logo on a plate. */
+/** Card art drawn in code from the project's own structure (src/components/CardGraphic.tsx). */
+export type CardGraphicName =
+  | 'brand-bible' | 'brand-hub' | 'buying-guides' | 'game-room-furniture-partners' | 'preferred-customer-event'
+  | 'season-opener' | 'labor-day-sale' | 'landing-pages' | 'engine-room' | 'content-factory' | 'omi-lead-intake'
+  | 'casa-schuck-ops-dashboard' | 'data-studio';
+
+/** A card is a small poster: a crop of the work itself, a drawing of the project's structure, the name set on a colour plate, or a platform logo on a plate. */
 export type CardArt = {
-  kind: 'image' | 'poster' | 'logo';
+  kind: 'image' | 'poster' | 'logo' | 'graphic';
+  graphic?: CardGraphicName;
   src: string | null;
   alt: string;
   plate: Plate;

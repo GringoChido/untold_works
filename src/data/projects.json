@@ -164,9 +164,10 @@
         "year": "2026",
         "line": "One brand standard for every dealer.",
         "card": {
-          "kind": "poster",
+          "kind": "graphic",
+          "graphic": "brand-bible",
           "src": null,
-          "alt": "",
+          "alt": "Eleven numbered modules of the C.L. Bailey brand standard as a grid, the first in orange",
           "plate": "ink"
         },
         "color": "ink",
@@ -209,12 +210,11 @@
         "year": "2026",
         "line": "Living brand guidelines for every build.",
         "card": {
-          "kind": "poster",
-          "src": "brand-hub-card.jpg",
-          "alt": "A Billiard Factory showroom at golden hour, two people walking toward the entrance",
-          "plate": "sage",
-          "position": "50% 50%",
-          "credit": "Site screenshot"
+          "kind": "graphic",
+          "graphic": "brand-hub",
+          "src": null,
+          "alt": "Billiard Factory’s line “America’s game room.” above four colours from its palette: forest green, gold, cream and ink",
+          "plate": "sage"
         },
         "color": "sage",
         "visual": {
@@ -559,13 +559,11 @@
         "year": "2026",
         "line": "Four guides that answer the shopper’s question.",
         "card": {
-          "kind": "poster",
-          "src": "buying-guides-card.jpg",
-          "alt": "A woven rattan pendant hanging from a white plank ceiling against a blue wall",
-          "plate": "ochre",
-          "position": "50% 50%",
-          "orientation": "portrait",
-          "credit": "Capture from the build, November 2026. Gallery room images are AI visualizations."
+          "kind": "graphic",
+          "graphic": "buying-guides",
+          "src": null,
+          "alt": "A measured drawing of one game-room wall: a rug under the pool table, a pendant above it and a framed piece at eye level",
+          "plate": "ochre"
         },
         "facts": [
           {
@@ -740,12 +738,12 @@
         "year": "2026",
         "line": "A site for her debut album.",
         "card": {
-          "kind": "poster",
+          "kind": "image",
           "src": "elena-pinderhughes-card.jpg",
-          "alt": "Elena Pinderhughes with her eyes closed and hair lifted, from the hero of her site",
+          "alt": "Elena Pinderhughes with her eyes closed and her hair lifted, the portrait from her site",
           "plate": "burgundy",
-          "position": "50% 40%",
-          "credit": "Site screenshot"
+          "position": "45% 35%",
+          "credit": "The portrait from her site’s home page."
         },
         "color": "burgundy",
         "visual": {
@@ -783,12 +781,12 @@
         "year": "2026",
         "line": "An artist site preview.",
         "card": {
-          "kind": "poster",
+          "kind": "image",
           "src": "derrick-hodge-card.jpg",
-          "alt": "Derrick Hodge conducting under purple stage light",
+          "alt": "Derrick Hodge conducting an orchestra under purple stage light",
           "plate": "ink",
-          "position": "50% 50%",
-          "credit": "Site screenshot"
+          "position": "45% 25%",
+          "credit": "The conducting photograph from his site’s home page."
         },
         "color": "burgundy",
         "visual": {
@@ -830,10 +828,12 @@
         "year": "2026",
         "line": "A portfolio site for a producer.",
         "card": {
-          "kind": "poster",
-          "src": null,
-          "alt": "",
-          "plate": "ochre"
+          "kind": "image",
+          "src": "/images/cards/qmillion-card.webp",
+          "alt": "A hand resting on a large studio mixing console, rows of faders running into a wood-panelled room",
+          "plate": "ochre",
+          "position": "50% 60%",
+          "credit": "Studio photograph from the project’s preview image."
         },
         "color": "ink",
         "visual": {
@@ -871,10 +871,12 @@
         "year": "2026",
         "line": "A roster site for artists and tours.",
         "card": {
-          "kind": "poster",
-          "src": null,
-          "alt": "",
-          "plate": "teal"
+          "kind": "image",
+          "src": "/images/cards/second-son-productions-card.webp",
+          "alt": "A night crowd facing the lit stage of the Black Radio Experience at the Blue Note Jazz Festival",
+          "plate": "teal",
+          "position": "60% 50%",
+          "credit": "Festival photograph from the project’s preview image."
         },
         "color": "ink",
         "visual": {
@@ -916,9 +918,10 @@
         "year": "2026",
         "line": "A trade-only showroom site for designers.",
         "card": {
-          "kind": "poster",
+          "kind": "graphic",
+          "graphic": "game-room-furniture-partners",
           "src": null,
-          "alt": "",
+          "alt": "A measured floor plan of a game room: a pool table on a rug with room to play around it, and a shuffleboard along the wall",
           "plate": "sage"
         },
         "color": "ink",
@@ -1118,12 +1121,11 @@
         "year": "2026",
         "line": "An in-store event across 12 showrooms.",
         "card": {
-          "kind": "poster",
-          "src": "preferred-customer-event-card.png",
-          "alt": "The October 15 ball from the Preferred Customer Event artwork: a maroon-striped 15 ball under the word October",
-          "plate": "ink",
-          "position": "50% 50%",
-          "credit": "Campaign artwork prepared for the Oct 15, 2026 event."
+          "kind": "graphic",
+          "graphic": "preferred-customer-event",
+          "src": null,
+          "alt": "The October countdown: six outlined days, 9 to 14, then the 15th in orange, marked Today",
+          "plate": "ink"
         },
         "color": "burgundy",
         "visual": {
@@ -1161,9 +1163,10 @@
         "year": "2026",
         "line": "An August campaign, run through Engine Room.",
         "card": {
-          "kind": "poster",
+          "kind": "graphic",
+          "graphic": "season-opener",
           "src": null,
-          "alt": "",
+          "alt": "An August 2026 calendar with the campaign window, August 5 to 15, in orange",
           "plate": "sage"
         },
         "color": "ink",
@@ -1202,10 +1205,11 @@
         "year": "2026",
         "line": "Creative direction and a page template.",
         "card": {
-          "kind": "poster",
+          "kind": "graphic",
+          "graphic": "labor-day-sale",
           "src": null,
-          "alt": "",
-          "plate": "ember"
+          "alt": "Up to $1,000 off, above a five-step savings ladder with the top step in orange",
+          "plate": "teal"
         },
         "color": "ochre",
         "visual": {
@@ -1247,12 +1251,11 @@
         "year": "2026",
         "line": "Campaign pages wired to the sales CRM.",
         "card": {
-          "kind": "poster",
-          "src": "landing-pages-card.jpg",
-          "alt": "A designer standing in front of a wall of framed abstract prints, from the Designer Program page",
-          "plate": "ochre",
-          "position": "50% 40%",
-          "credit": "Site screenshot"
+          "kind": "graphic",
+          "graphic": "landing-pages",
+          "src": null,
+          "alt": "Eight campaign pages side by side, each drawn at its real length, Home Field in orange",
+          "plate": "ochre"
         },
         "color": "ink",
         "visual": {
@@ -1312,13 +1315,11 @@
         "year": "2026",
         "line": "Briefs, assets and approvals in one place.",
         "card": {
-          "kind": "poster",
-          "src": "engine-room-card.png",
-          "alt": "Engine Room campaign calendar rows: Home Field, Preferred Customer Event, the C.L. Bailey Factory Event, Veterans Day and Black Friday on a timeline",
-          "plate": "ink",
-          "position": "0% 50%",
-          "orientation": "portrait",
-          "credit": "Site screenshot"
+          "kind": "graphic",
+          "graphic": "engine-room",
+          "src": null,
+          "alt": "Engine Room’s campaign calendar from September to November: Home Field in orange, then the Preferred Customer Event, the C.L. Bailey Factory Event, Veterans Day and Black Friday",
+          "plate": "ink"
         },
         "color": "ink",
         "visual": {
@@ -1359,11 +1360,11 @@
         "year": "2026",
         "line": "A post and a story, every day.",
         "card": {
-          "kind": "poster",
+          "kind": "graphic",
+          "graphic": "content-factory",
           "src": null,
-          "alt": "",
-          "plate": "orange",
-          "orientation": "landscape"
+          "alt": "A week in two rows, a square post and a tall story for every day: past days filled, today in orange, the days ahead outlined",
+          "plate": "burgundy"
         },
         "color": "teal",
         "visual": {
@@ -1498,10 +1499,11 @@
         "year": "2024–2025",
         "line": "Lead intake, routed to the CRM.",
         "card": {
-          "kind": "poster",
+          "kind": "graphic",
+          "graphic": "omi-lead-intake",
           "src": null,
-          "alt": "",
-          "plate": "ember"
+          "alt": "An inquiry form, the CRM record it creates and its sales owner in orange, joined by arrows",
+          "plate": "teal"
         },
         "color": "burgundy",
         "visual": {
@@ -1542,12 +1544,11 @@
         "year": null,
         "line": "A hotel operations dashboard demo.",
         "card": {
-          "kind": "poster",
-          "src": "casa-schuck-ops-dashboard-card.png",
-          "alt": "Occupancy line chart from the Casa Schuck Command Center demo, with sample data",
-          "plate": "sage",
-          "position": "50% 50%",
-          "credit": "Demo · sample data"
+          "kind": "graphic",
+          "graphic": "casa-schuck-ops-dashboard",
+          "src": null,
+          "alt": "The demo’s room board for the day: nine Casa Schuck rooms, occupied rooms filled, rooms without guests outlined and today’s arrival in orange",
+          "plate": "sage"
         },
         "color": "sage",
         "visual": {
@@ -1595,11 +1596,11 @@
         "year": "2026",
         "line": "Campaigns, follow-up and sales, read in one place.",
         "card": {
-          "kind": "poster",
+          "kind": "graphic",
+          "graphic": "data-studio",
           "src": null,
-          "alt": "",
-          "plate": "burgundy",
-          "orientation": "landscape"
+          "alt": "Campaign, site, follow-up and sale in one line, with an orange path from the sale back to the next brief",
+          "plate": "burgundy"
         },
         "facts": [
           {

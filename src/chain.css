@@ -34,7 +34,10 @@
 .pc-art img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease-out-expo, ease); }
 .pc:hover .pc-art { --px: 3px; --py: 3px; }
 .pc:hover .pc-art--image img { transform: scale(1.03); }
-.pc-art--poster, .pc-art--logo { background: var(--plate); color: var(--plate-ink); box-shadow: var(--px) var(--py) 0 var(--plate-offset); }
+.pc-art--poster, .pc-art--logo, .pc-art--graphic { background: var(--plate); color: var(--plate-ink); box-shadow: var(--px) var(--py) 0 var(--plate-offset); }
+.pc-graphic { display: block; width: 100%; height: 100%; }
+.pc-gtype { font-weight: 900; font-stretch: 62%; letter-spacing: -.01em; }
+.pc-gtype--halo { paint-order: stroke; stroke: var(--plate); stroke-width: 6px; stroke-linejoin: round; }
 .pc-art--logo { display: grid; place-items: center; }
 .pc-art--logo img.pc-logo { width: 62%; height: auto; object-fit: contain; }
 .pc:hover .pc-art--logo img.pc-logo { transform: scale(1.04); }

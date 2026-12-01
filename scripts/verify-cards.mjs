@@ -95,7 +95,8 @@ for (const project of projects) {
   }
   const exception = ['/work/coca-cola-femsa', '/work/tekniplex'].includes(project.projectPage);
   if (card.kind === 'image' && !exception && /laptop|mockup|screenshot/i.test(card.src ?? '')) fail(`card art: ${project.projectPage} uses ${card.src}`);
-  if (card.kind !== 'poster' && !card.src) fail(`card art: ${project.projectPage} is an ${card.kind} card without an image`);
+  if (!['poster', 'graphic'].includes(card.kind) && !card.src) fail(`card art: ${project.projectPage} is an ${card.kind} card without an image`);
+  if (card.kind === 'graphic' && !card.graphic) fail(`card art: ${project.projectPage} is a graphic card without a graphic`);
 }
 const imagesIn = (fragment) => {
   const elements = [];
