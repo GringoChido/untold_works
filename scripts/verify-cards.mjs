@@ -48,7 +48,7 @@ for (const [route, page] of html) {
 // 2. Every project is filed once: a card on its home stop page only, and listed on /work.
 const cardsOn = (page) => [...page.matchAll(/data-card="([^"]+)"/g)].map((m) => m[1]);
 const work = html.get('/work') ?? '';
-if (projects.length !== 40) fail('projects: expected 40, found ' + projects.length);
+if (projects.length !== 29) fail('projects: expected 29, found ' + projects.length);
 for (const project of projects) {
   const page = html.get(project.projectPage);
   if (!page) continue;
@@ -169,12 +169,9 @@ expectIn(savor, 'id="chef-series"', 'Savor');
 ['IDW Studio', 'Chef Series'].forEach((phrase) => expectIn(decode(savor), phrase, 'Savor case'));
 const bf = await pageText('/work/billiard-factory-and-c-l-bailey');
 ['The first six months.', 'Decisions, tradeoffs and open work.', 'What I learned', 'June 2026', 'Brady Stick'].forEach((phrase) => expectIn(bf, phrase, 'Billiard Factory engagement'));
-expectIn(await pageHtml('/work/billiard-factory-and-c-l-bailey'), 'href="/work/game-room-furniture-partners"', 'trade showroom detail link');
 const shopify = await pageText('/work/off-storis');
 ['headless Shopify Plus', 'Xorosoft', 'Brady Stick', 'Make the choice feel possible.'].forEach((phrase) => expectIn(shopify, phrase, 'Shopify transition'));
 expectIn(await pageText('/work/landing-pages'), 'GoHighLevel', 'sales handoff');
-const grfp = await pageHtml('/work/game-room-furniture-partners');
-['Billiard Factory', 'trade-only showroom', 'interior designers'].forEach((phrase) => expectIn(decode(grfp), phrase, 'trade showroom case'));
 const succabone = await pageHtml('/work/succabone-supper-club');
 for (const needle of ['cs-page', 'Two of 28 pieces, ready to publish.', 'Credits and status']) expectIn(succabone, needle, 'Succabone case');
 const lalah = await pageText('/work/lalah-hathaway');

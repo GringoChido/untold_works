@@ -7,13 +7,13 @@ https://untoldworks1.netlify.app/* https://untold.works/:splat 301!
 /portfolio/omi-lead-intake-qualification   /work/omi-lead-intake 301
 /portfolio/black-radio-experience         /work/robert-glasper-blue-note#black-radio-experience 301
 /portfolio/billiard-factory-retail-architecture /work/billiard-factory-and-c-l-bailey 301
-/portfolio/casa-schuck                   /work/casa-schuck     301
-/portfolio/qmillion                      /work/qmillion        301
-/portfolio/derrick-hodge                 /work/derrick-hodge   301
-/portfolio/regal-billiards               /work/regal-billiards 301
+/portfolio/casa-schuck                   /experience     301
+/portfolio/qmillion                      /experience        301
+/portfolio/derrick-hodge                 /experience   301
+/portfolio/regal-billiards               /experience 301
 /portfolio/cl-bailey                     /work/billiard-factory-and-c-l-bailey 301
-/portfolio/lexington-billiards           /work/lexington-billiards-and-spas 301
-/portfolio/second-son-productions        /work/second-son-productions 301
+/portfolio/lexington-billiards           /experience 301
+/portfolio/second-son-productions        /experience 301
 /portfolio                                 /                    301
 /network-systems                           /systems           301
 /seo-aeo                                   / 301
@@ -72,6 +72,19 @@ https://untoldworks1.netlify.app/* https://untold.works/:splat 301!
 /work/color-of-noize                       /work/robert-glasper-blue-note#color-of-noize 301
 /work/savor-chef-series                    /work/savor#chef-series 301
 
+# December 2026: smaller website projects removed from the site; each goes to Experience.
+/work/elena-pinderhughes                   /experience         301
+/work/derrick-hodge                        /experience         301
+/work/qmillion                             /experience         301
+/work/second-son-productions               /experience         301
+/work/kibok-coffee                         /experience         301
+/work/casa-schuck                          /experience         301
+/work/regal-billiards                      /experience         301
+/work/lexington-billiards-and-spas         /experience         301
+/work/voztre                               /experience         301
+/work/village-tenders                      /experience         301
+/work/game-room-furniture-partners         /experience         301
+
 # Generated canonical aliases. Edit scripts/write-static.mjs.
 /index.html / 301!
 /index / 301!
@@ -117,28 +130,6 @@ https://untoldworks1.netlify.app/* https://untold.works/:splat 301!
 /work/savor/ /work/savor 301
 /work/coca-cola-femsa.html /work/coca-cola-femsa 301!
 /work/coca-cola-femsa/ /work/coca-cola-femsa 301
-/work/elena-pinderhughes.html /work/elena-pinderhughes 301!
-/work/elena-pinderhughes/ /work/elena-pinderhughes 301
-/work/derrick-hodge.html /work/derrick-hodge 301!
-/work/derrick-hodge/ /work/derrick-hodge 301
-/work/qmillion.html /work/qmillion 301!
-/work/qmillion/ /work/qmillion 301
-/work/second-son-productions.html /work/second-son-productions 301!
-/work/second-son-productions/ /work/second-son-productions 301
-/work/kibok-coffee.html /work/kibok-coffee 301!
-/work/kibok-coffee/ /work/kibok-coffee 301
-/work/casa-schuck.html /work/casa-schuck 301!
-/work/casa-schuck/ /work/casa-schuck 301
-/work/regal-billiards.html /work/regal-billiards 301!
-/work/regal-billiards/ /work/regal-billiards 301
-/work/lexington-billiards-and-spas.html /work/lexington-billiards-and-spas 301!
-/work/lexington-billiards-and-spas/ /work/lexington-billiards-and-spas 301
-/work/voztre.html /work/voztre 301!
-/work/voztre/ /work/voztre 301
-/work/village-tenders.html /work/village-tenders 301!
-/work/village-tenders/ /work/village-tenders 301
-/work/game-room-furniture-partners.html /work/game-room-furniture-partners 301!
-/work/game-room-furniture-partners/ /work/game-room-furniture-partners 301
 /work/holiday-gift-guide.html /work/holiday-gift-guide 301!
 /work/holiday-gift-guide/ /work/holiday-gift-guide 301
 /work/home-field.html /work/home-field 301!
