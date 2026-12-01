@@ -79,7 +79,7 @@ export const BilliardFactoryEngagement = () => {
 
         <section id="by-stop" className="bf-chapter" aria-labelledby="by-stop-title">
           <div className="bf-head">
-            <div><Chapter area="The work" role="Stop by stop" /><h2 id="by-stop-title">From the first concept to Data Studio.</h2></div>
+            <div><Chapter area="The work" role="Stop by stop" /><h2 id="by-stop-title">From the first concept to the results.</h2></div>
             <p>Every Billiard Factory and C.L. Bailey project on this site, filed under the stop it calls home. Each page credits what I made, what I directed and what the team built.</p>
           </div>
           <ol className="bf-stops">

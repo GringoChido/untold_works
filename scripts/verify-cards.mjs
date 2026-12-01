@@ -121,7 +121,7 @@ for (const [route, page] of html) {
 if (!/<h1[^>]*>\s*Joshua Semolik\s*<\/h1>/.test(home)) fail('home: the h1 must be "Joshua Semolik"');
 const homeText = decode(home);
 if (homeText.includes('Austin')) fail('home: shows a location');
-['Director of Integrated Marketing | Creative Direction & Applied AI', 'Concept to Data Studio.', 'One campaign, start to finish: Holiday Gift Guide 2026', 'Employers, clients, artists & collaborators', 'I lead the strategy.', 'What’s', 'Let’s talk about your team.'].forEach((phrase) => expectIn(homeText, phrase, 'home'));
+['Director of Integrated Marketing | Creative Direction & Applied AI', 'Concept to Results.', 'One campaign, start to finish: Holiday Gift Guide 2026', 'Employers, clients, artists & collaborators', 'I lead the strategy.', 'What’s', 'Let’s talk about your team.'].forEach((phrase) => expectIn(homeText, phrase, 'home'));
 { let last = -1; for (const id of ['chain', 'collaborator-title', 'how-i-lead', 'contact']) { const at = home.indexOf('id="' + id + '"'); if (at <= last) fail('home: section missing or out of order: ' + id); last = at; } }
 // December 2026 review: no availability banner on Home or the case closes; the six months live on their own page.
 if (homeText.includes('Open to full-time') || home.includes('id="first-six-months"')) fail('home: shows the availability line or the six-months strip');

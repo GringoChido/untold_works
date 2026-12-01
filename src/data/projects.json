@@ -3,7 +3,7 @@
     "slug": "concept",
     "index": "01",
     "name": "Concept",
-    "line": "What it is, what it stands for and what it looks like. Brands, products and places.",
+    "line": "Brands, products and places.",
     "aiLine": "Tierra was designed with AI, from the first pattern to factory artwork. Room concepts are visualized with AI before anything is built.",
     "lead": "One voice and one set of rules, so every brand decision holds from the first concept to the last post.",
     "thread": "“Who’s on your list?” Eight recipient stories, picked by the Stick family.",
@@ -18,7 +18,7 @@
         "ai": "Designed with AI",
         "client": "Billiard Factory",
         "year": "2026",
-        "line": "Three cue designs for Billiard Factory’s own line, from the first pattern to factory artwork.",
+        "line": "Three cue designs, from first pattern to factory.",
         "card": {
           "kind": "image",
           "src": "tierra-cover.png",
@@ -66,7 +66,7 @@
         "ai": "Room concepts visualized with AI",
         "client": "Billiard Factory",
         "year": "2026",
-        "line": "A 34-station showroom plan, carried online as 27 shoppable room stories.",
+        "line": "A showroom plan, carried online as room stories.",
         "card": {
           "kind": "image",
           "src": "bf-viking-room.jpg",
@@ -115,7 +115,7 @@
         "ai": null,
         "client": "Noxguard",
         "year": null,
-        "line": "A rebrand for the warehouse, the road and the distributor’s sales pitch.",
+        "line": "A rebrand, from the warehouse to the road.",
         "card": {
           "kind": "image",
           "src": "noxguard-card.jpg",
@@ -162,7 +162,7 @@
         "ai": "Sets the rules for AI imagery",
         "client": "C.L. Bailey",
         "year": "2026",
-        "line": "Eleven modules that give the dealer network one brand standard.",
+        "line": "One brand standard for every dealer.",
         "card": {
           "kind": "poster",
           "src": null,
@@ -207,7 +207,7 @@
         "ai": null,
         "client": "Billiard Factory",
         "year": "2026",
-        "line": "Living brand guidelines and a creative hub for every build.",
+        "line": "Living brand guidelines for every build.",
         "card": {
           "kind": "poster",
           "src": "brand-hub-card.jpg",
@@ -250,7 +250,7 @@
     "slug": "story",
     "index": "02",
     "name": "Story",
-    "line": "Photography and film. A photographer’s eye, a filmmaker’s instinct and a new set of tools.",
+    "line": "Photography and film.",
     "aiLine": "The Factory Event film, the Holiday TV spot and PaperBoy were made with AI. The music films were made before it, with a camera.",
     "lead": "Stories about home, food, music and culture, cut for the platform where people meet them.",
     "thread": "Room and lifestyle imagery made with AI in Higgsfield.",
@@ -327,7 +327,7 @@
         "ai": "AI-assisted film",
         "client": "Big Al’s",
         "year": "2026",
-        "line": "An arcade classic, reimagined as a 0:56 launch film with a character of its own.",
+        "line": "An arcade classic, reimagined as a launch film.",
         "card": {
           "kind": "image",
           "src": "paperboy-card.jpg",
@@ -362,7 +362,7 @@
         "ai": null,
         "client": "Billiard Factory",
         "year": "2026",
-        "line": "Short films inside the store’s product pages: Custom Built, New Arrivals and Shuffleboard.",
+        "line": "Short films inside the product pages.",
         "card": {
           "kind": "image",
           "src": "product-films-card.jpg",
@@ -406,7 +406,7 @@
         "ai": "Produced with AI tools",
         "client": "Billiard Factory · Allstate Protection Plans",
         "year": "2026",
-        "line": "A TV spot for protection plans, and the warranty page redesigned around it.",
+        "line": "A TV spot and the page behind it.",
         "card": {
           "kind": "image",
           "src": "messes-happen-card.jpg",
@@ -448,7 +448,7 @@
     "slug": "experience",
     "index": "03",
     "name": "Experience",
-    "line": "Somewhere to act: websites, stores and rooms people can shop.",
+    "line": "Websites, stores and rooms people can shop.",
     "aiLine": "Lalah Hathaway’s site was designed and built with AI. Three of the four buying guides were built with Claude Code.",
     "lead": "Pages and rooms that move a shopper from interest to a conversation with Sales.",
     "thread": "Three shoppable guide editions: Black Friday, Cyber Week and Holiday.",
@@ -464,7 +464,7 @@
         "ai": "Designed and built with AI",
         "client": "Lalah Hathaway",
         "year": "2026",
-        "line": "The objects in the artist’s room became the navigation for her album, Made in Chicago.",
+        "line": "An album you explore like a room.",
         "card": {
           "kind": "image",
           "src": "lalah-hathaway-card.jpg",
@@ -513,7 +513,7 @@
         "ai": "AI-assisted catalog and search development",
         "client": "Billiard Factory",
         "year": "2026",
-        "line": "A rebuilt storefront and a Shopify checkout, launched October 16, 2026.",
+        "line": "A new storefront and checkout.",
         "card": {
           "kind": "logo",
           "src": "/images/shopify-logo-inverted.svg",
@@ -557,7 +557,7 @@
         "ai": "Three of four built with Claude Code",
         "client": "Billiard Factory",
         "year": "2026",
-        "line": "Four guides that answer the shopper’s question before the sale.",
+        "line": "Four guides that answer the shopper’s question.",
         "card": {
           "kind": "poster",
           "src": "buying-guides-card.jpg",
@@ -594,7 +594,7 @@
         "ai": "AI-assisted image work and launch content",
         "client": "Succabone Supper Club",
         "year": "2026",
-        "line": "A private-chef website, eight hosting guides and a prepared social launch kit.",
+        "line": "A private-chef site and launch kit.",
         "card": {
           "kind": "image",
           "src": "succabone-supper-club-card.jpg",
@@ -643,7 +643,7 @@
         "ai": null,
         "client": "Savor, with IDW Studio",
         "year": null,
-        "line": "Familiar food and chef content explain a new process for making fats.",
+        "line": "Chef content that explains a new product.",
         "card": {
           "kind": "image",
           "src": "savor-butter.webp",
@@ -691,7 +691,7 @@
         "ai": "Before AI",
         "client": "Coca-Cola FEMSA",
         "year": null,
-        "line": "A corporate redesign with a clear way in for journalists, shareholders and job seekers.",
+        "line": "A corporate site with a way in for everyone.",
         "card": {
           "kind": "image",
           "src": "coca-cola-femsa-laptop.png",
@@ -738,7 +738,7 @@
         "ai": null,
         "client": "Elena Pinderhughes",
         "year": "2026",
-        "line": "A site for her debut album, I Hope You Feel It Too.",
+        "line": "A site for her debut album.",
         "card": {
           "kind": "poster",
           "src": "elena-pinderhughes-card.jpg",
@@ -781,7 +781,7 @@
         "ai": null,
         "client": "Derrick Hodge",
         "year": "2026",
-        "line": "An artist site preview for the Blue Note composer and orchestrator.",
+        "line": "An artist site preview.",
         "card": {
           "kind": "poster",
           "src": "derrick-hodge-card.jpg",
@@ -828,7 +828,7 @@
         "ai": null,
         "client": "Qmillion",
         "year": "2026",
-        "line": "A portfolio site for a producer and mixer.",
+        "line": "A portfolio site for a producer.",
         "card": {
           "kind": "poster",
           "src": null,
@@ -869,7 +869,7 @@
         "ai": null,
         "client": "Second Son Productions",
         "year": "2026",
-        "line": "A roster site with a page for every artist and their tour dates.",
+        "line": "A roster site for artists and tours.",
         "card": {
           "kind": "poster",
           "src": null,
@@ -914,7 +914,7 @@
         "ai": null,
         "client": "Ki’bok Coffee",
         "year": "2026",
-        "line": "A café site in English, Spanish and Japanese.",
+        "line": "A café site in three languages.",
         "card": {
           "kind": "poster",
           "src": "kibok-coffee-card.jpg",
@@ -957,7 +957,7 @@
         "ai": null,
         "client": "Casa Schuck",
         "year": "2026",
-        "line": "A 13-page hotel site in English and Spanish.",
+        "line": "A hotel site in English and Spanish.",
         "card": {
           "kind": "poster",
           "src": "casa-schuck-card.jpg",
@@ -1042,7 +1042,7 @@
         "ai": "Includes an AI-search visibility audit",
         "client": "Lexington Billiards and Spas",
         "year": "2026",
-        "line": "A retail site with a clear entrance for every product line.",
+        "line": "A retail site with a door for every product line.",
         "card": {
           "kind": "poster",
           "src": "lexington-billiards-and-spas-card.jpg",
@@ -1084,7 +1084,7 @@
         "ai": "Explains an AI service in plain terms",
         "client": "FoodTech AI",
         "year": "2026",
-        "line": "A bilingual landing page with lead capture for a restaurant phone assistant.",
+        "line": "A bilingual landing page that captures leads.",
         "card": {
           "kind": "image",
           "src": "voztre-concept.png",
@@ -1168,7 +1168,7 @@
         "ai": null,
         "client": "Billiard Factory",
         "year": "2026",
-        "line": "A trade-only showroom site for interior designers at Dallas Market Center.",
+        "line": "A trade-only showroom site for designers.",
         "card": {
           "kind": "poster",
           "src": null,
@@ -1214,7 +1214,7 @@
     "slug": "campaign",
     "index": "04",
     "name": "Campaign",
-    "line": "The story out in the world: social, email, streaming TV, paid media and the showroom floor.",
+    "line": "Social, TV, paid media and the showroom floor.",
     "aiLine": "Campaign imagery and TV creative are made with AI, then directed and finished by hand.",
     "lead": "Social, creator, paid and streaming work run as one plan, with agency and partner work held to one standard.",
     "thread": "Social, email, showroom screens and a 30-second streaming TV spot.",
@@ -1234,7 +1234,7 @@
         "ai": "Imagery and TV spot made with AI",
         "client": "Billiard Factory",
         "year": "2026",
-        "line": "Eight recipient stories, three shoppable editions and a 30-second streaming TV spot.",
+        "line": "Three shoppable editions and a TV spot.",
         "card": {
           "kind": "image",
           "src": "holiday-gift-guide-card.jpg",
@@ -1272,7 +1272,7 @@
         "ai": "Imagery and film made with AI in Higgsfield",
         "client": "Billiard Factory",
         "year": "2026",
-        "line": "A fall campaign carried from AI-made rooms and film into a working lead page.",
+        "line": "A fall campaign, from rooms and film to leads.",
         "card": {
           "kind": "image",
           "src": "hf-shuffleboard.jpg",
@@ -1322,7 +1322,7 @@
         "ai": "Film made with AI",
         "client": "C.L. Bailey",
         "year": "2026",
-        "line": "A campaign film, advertising concepts and a landing page for a two-week event.",
+        "line": "A campaign film and event page.",
         "card": {
           "kind": "image",
           "src": "cl-bailey-factory-event-still.jpg",
@@ -1370,7 +1370,7 @@
         "ai": null,
         "client": "Billiard Factory",
         "year": "2026",
-        "line": "An in-store event across 12 showrooms, with a six-day social countdown.",
+        "line": "An in-store event across 12 showrooms.",
         "card": {
           "kind": "poster",
           "src": "preferred-customer-event-card.png",
@@ -1413,7 +1413,7 @@
         "ai": null,
         "client": "Billiard Factory",
         "year": "2026",
-        "line": "An August campaign, briefed and shipped through Engine Room.",
+        "line": "An August campaign, run through Engine Room.",
         "card": {
           "kind": "poster",
           "src": null,
@@ -1454,7 +1454,7 @@
         "ai": null,
         "client": "Billiard Factory",
         "year": "2026",
-        "line": "Creative direction and a page template for the Labor Day sale.",
+        "line": "Creative direction and a page template.",
         "card": {
           "kind": "poster",
           "src": null,
@@ -1499,7 +1499,7 @@
         "ai": "Built with Claude Code and Higgsfield",
         "client": "Billiard Factory",
         "year": "2026",
-        "line": "Ten campaign pages, eight live, with the sales team’s CRM set up first.",
+        "line": "Campaign pages wired to the sales CRM.",
         "card": {
           "kind": "poster",
           "src": "landing-pages-card.jpg",
@@ -1549,7 +1549,7 @@
     "slug": "systems",
     "index": "05",
     "name": "Systems",
-    "line": "The tools that run the work: planning, publishing, dealer and sales tools.",
+    "line": "The tools that run the work.",
     "aiLine": "Engine Room was designed and built with Claude Code.",
     "lead": "Systems for creators and for Sales, not one-off posts: briefs, approvals, publishing and lead follow-up.",
     "thread": "The three editions run as Engine Room campaigns, with the eight recipient stories beneath them.",
@@ -1564,7 +1564,7 @@
         "ai": "Built with Claude Code",
         "client": "Billiard Factory",
         "year": "2026",
-        "line": "Campaign briefs, assets, owners and approvals in one place.",
+        "line": "Briefs, assets and approvals in one place.",
         "card": {
           "kind": "poster",
           "src": "engine-room-card.png",
@@ -1611,7 +1611,7 @@
         "ai": "AI-assisted posts, approved by people",
         "client": "Billiard Factory",
         "year": "2026",
-        "line": "A publishing workflow designed for a post and a story every day.",
+        "line": "A post and a story, every day.",
         "card": {
           "kind": "poster",
           "src": null,
@@ -1656,7 +1656,7 @@
         "ai": "AI showroom concierge",
         "client": "C.L. Bailey",
         "year": "2026",
-        "line": "A bilingual digital showroom with an AI concierge, and a private portal for dealers.",
+        "line": "A digital showroom and a dealer portal.",
         "card": {
           "kind": "image",
           "src": "c-l-bailey-portal-and-concierge-card.jpg",
@@ -1704,7 +1704,7 @@
         "ai": "Before AI",
         "client": "TekniPlex",
         "year": null,
-        "line": "Digital business cards and a request tool for sales teams.",
+        "line": "Digital business cards for sales teams.",
         "card": {
           "kind": "image",
           "src": "tekniplex-request-form.png",
@@ -1750,7 +1750,7 @@
         "ai": null,
         "client": "OMI Growth",
         "year": "2024–2025",
-        "line": "Lead intake and routing, connected to the CRM.",
+        "line": "Lead intake, routed to the CRM.",
         "card": {
           "kind": "poster",
           "src": null,
@@ -1794,7 +1794,7 @@
         "ai": null,
         "client": "Casa Schuck",
         "year": null,
-        "line": "A hotel operations dashboard, built as a full demo.",
+        "line": "A hotel operations dashboard demo.",
         "card": {
           "kind": "poster",
           "src": "casa-schuck-ops-dashboard-card.png",
@@ -1831,8 +1831,8 @@
   {
     "slug": "data-studio",
     "index": "06",
-    "name": "Data Studio",
-    "line": "What customers actually did, read in one place, so the next brief starts from evidence.",
+    "name": "Results",
+    "line": "What customers did, so the next brief starts from evidence.",
     "aiLine": "AI drafts the analysis and the proposals. People decide.",
     "lead": "Engagement, reach, conversion and follow-up read together, so every test shapes the next brief.",
     "thread": "Email, social, TV, page behavior, follow-up and recorded sales, read together.",
@@ -1847,7 +1847,7 @@
         "ai": "AI-assisted analysis. People decide.",
         "client": "Billiard Factory · C.L. Bailey",
         "year": "2026",
-        "line": "Campaign response, site behavior, follow-up and recorded sales, read in one place.",
+        "line": "Campaigns, follow-up and sales, read in one place.",
         "card": {
           "kind": "poster",
           "src": null,

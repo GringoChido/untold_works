@@ -6,7 +6,7 @@ export const ChainRail = () => {
   const { pathname } = useLocation();
   const home = entryFor(pathname)?.stop.slug;
   return (
-    <nav className="chain-rail" aria-label="The chain, from concept to Data Studio">
+    <nav className="chain-rail" aria-label="The work, from concept to results">
       <ol>
         {stops.map((stop) => {
           const here = pathname === stopPath(stop.slug);
