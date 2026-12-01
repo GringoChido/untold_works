@@ -3,12 +3,10 @@
 /* Opening: the name across the page, the portrait beside the introduction */
 .pf-site .pf-about .ab-hero {
   display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-  grid-template-areas: 'status status' 'id id' 'copy portrait' 'glance portrait';
+  grid-template-areas: 'id id' 'copy portrait' 'glance portrait';
   grid-template-rows: auto auto auto 1fr;
   column-gap: clamp(32px, 4.6vw, 80px); padding-block: clamp(26px, 3vw, 44px) clamp(16px, 2vw, 32px);
 }
-.pf-site .pf-about .ab-status { grid-area: status; display: inline-flex; align-items: center; gap: 10px; margin: 0; font-size: 14px; font-weight: 700; line-height: 1.3; }
-.pf-site .pf-about .ab-status::before { content: ''; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 4px rgb(201 110 72 / 22%); }
 .pf-site .pf-about .ab-hero-id { grid-area: id; padding-bottom: clamp(20px, 2.2vw, 30px); margin-bottom: clamp(24px, 2.6vw, 34px); border-bottom: 2px solid var(--ink); }
 .pf-site .pf-about .ab-hero h1 {
   margin: clamp(10px, 1.4vw, 22px) 0 0 -.04em; font-size: clamp(64px, 14.2vw, 212px); font-weight: 850; font-stretch: 72%;
@@ -22,9 +20,9 @@
 .pf-site .pf-about .ab-hero-actions { display: flex; flex-direction: column; gap: 10px; min-width: 220px; }
 .pf-site .pf-about .ab-portrait { grid-area: portrait; align-self: start; margin: 0; overflow: hidden; background: var(--orange); }
 .pf-site .pf-about .ab-portrait img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; mix-blend-mode: multiply; filter: grayscale(1) contrast(1.08); transform: scale(1.3); transform-origin: 50% 0; }
-.pf-site .pf-about .ab-glance { grid-area: glance; align-self: end; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(20px, 2.4vw, 36px); margin: clamp(28px, 3vw, 40px) 0 0; }
+.pf-site .pf-about .ab-glance { grid-area: glance; align-self: end; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(20px, 2.4vw, 36px); margin: clamp(28px, 3vw, 40px) 0 0; }
 .pf-site .pf-about .ab-glance div { padding: 12px 0 14px; border-top: 1px solid var(--pf-rule); }
-.pf-site .pf-about .ab-glance div:nth-child(-n+3) { border-top: 2px solid var(--ink); }
+.pf-site .pf-about .ab-glance div:nth-child(-n+2) { border-top: 2px solid var(--ink); }
 .pf-site .pf-about .ab-glance dt { font-size: 13px; font-weight: 750; line-height: 1.4; }
 .pf-site .pf-about .ab-glance dd { margin: 4px 0 0; font-size: 15px; line-height: 1.45; }
 
@@ -138,10 +136,10 @@
   .pf-site .pf-about .ab-record ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 860px) {
-  .pf-site .pf-about .ab-hero { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: 'status status' 'id id' 'copy copy' 'portrait glance'; grid-template-rows: none; }
+  .pf-site .pf-about .ab-hero { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: 'id id' 'copy copy' 'portrait glance'; grid-template-rows: none; }
   .pf-site .pf-about .ab-portrait { margin-top: 40px; }
   .pf-site .pf-about .ab-glance { grid-template-columns: 1fr; }
-  .pf-site .pf-about .ab-glance div:nth-child(2), .pf-site .pf-about .ab-glance div:nth-child(3) { border-top-width: 1px; border-top-color: var(--pf-rule); }
+  .pf-site .pf-about .ab-glance div:nth-child(2) { border-top-width: 1px; border-top-color: var(--pf-rule); }
   .pf-site .pf-about .ab-make { grid-template-columns: 1fr; grid-template-areas: 'head' 'parts'; }
 }
 @media (max-width: 760px) {

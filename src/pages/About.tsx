@@ -32,7 +32,6 @@ const glance = [
   ['Practice', 'Founder & principal, Untold.works, since 2017'],
   ['Started', 'Senior producer & editor, NBA Entertainment, 1999'],
   ['Languages', 'English and Spanish'],
-  ['Looking for', 'A full-time leadership role with an agency or brand'],
 ] as const;
 
 const systems = [
@@ -177,7 +176,6 @@ export const About = () => {
       <Header crumbs={[{ label: 'About' }]} />
       <main id="main" className="pf-about">
         <section className="ab-hero" aria-labelledby="about-title">
-          <p className="ab-status">Exploring full-time leadership roles</p>
           <div className="ab-hero-id">
             <h1 id="about-title"><span>Joshua</span> <span>Semolik</span></h1>
             <p className="ab-hero-title"><span>{role}</span><span className="ab-hero-sep" aria-hidden="true"> | </span><span>{focus}</span></p>
@@ -194,7 +192,7 @@ export const About = () => {
             />
           </figure>
           <div className="ab-hero-copy">
-            <p className="ab-hero-lede">I’m looking for a full-time leadership role bringing together creative direction, integrated marketing and applied AI. I turn ideas into stories, campaigns and digital experiences.</p>
+            <p className="ab-hero-lede">I bring creative direction, integrated marketing and applied AI together. I turn ideas into stories, campaigns and digital experiences.</p>
             <div className="ab-hero-more">
               <p>I lead the strategy and stay to build the work.</p>
               <div className="ab-hero-actions">

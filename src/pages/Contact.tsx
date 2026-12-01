@@ -11,7 +11,6 @@ import './Contact.css';
 
 const helpful = [
   ['A project', 'Tell me what you’re trying to solve and where you want to take it.'],
-  ['A leadership role', 'Tell me about the team and what you need from a full-time leader.'],
 ] as const;
 
 export const Contact = () => {
@@ -22,7 +21,7 @@ export const Contact = () => {
       <p className="pf-meta">Joshua Semolik<span>{HEADLINE.split(' | ').map((part, i) => <span key={part} className="inline-block">{i > 0 && <span aria-hidden="true">&nbsp;|&nbsp;</span>}{part}</span>)}</span></p>
       <h1 id="contact-title">What are you working on?</h1>
       <div className="pf-contact-grid">
-        <p className="pf-contact-lede">I work with brands on projects through Untold.works, and I’m open to the right full-time leadership role. Based in Austin. Either way, the conversation starts here.</p>
+        <p className="pf-contact-lede">I work with brands and teams on creative direction, integrated marketing and applied AI. Based in Austin. The conversation starts here.</p>
         <ul className="pf-contact-channels">
           <li><span>Email</span><a href={email}>{EMAIL} <span aria-hidden="true">↗</span></a></li>
           <li><span>LinkedIn</span><a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer me">linkedin.com/in/semolik <span aria-hidden="true">↗</span></a></li>

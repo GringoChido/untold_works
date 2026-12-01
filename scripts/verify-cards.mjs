@@ -188,7 +188,8 @@ if (/When this site says “we,”/.test(about)) fail('/about: the "we" sentence
 // 6. Contact and résumé.
 const contact = await pageHtml('/contact');
 for (const needle of ['href="mailto:joshua@untold.works', 'href="/resume"', 'linkedin.com/in/semolik']) expectIn(contact, needle, 'contact page');
-for (const audience of ['A project', 'A leadership role']) expectIn(decode(contact), audience, 'contact audiences');
+expectIn(decode(contact), 'A project', 'contact audiences');
+for (const route of ['/about', '/contact']) if (/full-time leadership role|Exploring full-time|open to the right full-time/.test(decode(html.get(route) ?? ''))) fail(route + ': job-hunting line');
 for (const route of ['/', '/work', '/about', '/data-studio', '/contact', '/resume', '/work/billiard-factory-and-c-l-bailey', '/work/lalah-hathaway', '/work/robert-glasper-blue-note', '/work/succabone-supper-club']) expectIn(html.get(route) ?? '', 'href="/resume"', 'résumé reachable from ' + route);
 const resume = await pageText('/resume');
 for (const phrase of ['Executive Education', 'Oct 2025 – Jan 2026', 'Jun 2026 – Present', 'Direct Data Studio', 'regional Emmy nominations', 'Head of Brand & Concept', 'Tierra cue collection', 'Holiday Gift Guide', 'five years of Robtober content', 'Austin, Texas']) expectIn(resume, phrase, 'résumé facts');
