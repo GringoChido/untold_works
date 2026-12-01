@@ -14,9 +14,9 @@ export type StopSlug = 'concept' | 'story' | 'experience' | 'campaign' | 'system
 
 export type Plate = 'orange' | 'ember' | 'burgundy' | 'ochre' | 'sage' | 'teal' | 'ink';
 
-/** A card is a small poster: a crop of the work itself, or the name set on a colour plate. */
+/** A card is a small poster: a crop of the work itself, the name set on a colour plate, or a platform logo on a plate. */
 export type CardArt = {
-  kind: 'image' | 'poster';
+  kind: 'image' | 'poster' | 'logo';
   src: string | null;
   alt: string;
   plate: Plate;

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { leads, records, stopNeighbours, stopPath, type Stop } from '../data/categories';
-import { LeadGrid, RecordGrid } from './ProjectCard';
+import { CardGrid } from './ProjectCard';
 
 const count = (stop: Stop) => `${stop.projects.length} ${stop.projects.length === 1 ? 'project' : 'projects'}`;
 
@@ -22,16 +22,16 @@ export const StopHeader = ({ stop, level = 'h1', title }: { stop: Stop; level?: 
   );
 };
 
-/** Lead cards, then the records as compact posters. */
+/** Lead cards, then the other projects, each on one grid that fills its rows. */
 export const StopCards = ({ stop, heading = 'h3' }: { stop: Stop; heading?: 'h2' | 'h3' }) => {
   const rest = records(stop);
   return (
     <>
       <p className="stop-section-label"><span>Lead projects</span><span>{leads(stop).length}</span></p>
-      <LeadGrid projects={leads(stop)} stop={stop} heading={heading} eagerFirst />
+      <CardGrid projects={leads(stop)} stop={stop} heading={heading} eagerFirst />
       {rest.length > 0 && <>
         <p className="stop-section-label"><span>More from {stop.name}</span><span>{rest.length}</span></p>
-        <RecordGrid projects={rest} stop={stop} heading={heading} />
+        <CardGrid projects={rest} stop={stop} heading={heading} max={4} />
       </>}
     </>
   );

@@ -3,7 +3,7 @@ import { CaseNext } from '../components/CaseNext';
 import { Footer } from '../components/Footer';
 import { Header } from '../components/Header';
 import { Layout } from '../components/Layout';
-import { ProjectCard } from '../components/ProjectCard';
+import { CardGrid } from '../components/ProjectCard';
 import { leads, projectEntries, records, stopPath, stops } from '../data/categories';
 import metadata from '../data/seo.json';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -22,16 +22,20 @@ export const Work = () => {
       </div>
     </header>
 
+    <Link className="wk-six" to="/first-six-months">
+      <span className="wk-six-kicker">Billiard Factory, June 2026 to now</span>
+      <strong>The first six months, on one calendar</strong>
+      <span className="wk-six-arrow" aria-hidden="true">→</span>
+    </Link>
+
     {stops.map((stop) => {
       const rest = records(stop);
       return <section key={stop.slug} id={stop.slug} className="wk-stop" aria-labelledby={`wk-${stop.slug}-title`}>
         <header className="wk-stop-head">
-          <p className="wk-stop-n">{stop.index}</p>
-          <h2 id={`wk-${stop.slug}-title`}><Link to={stopPath(stop.slug)}>{stop.name}</Link></h2>
-          <p className="wk-stop-line">{stop.line}</p>
-          <p className="wk-stop-ai">{stop.aiLine}</p>
+          <div><p className="wk-stop-n">{stop.index}</p><h2 id={`wk-${stop.slug}-title`}><Link to={stopPath(stop.slug)}>{stop.name}</Link></h2></div>
+          <div><p className="wk-stop-line">{stop.line}</p><p className="wk-stop-ai">{stop.aiLine}</p></div>
         </header>
-        <div className="wk-stop-leads">{leads(stop).map((project) => <ProjectCard key={project.projectPage} project={project} stop={stop} size="lead" />)}</div>
+        <CardGrid projects={leads(stop)} stop={stop} />
         {rest.length > 0 && <ul className="wk-stop-records" aria-label={`More from ${stop.name}`}>
           {rest.map((project) => <li key={project.projectPage} data-card={project.projectPage}>
             <Link to={project.projectPage}><strong>{project.name}</strong><span>{project.line}</span><span className="wk-stop-arrow" aria-hidden="true">→</span></Link>
