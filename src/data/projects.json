@@ -512,13 +512,10 @@
         "year": "2026",
         "line": "A rebuilt storefront and a Shopify checkout, launched October 16, 2026.",
         "card": {
-          "kind": "image",
-          "src": "off-storis-concept.png",
-          "alt": "Concept visualization: ledger cards and a maroon 7 ball beside brass pipes linking finish swatches in burgundy, green, cream and brass",
-          "plate": "ink",
-          "position": "40% 50%",
-          "orientation": "landscape",
-          "credit": "Concept visualization"
+          "kind": "logo",
+          "src": "/images/shopify-logo-inverted.svg",
+          "alt": "Shopify logo",
+          "plate": "ink"
         },
         "color": "burgundy",
         "visual": {
