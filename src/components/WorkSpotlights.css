@@ -1,0 +1,12 @@
+.pf-site .work-spotlights { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 32px; padding: 36px 0 50px; border-bottom: 1px solid var(--pf-rule); margin-bottom: 36px; }
+.pf-site .work-spotlight-image { display: block; }
+.pf-site .work-spotlight-image img { display: block; width: 100%; aspect-ratio: 1.6; object-fit: cover; }
+.pf-site .work-spotlights article:nth-child(2) img { object-position: center top; }
+.pf-site .work-spotlights .pf-meta { margin-top: 18px; font-size: 13px; }
+.pf-site .work-spotlights h3 { margin: 9px 0; font-size: clamp(30px,3vw,44px); line-height: 1.05; letter-spacing: -.025em; }
+.pf-site .work-spotlights h3 a { text-decoration: none; }
+.pf-site .work-spotlights h3 a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.pf-site .work-spotlights article > p:last-child { font-size: 17px; line-height: 1.55; max-width: 51ch; }
+@media(max-width:700px) {
+ .pf-site .work-spotlights { grid-template-columns: 1fr; gap: 32px; }
+}

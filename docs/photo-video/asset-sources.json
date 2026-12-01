@@ -1,0 +1,206 @@
+{
+  "paperboy": {
+    "final_source": "/Users/joshuasemolik/Desktop/hf_20261128_005424_1004059a-fc2e-4536-9cb8-1714b8598917_12.mp4",
+    "reference_source": "/Users/joshuasemolik/Desktop/PAPERBOY/IMG_8352.heic",
+    "note": "Final user-approved film. Web encode only; no editorial or audio changes. Source photograph supplied by Joshua; no authorship claim for package design."
+  },
+  "image_policy": "Each still image is assigned once on the page. Responsive sizes share a single placement. No gallery image is reused as a hero, poster, background or process image.",
+  "superseded_photography": [
+    {
+      "id": 3,
+      "name": "Velocity studio",
+      "url": "https://billiardfactory.com/assets/img/home/winter/daylight/velocity-brady-2304.jpg?v=c3f44e6e",
+      "path": "/Users/joshuasemolik/.codex/visualizations/2026/11/30/01a22da9-8bde-7781-8f5f-c8b620f83cc6/photography-selection/03.jpg",
+      "size": [
+        2304,
+        1406
+      ],
+      "placement": "01  SCULPTURAL PRODUCT / Velocity",
+      "reason": "Lead image: dramatic light, oxblood backdrop, product scale.",
+      "source_page": "https://billiardfactory.com/",
+      "duplicate_check": "No close perceptual match found among 615 current local public/images assets; this is not a full live-site audit.",
+      "asset_slug": "velocity"
+    },
+    {
+      "id": 1,
+      "name": "Cue kit",
+      "url": "https://billiardfactory.com/assets/img/home/winter/cue-kits-1600.webp?v=297c5837",
+      "path": "/Users/joshuasemolik/.codex/visualizations/2026/11/30/01a22da9-8bde-7781-8f5f-c8b620f83cc6/photography-selection/01.webp",
+      "size": [
+        1600,
+        1600
+      ],
+      "placement": "02  PRODUCT STILL LIFE / Cue kit",
+      "reason": "Small-product styling and packaging.",
+      "source_page": "https://billiardfactory.com/",
+      "duplicate_check": "No close perceptual match found among 615 current local public/images assets; this is not a full live-site audit.",
+      "asset_slug": "cue-kit"
+    },
+    {
+      "id": 4,
+      "name": "Preston overhead",
+      "url": "https://billiardfactory.com/assets/img/home/winter/daylight/preston-1600.jpg?v=f3c0cc68",
+      "path": "/Users/joshuasemolik/.codex/visualizations/2026/11/30/01a22da9-8bde-7781-8f5f-c8b620f83cc6/photography-selection/04.jpg",
+      "size": [
+        1600,
+        1986
+      ],
+      "placement": "03  EDITORIAL COMPOSITION / Preston",
+      "reason": "Overhead viewpoint and portrait shape.",
+      "source_page": "https://billiardfactory.com/",
+      "duplicate_check": "No close perceptual match found among 615 current local public/images assets; this is not a full live-site audit.",
+      "asset_slug": "preston"
+    },
+    {
+      "id": 8,
+      "name": "Hosting",
+      "url": "https://billiardfactory.com/assets/img/hosting/table-2400.jpg?v=4d767791",
+      "path": "/Users/joshuasemolik/.codex/visualizations/2026/11/30/01a22da9-8bde-7781-8f5f-c8b620f83cc6/photography-selection/08.jpg",
+      "size": [
+        2400,
+        1792
+      ],
+      "placement": "04  LIFESTYLE / Set for the holiday",
+      "reason": "Human presence and a product shown in use.",
+      "source_page": "https://billiardfactory.com/",
+      "duplicate_check": "No close perceptual match found among 615 current local public/images assets; this is not a full live-site audit.",
+      "asset_slug": "hosting"
+    },
+    {
+      "id": 6,
+      "name": "Rug collection",
+      "url": "https://billiardfactory.com/assets/img/home/winter/rugs-2400.jpg?v=62ab367b",
+      "path": "/Users/joshuasemolik/.codex/visualizations/2026/11/30/01a22da9-8bde-7781-8f5f-c8b620f83cc6/photography-selection/06.jpg",
+      "size": [
+        2400,
+        1340
+      ],
+      "placement": "05  TEXTURE & COLOR / Rugs",
+      "reason": "Textile styling, pattern, texture and color.",
+      "source_page": "https://billiardfactory.com/",
+      "duplicate_check": "No close perceptual match found among 615 current local public/images assets; this is not a full live-site audit.",
+      "asset_slug": "rugs"
+    },
+    {
+      "id": 9,
+      "name": "Designer desk",
+      "url": "https://billiardfactory.com/assets/img/home/winter/designer-desk-1600.jpg?v=a0543ab8",
+      "path": "/Users/joshuasemolik/.codex/visualizations/2026/11/30/01a22da9-8bde-7781-8f5f-c8b620f83cc6/photography-selection/09.jpg",
+      "size": [
+        1600,
+        1986
+      ],
+      "placement": "06  MATERIALS / Designer desk",
+      "reason": "Material samples and restrained detail composition.",
+      "source_page": "https://billiardfactory.com/",
+      "duplicate_check": "No close perceptual match found among 615 current local public/images assets; this is not a full live-site audit.",
+      "asset_slug": "materials"
+    }
+  ],
+  "current_visual_selection": [
+    {
+      "slug": "skylar-evening",
+      "url": "https://ik.imagekit.io/billiardfactory/tr:w-3840,f-auto,q-70/content-factory/products/pool-tables/clb/skylar/skylar-02",
+      "size": [
+        2000,
+        1493
+      ]
+    },
+    {
+      "slug": "terracotta",
+      "url": "https://ik.imagekit.io/billiardfactory/tr:w-3840,f-auto,q-70/CLB_Site_Rebuild/products/shuffleboards/Skylar/Warm_Chestnut/Skylar_SHB_Lifestyle/Keep_the_room_identical_Lower__Nano_Banana_2_44427_EHBBptdLB.jpg",
+      "size": [
+        2000,
+        1493
+      ]
+    },
+    {
+      "slug": "chef-hands",
+      "url": "https://succabonesupperclub.com/img/editorial-chef-plating.jpg",
+      "size": [
+        1025,
+        1534
+      ]
+    },
+    {
+      "slug": "tomahawk",
+      "url": "https://succabonesupperclub.com/img/editorial-tomahawk-service.jpg?v=5815614ce34a",
+      "size": [
+        1124,
+        1399
+      ]
+    },
+    {
+      "slug": "shared-table",
+      "url": "https://succabonesupperclub.com/img/experience-shared-table.jpg",
+      "size": [
+        1025,
+        1535
+      ]
+    },
+    {
+      "slug": "pit-lane",
+      "url": "https://billiardfactory.com/assets/img/gallery/skylar-pit-lane/room.jpg?v=26f4150a",
+      "size": [
+        2400,
+        1340
+      ]
+    },
+    {
+      "slug": "paperboy-ride",
+      "source": "/Users/joshuasemolik/Desktop/hf_20261128_005424_1004059a-fc2e-4536-9cb8-1714b8598917_12.mp4",
+      "time_seconds": 28,
+      "size": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "slug": "paperboy-character",
+      "source": "/Users/joshuasemolik/Desktop/hf_20261128_005424_1004059a-fc2e-4536-9cb8-1714b8598917_12.mp4",
+      "time_seconds": 33.1,
+      "size": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "slug": "factory-character",
+      "source": "/Users/joshuasemolik/Documents/Codex/2026-11-20/untold-website-clarity/work/untold-connected-offer/public/video/cl-bailey-factory-event.mp4",
+      "time_seconds": 9,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    {
+      "slug": "holiday-family",
+      "source": "/Users/joshuasemolik/Documents/Codex/2026-11-20/untold-website-clarity/work/untold-connected-offer/public/video/bf-holiday-tv.mp4",
+      "time_seconds": 13,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    {
+      "slug": "meadow-invitation",
+      "url": "https://succabonesupperclub.com/img/editorial-meadow-table-wide.jpg?v=e8c3dcc830bb",
+      "source_page": "https://succabonesupperclub.com/",
+      "placement": "Full-bleed closing invitation; used once",
+      "credit": "Succabone Supper Club · Image direction",
+      "size": [
+        1920,
+        1080
+      ]
+    }
+  ],
+  "curation_note": "Replaces the initial product-led selection with character, gesture, directional light and distinct settings. Each displayed image and film poster is unique. Succabone credits image direction across supplied photography and AI-assisted media, not original photography authorship.",
+  "duplicate_review": "All eight displayed images have unique sources on the page. Current selected source images and posters were compared perceptually against existing public/images outside photo-video; no close full-frame matches were found.",
+  "paperboy_development": {
+    "game_reference": "/Users/joshuasemolik/Desktop/PAPERBOY/3yhqa3celjpf1.jpg",
+    "packaging_artwork": "/Users/joshuasemolik/Desktop/PAPERBOY/BIG AL'S - PAPERBOY.zip / BIG ALS_PAPERBOY_BAG.ai (rendered complete artboard; supplied artwork, not authored by Joshua)",
+    "arcade_development": "/Users/joshuasemolik/Desktop/PAPERBOY/02-Paperboy-Reveal.png",
+    "character_frame": "19 seconds of user-designated final _12.mp4",
+    "removed_from_page": "paperboy-reference.webp; phone photograph no longer represents the project story"
+  }
+}

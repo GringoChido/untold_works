@@ -1,0 +1,71 @@
+[
+  {
+    "id": "cl-bailey-factory-event",
+    "name": "The Factory Event, C.L. Bailey campaign film",
+    "description": "A 1:05 campaign film Joshua Semolik created with AI for C.L. Bailey's Factory Event: a city, a newspaper, a train and finally the game room. The outdoor and transit advertising scenes are creative visualizations, not booked placements.",
+    "contentUrl": "/video/cl-bailey-factory-event.mp4",
+    "thumbnailUrl": "/images/cl-bailey-storefront-poster.jpg",
+    "duration": "PT1M5S",
+    "creator": true,
+    "pages": [
+      "/",
+      "/art-of-prompting",
+      "/work/billiard-factory-and-c-l-bailey",
+      "/work/c-l-bailey-factory-event",
+      "/work/engine-room",
+      "/photography-and-video"
+    ]
+  },
+  {
+    "id": "bf-holiday-tv",
+    "name": "Holiday Gift Guide, 30-second streaming TV spot",
+    "description": "Billiard Factory's Holiday Gift Guide cut for streaming TV, made with AI and directed by Joshua Semolik. It follows the guide's shopping lists, from a new cue for Dad to a game room rug for Mom.",
+    "contentUrl": "/video/bf-holiday-tv.mp4",
+    "thumbnailUrl": "/images/bf-holiday-tv-title.webp",
+    "duration": "PT30S",
+    "creator": true,
+    "pages": [
+      "/work/holiday-gift-guide",
+      "/work/billiard-factory-and-c-l-bailey",
+      "/photography-and-video"
+    ]
+  },
+  {
+    "id": "velocity-ball-launch",
+    "name": "Velocity ball set, product concept film",
+    "description": "An AI-created product concept film for Billiard Factory's Velocity Premium Billiard Ball Set: a branded shipping container opens and oversized billiard balls roll out one by one.",
+    "contentUrl": "/video/velocity-ball-launch.mp4",
+    "thumbnailUrl": "/images/velocity-ball-launch-poster.webp",
+    "duration": "PT28S",
+    "creator": false,
+    "pages": [
+      "/art-of-prompting",
+      "/work/billiard-factory-and-c-l-bailey"
+    ]
+  },
+  {
+    "id": "glasper-r-r-now",
+    "name": "Robert Glasper, R+R=NOW release film (preview)",
+    "description": "A silent 27-second preview of the R+R=NOW release film, which Joshua Semolik directed, shot and edited. The full film with sound is on YouTube.",
+    "contentUrl": "/video/glasper-r-r-now.mp4",
+    "thumbnailUrl": "/images/glasper-film-poster.jpg",
+    "duration": "PT27S",
+    "creator": true,
+    "pages": [
+      "/work/robert-glasper-blue-note",
+      "/work/art-science-and-r-r-now-release-films"
+    ]
+  },
+  {
+    "id": "paperboy-final",
+    "name": "PaperBoy — final launch film",
+    "description": "A 56-second AI-assisted launch film directed by Joshua Semolik: an arcade opening leads into a neighborhood delivery adventure.",
+    "contentUrl": "/video/photo-video/paperboy-final.mp4",
+    "thumbnailUrl": "/images/photo-video/paperboy-character.webp",
+    "duration": "PT56S",
+    "creator": true,
+    "pages": [
+      "/photography-and-video"
+    ]
+  }
+]

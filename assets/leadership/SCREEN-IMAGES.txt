@@ -1,0 +1,15 @@
+RISOGRAPH SCREEN IMAGE UPDATE — November 20, 2026
+Mode: built-in image_gen edit/compositing.
+Edit target: untold-risograph-devices.png. New master: untold-risograph-devices-projects.png.
+Phone: Robert Glasper photograph, credit Todd Cooper (user-supplied filename).
+Laptop: user-supplied New York Knicks crowd screenshot.
+Tablet: user-supplied pasta preparation screenshot.
+All three supplied images received the existing risograph treatment. Screenshot controls removed. Existing device composition and section retained. WebP sizes preserve generated alpha. The portrait photographer is credited in the live figure caption.
+
+FINAL PROMPT
+Use case: compositing.
+Edit target image 1 is the existing Untold.works risograph device illustration. Preserve its exact arrangement: large laptop behind, angled phone overlapping left, upright tablet overlapping right. Preserve the device silhouettes, keyboard, frame outlines, orange and cobalt registration offsets, grain, halftone texture, canvas proportions and transparent background.
+Supporting insert image 2: Robert Glasper portrait by Todd Cooper. Put this portrait inside the PHONE screen, replacing the large U and abstract graphics. Preserve his recognizable face, sunglasses, leather jacket and clasped hands, crop to phone portrait frame.
+Supporting insert image 3: hands grating cheese over pasta. Put this image inside the TABLET screen, replacing abstract graphics. Show the hands, grater, falling cheese and plate. Remove the screenshot expand/search overlay controls.
+Supporting insert image 4: cheering New York Knicks crowd with blue/orange banner. Put this image inside the LAPTOP screen, replacing abstract graphics. Crop carefully for the wide display, keeping cheering faces, raised hands and recognizably NEW YORK KNICKS banner.
+Treat ALL THREE inserted photographs in the SAME tactile risograph print process as image 1: limited cobalt blue, vivid orange, charcoal black and warm cream inks, coarse photographic halftones, speckled paper grain, slight ink misregistration. Keep photo detail and subjects recognizable. The photos should fill their device screens with no blank graphic placeholders. Small tasteful 'untold.works' brand labels may remain at the screen bottom without obscuring the photographs. No giant text over faces. No browser controls, search icons, screenshot UI or extra objects. Preserve the existing external composition and alpha transparency, no opaque background, no glow, no gradient behind devices. Output landscape 1536x1024 with all devices complete.

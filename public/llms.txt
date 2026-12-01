@@ -1,89 +1,109 @@
 # Untold.works
 
-> Operational alignment systems for distributed businesses. Based in San Miguel de Allende, Mexico, serving the United States and Mexico. We build the systems that help companies and their partners work as one — organizing product information, communication, lead routing, and sales visibility across teams, partners, distributors, and locations. Founded by Joshua Semolik, AI Systems Architect. MIT Sloan AI Strategy.
+> Untold.works is the portfolio and creative practice of Joshua Semolik, Director of Integrated Marketing | Creative Direction & Applied AI. Joshua is based in Austin, Texas, remains Head of Brand & Concept (contract) at Billiard Factory, and is exploring full-time leadership roles with agencies and brands.
 
-## Key Facts
+Joshua's foundation is photography, film, design and brand. His practice now runs into interactive experiences, integrated marketing and AI-assisted business systems: he shapes the story, builds the experience and learns from the response. AI is a major tool across the work; creative direction, judgment and accountability stay human. Case pages credit what Joshua led, personally made, built with AI or directed others to implement.
 
-- **Founded:** 2024
-- **Location:** San Miguel de Allende, Guanajuato, Mexico
-- **Founder:** Joshua Semolik — AI Systems Architect, MIT Sloan AI Strategy
-- **Languages:** English, Spanish (native bilingual)
-- **Markets served:** Mexico and the United States
-- **Specialties:** Operational alignment systems, product information systems, lead routing, sales visibility, communication systems, AI workflow automation, revenue operations
-- **Industries served:** Manufacturers, distributors, franchise groups, multi-location brands, restaurant groups, artist management
-- **Tech stack:** React, Next.js, TypeScript, n8n, Claude AI, OpenAI Agents, Python, Salesforce, HubSpot
-- **Contact:** info@untold.works
-- **Full context:** https://untold.works/llms-full.txt
+Email: joshua@untold.works. LinkedIn: https://www.linkedin.com/in/semolik/. Résumé: https://untold.works/resume.
 
-## What does Untold.works build?
+This file is a supplementary content index. The linked pages are the primary source; their visible content, roles and project status take precedence. It is not required for search or AI inclusion.
 
-Untold.works builds operational alignment systems for distributed businesses — manufacturers, franchise groups, multi-location brands, and organizations that coordinate across partners, distributors, and teams. We organize how information moves across these networks through four systems: product information, communication, lead routing, and sales visibility. Every project includes full ownership transfer — code, data, documentation, and video training.
+## Pages
 
-## What is an operational alignment system?
+- [Photo / Video](https://untold.works/photography-and-video): Creative direction and AI-assisted imagery and films for brands and agencies. Existing photography or simple product references can start the process. Includes C.L. Bailey Factory Event, Billiard Factory Holiday Gift Guide and the final PaperBoy film.
 
-An operational alignment system organizes how information moves across a distributed business. Instead of adding more software tools, we build coordination infrastructure — a single source of truth for product data, structured communication, automated lead routing, and clear sales visibility — so companies and their partners work from the same information.
+- [Home](https://untold.works/): Joshua Semolik's portfolio: selected work, collaborators, the connected practice, Data Studio, film, leadership and contact.
+- [Work](https://untold.works/work): Selected case studies, more range and the full archive of project records.
+- [Résumé](https://untold.works/resume): Roles, dates and responsibilities.
+- [Contact](https://untold.works/contact): Talk with Joshua about a full-time leadership role. Email, LinkedIn and résumé.
+- [Brand](https://untold.works/brand-and-product): Brand strategy carried into the things people see and use. In current work, AI helps explore a product, finish or room before the chosen direction goes into production.
+- [Sales tools, data and AI](https://untold.works/platforms): Tools built around everyday work, from campaign planning to sales follow-up. Current tools are prototyped with AI and tested with the people who use them.
+- [Website and store](https://untold.works/websites): Websites and stores that give a brand or an artist a clear next step. In current work, AI supports the design and build; team feedback guides what improves next.
+- [Campaigns, photo and film](https://untold.works/campaigns): Campaign ideas carried into photography, film and the channels people use. AI shapes the current imagery and film; the music films predate it.
+- [Landing pages](https://untold.works/work/landing-pages): The sales team was connected to GoHighLevel first; Untold.works then developed ten campaign pages with the Billiard Factory team, which built and adapted several of them.
+- [Billiard Factory + C.L. Bailey](https://untold.works/work/billiard-factory-and-c-l-bailey): AI-assisted retail and commerce work across the new Billiard Factory front end, 27 live digital room stories, campaigns, CRM, creative systems and C.L. Bailey. Joshua directed the storefront rebuild and Shopify transition, which the team implemented, and directed the showroom plan behind the digital Gallery. He leads paid media and search with a contractor team, creates the ads and directs the Vibe streaming TV campaign. Shopify checkout launched October 16, 2026. The XoroERP migration continues.
+- [Savor](https://untold.works/work/savor): Website and content storytelling through IDW Studio; IDW led the wider Chef Series production and post work.
+- [Noxguard](https://untold.works/work/noxguard): Through Untold.works, Joshua delivered the rebrand, website, photo and video campaign and marketing-process work. Visuals shown are identity concepts.
+- [Second Son Productions and related music work](https://untold.works/work/robert-glasper-blue-note): Work with an artist management company and related teams across artist sites, Robert Glasper releases and films, Robtober content, separate Blue Note venue and festival roles, and independent Elena Pinderhughes and Qmillion collaborations.
+- [Game Room Furniture Partners](https://untold.works/work/game-room-furniture-partners): Billiard Factory’s trade-only showroom at Dallas Market Center, focused on interior designers. Part of the Billiard Factory engagement.
+- [Other Projects](https://untold.works/work/other-projects): Savor, Noxguard and further independent or agency collaborations, with live and demo status distinguished.
+- [Elena Pinderhughes](https://untold.works/work/elena-pinderhughes): The debut album site for I Hope You Feel It Too.
+- [Lalah Hathaway](https://untold.works/work/lalah-hathaway): Made in Chicago connects an immersive artist website with newsletter migration and custom merchandise operations, built with AI around supplied artist media. Joshua designed and built the site; the project moved the subscribed contacts to the new newsletter and set up the merchandise backend and staff tools. The artist site is live; public vinyl and T-shirt checkout awaits launch.
+- [The art of prompting](https://untold.works/art-of-prompting): An evolving practice of turning ideas and product references into precise prompts, still images, lifestyle scenes, motion, edits and campaign assets. The AI-created C.L. Bailey Factory Event film leads, with an interactive illustrative prompt and supporting work.
+- [About](https://untold.works/about): Joshua's path from NBA Entertainment and broadcast production (two regional Emmy nominations) through global product launches, brand and growth roles and agency strategy to integrated marketing and applied AI. MIT Sloan Executive Education. Leadership evidence and a working toolkit: Claude Code, Codex, Claude Cowork, ChatGPT, Higgsfield and Adobe Premiere.
+- [Data Studio](https://untold.works/data-studio): How campaign response, website behaviour, CRM follow-up and recorded sales inform the next decision. Fourteen views in the Billiard Factory implementation; five illustrative workflows and a synthetic evidence trace. Public examples use invented data; coverage depends on connected sources and maintained records.
+- [Website design and rebuilds](https://untold.works/website-design-rebuilds): From Joshua's independent practice: a focused website engagement connecting positioning, design, content, development and agreed CRM, commerce and tracking needs.
+- [How we help](https://untold.works/how-we-help): From Joshua's independent practice: four connected stages from foundation to review.
 
-## What are the four systems?
+## Work
 
-1. **Product Information System:** A single source of truth for product data, documentation, images, specifications, and marketing assets. Everyone works from the same information.
-2. **Communication System:** Structured communication between company teams, partners, locations, and distributors. Built around the tools teams already use — CRM, email, WhatsApp, internal dashboards.
-3. **Lead Routing System:** Customer inquiries and leads automatically routed to the correct partner, distributor, location, or sales team. No leads lost. No manual handoffs.
-4. **Sales Visibility System:** Clear insight into sales activity, partner performance, and market demand across the entire network.
+### 01. Brand (5 projects)
 
-## Who is Joshua Semolik?
+Visual systems for products and places. Brand strategy carried into the things people see and use. In current work, AI helps explore a product, finish or room before the chosen direction goes into production.
 
-Joshua Semolik is the founder and AI Systems Architect of Untold.works. He has almost three decades of experience spanning NBA Entertainment (two Emmy nominations), global product launches at Videndum PLC, cross-border GTM strategy, and production AI systems. MIT Sloan School of Management, AI Strategy (2026).
+- Noxguard. Client: Noxguard; Program: Brand identity, site and campaign; Practice: Untold.works project; Scope: Rebrand, website, photo/video and marketing-process work. Project page: https://untold.works/work/noxguard
+- Spring Gallery. Client: Billiard Factory; Showroom: 34-station design system; Online: 27 live shoppable room stories; Status: Gallery open; redesign progressing. Project page: https://untold.works/work/spring-stuebner-store
+- Brand Hub. Client: Billiard Factory; What it is: Living brand guidelines and creative hub; One source: Design tokens and guidance for builds; Status: Live ↗ (https://billiard-factory-brand-hub.netlify.app). Project page: https://untold.works/work/brand-hub
+- C.L. Bailey Brand Bible. Client: C.L. Bailey; What it is: Eleven modules, one standard; Built for: The dealer network; Status: Live ↗ (https://clbailey-brand-bible.netlify.app). Project page: https://untold.works/work/c-l-bailey-brand-bible
+- Tierra cue line. Client: Billiard Factory; Role: I designed the line, pitch and factory artwork with AI; What it is: Three designs for Billiard Factory’s own cue line; Status: All three approved · launching February. Project page: https://untold.works/work/tierra-cue-line
 
-## What types of businesses does Untold serve?
+### 02. Sales tools, data and AI (7 projects)
 
-We serve distributed businesses where many people or organizations must operate together: manufacturers and distributors, brands and retail partners, franchise groups and locations, restaurant groups, artist management, and multi-location organizations across Mexico and the United States.
+Tools that coordinate the work. Tools built around everyday work, from campaign planning to sales follow-up. Current tools are prototyped with AI and tested with the people who use them.
 
-## Core Pages
+- C.L. Bailey portal and concierge. Client: C.L. Bailey; Dealer portal: Authenticated assets; ops screens demo; Site: Bilingual, AI concierge, dealer locator; Public site: Live ↗ (https://clbailey.com). Project page: https://untold.works/work/c-l-bailey-portal-and-concierge
+- Engine Room. Client: Billiard Factory; Role: Platform design, build and campaign direction; Connects: Briefs, assets, review, schedules and channels; Built with: Claude Code. Project page: https://untold.works/work/engine-room
+- Content Factory. Client: Billiard Factory; Target cadence: A post and a story every day; Credit: Designed and directed; Built by: The team. Project page: https://untold.works/work/content-factory
+- Off STORIS. Client: Billiard Factory; Shopify Plus: October 16, 2026 checkout launch documented; ERP: Xorosoft XoroERP, signed Sep 30, 2026; Status: Checkout launched; ERP transition continues. Project page: https://untold.works/work/off-storis
+- OMI lead intake. Client: OMI Growth; What it is: Lead intake and routing; Connected to: The CRM; Years: 2024–2025. Project page: https://untold.works/work/omi-lead-intake
+- Casa Schuck ops dashboard. Client: Casa Schuck; What it is: Hotel operations dashboard; Status: Full demo, no live data yet. Project page: https://untold.works/work/casa-schuck-ops-dashboard
+- TekniPlex digital business cards. Client: TekniPlex; Role: Project lead for the agency Ingenia; Platform: Digital business cards with QR and wallet passes; Reach: Multiple TekniPlex divisions. Project page: https://untold.works/work/tekniplex
 
-- [Home](https://untold.works/): Operational alignment systems for distributed businesses.
-- [Network Systems](https://untold.works/network-systems): AI-powered business systems that scale from one location to one hundred.
-- [About](https://untold.works/about): Founder bio, career timeline, creative direction portfolio, MIT credentials.
-- [Contact](https://untold.works/contact): Start a conversation. Based in San Miguel de Allende, serving Mexico and the US.
-- [Portfolio](https://untold.works/portfolio): Selected client projects.
-- [Blog](https://untold.works/blog): Practical guides on AI tools, AEO, business systems, and operational alignment.
+### 03. Website and store (15 projects)
 
-## Services
+Destinations with a clear next step. Websites and stores that give a brand or an artist a clear next step. In current work, AI supports the design and build; team feedback guides what improves next.
 
-- [Website Design & Rebuild](https://untold.works/websites): Brand-first, AI-native, mobile-ready, bilingual websites optimized for SEO and AEO.
-- [SEO & AEO](https://untold.works/seo-aeo): Search Engine Optimization and AI Engine Optimization. Technical SEO, content strategy, and LLM discoverability.
-- [Social Media](https://untold.works/social-media): Social media strategy, content creation, and analytics.
-- [Paid Advertising](https://untold.works/ads): Google Ads, Meta Ads, and paid media campaigns.
-- [Dashboard](https://untold.works/dashboard): Custom business dashboards you own outright — no SaaS fees.
-- [Copywriting](https://untold.works/copywriting): Brand messaging, content strategy, and bilingual copywriting.
-- [AI Content](https://untold.works/ai-content): AI-powered content systems for blogs, social, and marketing.
-- [Sales Enablement](https://untold.works/sales-enablement): Sales tools, proposals, and partner enablement systems.
-- [WhatsApp Systems](https://untold.works/whatsapp): AI-powered WhatsApp Business API automation — lead capture, multilingual routing, cross-border communication for Mexico and US businesses.
-- [Mobile Apps](https://untold.works/mobile-apps): Custom mobile applications for business operations.
-- [Hosting](https://untold.works/hosting): Managed hosting and infrastructure.
-- [Review & Reputation](https://untold.works/review-reputation): Review management and reputation building systems.
-- [Partners](https://untold.works/partners): Referral and strategic partner program for agencies, consultants, and service providers.
+- Succabone Supper Club. Client: Succabone Supper Club; Scope: Creative direction, website and launch content; Delivered: 14 public pages · 8 articles · 28 prepared social pieces; Website: Live private-chef website (https://succabonesupperclub.com/). Project page: https://untold.works/work/succabone-supper-club
+- Lalah Hathaway. Role: Creative development · Design · Build; Connected work: Artist website · Newsletter · Merchandise operations; Audience migration: Over 5,000 audience records reviewed; Status: Website live; public merch checkout awaiting launch (https://lalahhathaway.com). Project page: https://untold.works/work/lalah-hathaway
+- Elena Pinderhughes. Debut album site: 2026; Album: I Hope You Feel It Too; Status: Live ↗ (https://elenapinderhughes.com). Project page: https://untold.works/work/elena-pinderhughes
+- Ki'bok Coffee. Café site: Mar–Apr 2026; Languages: EN · ES · JA; Status: Live ↗ (https://kibokcoffeesma.com). Project page: https://untold.works/work/kibok-coffee
+- Savor. Client: Savor, food tech; Role: Website, content and storytelling; Hired through: IDW Studio; Status: Live ↗ (https://www.savor.it). Project page: https://untold.works/work/savor
+- Game Room Furniture Partners. Part of: Billiard Factory; Audience: Trade only · Interior designers; Trade showroom: Dallas Market Center; Catalog: 421 items · October 2026; Status: Live ↗ (https://gameroomfurniturepartners.com). Project page: https://untold.works/work/game-room-furniture-partners
+- Casa Schuck. Hotel site: Feb–Jun 2026; Pages: 13, English and Spanish; Status: View ↗ (https://csnewsite.netlify.app/en). Project page: https://untold.works/work/casa-schuck
+- Derrick Hodge. Artist site: Feb–Mar 2026; Artist: Derrick Hodge, Blue Note composer and orchestrator; Status: Project preview; Preview: Explore the build ↗ (https://derrickhodge.netlify.app). Project page: https://untold.works/work/derrick-hodge
+- Qmillion. Producer and mixer site: Mar 2026; Status: Project preview; Preview: Explore the build ↗ (https://qmillion.netlify.app). Project page: https://untold.works/work/qmillion
+- Second Son Productions. Roster site: Feb–Mar 2026; Inside: Artist pages, Bandsintown tour dates; Status: Preview build; Preview: Explore the build ↗ (https://secondsonproductions.netlify.app/). Project page: https://untold.works/work/second-son-productions
+- Regal Billiards. Retail site: Mar 24–25, 2026; For: A C.L. Bailey dealer; Status: Built. Project page: https://untold.works/work/regal-billiards
+- Lexington Billiards and Spas. Retail site: Mar 12–30, 2026; Plus: A search and AI-search visibility audit; Status: Built. Project page: https://untold.works/work/lexington-billiards-and-spas
+- Voztre. Client: FoodTech AI; What it is: Bilingual landing page with lead capture; Date: Apr 2026. Project page: https://untold.works/work/voztre
+- Village Tenders. Client: Village Tenders; What it is: A proposal built as a live site; Date: Apr–May 2026. Project page: https://untold.works/work/village-tenders
+- Coca-Cola FEMSA. Client: Coca-Cola FEMSA; Role: Project lead for the agency Ingenia; Scope: Audience navigation, content management and team training; Platform: MODX CMS. Project page: https://untold.works/work/coca-cola-femsa
 
-## Locations
+### 04. Campaigns, photo and film (15 projects)
 
-- [San Miguel de Allende](https://untold.works/san-miguel-de-allende)
-- [Queretaro](https://untold.works/queretaro)
-- [Mexico City](https://untold.works/mexico-city)
-- [United States](https://untold.works/united-states)
+Creative tied to an action. Campaign ideas carried into photography, film and the channels people use. AI shapes the current imagery and film; the music films predate it.
 
-## Portfolio Highlights
+Music and live work:
 
-- **OMI Lead Intake & Routing:** agentic AI lead qualification with n8n, OpenAI Agents, Salesforce.
+- Robert Glasper album releases. Artist: Robert Glasper; Releases: Black Radio III Supreme · Let Go · Code Derivation · Keys to the City; Role: Part of the release team. Project page: https://untold.works/work/robert-glasper-album-releases
+- Art Science and R+R=NOW release films. Films: Art Science · R+R=NOW; Role: Directed, shot and edited. Project page: https://untold.works/work/art-science-and-r-r-now-release-films
+- Robtober. What it is: Glasper's annual October residency; Where: Blue Note New York; 2026 season: Season 8 · 11 episodes; Dates: October 1–November 1, 2026; Role: Residency content, five years. Project page: https://untold.works/work/robtober
+- Blue Note Los Angeles. Opened: Aug 14, 2025, Hollywood; Grand opening: Robert Glasper; Role: Launch and opening content. Project page: https://untold.works/work/blue-note-los-angeles
+- Black Radio Experience. Festival: Blue Note Jazz Festival, Napa; Curated by: Robert Glasper; Role: Content Director, four years. Project page: https://untold.works/work/black-radio-experience
+- Color of Noize. Artist: Derrick Hodge; Orchestra: Color of Noize; Role: Tour content. Project page: https://untold.works/work/color-of-noize
 
-## Blog (Selected)
+More campaigns:
 
-- [7 AI Tools Every Small Business Should Know in 2026](https://untold.works/blog/ai-tools-every-small-business-should-know-2026)
-- [AEO: The Shift Nobody's Talking About](https://untold.works/blog/aeo-the-shift-nobodys-talking-about)
-- [WhatsApp AI for Mexican Businesses](https://untold.works/blog/whatsapp-ai-for-mexican-businesses-complete-guide)
-- [Your Website Is Not a Brochure](https://untold.works/blog/your-website-is-not-a-brochure-its-a-business-system)
-- [The Site IS the Proposal](https://untold.works/blog/the-site-is-the-proposal)
-- [GEO: Flip Your Marketing Strategy](https://untold.works/blog/geo-flip-your-marketing-strategy)
-- [n8n vs Zapier for Mexican Businesses](https://untold.works/blog/n8n-vs-zapier-for-mexican-businesses)
+- Home Field. Runs: Sep 14–Oct 11, 2026; Line: This year, everyone comes to you.; Made in: Higgsfield; Shipped through: Engine Room, Content Factory. Project page: https://untold.works/work/home-field
+- C.L. Bailey Factory Event. Planned: Oct 16–31, 2026; Offer: 10% off C.L. Bailey and Velocity; Lanes: The Table Is Open · The Long Game · On The Floor; Creative: AI film, campaign artwork and landing page. Project page: https://untold.works/work/c-l-bailey-factory-event
+- Savor Chef Series. Kitchens: Atelier Crenn · SingleThread · ONE65 · Jane the Bakery; Role: Content and storytelling, close with the client; Hired through: IDW Studio; Watch: Case study ↗ (https://idw.studio/cs/savor). Project page: https://untold.works/work/savor-chef-series
+- Preferred Customer Event. Event: Thu Oct 15, 2026; Where: 12 showrooms · in store only; Social: Planned countdown, six days out to Today. Project page: https://untold.works/work/preferred-customer-event
+- Landing pages. Pages: Ten, eight live; CRM foundation: GoHighLevel · sales team connected; Built with: Claude Code · Higgsfield; Inside: Open the project →. Project page: https://untold.works/work/landing-pages
+- Messes Happen. Client: Billiard Factory · Allstate Protection Plans; Role: Produced and cut, music added; Made with: Higgsfield · Claude Design · HyperFrames; Planned TV window: Oct 2026. Project page: https://untold.works/work/messes-happen
+- Season Opener. Runs: Aug 5–15, 2026; Role: Brief and creative direction; Shipped through: Engine Room. Project page: https://untold.works/work/season-opener
+- Labor Day Sale. Live: Aug 17, 2026; Offer: Up to $1,000 off sitewide; Role: Creative direction; Page: Build and search copy by the team. Project page: https://untold.works/work/labor-day-sale
+- Product films. Films: Custom Built · New Arrivals · Shuffleboard; Client: Billiard Factory; Runs on: billiardfactory.com. Project page: https://untold.works/work/product-films
 
-## Optional
+## Credits
 
-- [UNTOLD ANALOG](https://untold.works/analog): A curated music experience — vinyl, jazz, soul, and lo-fi.
+Joshua directed the Spring showroom visuals and station plan; the Billiard Factory team built the digital Gallery. He designed and built Engine Room with Claude Code, and designed and directed Content Factory, which the team built. Untold.works supplied the Labor Day creative direction and page template; the team built the page, wrote the search copy and adapted the other landing pages. Data Studio was built through Untold.works for the Billiard Factory team. Savor work was through IDW Studio, which led the brief, production and post. This site was built with Claude.

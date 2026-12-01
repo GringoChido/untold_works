@@ -1,0 +1,37 @@
+/* Made in Chicago case: the lit room and its paths, opened states and the desktop/phone set.
+   Builds on CasePages.css (cs-*); scoped under .pf-site like the rest of the case system. */
+
+.pf-site .lh-room { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); align-items: start; gap: 32px clamp(24px, 3vw, 48px); margin-bottom: clamp(48px, 6vw, 88px); }
+.pf-site .lh-paths { padding-top: 14px; border-top: 2px solid var(--ink); }
+.pf-site .lh-paths-title { font-size: clamp(24px, 2vw, 30px); font-weight: 800; font-stretch: 85%; line-height: 1.04; letter-spacing: -.02em; word-spacing: .08em; text-wrap: balance; }
+.pf-site .lh-paths ol { margin: 16px 0 0; padding: 0; list-style: none; border-bottom: 1px solid var(--pf-rule); }
+.pf-site .lh-paths li { display: grid; grid-template-columns: 28px auto minmax(0, 1fr); align-items: baseline; gap: 10px; padding-block: 11px; border-top: 1px solid var(--pf-rule); font-size: 16px; line-height: 1.4; }
+.pf-site .lh-paths-n { font-size: 13px; font-weight: 650; color: var(--pf-muted); font-variant-numeric: tabular-nums; }
+.pf-site .lh-paths-to { font-weight: 750; text-align: right; }
+.pf-site .lh-paths-note { margin-top: 14px; font-size: 15px; line-height: 1.5; color: var(--pf-muted); }
+
+.pf-site .lh-opened { margin-bottom: 0; }
+.pf-site .lh-credit { margin-bottom: clamp(56px, 7vw, 104px); }
+
+/* Desktop and phone at one height: fr shares match each frame's aspect ratio (3:2 and 390:844) */
+.pf-site .lh-devices { margin-top: clamp(48px, 6vw, 88px); }
+.pf-site .lh-devices-set { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, .4621fr) minmax(0, .4621fr); align-items: start; gap: clamp(12px, 1.6vw, 24px); }
+.pf-site .lh-phone { overflow: hidden; background: var(--ink); }
+.pf-site .lh-phone img { display: block; width: 100%; height: auto; aspect-ratio: 390 / 844; object-fit: cover; }
+
+.pf-site .lh-signup { margin-top: clamp(24px, 2.4vw, 32px); }
+
+@media (max-width: 1000px) {
+  .pf-site .lh-room { grid-template-columns: minmax(0, 1fr); }
+  .pf-site .lh-paths ol { columns: 2; column-gap: clamp(24px, 4vw, 48px); border-bottom: 0; }
+  .pf-site .lh-paths li { break-inside: avoid; border-bottom: 1px solid var(--pf-rule); border-top: 0; }
+}
+@media (max-width: 860px) {
+  .pf-site .lh-devices-set { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pf-site .lh-devices-set > .cs-frame { grid-column: 1 / -1; }
+  .pf-site .lh-phone { width: 100%; max-width: 230px; justify-self: end; }
+  .pf-site .lh-phone + .lh-phone { justify-self: start; }
+}
+@media (max-width: 560px) {
+  .pf-site .lh-paths ol { columns: 1; border-top: 1px solid var(--pf-rule); }
+}

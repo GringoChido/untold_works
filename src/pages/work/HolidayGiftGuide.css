@@ -1,0 +1,33 @@
+.pf-site .holiday-opening { padding-top: clamp(32px,5vw,80px); }
+.pf-site .holiday-opening h1 { margin: 18px 0 24px; font-size: clamp(64px,10vw,150px); }
+.pf-site .holiday-opening > p { max-width: 72ch; }
+.pf-site .holiday-opening .holiday-lead { font-size: clamp(23px,2.3vw,33px); line-height: 1.35; max-width: 48ch; }
+.pf-site .holiday-opening .bf-nav { margin-top: 28px; }
+.pf-site .holiday-hero-strip { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; padding-top: 32px; }
+.pf-site .holiday-hero-strip figure { padding: 12px; background: #79372e; color: var(--paper); }
+.pf-site .holiday-hero-strip figure:nth-child(2) { background: var(--orange); color: var(--ink); }
+.pf-site .holiday-hero-strip img { width: 100%; height: auto; }
+.pf-site .holiday-case figcaption { padding-top: 12px; font-size: 13px; line-height: 1.5; }
+.pf-site .holiday-case .holiday-hero-strip figcaption, .pf-site .holiday-case .holiday-calendar figcaption { color: inherit; }
+.pf-site .holiday-editorial { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 32px; }
+.pf-site .holiday-editorial img { width: 100%; height: auto; border: 10px solid #79372e; }
+.pf-site .holiday-editorial figure:first-child img { border-color: var(--orange); }
+.pf-site .holiday-editions { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 28px; }
+.pf-site .holiday-editions img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.pf-site .holiday-editions h3 { margin-top: 18px; }
+.pf-site .holiday-editions p { margin-top: 12px; }
+.pf-site .holiday-editions .pf-link { margin-top: 14px; }
+.pf-site .holiday-calendar { padding: clamp(12px,2vw,26px); background: #79372e; color: var(--paper); }
+.pf-site .holiday-calendar img { width: 100%; height: auto; }
+.pf-site .holiday-stores { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 24px clamp(24px, 4vw, 64px); align-items: center; margin-top: clamp(36px, 5vw, 72px); padding-top: 22px; border-top: 1px solid var(--pf-rule); }
+.pf-site .holiday-stores h3 { margin-bottom: 14px; }
+.pf-site .holiday-stores p { max-width: 44ch; }
+.pf-site .holiday-stores img { width: 100%; height: auto; }
+@media(max-width:900px) { .pf-site .holiday-stores { grid-template-columns: 1fr; } }
+@media(max-width:700px) {
+ .pf-site .holiday-hero-strip { grid-template-columns: 1fr; gap: 24px; }
+ .pf-site .holiday-hero-strip figure { padding: 12px; }
+ .pf-site .holiday-hero-strip figcaption { padding: 12px 3px 3px; font-size: 13px; }
+ .pf-site .holiday-editorial, .pf-site .holiday-editions { grid-template-columns: 1fr; }
+ .pf-site .holiday-editions article { padding-bottom: 22px; border-bottom: 1px solid var(--pf-rule); }
+}

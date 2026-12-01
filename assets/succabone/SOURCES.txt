@@ -1,0 +1,15 @@
+Succabone portfolio source record, November 20, 2026
+
+Owner-supplied handoff:
+/Users/joshuasemolik/Desktop/Succabone - Untold Works Portfolio Handoff/Succabone Untold Works Handoff.docx
+Companion Asset sources.txt was read before copying.
+
+homepage.jpg and journal.jpg: exact copies of Selected assets/01 Website homepage.jpg and 02 Journal articles.jpg.
+marrow-primary.svg: exact copy of Selected assets/06 Marrow primary logo.svg. Owner-supplied selected master; implementation is credited, authorship is not assigned to Untold.
+inquiry-current.jpg: unretouched browser screenshot of https://succabonesupperclub.com/#inquire captured November 20, 2026. No form submitted.
+social-cocktails.jpg: exact copy of Claude outputs/Social launch content/02 Final exports/17-a-cocktail-worth-talking-about/17-a-cocktail-worth-talking-about.jpg in the colonial-supper-club project.
+social-carousel.jpg: exact copy of Claude outputs/Social launch content/02 Final exports/12-choose-the-rhythm-of-the-night/12-choose-the-rhythm-of-the-night_slide-1.jpg in that project.
+
+The two social examples were visually reviewed against current site wording and contain no retired SS mark or old Write Your Own headline. They are labeled prepared; posting is unconfirmed. The motion cover was excluded due to its retired SS mark.
+
+Responsive WebP derivatives are served through the existing Img manifest. No new grading, generation or screenshot retouching. All originals above remain intact. Project imagery includes supplied media, AI-assisted work and owner-finished edits, not documented client events or all-original Untold photography.

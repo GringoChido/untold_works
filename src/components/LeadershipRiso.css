@@ -1,0 +1,96 @@
+.offer-site .leadership-riso {
+  --leadership-accent: var(--riso-oxblood);
+  position: relative;
+  isolation: isolate;
+  color: var(--riso-ink);
+  background: #f1dfc2;
+  box-shadow: 0 0 0 100vmax #f1dfc2;
+  clip-path: inset(0 -100vmax);
+  padding-block: clamp(30px, 4vw, 64px) 24px;
+}
+.leadership-riso::before {
+  content: '';
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  z-index: -1;
+  background-image: var(--grain);
+  mix-blend-mode: multiply;
+  opacity: .18;
+  pointer-events: none;
+}
+.leadership-riso-masthead, .leadership-riso-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-block: 10px;
+  border-block-start: 2px solid currentColor;
+}
+.offer-site .leadership-riso .offer-kicker, .offer-site .leadership-riso-foot .offer-actions { margin: 0; }
+.riso-signature { font-weight: 800; letter-spacing: -.05em; font-size: 22px; }
+.leadership-riso-intro {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  align-items: end;
+  gap: 30px;
+  margin-block: clamp(22px, 3vw, 46px);
+}
+.offer-site .leadership-riso h2 {
+  font-size: clamp(51px, 6.8vw, 106px);
+  font-weight: 840;
+  line-height: .94;
+  letter-spacing: -.046em;
+  text-wrap: initial;
+}
+.offer-site .leadership-riso h2 em { color: var(--leadership-accent); text-shadow: none; }
+.offer-site .leadership-riso-intro p { max-width: 42ch; font-size: clamp(17px, 1.45vw, 21px); line-height: 1.48; }
+.leadership-riso-art { position: relative; margin: 0; }
+.riso-impression {
+  position: relative;
+  margin-inline: clamp(-20px, -1.5vw, -4px);
+  overflow: hidden;
+  aspect-ratio: 1.76;
+}
+.riso-impression img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 53%;
+}
+.offer-site .leadership-riso-art figcaption {
+  margin-top: 8px;
+  text-align: right;
+  font-size: 12px;
+  line-height: 1.4;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .leadership-riso-art.is-live .riso-impression img { animation: riso-settle 850ms var(--ease-out-expo) both; }
+  @keyframes riso-settle { from { transform: translateY(2%) scale(.965); } to { transform: none; } }
+}
+.offer-site .riso-proof {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  list-style: none;
+  margin: clamp(32px, 4vw, 64px) 0 28px;
+  padding: 0;
+}
+.riso-proof li { border-top: 1px solid currentColor; padding: 14px 0 0; font-size: 16px; line-height: 1.48; }
+.riso-proof strong { display: block; margin-bottom: 8px; color: var(--leadership-accent); font-size: 20px; line-height: 1.12; }
+.riso-proof a { text-decoration: underline; text-underline-offset: .18em; }
+.riso-ink-marks { display: flex; }
+.riso-ink-marks i { width: 17px; aspect-ratio: 1; border-radius: 50%; background: var(--orange); }
+.riso-ink-marks i + i { margin-inline-start: -4px; mix-blend-mode: multiply; background: var(--leadership-accent); }
+.riso-ink-marks i:last-child { background: var(--riso-ink); }
+@media (max-width: 920px) {
+  .offer-site .riso-proof { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .leadership-riso-intro { display: flex; flex-direction: column; align-items: start; gap: 16px; }
+  .offer-site .leadership-riso h2 { font-size: clamp(44px, 9.2vw, 64px); }
+  .riso-impression { margin-inline: calc(50% - 50vw); }
+}
+@media (max-width: 520px) {
+  .offer-site .riso-proof { grid-template-columns: 1fr; gap: 16px; }
+}

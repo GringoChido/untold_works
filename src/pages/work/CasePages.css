@@ -1,0 +1,135 @@
+/* Case studies: shared case-page composition on the portfolio identity.
+   Scoped to .pf-site .cs-* so these rules outrank the older element rules. */
+
+/* Older utility headings and labels, brought into the portfolio type system */
+.pf-site .cs-page :is(.display, .name) { letter-spacing: -.03em; text-wrap: balance; }
+.pf-site .cs-page .lbl { font-size: 13px; font-weight: 650; letter-spacing: .005em; text-transform: none; }
+
+/* Opening */
+.pf-site .cs-hero { padding-block: clamp(40px, 5.4vw, 80px) clamp(28px, 3.2vw, 48px); }
+.pf-site .cs-hero > .pf-meta { margin-bottom: clamp(14px, 1.8vw, 24px); }
+.pf-site .cs-h1 { max-width: 15ch; font-size: clamp(52px, 7.6vw, 116px); font-weight: 820; font-stretch: 76%; line-height: .98; letter-spacing: -.03em; word-spacing: .08em; text-wrap: balance; }
+.pf-site .cs-h1--compact { max-width: 22ch; font-size: clamp(46px, 6.4vw, 96px); }
+.pf-site .cs-h1--statement { max-width: 16ch; font-size: clamp(40px, 4.9vw, 72px); line-height: 1; }
+.pf-site .cs-lead { max-width: 50ch; margin-top: clamp(18px, 2vw, 28px); font-size: clamp(20px, 1.9vw, 26px); line-height: 1.4; letter-spacing: -.01em; text-wrap: pretty; }
+/* .cs-hero-grid, .cs-head and .cs-split share one column template, so right columns start at the same x on a page */
+.pf-site :is(.cs-hero-grid, .cs-head, .cs-split) { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); column-gap: clamp(32px, 5.4vw, 96px); }
+.pf-site .cs-hero-grid { display: grid; align-items: end; row-gap: 20px; }
+.pf-site .cs-hero-grid .cs-lead { margin-top: 0; }
+.pf-site .cs-jump { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 12px; }
+
+/* Figures and captions */
+.pf-site .cs-figure { margin: 0; min-width: 0; }
+.pf-site .cs-figure > img, .pf-site .cs-frame img { display: block; width: 100%; height: auto; }
+.pf-site .cs-frame { display: block; overflow: hidden; background: var(--ink); }
+.pf-site .cs-frame img { aspect-ratio: 3 / 2; object-fit: cover; }
+.pf-site .cs-frame--wide img { aspect-ratio: 16 / 9; }
+.pf-site .cs-frame--portrait img { aspect-ratio: 4 / 5; }
+.pf-site .cs-frame--square img { aspect-ratio: 1; }
+.pf-site .cs-frame--cinema img { aspect-ratio: 21 / 9; }
+.pf-site .cs-frame--screen img { aspect-ratio: 16 / 10; object-position: 50% 0; }
+.pf-site .cs-frame--native img { aspect-ratio: auto; }
+.pf-site .cs-frame--contain img { object-fit: contain; }
+.pf-site .cs-frame--light { background: #ededed; }
+.pf-site .cs-frame--mark img { object-fit: contain; padding: clamp(28px, 7%, 88px); }
+.pf-site .cs-cap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 20px; padding-top: 10px; font-size: 13px; line-height: 1.45; color: var(--pf-muted); }
+.pf-site .cs-cap strong { color: var(--ink); font-weight: 700; }
+.pf-site .cs-cap a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -12px; color: var(--ink); font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }
+
+/* Sections */
+.pf-site .cs-section { padding-block: clamp(56px, 7vw, 108px); }
+.pf-site .cs-section--flush { padding-top: 0; }
+.pf-site .cs-head { display: grid; align-items: end; row-gap: 16px; margin-bottom: clamp(28px, 3.4vw, 52px); padding-top: 16px; border-top: 2px solid var(--ink); }
+.pf-site .cs-head > p { max-width: 52ch; font-size: 18px; line-height: 1.55; }
+.pf-site .cs-kicker { display: block; margin-bottom: 12px; font-size: 14px; font-weight: 750; line-height: 1.4; }
+.pf-site .cs-h2 { font-size: clamp(36px, 4.5vw, 66px); font-weight: 800; font-stretch: 80%; line-height: .98; letter-spacing: -.03em; word-spacing: .08em; text-wrap: balance; }
+.pf-site .cs-h3 { font-size: clamp(25px, 2.3vw, 34px); font-weight: 800; font-stretch: 85%; line-height: 1.02; letter-spacing: -.025em; word-spacing: .08em; text-wrap: balance; }
+.pf-site .cs-prose { display: grid; gap: 16px; max-width: 62ch; font-size: 18px; line-height: 1.6; }
+.pf-site .cs-prose p { margin: 0; }
+.pf-site .cs-prose summary { cursor: pointer; padding-block: 10px; font-weight: 650; text-decoration: underline; text-underline-offset: 5px; }
+.pf-site .cs-prose details p { margin-top: 6px; }
+.pf-site .cs-split { display: grid; align-items: start; row-gap: 24px; }
+.pf-site .cs-links { display: flex; flex-wrap: wrap; gap: 0 26px; }
+/* A block that sits in the right-hand track of the shared column template */
+.pf-site .cs-right { width: calc((100% - clamp(32px, 5.4vw, 96px)) * .575); margin-left: auto; }
+.pf-site .cs-page .pf-link { min-height: 44px; }
+
+/* Equal frames in a group */
+.pf-site .cs-pair, .pf-site .cs-trio, .pf-site .cs-quad { display: grid; gap: clamp(28px, 3vw, 44px) clamp(12px, 1.6vw, 24px); }
+.pf-site .cs-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pf-site .cs-trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pf-site .cs-quad { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* Labelled figures in a pair share row tracks, so a wrapped label never pushes one frame below the other */
+.pf-site .cs-pair--aligned > .cs-figure { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+.pf-site .cs-pair-step { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; font-size: 15px; font-weight: 750; line-height: 1.3; }
+.pf-site .cs-pair-step span { font-weight: 500; color: var(--pf-muted); }
+
+/* A process read left to right */
+.pf-site .cs-flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 0; list-style: none; border-top: 2px solid var(--ink); }
+.pf-site .cs-flow li { position: relative; padding: 14px clamp(28px, 3vw, 44px) 0 0; font-size: 16px; line-height: 1.5; }
+.pf-site .cs-flow li:not(:last-child)::after { content: '→'; position: absolute; top: 10px; right: clamp(8px, 1vw, 16px); font-size: 20px; line-height: 1.2; }
+.pf-site .cs-flow strong { display: block; margin-bottom: 4px; font-size: 17px; font-weight: 750; line-height: 1.3; }
+
+/* Definition rows */
+.pf-site .cs-rows { border-bottom: 1px solid var(--pf-rule); }
+.pf-site .cs-rows > div { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 6px clamp(32px, 5.4vw, 96px); padding-block: 16px; border-top: 1px solid var(--pf-rule); }
+.pf-site .cs-rows > div:first-child { border-top: 2px solid var(--ink); }
+.pf-site .cs-rows dt { font-size: 17px; font-weight: 750; line-height: 1.35; }
+.pf-site .cs-rows dd { max-width: 58ch; margin: 0; font-size: 17px; line-height: 1.55; }
+.pf-site .cs-rows-title { display: block; margin-bottom: 4px; font-weight: 750; }
+
+/* Role and credits surfaced near the opening of compact project pages */
+.pf-site .cs-credits { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px clamp(20px, 3vw, 40px); max-width: 1100px; margin: 26px 0 0; padding-top: 14px; border-top: 2px solid var(--ink); }
+.pf-site .cs-credits--full { max-width: none; }
+.pf-site .cs-credits dt { font-size: 13px; font-weight: 750; line-height: 1.4; }
+.pf-site .cs-credits dd { margin: 4px 0 0; font-size: 16px; line-height: 1.5; }
+
+/* Release list */
+.pf-site .cs-records { padding: 0; list-style: none; border-bottom: 1px solid var(--pf-rule); }
+.pf-site .cs-records li { display: grid; grid-template-columns: 118px minmax(0, 1.3fr) minmax(0, 1fr); align-items: baseline; gap: 4px 24px; padding-block: 18px; border-top: 1px solid var(--pf-rule); }
+.pf-site .cs-records li:first-child { border-top: 2px solid var(--ink); }
+.pf-site .cs-records-date { font-size: 14px; font-weight: 650; line-height: 1.4; color: var(--pf-muted); font-variant-numeric: tabular-nums; }
+.pf-site .cs-records-title { font-size: clamp(22px, 2vw, 30px); font-weight: 800; font-stretch: 85%; line-height: 1.04; letter-spacing: -.02em; word-spacing: .08em; }
+.pf-site .cs-records-edition { font-size: 15px; line-height: 1.45; }
+.pf-site .cs-records-note { grid-column: 2 / -1; font-size: 15px; line-height: 1.5; color: var(--pf-muted); }
+
+/* Dark editorial band */
+.pf-site .cs-dark { position: relative; isolation: isolate; color: var(--paper); --focus-ring: var(--paper); }
+.pf-site .cs-dark::before { content: ''; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); background: var(--transit); }
+.pf-site .cs-dark .cs-head { border-top-color: var(--paper); }
+.pf-site .cs-dark .cs-cap { color: rgb(242 235 221 / 76%); }
+.pf-site .cs-dark .cs-cap strong, .pf-site .cs-dark .cs-cap a { color: var(--paper); }
+.pf-site .cs-dark .cs-frame { background: #000; }
+
+/* The opener already closes with a rule; the photo story beneath it should not draw a second one */
+.pf-site .cs-page .pf-opener + .case-photo-story { border-top: 0; }
+
+/* Reveal: frames rise once as they enter view (useReveal); visible by default */
+@media (prefers-reduced-motion: no-preference) {
+  .pf-site .cs-frame img { transition: transform .9s var(--ease-out-expo); }
+  .pf-site a.cs-frame:hover img { transform: scale(1.03); }
+}
+
+@media (max-width: 1000px) {
+  .pf-site .cs-quad { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pf-site .cs-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; }
+  .pf-site .cs-flow li:nth-child(2)::after { content: none; }
+}
+@media (max-width: 860px) {
+  .pf-site .cs-head, .pf-site .cs-split, .pf-site .cs-hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .pf-site .cs-right { width: auto; }
+  .pf-site .cs-trio { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 620px) {
+  .pf-site .cs-pair { grid-template-columns: minmax(0, 1fr); }
+  .pf-site .cs-flow { grid-template-columns: minmax(0, 1fr); border-top: 0; }
+  .pf-site .cs-flow li { padding: 12px 0 0; border-top: 1px solid var(--pf-rule); }
+  .pf-site .cs-flow li:first-child { border-top: 2px solid var(--ink); }
+  .pf-site .cs-flow li:not(:last-child)::after { content: none; }
+  .pf-site .cs-rows > div { grid-template-columns: minmax(0, 1fr); }
+  .pf-site .cs-records li { grid-template-columns: minmax(0, 1fr); }
+  .pf-site .cs-records-note { grid-column: auto; }
+}
+@media (max-width: 420px) {
+  .pf-site .cs-quad { grid-template-columns: minmax(0, 1fr); }
+}

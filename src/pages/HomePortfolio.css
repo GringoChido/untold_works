@@ -1,0 +1,115 @@
+/* Homepage composition for the creative practice. Shared pieces live in src/portfolio.css. */
+
+/* A. Orange masthead: the approved wordmark, with Joshua's name set beside .works */
+.pf-home .reference-hero-meta { align-items: center; justify-content: flex-end; }
+.pf-home .reference-hero-meta p { margin: 0; }
+.pf-home .pf-availability { display: inline-flex; align-items: center; gap: 10px; }
+.pf-home .pf-availability::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 4px rgb(31 31 27 / 18%); }
+.pf-home .pf-masthead-mark { position: relative; container-type: inline-size; margin: 22px -3px 30px; }
+.pf-home .pf-masthead-mark .reference-wordmark { display: block; width: 100%; height: auto; margin: 0; overflow: visible; }
+.pf-site.pf-home .pf-identity { display: flex; flex-direction: column; gap: 10px; margin: 26px 3px 0; font-size: inherit; font-stretch: 100%; line-height: 1; letter-spacing: 0; }
+.pf-home .pf-name { font-size: clamp(42px, 11cqi, 76px); font-weight: 750; line-height: .92; letter-spacing: -.035em; }
+.pf-home .pf-title { font-size: clamp(15px, 3.4cqi, 21px); font-weight: 600; line-height: 1.3; letter-spacing: -.005em; max-width: 34ch; }
+@media (min-width: 1000px) {
+  .pf-site.pf-home .pf-identity { position: absolute; left: 3px; bottom: .2cqi; width: 66%; margin: 0; gap: .7cqi; }
+  .pf-home .pf-name { font-size: 5.4cqi; line-height: .86; }
+  .pf-home .pf-title { font-size: max(15px, 1.36cqi); max-width: none; }
+}
+.pf-home .pf-masthead-bottom {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) auto; align-items: end;
+  gap: 24px clamp(24px, 3.6vw, 60px); padding: 26px 0 32px; border-top: 1px solid var(--print-rule);
+}
+.pf-site.pf-home .pf-positioning { margin: 0; font-size: clamp(28px, 2.9vw, 44px); font-weight: 800; font-stretch: 85%; line-height: 1.02; letter-spacing: -.03em; }
+.pf-site.pf-home .pf-foundation { margin: 0; max-width: 48ch; font-size: 17px; line-height: 1.55; }
+.pf-home .pf-actions { display: flex; flex-direction: column; gap: 10px; min-width: 250px; }
+.pf-home .reference-colophon { font-size: 12px; }
+.pf-home .reference-colophon a { text-underline-offset: 3px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pf-home .pf-masthead-mark .reference-wordmark { animation: pf-print 1.05s var(--ease-out-expo) both; }
+  .pf-home .print-works { transform-box: fill-box; animation: pf-slide .9s .35s var(--ease-out-expo) both; }
+  .pf-home .pf-identity { animation: pf-rise .8s .3s var(--ease-out-expo) both; }
+  .pf-home .pf-masthead-bottom > * { animation: pf-rise .8s var(--ease-out-expo) both; }
+  .pf-home .pf-masthead-bottom > :nth-child(1) { animation-delay: .42s; }
+  .pf-home .pf-masthead-bottom > :nth-child(2) { animation-delay: .5s; }
+  .pf-home .pf-masthead-bottom > :nth-child(3) { animation-delay: .58s; }
+}
+@keyframes pf-print { from { clip-path: inset(100% 0 0 0); transform: translateY(5%); } to { clip-path: inset(-10% 0 -10% 0); transform: none; } }
+@keyframes pf-slide { from { opacity: 0; transform: translateX(-4%); } }
+@keyframes pf-rise { from { opacity: 0; transform: translateY(14px); } }
+
+/* B. Selected work */
+.pf-home .pf-work { border-bottom: 1px solid var(--pf-rule); }
+.pf-home .pf-work > .pf-cases { margin-top: 0; }
+.pf-home .pf-work > .pf-cases .pf-frame img { aspect-ratio: 16 / 10; }
+.pf-home .pf-work > .pf-cases .pf-plate { box-shadow: none; }
+/* F. Film */
+.pf-site .pf-film { position: relative; isolation: isolate; padding-block: clamp(60px, 7vw, 108px); color: var(--paper); --focus-ring: var(--paper); }
+.pf-site .pf-film::before { content: ''; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); background: var(--ink); }
+.pf-site .pf-film-head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: end; gap: 24px clamp(32px, 5vw, 84px); margin-bottom: clamp(28px, 3vw, 44px); }
+.pf-site .pf-film h2 { color: var(--paper); font-size: clamp(46px, 6.2vw, 96px); font-weight: 800; font-stretch: 78%; line-height: .93; letter-spacing: -.03em; }
+.pf-site .pf-film h2 em { font-style: normal; color: #efa178; }
+.pf-site .pf-film-head p { margin: 0; max-width: 48ch; font-size: 17px; line-height: 1.55; }
+.pf-site .pf-credits { margin: 18px 0 6px; border-top: 1px solid rgb(242 235 221 / 32%); }
+.pf-site .pf-credits div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 9px 0; border-bottom: 1px solid rgb(242 235 221 / 32%); font-size: 14px; line-height: 1.45; }
+.pf-site .pf-credits dt { font-weight: 750; }
+.pf-site .pf-credits dd { margin: 0; }
+.pf-site .pf-film .showroom-film video { background: #000; }
+
+@media (max-width: 1100px) {
+  .pf-home .pf-masthead-bottom { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .pf-home .pf-actions { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; }
+}
+@media (max-width: 760px) {
+  .pf-home .pf-masthead-bottom { grid-template-columns: 1fr; padding-top: 22px; }
+  .pf-home .pf-actions { flex-direction: column; min-width: 0; }
+  .pf-home .pf-actions .pf-btn { width: 100%; }
+  .pf-home .reference-colophon span:nth-child(2) { display: none; }
+}
+.pf-site.pf-home .leadership-riso { margin-top: 0; }
+@media (max-width: 999px) {
+  .pf-home .pf-title > span:not(.pf-title-sep) { display: block; }
+  .pf-home .pf-title-sep { display: none; }
+}
+
+/* A2. A second ink plate under the wordmark: the print look, slightly off register. */
+.pf-home .print-untold-plate { fill: var(--paper); transform: translate(4px, 3px); }
+@media (prefers-reduced-motion: no-preference) {
+  .pf-home .print-untold-plate { animation: pf-register 1.4s .1s var(--ease-out-expo) both; }
+}
+@keyframes pf-register { from { transform: translate(30px, 22px); opacity: 0; } 30% { opacity: 1; } }
+
+@media (max-width: 420px) {
+  .pf-home .reference-hero-meta { flex-wrap: wrap; gap: 12px; }
+}
+@media (max-width: 900px) {
+  .pf-site .pf-film-head { grid-template-columns: 1fr; }
+}
+
+/* The edit strip plays each selected shot in the film below. */
+.pf-film .film-scenes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid rgb(242 235 221 / 38%);
+  background: var(--ink);
+  color: var(--paper);
+}
+.film-scenes button {
+  display: flex;
+  gap: clamp(8px, 1.2vw, 20px);
+  align-items: center;
+  padding: clamp(8px, 1vw, 14px);
+  text-align: left;
+  line-height: 1.2;
+  font-size: clamp(15px, 1.5vw, 22px);
+  font-weight: 680;
+}
+.film-scenes button + button { border-inline-start: 1px solid rgb(242 235 221 / 38%); }
+.film-scenes button img { width: 28%; height: auto; aspect-ratio: 16/9; object-fit: cover; }
+.film-scenes small { display: block; margin-bottom: 4px; color: #efb493; font: 600 12px/1.2 ui-monospace, monospace; }
+.film-scenes button:is(:hover, :focus-visible) { background: var(--riso-oxblood); }
+.film-scenes button:focus-visible { outline: 2px solid var(--paper); outline-offset: -3px; }
+@media (max-width: 600px) {
+  .film-scenes button { align-items: start; flex-direction: column; }
+  .film-scenes button img { width: 100%; }
+}
