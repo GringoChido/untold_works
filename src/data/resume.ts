@@ -31,7 +31,7 @@ export const resumeHeader = {
 };
 
 export const profile =
-  'Creative and integrated marketing leader with a foundation in photography, film, design and brand, now extending into interactive experiences, campaigns and AI-assisted business systems. Shapes the story, builds the experience and learns from the response. Develops pre-launch product narratives and internal sales materials that prepare organizations and sales teams. Experience spans brands, commerce, music and entertainment.';
+  'Creative and integrated marketing leader with a foundation in photography, film, design and brand, now extending into interactive experiences, campaigns and AI-assisted business systems. Leads with clarity and curiosity, building marketing teams that experiment boldly, learn fast and keep their focus on pipeline that drives growth. Works shoulder to shoulder with Sales, from showroom teams to dealer territories, and moves easily between strategy and detail. Fluent in social, creator and content marketing and paid social; builds creator systems rather than one-off posts, and approves, challenges and improves agency and partner work. Experience spans brands, commerce, music and entertainment.';
 
 export const experience: readonly Role[] = [
   {
@@ -42,6 +42,7 @@ export const experience: readonly Role[] = [
       'Direct brand, concept and AI-enabled creative work across Billiard Factory and C.L. Bailey, connecting retail experiences, campaigns, commerce and team workflows.',
       'Directed the website rebuild and Shopify transition, connecting brand, customer experience and configurable products. Project records document the October 2026 checkout launch; the broader ERP transition continues.',
       'Lead paid media and SEO/AEO (search engine and answer engine optimization); manage the contractor team, create ad assets and direct their placement. Direct the Vibe connected TV (CTV) campaign, build its ads and manage the account.',
+      'Work alongside Sales across 12 showrooms and C.L. Bailey dealer territories: campaign pages built on the sales CRM, every inquiry routed for follow-up, and creative tested and read against recorded sales.',
       'Direct Data Studio: fourteen working views connecting live activity, 99 KPIs, campaign and TV response, lead scoring, sales follow-up, customer journeys, forecasts and an executive decision ledger.',
       'Designed the Tierra cue collection with AI, from three distinct patterns and the pitch to factory artwork. All three designs approved; launching in February.',
       'Directed the Holiday Gift Guide program across eight recipient stories, three seasonal editions, shoppable editorial, organic and paid social, email and streaming TV.',
@@ -92,6 +93,7 @@ export const earlierExperience: readonly Role[] = [
     bullets: [
       'Led brand and go-to-market strategy for clients entering the U.S. market, aligning positioning, campaigns and teams across markets.',
       'Developed KPI frameworks and executive reporting to guide marketing decisions and improve visibility into campaign performance.',
+      'Ran creator and influencer programs for clients, managing the agencies and content partners behind them.',
     ],
     work: [
       { to: '/work/coca-cola-femsa', label: 'Coca-Cola FEMSA' },
@@ -131,8 +133,9 @@ export const earlierExperience: readonly Role[] = [
 ];
 
 export const practice = [
-  'Creative direction', 'Integrated marketing', 'Brand storytelling', 'Sales enablement', 'Music and entertainment', 'Commerce',
-  'AI adoption', 'Creative operations', 'Paid media', 'SEO/AEO', 'CTV', 'Marketing analytics',
+  'Creative direction', 'Integrated marketing', 'Brand voice', 'Brand storytelling', 'Social and creator marketing', 'Creator and influencer programs',
+  'Agency and partner management', 'Sales partnership', 'Commerce', 'Music and entertainment', 'AI adoption', 'Creative operations',
+  'Paid media and paid social', 'SEO/AEO', 'CTV', 'Content testing', 'Marketing analytics',
 ] as const;
 
 export const tools = [
