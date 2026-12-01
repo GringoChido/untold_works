@@ -16,7 +16,7 @@ The site is one chain of six stops, and the chain is the navigation:
 
 ## The data model
 
-`src/data/projects.json` is the single source of truth: an array of six stops (`slug`, `index`, `name`, `line`, `aiLine`, `thread`, `projects`). `thread` is that stop's Holiday Gift Guide caption. Each of the 40 projects has:
+`src/data/projects.json` is the single source of truth: an array of six stops (`slug`, `index`, `name`, `line`, `aiLine`, `thread`, `projects`). `thread` is that stop's Holiday Gift Guide caption. Each of the 29 projects has:
 
 - `name`, `projectPage` (its route), `line` (one line on what it is), `client`, `year` (null where no year is documented)
 - `tier`: `lead` (large card) or `record` (compact card)
@@ -40,7 +40,7 @@ npm run preview      # serve dist/ on http://localhost:4175
 
 ## Card review
 
-`/cards-review` shows all 40 cards and the six stop headers on one page, grouped by stop, with each card's art kind, source file, plate and orientation. It is `noindex`, outside the sitemap, `llms.txt` and every navigation, and exempt from the orphan check. Remove it (route, page, `reviewRoutes` in `scripts/routes.mjs`) before production.
+`/cards-review` shows every card and the six stop headers on one page, grouped by stop, with each card's art kind, source file, plate and orientation. It is `noindex`, outside the sitemap, `llms.txt` and every navigation, and exempt from the orphan check. Remove it (route, page, `reviewRoutes` in `scripts/routes.mjs`) before production.
 
 ## Where things live
 
