@@ -2,7 +2,7 @@
 # Old routes from the site before October 2026, each to the nearest new route.
 /portfolio/noxguard-brand-rebrand          /work/noxguard        301
 /portfolio/omi-lead-intake-qualification   /work/omi-lead-intake 301
-/portfolio/black-radio-experience         /work/black-radio-experience 301
+/portfolio/black-radio-experience         /work/robert-glasper-blue-note#black-radio-experience 301
 /portfolio/billiard-factory-retail-architecture /work/billiard-factory-and-c-l-bailey 301
 /portfolio/casa-schuck                   /work/casa-schuck     301
 /portfolio/qmillion                      /work/qmillion        301
@@ -12,25 +12,25 @@
 /portfolio/lexington-billiards           /work/lexington-billiards-and-spas 301
 /portfolio/second-son-productions        /work/second-son-productions 301
 /portfolio                                 /                    301
-/network-systems                           /platforms           301
+/network-systems                           /systems           301
 /seo-aeo                                   / 301
-/social-media                              /campaigns           301
-/ads                                       /campaigns           301
-/dashboard                                 /platforms           301
-/copywriting                               /campaigns           301
-/ai-content                                /campaigns           301
-/sales-enablement                          /platforms           301
-/mobile-apps                               /platforms           301
-/hosting                                   /platforms           301
-/review-reputation                         /campaigns           301
-/whatsapp                                  /platforms           301
+/social-media                              /campaign           301
+/ads                                       /campaign           301
+/dashboard                                 /systems           301
+/copywriting                               /campaign           301
+/ai-content                                /campaign           301
+/sales-enablement                          /systems           301
+/mobile-apps                               /systems           301
+/hosting                                   /systems           301
+/review-reputation                         /campaign           301
+/whatsapp                                  /systems           301
 /partners                                  /about               301
 /savings                                   /about               301
 /workshops                                 /about               301
 /solutions/small-business                 /   301
 /solutions/professional-services          /   301
-/solutions/*                               /platforms           301
-/solutions                                 /platforms           301
+/solutions/*                               /systems           301
+/solutions                                 /systems           301
 /locations/*                               /about               301
 /san-miguel-de-allende                     /about               301
 /queretaro                                 /about               301
@@ -45,7 +45,26 @@
 
 # Relevant former editorial pages discovered in Search Console.
 /blog/run-your-business-from-your-phone-the-real-guide / 301
-/blog/your-creative-eye-became-the-prompt /art-of-prompting    301
+/blog/your-creative-eye-became-the-prompt /story#how-its-made    301
 
 # The creative practice page now leads with the art of prompting.
 /for-your-business                         /                    301
+
+# December 2026: the chain rebuild. Retired pages, each to the stop or section that now holds its content.
+/brand-and-product                         /concept             301
+/platforms                                 /systems             301
+/websites                                  /experience          301
+/campaigns                                 /campaign            301
+/photography-and-video                     /story               301
+/art-of-prompting                          /story#how-its-made  301
+/how-we-help                               /contact             301
+/website-design-rebuilds                   /contact             301
+/site-map                                  /work                301
+/work/other-projects                       /work                301
+/work/robert-glasper-album-releases        /work/robert-glasper-blue-note#releases 301
+/work/art-science-and-r-r-now-release-films /work/robert-glasper-blue-note#release-films 301
+/work/robtober                             /work/robert-glasper-blue-note#robtober 301
+/work/blue-note-los-angeles                /work/robert-glasper-blue-note#blue-note-los-angeles 301
+/work/black-radio-experience               /work/robert-glasper-blue-note#black-radio-experience 301
+/work/color-of-noize                       /work/robert-glasper-blue-note#color-of-noize 301
+/work/savor-chef-series                    /work/savor#chef-series 301

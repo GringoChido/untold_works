@@ -37,6 +37,6 @@ export function ProjectInquiries({ children }: { children: ReactNode }) {
   }, [pathname, project]);
 
   const title = project && pages[project].title.split('|')[0].trim();
-  const href = title ? `mailto:${EMAIL}?subject=${encodeURIComponent('Let’s talk — ' + title)}` : CONTACT_HREF;
+  const href = title ? `mailto:${EMAIL}?subject=${encodeURIComponent('About ' + title)}` : CONTACT_HREF;
   return <ProjectEmail.Provider value={href}>{children}</ProjectEmail.Provider>;
 }

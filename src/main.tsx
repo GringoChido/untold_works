@@ -1,6 +1,7 @@
 import './index.css';
 import './analog.css';
 import './portfolio.css';
+import './chain.css';
 import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { App } from './App';

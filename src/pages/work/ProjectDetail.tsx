@@ -13,33 +13,13 @@ import { LabelRow } from '../../components/LabelRow';
 import { Layout } from '../../components/Layout';
 import { Visual } from '../../components/visuals/Visual';
 import { caseCopy } from '../../data/caseCopy';
-import { cardClasses, factHref, isExternal, projectEntries, slugify, type Project } from '../../data/categories';
-import manifest from '../../data/images.json';
-import { caseSequence } from '../../data/portfolio';
+import { cardClasses, entryFor, factHref, isExternal, type Project, type Visual as VisualData } from '../../data/categories';
 import { usePageMeta } from '../../hooks/usePageMeta';
 import './CasePages.css';
 
-const images = manifest as Record<string, { base: string; widths: number[] } | { svg: true }>;
-const frameUrl = (src: string) => {
-  const entry = images[src];
-  return entry && 'base' in entry ? `/images/${entry.base}-${entry.widths.includes(800) ? 800 : entry.widths[entry.widths.length - 1]}.webp` : `/images/${src}`;
-};
-
-/** The next case for the close: the portfolio sequence when the page is in it, otherwise the page's own next. */
-const closingNext = (pathname: string, target: { label: string; to: string }) => {
-  if (caseSequence.some((item) => item.to === pathname)) return undefined;
-  const sequenced = caseSequence.find((item) => item.to === target.to);
-  if (sequenced) return sequenced;
-  const entry = projectEntries.find(({ project }) => project.projectPage === target.to);
-  const line = entry ? caseCopy[`${entry.category.slug}/${slugify(entry.project.name)}`]?.headline ?? '' : '';
-  const image = entry?.project.visual.type === 'image' ? frameUrl(entry.project.visual.src) : undefined;
-  return { to: target.to, label: target.label, line, image };
-};
-
 const creditLabels = ['Role', 'Credit', 'Credits', 'Built by', 'Hired through', 'Status'];
 
-const ProjectVisual = ({ project, poster = false }: { project: Project; poster?: boolean }) => {
-  const visual = project.visual;
+const ProjectVisual = ({ project, visual, poster = false }: { project: Project; visual: VisualData; poster?: boolean }) => {
   if (visual.type === 'image') {
     return (
       <div className={`overflow-hidden bg-ink ${poster ? 'p-3 md:p-8' : ''}`}>
@@ -55,7 +35,7 @@ const ProjectVisual = ({ project, poster = false }: { project: Project; poster?:
   }
 
   return (
-    <div className={`flex min-h-[360px] items-center justify-center p-5 md:min-h-[640px] md:p-16 ${cardClasses[project.color]}`}>
+    <div className={`flex min-h-[360px] items-center justify-center p-5 md:min-h-[640px] md:p-16 ${cardClasses[project.color ?? 'ink']}`}>
       <div className="w-full max-w-[960px]">
         <Visual visual={visual} sizes="(min-width: 768px) 960px, 100vw" size="home" eager />
       </div>
@@ -65,23 +45,21 @@ const ProjectVisual = ({ project, poster = false }: { project: Project; poster?:
 
 export const ProjectDetail = () => {
   const { pathname } = useLocation();
-  const index = projectEntries.findIndex(({ project }) => project.projectPage === pathname);
-  const entry = projectEntries[index];
-  const copy = entry && caseCopy[`${entry.category.slug}/${slugify(entry.project.name)}`];
+  const entry = entryFor(pathname);
+  const copy = entry && caseCopy[pathname];
 
   usePageMeta({
     title: entry ? `${entry.project.name}, Untold.works` : 'Page not found | Untold.works',
-    description: copy?.lead ?? 'This page could not be found. Explore our work or get in touch.',
+    description: copy?.lead ?? 'This page could not be found. Explore the work or get in touch.',
     path: pathname,
     noindex: !entry || !copy,
   });
 
   if (!entry || !copy) return <NotFound />;
 
-  const { category, project } = entry;
-  const parent = copy.parent ?? { label: category.name, to: `/${category.slug}` };
-  const next = projectEntries[(index + 1) % projectEntries.length];
-  const nextTarget = copy.next ?? { label: next.project.name, to: next.project.projectPage };
+  const { stop, project } = entry;
+  const visual = project.visual;
+  const parent = copy.parent ?? { label: stop.name, to: `/${stop.slug}` };
   const live = project.facts.find((fact) => fact.href && isExternal(fact.href));
   const credits = copy.opener ? [] : creditLabels.flatMap((label) => {
     const text = copy.focus.find((item) => item.label === label)?.text ?? project.facts.find((fact) => fact.label === label)?.value;
@@ -112,12 +90,12 @@ export const ProjectDetail = () => {
               )}
             </section>
 
-            {project.projectPage === '/work/home-field' ? <HomeFieldFilm /> : !copy.photoStory && (
+            {project.projectPage === '/work/home-field' ? <HomeFieldFilm /> : !copy.photoStory && visual && (
             <figure className="m-0">
-              <ProjectVisual project={project} poster={copy.visualLayout === 'poster'} />
+              <ProjectVisual project={project} visual={visual} poster={copy.visualLayout === 'poster'} />
               <figcaption className="lbl flex flex-wrap items-center justify-between gap-4 border-b border-current py-4 text-[13px]">
                 <span className="flex flex-col gap-2">
-                  <span>{`${project.name} / ${category.name}${project.visual.tag ? ` / ${project.visual.tag}` : ''}`}</span>
+                  <span>{`${project.name} / ${stop.name}${visual.tag ? ` / ${visual.tag}` : ''}`}</span>
                   {copy.visualCredit && <span>{copy.visualCredit}</span>}
                 </span>
                 {live && <a href={live.href} target="_blank" rel="noopener noreferrer" className="-my-3 inline-flex min-h-11 items-center underline underline-offset-4">{destinationLabel}</a>}
@@ -129,10 +107,10 @@ export const ProjectDetail = () => {
 
         {copy.opener && <CaseOpener {...copy.opener} />}
 
-        {copy.photoStory && project.visual.type === 'image' ? (
+        {copy.photoStory && visual?.type === 'image' ? (
           <section id="project-story" className="case-photo-story" aria-labelledby="project-story-title">
             <figure>
-              <Img src={project.visual.src} alt={project.visual.alt} eager sizes="(max-width: 800px) 100vw, (min-width: 1440px) 830px, 62vw" />
+              <Img src={visual.src} alt={visual.alt} eager sizes="(max-width: 800px) 100vw, (min-width: 1440px) 830px, 62vw" />
               <figcaption className="lbl">{copy.photoStory.caption}</figcaption>
             </figure>
             <div>
@@ -158,6 +136,22 @@ export const ProjectDetail = () => {
           <section id="project-films" className="flex scroll-mt-6 flex-col gap-7 pb-20 md:pb-28" aria-labelledby="project-films-title">
             <LabelRow left={<span id="project-films-title">Watch the work</span>} right="Selected films" />
             {copy.films.map((film) => <CaseFilm key={film.id} {...film} />)}
+          </section>
+        )}
+
+        {copy.pageCapture && (
+          <section className="flex flex-col gap-7 pb-20 md:pb-28" aria-labelledby="project-capture-title">
+            <h2 id="project-capture-title" className="name m-0 text-[clamp(34px,3.6vw,56px)] leading-[1]">{copy.pageCapture.title}</h2>
+            <figure className="cs-capture m-0">
+              <div className="cs-capture-pair">
+                {copy.pageCapture.images.map((image, index) => (
+                  <div key={image.src} className="cs-capture-frame">
+                    <Img src={image.src} alt={image.alt} sizes={index ? '(min-width: 768px) 20vw, 60vw' : '(min-width: 768px) 70vw, 100vw'} className="block h-auto w-full" />
+                  </div>
+                ))}
+              </div>
+              <figcaption className="lbl border-b border-current py-4 text-[13px]">{copy.pageCapture.caption}</figcaption>
+            </figure>
           </section>
         )}
 
@@ -241,7 +235,7 @@ export const ProjectDetail = () => {
             </div>
           </section>
         )}
-        <CaseNext next={closingNext(pathname, nextTarget)} />
+        <CaseNext />
       </main>
       <Footer />
     </Layout>

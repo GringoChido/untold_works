@@ -79,7 +79,7 @@ export const usePageMeta = ({ title, description, path, noindex = false, service
       schema.type = 'application/ld+json';
       document.head.appendChild(schema);
     }
-    const isCase = path.startsWith('/work/') && !['/work/other-projects', '/work/robert-glasper-blue-note', '/work/billiard-factory-and-c-l-bailey'].includes(path);
+    const isCase = path.startsWith('/work/') && !['/work/robert-glasper-blue-note', '/work/billiard-factory-and-c-l-bailey'].includes(path);
     const page = { '@type': meta?.type ?? 'WebPage', '@id': `${url}#webpage`, url,
       name: pageTitle, description: pageDescription, inLanguage: 'en',
       isPartOf: { '@id': websiteId }, author: { '@id': personId }, publisher: { '@id': studioId },

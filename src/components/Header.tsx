@@ -2,12 +2,13 @@ import { useEffect, useRef, type CSSProperties } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useProjectEmail } from './ProjectInquiries';
 import { EMAIL, SITE_URL } from '../site';
+import { ChainRail } from './ChainRail';
 
 type Crumb = { label: string; to?: string };
 
-const pages = [['/work','Work'],['/about','About'],['/contact','Contact']];
-const workPaths = ['/brand-and-product', '/platforms', '/websites', '/campaigns', '/art-of-prompting', '/photography-and-video', '/data-studio'];
-const isCurrent = (pathname: string, to: string) => pathname === to || (to === '/work' && (pathname.startsWith('/work/') || workPaths.includes(pathname))) || (to === '/about' && pathname === '/resume');
+const pages = [['/work', 'Work'], ['/about', 'About'], ['/resume', 'Résumé'], ['/contact', 'Contact']];
+const workPaths = ['/concept', '/story', '/experience', '/campaign', '/systems', '/data-studio'];
+const isCurrent = (pathname: string, to: string) => pathname === to || (to === '/work' && (pathname.startsWith('/work/') || workPaths.includes(pathname)));
 
 export const Header = ({ crumbs }: { crumbs?: Crumb[] }) => {
   const { pathname } = useLocation();
@@ -29,7 +30,7 @@ export const Header = ({ crumbs }: { crumbs?: Crumb[] }) => {
   const trail = [{ label: 'Home', to: '/' }, ...(crumbs ?? []).filter((crumb) => crumb.to !== '/')];
   const schema = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', '@id': `${SITE_URL}${pathname}#breadcrumbs`,
     itemListElement: trail.map((crumb, index) => ({ '@type': 'ListItem', position: index + 1, name: crumb.label, item: SITE_URL + (crumb.to ?? pathname) })) };
-  return (
+  return (<>
   <header className={`site-header flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-b border-current py-5 md:py-6${crumbs && crumbs.length > 1 ? ' site-header--trail' : ''}`}>
     {crumbs && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />}
     <div className="flex min-w-0 flex-wrap items-baseline gap-x-5 gap-y-1">
@@ -82,5 +83,6 @@ export const Header = ({ crumbs }: { crumbs?: Crumb[] }) => {
       <p className="site-menu-foot"><a className="site-menu-mail" href={projectEmail}>{EMAIL} <span aria-hidden="true">↗</span></a></p>
     </dialog>
   </header>
-  );
+  <ChainRail />
+  </>);
 };

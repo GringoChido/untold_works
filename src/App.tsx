@@ -6,28 +6,51 @@ import { pageComponent } from './pageLoader';
 const About = pageComponent('About');
 const Category = pageComponent('Category');
 const Home = pageComponent('Home');
-const HowWeHelp = pageComponent('HowWeHelp');
-const WebsiteDesign = pageComponent('WebsiteDesign');
 const Work = pageComponent('Work');
-const SiteMap = pageComponent('SiteMap');
 const MarketingIntelligence = pageComponent('MarketingIntelligence');
-const ArtOfPrompting = pageComponent('ArtOfPrompting');
 const Contact = pageComponent('Contact');
 const Resume = pageComponent('Resume');
 const NotFound = pageComponent('NotFound');
+const CardsReview = pageComponent('CardsReview');
 const ElenaPinderhughes = pageComponent('ElenaPinderhughes');
 const EngineRoom = pageComponent('EngineRoom');
 const GlasperBlueNote = pageComponent('GlasperBlueNote');
 const LalahHathaway = pageComponent('LalahHathaway');
 const LandingPages = pageComponent('LandingPages');
 const Noxguard = pageComponent('Noxguard');
-const OtherProjects = pageComponent('OtherProjects');
 const ProjectDetail = pageComponent('ProjectDetail');
 const BilliardFactoryEngagement = pageComponent('BilliardFactoryEngagement');
 const Savor = pageComponent('Savor');
 const HolidayGiftGuide = pageComponent('HolidayGiftGuide');
 const Succabone = pageComponent('Succabone');
 const PhotoVideo = pageComponent('PhotoVideo');
+const PaperBoy = pageComponent('PaperBoy');
+const BuyingGuides = pageComponent('BuyingGuides');
+
+/** Retired routes, each to the place its content now lives (mirrored as 301s in scripts/legacy-redirects.txt). */
+const retired: [string, string][] = [
+  ['/marketing-intelligence', '/data-studio'],
+  ['/work-together', '/contact'],
+  ['/for-your-business', '/'],
+  ['/consulting', '/contact'],
+  ['/brand-and-product', '/concept'],
+  ['/platforms', '/systems'],
+  ['/websites', '/experience'],
+  ['/campaigns', '/campaign'],
+  ['/photography-and-video', '/story'],
+  ['/art-of-prompting', '/story#how-its-made'],
+  ['/how-we-help', '/contact'],
+  ['/website-design-rebuilds', '/contact'],
+  ['/site-map', '/work'],
+  ['/work/other-projects', '/work'],
+  ['/work/robert-glasper-album-releases', '/work/robert-glasper-blue-note#releases'],
+  ['/work/art-science-and-r-r-now-release-films', '/work/robert-glasper-blue-note#release-films'],
+  ['/work/robtober', '/work/robert-glasper-blue-note#robtober'],
+  ['/work/blue-note-los-angeles', '/work/robert-glasper-blue-note#blue-note-los-angeles'],
+  ['/work/black-radio-experience', '/work/robert-glasper-blue-note#black-radio-experience'],
+  ['/work/color-of-noize', '/work/robert-glasper-blue-note#color-of-noize'],
+  ['/work/savor-chef-series', '/work/savor#chef-series'],
+];
 
 const ScrollManager = () => {
   const { pathname, hash } = useLocation();
@@ -97,36 +120,31 @@ export const App = () => (
       </a>
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/website-design-rebuilds" element={<WebsiteDesign />} />
-        <Route path="/how-we-help" element={<HowWeHelp />} />
         <Route path="/work" element={<Work />} />
-        <Route path="/site-map" element={<SiteMap />} />
-        <Route path="/marketing-intelligence" element={<Navigate to="/data-studio" replace />} />
+        <Route path="/concept" element={<Category slug="concept" />} />
+        <Route path="/story" element={<PhotoVideo />} />
+        <Route path="/experience" element={<Category slug="experience" />} />
+        <Route path="/campaign" element={<Category slug="campaign" />} />
+        <Route path="/systems" element={<Category slug="systems" />} />
         <Route path="/data-studio" element={<MarketingIntelligence />} />
-        <Route path="/brand-and-product" element={<Category slug="brand-and-product" />} />
-        <Route path="/platforms" element={<Category slug="platforms" />} />
-        <Route path="/websites" element={<Category slug="websites" />} />
-        <Route path="/campaigns" element={<Category slug="campaigns" />} />
         <Route path="/work/landing-pages" element={<LandingPages />} />
         <Route path="/work/engine-room" element={<EngineRoom />} />
         <Route path="/work/noxguard" element={<Noxguard />} />
         <Route path="/work/billiard-factory-and-c-l-bailey" element={<BilliardFactoryEngagement />} />
         <Route path="/work/robert-glasper-blue-note" element={<GlasperBlueNote />} />
-        <Route path="/work/other-projects" element={<OtherProjects />} />
         <Route path="/work/savor" element={<Savor />} />
         <Route path="/work/lalah-hathaway" element={<LalahHathaway />} />
         <Route path="/work/elena-pinderhughes" element={<ElenaPinderhughes />} />
         <Route path="/work/holiday-gift-guide" element={<HolidayGiftGuide />} />
         <Route path="/work/succabone-supper-club" element={<Succabone />} />
+        <Route path="/work/paperboy" element={<PaperBoy />} />
+        <Route path="/work/buying-guides" element={<BuyingGuides />} />
         <Route path="/work/:slug" element={<ProjectDetail />} />
-        <Route path="/art-of-prompting" element={<ArtOfPrompting />} />
-        <Route path="/photography-and-video" element={<PhotoVideo />} />
+        <Route path="/cards-review" element={<CardsReview />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/resume" element={<Resume />} />
-        <Route path="/work-together" element={<Navigate to="/contact" replace />} />
-        <Route path="/for-your-business" element={<Navigate to="/" replace />} />
-        <Route path="/consulting" element={<Navigate to="/contact" replace />} />
         <Route path="/about" element={<About />} />
+        {retired.map(([from, to]) => <Route key={from} path={from} element={<Navigate to={to} replace />} />)}
         <Route path="*" element={<NotFound />} />
       </Routes>
     </ProjectInquiries>
