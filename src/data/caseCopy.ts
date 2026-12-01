@@ -25,6 +25,7 @@ export type CaseCopy = {
   galleryNote?: string;
   galleryColumns?: 2 | 3;
   links?: ReadonlyArray<{ label: string; href: string }>;
+  pageCapture?: { title: string; caption: string; images: ReadonlyArray<{ src: string; alt: string }> };
 };
 
 /** Every compact case has its own editorial angle. Detailed cases remain hand built. */

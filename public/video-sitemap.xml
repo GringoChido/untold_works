@@ -1,6 +1,56 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
-  <url><loc>https://untold.works/</loc>
+  <url><loc>https://untold.works/story</loc>
+    <video:video>
+      <video:thumbnail_loc>https://untold.works/images/cl-bailey-storefront-poster.jpg</video:thumbnail_loc>
+      <video:title>The Factory Event, C.L. Bailey campaign film</video:title>
+      <video:description>A 1:05 campaign film Joshua Semolik created with AI for C.L. Bailey&apos;s Factory Event: a city, a newspaper, a train and finally the game room. The outdoor and transit advertising scenes are creative visualizations, not booked placements.</video:description>
+      <video:content_loc>https://untold.works/video/cl-bailey-factory-event.mp4</video:content_loc>
+      <video:duration>65</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://untold.works/images/bf-holiday-tv-title.webp</video:thumbnail_loc>
+      <video:title>Holiday Gift Guide, 30-second streaming TV spot</video:title>
+      <video:description>Billiard Factory&apos;s Holiday Gift Guide cut for streaming TV, made with AI and directed by Joshua Semolik. It follows the guide&apos;s shopping lists, from a new cue for Dad to a game room rug for Mom.</video:description>
+      <video:content_loc>https://untold.works/video/bf-holiday-tv.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://untold.works/images/velocity-ball-launch-poster.webp</video:thumbnail_loc>
+      <video:title>Velocity ball set, product concept film</video:title>
+      <video:description>An AI-created product concept film for Billiard Factory&apos;s Velocity Premium Billiard Ball Set: a branded shipping container opens and oversized billiard balls roll out one by one.</video:description>
+      <video:content_loc>https://untold.works/video/velocity-ball-launch.mp4</video:content_loc>
+      <video:duration>28</video:duration>
+    </video:video>
+  </url>
+  <url><loc>https://untold.works/work/robert-glasper-blue-note</loc>
+    <video:video>
+      <video:thumbnail_loc>https://untold.works/images/glasper-film-poster.jpg</video:thumbnail_loc>
+      <video:title>Robert Glasper, R+R=NOW release film (preview)</video:title>
+      <video:description>A silent 27-second preview of the R+R=NOW release film, which Joshua Semolik directed, shot and edited. The full film with sound is on YouTube.</video:description>
+      <video:content_loc>https://untold.works/video/glasper-r-r-now.mp4</video:content_loc>
+      <video:duration>27</video:duration>
+    </video:video>
+  </url>
+  <url><loc>https://untold.works/work/paperboy</loc>
+    <video:video>
+      <video:thumbnail_loc>https://untold.works/images/photo-video/paperboy-character.webp</video:thumbnail_loc>
+      <video:title>PaperBoy — final launch film</video:title>
+      <video:description>A 56-second AI-assisted launch film directed by Joshua Semolik: an arcade opening leads into a neighborhood delivery adventure.</video:description>
+      <video:content_loc>https://untold.works/video/photo-video/paperboy-final.mp4</video:content_loc>
+      <video:duration>56</video:duration>
+    </video:video>
+  </url>
+  <url><loc>https://untold.works/work/holiday-gift-guide</loc>
+    <video:video>
+      <video:thumbnail_loc>https://untold.works/images/bf-holiday-tv-title.webp</video:thumbnail_loc>
+      <video:title>Holiday Gift Guide, 30-second streaming TV spot</video:title>
+      <video:description>Billiard Factory&apos;s Holiday Gift Guide cut for streaming TV, made with AI and directed by Joshua Semolik. It follows the guide&apos;s shopping lists, from a new cue for Dad to a game room rug for Mom.</video:description>
+      <video:content_loc>https://untold.works/video/bf-holiday-tv.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+    </video:video>
+  </url>
+  <url><loc>https://untold.works/work/c-l-bailey-factory-event</loc>
     <video:video>
       <video:thumbnail_loc>https://untold.works/images/cl-bailey-storefront-poster.jpg</video:thumbnail_loc>
       <video:title>The Factory Event, C.L. Bailey campaign film</video:title>
@@ -16,104 +66,6 @@
       <video:description>A 1:05 campaign film Joshua Semolik created with AI for C.L. Bailey&apos;s Factory Event: a city, a newspaper, a train and finally the game room. The outdoor and transit advertising scenes are creative visualizations, not booked placements.</video:description>
       <video:content_loc>https://untold.works/video/cl-bailey-factory-event.mp4</video:content_loc>
       <video:duration>65</video:duration>
-    </video:video>
-  </url>
-  <url><loc>https://untold.works/work/art-science-and-r-r-now-release-films</loc>
-    <video:video>
-      <video:thumbnail_loc>https://untold.works/images/glasper-film-poster.jpg</video:thumbnail_loc>
-      <video:title>Robert Glasper, R+R=NOW release film (preview)</video:title>
-      <video:description>A silent 27-second preview of the R+R=NOW release film, which Joshua Semolik directed, shot and edited. The full film with sound is on YouTube.</video:description>
-      <video:content_loc>https://untold.works/video/glasper-r-r-now.mp4</video:content_loc>
-      <video:duration>27</video:duration>
-    </video:video>
-  </url>
-  <url><loc>https://untold.works/work/c-l-bailey-factory-event</loc>
-    <video:video>
-      <video:thumbnail_loc>https://untold.works/images/cl-bailey-storefront-poster.jpg</video:thumbnail_loc>
-      <video:title>The Factory Event, C.L. Bailey campaign film</video:title>
-      <video:description>A 1:05 campaign film Joshua Semolik created with AI for C.L. Bailey&apos;s Factory Event: a city, a newspaper, a train and finally the game room. The outdoor and transit advertising scenes are creative visualizations, not booked placements.</video:description>
-      <video:content_loc>https://untold.works/video/cl-bailey-factory-event.mp4</video:content_loc>
-      <video:duration>65</video:duration>
-    </video:video>
-  </url>
-  <url><loc>https://untold.works/work/billiard-factory-and-c-l-bailey</loc>
-    <video:video>
-      <video:thumbnail_loc>https://untold.works/images/cl-bailey-storefront-poster.jpg</video:thumbnail_loc>
-      <video:title>The Factory Event, C.L. Bailey campaign film</video:title>
-      <video:description>A 1:05 campaign film Joshua Semolik created with AI for C.L. Bailey&apos;s Factory Event: a city, a newspaper, a train and finally the game room. The outdoor and transit advertising scenes are creative visualizations, not booked placements.</video:description>
-      <video:content_loc>https://untold.works/video/cl-bailey-factory-event.mp4</video:content_loc>
-      <video:duration>65</video:duration>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://untold.works/images/bf-holiday-tv-title.webp</video:thumbnail_loc>
-      <video:title>Holiday Gift Guide, 30-second streaming TV spot</video:title>
-      <video:description>Billiard Factory&apos;s Holiday Gift Guide cut for streaming TV, made with AI and directed by Joshua Semolik. It follows the guide&apos;s shopping lists, from a new cue for Dad to a game room rug for Mom.</video:description>
-      <video:content_loc>https://untold.works/video/bf-holiday-tv.mp4</video:content_loc>
-      <video:duration>30</video:duration>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://untold.works/images/velocity-ball-launch-poster.webp</video:thumbnail_loc>
-      <video:title>Velocity ball set, product concept film</video:title>
-      <video:description>An AI-created product concept film for Billiard Factory&apos;s Velocity Premium Billiard Ball Set: a branded shipping container opens and oversized billiard balls roll out one by one.</video:description>
-      <video:content_loc>https://untold.works/video/velocity-ball-launch.mp4</video:content_loc>
-      <video:duration>28</video:duration>
-    </video:video>
-  </url>
-  <url><loc>https://untold.works/work/holiday-gift-guide</loc>
-    <video:video>
-      <video:thumbnail_loc>https://untold.works/images/bf-holiday-tv-title.webp</video:thumbnail_loc>
-      <video:title>Holiday Gift Guide, 30-second streaming TV spot</video:title>
-      <video:description>Billiard Factory&apos;s Holiday Gift Guide cut for streaming TV, made with AI and directed by Joshua Semolik. It follows the guide&apos;s shopping lists, from a new cue for Dad to a game room rug for Mom.</video:description>
-      <video:content_loc>https://untold.works/video/bf-holiday-tv.mp4</video:content_loc>
-      <video:duration>30</video:duration>
-    </video:video>
-  </url>
-  <url><loc>https://untold.works/work/robert-glasper-blue-note</loc>
-    <video:video>
-      <video:thumbnail_loc>https://untold.works/images/glasper-film-poster.jpg</video:thumbnail_loc>
-      <video:title>Robert Glasper, R+R=NOW release film (preview)</video:title>
-      <video:description>A silent 27-second preview of the R+R=NOW release film, which Joshua Semolik directed, shot and edited. The full film with sound is on YouTube.</video:description>
-      <video:content_loc>https://untold.works/video/glasper-r-r-now.mp4</video:content_loc>
-      <video:duration>27</video:duration>
-    </video:video>
-  </url>
-  <url><loc>https://untold.works/art-of-prompting</loc>
-    <video:video>
-      <video:thumbnail_loc>https://untold.works/images/cl-bailey-storefront-poster.jpg</video:thumbnail_loc>
-      <video:title>The Factory Event, C.L. Bailey campaign film</video:title>
-      <video:description>A 1:05 campaign film Joshua Semolik created with AI for C.L. Bailey&apos;s Factory Event: a city, a newspaper, a train and finally the game room. The outdoor and transit advertising scenes are creative visualizations, not booked placements.</video:description>
-      <video:content_loc>https://untold.works/video/cl-bailey-factory-event.mp4</video:content_loc>
-      <video:duration>65</video:duration>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://untold.works/images/velocity-ball-launch-poster.webp</video:thumbnail_loc>
-      <video:title>Velocity ball set, product concept film</video:title>
-      <video:description>An AI-created product concept film for Billiard Factory&apos;s Velocity Premium Billiard Ball Set: a branded shipping container opens and oversized billiard balls roll out one by one.</video:description>
-      <video:content_loc>https://untold.works/video/velocity-ball-launch.mp4</video:content_loc>
-      <video:duration>28</video:duration>
-    </video:video>
-  </url>
-  <url><loc>https://untold.works/photography-and-video</loc>
-    <video:video>
-      <video:thumbnail_loc>https://untold.works/images/cl-bailey-storefront-poster.jpg</video:thumbnail_loc>
-      <video:title>The Factory Event, C.L. Bailey campaign film</video:title>
-      <video:description>A 1:05 campaign film Joshua Semolik created with AI for C.L. Bailey&apos;s Factory Event: a city, a newspaper, a train and finally the game room. The outdoor and transit advertising scenes are creative visualizations, not booked placements.</video:description>
-      <video:content_loc>https://untold.works/video/cl-bailey-factory-event.mp4</video:content_loc>
-      <video:duration>65</video:duration>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://untold.works/images/bf-holiday-tv-title.webp</video:thumbnail_loc>
-      <video:title>Holiday Gift Guide, 30-second streaming TV spot</video:title>
-      <video:description>Billiard Factory&apos;s Holiday Gift Guide cut for streaming TV, made with AI and directed by Joshua Semolik. It follows the guide&apos;s shopping lists, from a new cue for Dad to a game room rug for Mom.</video:description>
-      <video:content_loc>https://untold.works/video/bf-holiday-tv.mp4</video:content_loc>
-      <video:duration>30</video:duration>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://untold.works/images/photo-video/paperboy-character.webp</video:thumbnail_loc>
-      <video:title>PaperBoy — final launch film</video:title>
-      <video:description>A 56-second AI-assisted launch film directed by Joshua Semolik: an arcade opening leads into a neighborhood delivery adventure.</video:description>
-      <video:content_loc>https://untold.works/video/photo-video/paperboy-final.mp4</video:content_loc>
-      <video:duration>56</video:duration>
     </video:video>
   </url>
 </urlset>

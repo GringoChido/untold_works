@@ -1,33 +1,27 @@
-/** Every route on the site. Cards in projects.json supply their own detail routes. */
+/** Every route on the site. The six stops and their projects come from projects.json. */
 import { readFileSync } from 'fs';
 import { join } from 'path';
 
-const categories = JSON.parse(readFileSync(join(import.meta.dirname, '..', 'src/data/projects.json'), 'utf-8'));
-const projectRoutes = categories.flatMap((category) =>
-  [...category.music, ...category.projects].map((project) => project.projectPage),
-);
-if (projectRoutes.some((route) => typeof route !== 'string' || !route.startsWith('/work/')) ||
-    new Set(projectRoutes).size !== projectRoutes.length) {
-  throw new Error('Each project card needs a unique /work/ route.');
+export const stops = JSON.parse(readFileSync(join(import.meta.dirname, '..', 'src/data/projects.json'), 'utf-8'));
+export const projects = stops.flatMap((stop) => stop.projects.map((project) => ({ ...project, home: stop.slug })));
+export const stopRoutes = stops.map((stop) => '/' + stop.slug);
+
+const projectRoutes = projects.map((project) => project.projectPage);
+if (projects.length !== 40 || new Set(projectRoutes).size !== projectRoutes.length ||
+    projectRoutes.some((route) => typeof route !== 'string' || !(route.startsWith('/work/') || stopRoutes.includes(route)))) {
+  throw new Error('The chain needs 40 projects, each with one unique route.');
 }
 
-export const routes = [
+export const routes = [...new Set([
   '/',
-  ...categories.map((category) => '/' + category.slug),
+  ...stopRoutes,
   ...projectRoutes,
   '/work/billiard-factory-and-c-l-bailey',
-  '/work/holiday-gift-guide',
-  // This editorial overview groups several music projects; each card also has its own page.
-  '/work/robert-glasper-blue-note',
-  '/work/other-projects',
-  '/art-of-prompting',
-  '/photography-and-video',
-  '/data-studio',
   '/work',
-  '/site-map',
-  '/how-we-help',
-  '/website-design-rebuilds',
-  '/contact',
-  '/resume',
   '/about',
-];
+  '/resume',
+  '/contact',
+])];
+
+/** Prerendered for review only: noindex, outside the sitemap, llms.txt and every navigation. */
+export const reviewRoutes = ['/cards-review'];

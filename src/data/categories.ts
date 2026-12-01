@@ -1,27 +1,43 @@
 import raw from './projects.json';
-import type { CardColor, Category, Project } from './types';
+import type { CardColor, Project, Stop, StopSlug } from './types';
 
-export type { CardColor, Category, Fact, Project, Visual } from './types';
+export type { CardArt, CardColor, Chapter, Fact, Plate, Project, Stop, StopSlug, Visual } from './types';
 
-/** projects.json is the source of truth for every category, project, color, visual and fact row. */
-export const categories = raw as unknown as Category[];
+/** projects.json is the source of truth: six stops, each project filed once under its home stop. */
+export const stops = raw as unknown as Stop[];
 
-export const categoryBySlug = (slug: string): Category => {
-  const found = categories.find((c) => c.slug === slug);
-  if (!found) throw new Error(`Unknown category: ${slug}`);
+export const stopBySlug = (slug: string): Stop => {
+  const found = stops.find((stop) => stop.slug === slug);
+  if (!found) throw new Error(`Unknown stop: ${slug}`);
   return found;
 };
 
-/** Brand and product → Platforms → Websites → Campaigns → Brand and product. */
-export const nextCategory = (category: Category): Category =>
-  categories[(categories.indexOf(category) + 1) % categories.length];
+export const stopPath = (slug: StopSlug) => '/' + slug;
 
-export const projectCount = (category: Category): number => category.projects.length + category.music.length;
+export const stopNeighbours = (stop: Stop) => {
+  const index = stops.indexOf(stop);
+  return { previous: stops[index - 1], next: stops[index + 1] };
+};
 
-export type ProjectEntry = { category: Category; project: Project };
-export const projectEntries: ProjectEntry[] = categories.flatMap((category) =>
-  [...category.music, ...category.projects].map((project) => ({ category, project })),
-);
+export type ProjectEntry = { stop: Stop; project: Project };
+
+/** Every project in chain order, with its home stop. */
+export const projectEntries: ProjectEntry[] = stops.flatMap((stop) => stop.projects.map((project) => ({ stop, project })));
+
+export const entryFor = (route: string) => projectEntries.find(({ project }) => project.projectPage === route);
+
+export const leads = (stop: Stop) => stop.projects.filter((project) => project.tier === 'lead');
+export const records = (stop: Stop) => stop.projects.filter((project) => project.tier === 'record');
+
+/** The next lead project in chain order after any page, for "next case" links. */
+export const nextLead = (route: string): ProjectEntry => {
+  const index = projectEntries.findIndex(({ project }) => project.projectPage === route);
+  for (let step = 1; step <= projectEntries.length; step += 1) {
+    const entry = projectEntries[(Math.max(index, 0) + step) % projectEntries.length];
+    if (entry.project.tier === 'lead' && entry.project.projectPage !== route) return entry;
+  }
+  return projectEntries[0];
+};
 
 /** Keep project artwork legible on paper or ink. */
 export const cardClasses: Record<CardColor, string> = {
@@ -40,9 +56,6 @@ const projectPages: Record<string, string> = {
   'Noxguard.dc.html': '/work/noxguard',
 };
 
-export const projectRoute = (ref: string | null): string | null =>
-  ref ? (ref.startsWith('/') ? ref : (projectPages[ref] ?? null)) : null;
-
 export const isExternal = (href: string): boolean => /^https?:\/\//.test(href);
 
 /** Internal fact-row hrefs point at design files; map them to routes. */
@@ -54,11 +67,3 @@ export const slugify = (text: string): string =>
     .replace(/[’']/g, '')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
-
-export const layerChipClasses: Record<CardColor, string> = {
-  sage: 'bg-cream text-ink',
-  ochre: 'bg-cream text-ink',
-  teal: 'bg-ink text-cream',
-  burgundy: 'bg-ink text-cream',
-  ink: 'border-rule border-cream text-cream',
-};

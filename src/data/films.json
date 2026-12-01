@@ -8,12 +8,9 @@
     "duration": "PT1M5S",
     "creator": true,
     "pages": [
-      "/",
-      "/art-of-prompting",
-      "/work/billiard-factory-and-c-l-bailey",
+      "/story",
       "/work/c-l-bailey-factory-event",
-      "/work/engine-room",
-      "/photography-and-video"
+      "/work/engine-room"
     ]
   },
   {
@@ -26,8 +23,7 @@
     "creator": true,
     "pages": [
       "/work/holiday-gift-guide",
-      "/work/billiard-factory-and-c-l-bailey",
-      "/photography-and-video"
+      "/story"
     ]
   },
   {
@@ -39,8 +35,7 @@
     "duration": "PT28S",
     "creator": false,
     "pages": [
-      "/art-of-prompting",
-      "/work/billiard-factory-and-c-l-bailey"
+      "/story"
     ]
   },
   {
@@ -52,8 +47,7 @@
     "duration": "PT27S",
     "creator": true,
     "pages": [
-      "/work/robert-glasper-blue-note",
-      "/work/art-science-and-r-r-now-release-films"
+      "/work/robert-glasper-blue-note"
     ]
   },
   {
@@ -65,7 +59,7 @@
     "duration": "PT56S",
     "creator": true,
     "pages": [
-      "/photography-and-video"
+      "/work/paperboy"
     ]
   }
 ]

@@ -3,7 +3,9 @@ import { accessSync, constants, existsSync, mkdirSync } from 'fs';
 import { mkdir, writeFile } from 'fs/promises';
 import { dirname, join, resolve } from 'path';
 import { tmpdir } from 'os';
-import { routes } from './scripts/routes.mjs';
+import { reviewRoutes, routes as publicRoutes } from './scripts/routes.mjs';
+
+const routes = [...publicRoutes, ...reviewRoutes];
 
 // Netlify's build cache may be unavailable when the CLI runs locally. Use a
 // writable temporary cache rather than Puppeteer's default home cache.

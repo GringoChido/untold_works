@@ -1,1361 +1,1793 @@
 [
- {
-  "slug": "brand-and-product",
-  "index": "01",
-  "name": "Brand",
-  "deliverables": [
-   "Brand strategy and positioning",
-   "Naming",
-   "Logo, color and type",
-   "Brand guidelines",
-   "Rebrand rollout"
-  ],
-  "color": "ochre",
-  "caption": "Visual systems for products and places.",
-  "intro": "Brand strategy carried into the things people see and use. In current work, AI helps explore a product, finish or room before the chosen direction goes into production.",
-  "layers": [
-   "Brand",
-   "Product and place"
-  ],
-  "projects": [
-   {
-    "order": 1,
-    "name": "Noxguard",
-    "color": "teal",
-    "visual": {
-     "type": "image",
-     "src": "noxguard-packaging.webp",
-     "alt": "Packaging mockup of Noxguard branded DEF cartons stacked on a pallet",
-     "tag": "Untold.works project · Packaging concept",
-     "fit": "cover"
-    },
-    "facts": [
-     {
-      "label": "Client",
-      "value": "Noxguard"
-     },
-     {
-      "label": "Program",
-      "value": "Brand identity, site and campaign"
-     },
-     {
-      "label": "Practice",
-      "value": "Untold.works project"
-     },
-     {
-      "label": "Scope",
-      "value": "Rebrand, website, photo/video and marketing-process work"
-     }
-    ],
-    "projectPage": "/work/noxguard"
-   },
-   {
-    "order": 2,
-    "name": "Spring Gallery",
-    "color": "ochre",
-    "visual": {
-     "type": "image",
-     "src": "spring-gallery-skylar-live.jpg",
-     "alt": "The live Skylar Pit Lane collection page showing a rendered room and shoppable product hotspots",
-     "tag": "Live page · rendered room",
-     "fit": "cover"
-    },
-    "facts": [
-     {
-      "label": "Client",
-      "value": "Billiard Factory"
-     },
-     {
-      "label": "Showroom",
-      "value": "34-station design system"
-     },
-     {
-      "label": "Online",
-      "value": "27 live shoppable room stories"
-     },
-     {
-      "label": "Status",
-      "value": "Gallery open; redesign progressing"
-     }
-    ],
-    "projectPage": "/work/spring-stuebner-store"
-   },
-   {
-    "order": 3,
-    "name": "Brand Hub",
-    "color": "sage",
-    "visual": {
-     "type": "image",
-     "src": "brand-hub.jpg",
-     "alt": "The Billiard Factory Brand Hub home page",
-     "tag": "Brand guidelines",
-     "fit": "cover"
-    },
-    "facts": [
-     {
-      "label": "Client",
-      "value": "Billiard Factory"
-     },
-     {
-      "label": "What it is",
-      "value": "Living brand guidelines and creative hub"
-     },
-     {
-      "label": "One source",
-      "value": "Design tokens and guidance for builds"
-     },
-     {
-      "label": "Status",
-      "value": "Live ↗",
-      "href": "https://billiard-factory-brand-hub.netlify.app"
-     }
-    ],
-    "projectPage": "/work/brand-hub"
-   },
-   {
-    "order": 4,
-    "name": "C.L. Bailey Brand Bible",
-    "color": "ink",
-    "visual": {
-     "type": "image",
-     "src": "clb-brand-bible.jpg",
-     "alt": "The C.L. Bailey Guidelines Engine home page",
-     "tag": "Guidelines Engine",
-     "fit": "cover"
-    },
-    "facts": [
-     {
-      "label": "Client",
-      "value": "C.L. Bailey"
-     },
-     {
-      "label": "What it is",
-      "value": "Eleven modules, one standard"
-     },
-     {
-      "label": "Built for",
-      "value": "The dealer network"
-     },
-     {
-      "label": "Status",
-      "value": "Live ↗",
-      "href": "https://clbailey-brand-bible.netlify.app"
-     }
-    ],
-    "projectPage": "/work/c-l-bailey-brand-bible"
-   },
-   {
-    "order": 5,
-    "name": "Tierra cue line",
-    "color": "burgundy",
-    "visual": {
-     "type": "image",
-     "src": "tierra-cover.png",
-     "alt": "Concept renders of the Cascabel, Brasa and Cauce cue butts against terracotta",
-     "tag": "Concept renders",
-     "fit": "cover"
-    },
-    "facts": [
-     {
-      "label": "Client",
-      "value": "Billiard Factory"
-     },
-     {
-      "label": "Role",
-      "value": "I designed the line, pitch and factory artwork with AI"
-     },
-     {
-      "label": "What it is",
-      "value": "Three designs for Billiard Factory’s own cue line"
-     },
-     {
-      "label": "Status",
-      "value": "All three approved · launching February"
-     }
-    ],
-    "projectPage": "/work/tierra-cue-line"
-   }
-  ],
-  "music": []
- },
- {
-  "slug": "platforms",
-  "index": "02",
-  "name": "Sales tools, data and AI",
-  "deliverables": [
-   "Sales plan and playbook",
-   "Pitch decks and one-page sheets",
-   "Dealer or partner portal",
-   "CRM setup and lead follow-up",
-   "In-store screens and showroom tools",
-   "Data Studio for marketing and sales",
-   "Daily priorities and decision reviews",
-   "Custom AI tools for your team",
-   "Staff training"
-  ],
-  "color": "ink",
-  "caption": "Tools that coordinate the work.",
-  "intro": "Tools built around everyday work, from campaign planning to sales follow-up. Current tools are prototyped with AI and tested with the people who use them.",
-  "layers": [
-   "Customer AI",
-   "Lead capture & CRM",
-   "Creative workflows",
-   "Operations"
-  ],
-  "projects": [
-   {
-    "order": 1,
-    "name": "C.L. Bailey portal and concierge",
-    "color": "ochre",
-    "visual": {
-     "type": "image",
-     "src": "clbailey-concierge.jpg",
-     "alt": "The clbailey.com home page with the AI showroom concierge open",
-     "tag": "AI showroom concierge",
-     "fit": "cover"
-    },
-    "facts": [
-     {
-      "label": "Client",
-      "value": "C.L. Bailey"
-     },
-     {
-      "label": "Dealer portal",
-      "value": "Authenticated assets; ops screens demo"
-     },
-     {
-      "label": "Site",
-      "value": "Bilingual, AI concierge, dealer locator"
-     },
-     {
-      "label": "Public site",
-      "value": "Live ↗",
-      "href": "https://clbailey.com"
-     }
-    ],
-    "projectPage": "/work/c-l-bailey-portal-and-concierge"
-   },
-   {
-    "order": 2,
-    "name": "Engine Room",
-    "color": "ink",
-    "visual": {
-     "type": "image",
-     "src": "home-field-shot.jpg",
-     "alt": "Home Field campaign image of a player lining up a pool shot, made and run through Engine Room",
-     "tag": "Marketing platform · Built with AI",
-     "fit": "cover"
-    },
-    "facts": [
-     {
-      "label": "Client",
-      "value": "Billiard Factory"
-     },
-     {
-      "label": "Role",
-      "value": "Platform design, build and campaign direction"
-     },
-     {
-      "label": "Connects",
-      "value": "Briefs, assets, review, schedules and channels"
-     },
-     {
-      "label": "Built with",
-      "value": "Claude Code"
-     }
-    ],
-    "projectPage": "/work/engine-room"
-   },
-   {
-    "order": 3,
-    "name": "Content Factory",
-    "color": "teal",
-    "visual": {
-     "type": "image",
-     "src": "content-factory-concept.png",
-     "alt": "Concept visualization of billiards photography contact sheets moving through a physical review and publishing workflow",
-     "tag": "Concept visualization",
-     "fit": "cover"
-    },
-    "facts": [
-     {
-      "label": "Client",
-      "value": "Billiard Factory"
-     },
-     {
-      "label": "Target cadence",
-      "value": "A post and a story every day"
-     },
-     {
-      "label": "Credit",
-      "value": "Designed and directed"
-     },
-     {
-      "label": "Built by",
-      "value": "The team"
-     }
-    ],
-    "projectPage": "/work/content-factory"
-   },
-   {
-    "order": 4,
-    "name": "Off STORIS",
-    "color": "burgundy",
-    "visual": {
-     "type": "image",
-     "src": "shopify-commerce.svg",
-     "alt": "Shopify logo above Billiard Factory room photography, introducing the ecommerce transformation",
-     "tag": "Commerce transition",
-     "fit": "cover"
-    },
-    "facts": [
-     {
-      "label": "Client",
-      "value": "Billiard Factory"
-     },
-     {
-      "label": "Shopify Plus",
-      "value": "October 16, 2026 checkout launch documented"
-     },
-     {
-      "label": "ERP",
-      "value": "Xorosoft XoroERP, signed Sep 30, 2026"
-     },
-     {
-      "label": "Status",
-      "value": "Checkout launched; ERP transition continues"
-     }
-    ],
-    "projectPage": "/work/off-storis"
-   },
-   {
-    "order": 5,
-    "name": "OMI lead intake",
-    "color": "burgundy",
-    "visual": {
-     "type": "image",
-     "src": "omi.jpg",
-     "alt": "OMI Mexico expansion artwork",
-     "tag": "OMI Growth",
-     "fit": "cover"
-    },
-    "facts": [
-     {
-      "label": "Client",
-      "value": "OMI Growth"
-     },
-     {
-      "label": "What it is",
-      "value": "Lead intake and routing"
-     },
-     {
-      "label": "Connected to",
-      "value": "The CRM"
-     },
-     {
-      "label": "Years",
-      "value": "2024–2025"
-     }
-    ],
-    "projectPage": "/work/omi-lead-intake"
-   },
-   {
-    "order": 6,
-    "name": "Casa Schuck ops dashboard",
-    "color": "sage",
-    "visual": {
-     "type": "image",
-     "src": "casa-schuck-dashboard-demo.png",
-     "alt": "Casa Schuck Command Center demo showing sample occupancy, room status and activity data",
-     "tag": "Demo · sample data",
-     "fit": "cover"
-    },
-    "facts": [
-     {
-      "label": "Client",
-      "value": "Casa Schuck"
-     },
-     {
-      "label": "What it is",
-      "value": "Hotel operations dashboard"
-     },
-     {
-      "label": "Status",
-      "value": "Full demo, no live data yet"
-     }
-    ],
-    "projectPage": "/work/casa-schuck-ops-dashboard"
-   },
-   {
-    "order": 7,
-    "name": "TekniPlex digital business cards",
-    "color": "sage",
-    "visual": {
-     "type": "image",
-     "src": "tekniplex-request-form.png",
-     "alt": "A person typing on a laptop that shows the TekniPlex Digital Business Card request form",
-     "tag": "Digital business cards",
-     "fit": "cover"
-    },
-    "facts": [
-     {
-      "label": "Client",
-      "value": "TekniPlex"
-     },
-     {
-      "label": "Role",
-      "value": "Project lead for the agency Ingenia"
-     },
-     {
-      "label": "Platform",
-      "value": "Digital business cards with QR and wallet passes"
-     },
-     {
-      "label": "Reach",
-      "value": "Multiple TekniPlex divisions"
-     }
-    ],
-    "projectPage": "/work/tekniplex"
-   }
-  ],
-  "music": []
- },
- {
-  "slug": "websites",
-  "index": "03",
-  "name": "Website and store",
-  "deliverables": [
-   "Website",
-   "Landing pages",
-   "Online store",
-   "Buying guides and gift guides"
-  ],
-  "color": "burgundy",
-  "caption": "Destinations with a clear next step.",
-  "intro": "Websites and stores that give a brand or an artist a clear next step. In current work, AI supports the design and build; team feedback guides what improves next.",
-  "layers": [
-   "Channels"
-  ],
-  "projects": [
-   {
-    "order": 0,
-    "name": "Succabone Supper Club",
-    "color": "burgundy",
-    "visual": {
-     "type": "image",
-     "src": "succabone-homepage.jpg",
-     "alt": "Succabone Supper Club’s live homepage with a black-and-white chef image and private-dining invitation",
-     "tag": "Website live · Social kit prepared",
-     "fit": "cover"
-    },
-    "facts": [
-     {
-      "label": "Client",
-      "value": "Succabone Supper Club"
-     },
-     {
-      "label": "Scope",
-      "value": "Creative direction, website and launch content"
-     },
-     {
-      "label": "Delivered",
-      "value": "14 public pages · 8 articles · 28 prepared social pieces"
-     },
-     {
-      "label": "Website",
-      "value": "Live private-chef website",
-      "href": "https://succabonesupperclub.com/"
-     }
-    ],
-    "projectPage": "/work/succabone-supper-club"
-   },
-   {
-    "order": 1,
-    "name": "Lalah Hathaway",
-    "color": "sage",
-    "visual": {
-     "type": "image",
-     "src": "lalah-made-in-chicago-live.png",
-     "alt": "The Made in Chicago artist website for Lalah Hathaway, set in a music room lined with records",
-     "tag": "Built with AI",
-     "fit": "cover"
-    },
-    "facts": [
-     {
-      "label": "Role",
-      "value": "Creative development · Design · Build"
-     },
-     {
-      "label": "Connected work",
-      "value": "Artist website · Newsletter · Merchandise operations"
-     },
-     {
-      "label": "Audience migration",
-      "value": "Over 5,000 audience records reviewed"
-     },
-     {
-      "label": "Status",
-      "value": "Website live; public merch checkout awaiting launch",
-      "href": "https://lalahhathaway.com"
-     }
-    ],
-    "projectPage": "/work/lalah-hathaway"
-   },
-   {
-    "order": 2,
-    "name": "Elena Pinderhughes",
-    "color": "burgundy",
-    "visual": {
-     "type": "image",
-     "src": "elena-home.jpg",
-     "alt": "The home page of elenapinderhughes.com",
-     "tag": "elenapinderhughes.com",
-     "fit": "cover"
-    },
-    "facts": [
-     {
-      "label": "Debut album site",
-      "value": "2026"
-     },
-     {
-      "label": "Album",
-      "value": "I Hope You Feel It Too"
-     },
-     {
-      "label": "Status",
-      "value": "Live ↗",
-      "href": "https://elenapinderhughes.com"
-     }
-    ],
-    "projectPage": "/work/elena-pinderhughes"
-   },
-   {
-    "order": 3,
-    "name": "Ki'bok Coffee",
-    "color": "ochre",
-    "visual": {
-     "type": "image",
-     "src": "kibok-home.jpg",
-     "alt": "The Ki'bok Coffee SMA home page",
-     "tag": "kibokcoffeesma.com",
-     "fit": "cover"
-    },
-    "facts": [
-     {
-      "label": "Café site",
-      "value": "Mar–Apr 2026"
-     },
-     {
-      "label": "Languages",
-      "value": "EN · ES · JA"
-     },
-     {
-      "label": "Status",
-      "value": "Live ↗",
-      "href": "https://kibokcoffeesma.com"
-     }
-    ],
-    "projectPage": "/work/kibok-coffee"
-   },
-   {
-    "order": 4,
-    "name": "Savor",
-    "color": "burgundy",
-    "visual": {
-     "type": "image",
-     "src": "savor-site.jpg",
-     "alt": "The savor.it home page: Feel good fats from scratch",
-     "tag": "savor.it",
-     "fit": "cover"
-    },
-    "facts": [
-     {
-      "label": "Client",
-      "value": "Savor, food tech"
-     },
-     {
-      "label": "Role",
-      "value": "Website, content and storytelling"
-     },
-     {
-      "label": "Hired through",
-      "value": "IDW Studio"
-     },
-     {
-      "label": "Status",
-      "value": "Live ↗",
-      "href": "https://www.savor.it"
-     }
-    ],
-    "projectPage": "/work/savor"
-   },
-   {
-    "order": 5,
-    "name": "Game Room Furniture Partners",
-    "color": "ink",
-    "visual": {
-     "type": "image",
-     "src": "grfp-home-live.png",
-     "alt": "Game Room Furniture Partners’ live website, identifying it as a Billiard Factory company and a trade-only showroom at Dallas Market Center",
-     "tag": "Trade only",
-     "fit": "cover"
-    },
-    "facts": [
-     {
-      "label": "Part of",
-      "value": "Billiard Factory",
-      "href": "/work/billiard-factory-and-c-l-bailey"
-     },
-     {
-      "label": "Audience",
-      "value": "Trade only · Interior designers"
-     },
-     {
-      "label": "Trade showroom",
-      "value": "Dallas Market Center"
-     },
-     {
-      "label": "Catalog",
-      "value": "421 items · October 2026"
-     },
-     {
-      "label": "Status",
-      "value": "Live ↗",
-      "href": "https://gameroomfurniturepartners.com"
-     }
-    ],
-    "projectPage": "/work/game-room-furniture-partners"
-   },
-   {
-    "order": 6,
-    "name": "Casa Schuck",
-    "color": "teal",
-    "visual": {
-     "type": "image",
-     "src": "casa-schuck.jpg",
-     "alt": "The Casa Schuck hotel site home page",
-     "tag": "Casa Schuck",
-     "fit": "cover"
-    },
-    "facts": [
-     {
-      "label": "Hotel site",
-      "value": "Feb–Jun 2026"
-     },
-     {
-      "label": "Pages",
-      "value": "13, English and Spanish"
-     },
-     {
-      "label": "Status",
-      "value": "View ↗",
-      "href": "https://csnewsite.netlify.app/en"
-     }
-    ],
-    "projectPage": "/work/casa-schuck"
-   },
-   {
-    "order": 7,
-    "name": "Derrick Hodge",
-    "color": "burgundy",
-    "visual": {
-     "type": "image",
-     "src": "derrick-hodge-site.jpg",
-     "alt": "The Derrick Hodge artist site preview home page",
-     "tag": "Artist site preview",
-     "fit": "cover"
-    },
-    "facts": [
-     {
-      "label": "Artist site",
-      "value": "Feb–Mar 2026"
-     },
-     {
-      "label": "Artist",
-      "value": "Derrick Hodge, Blue Note composer and orchestrator"
-     },
-     {
-      "label": "Status",
-      "value": "Project preview"
-     },
-     {
-      "label": "Preview",
-      "value": "Explore the build ↗",
-      "href": "https://derrickhodge.netlify.app"
-     }
-    ],
-    "projectPage": "/work/derrick-hodge"
-   },
-   {
-    "order": 8,
-    "name": "Qmillion",
-    "color": "ink",
-    "visual": {
-     "type": "image",
-     "src": "qmillion.jpg",
-     "alt": "The Qmillion producer and mixer site preview",
-     "tag": "Project preview",
-     "fit": "cover"
-    },
-    "facts": [
-     {
-      "label": "Producer and mixer site",
-      "value": "Mar 2026"
-     },
-     {
-      "label": "Status",
-      "value": "Project preview"
-     },
-     {
-      "label": "Preview",
-      "value": "Explore the build ↗",
-      "href": "https://qmillion.netlify.app"
-     }
-    ],
-    "projectPage": "/work/qmillion"
-   },
-   {
-    "order": 9,
-    "name": "Second Son Productions",
-    "color": "ink",
-    "visual": {
-     "type": "image",
-     "src": "second-son-roster.jpg",
-     "alt": "The Second Son Productions roster page",
-     "tag": "Project preview",
-     "fit": "cover"
-    },
-    "facts": [
-     {
-      "label": "Roster site",
-      "value": "Feb–Mar 2026"
-     },
-     {
-      "label": "Inside",
-      "value": "Artist pages, Bandsintown tour dates"
-     },
-     {
-      "label": "Status",
-      "value": "Preview build"
-     },
-     {
-      "label": "Preview",
-      "value": "Explore the build ↗",
-      "href": "https://secondsonproductions.netlify.app/"
-     }
-    ],
-    "projectPage": "/work/second-son-productions"
-   },
-   {
-    "order": 10,
-    "name": "Regal Billiards",
-    "color": "ochre",
-    "visual": {
-     "type": "image",
-     "src": "regal-billiards.jpg",
-     "alt": "A pool table in a loft, the Regal Billiards site hero",
-     "tag": "Retail site",
-     "fit": "cover"
-    },
-    "facts": [
-     {
-      "label": "Retail site",
-      "value": "Mar 24–25, 2026"
-     },
-     {
-      "label": "For",
-      "value": "A C.L. Bailey dealer"
-     },
-     {
-      "label": "Status",
-      "value": "Built"
-     }
-    ],
-    "projectPage": "/work/regal-billiards"
-   },
-   {
-    "order": 11,
-    "name": "Lexington Billiards and Spas",
-    "color": "sage",
-    "visual": {
-     "type": "image",
-     "src": "lexington-billiards.jpg",
-     "alt": "A family around a backyard grill, the Lexington site hero",
-     "tag": "Retail site",
-     "fit": "cover"
-    },
-    "facts": [
-     {
-      "label": "Retail site",
-      "value": "Mar 12–30, 2026"
-     },
-     {
-      "label": "Plus",
-      "value": "A search and AI-search visibility audit"
-     },
-     {
-      "label": "Status",
-      "value": "Built"
-     }
-    ],
-    "projectPage": "/work/lexington-billiards-and-spas"
-   },
-   {
-    "order": 12,
-    "name": "Voztre",
-    "color": "teal",
-    "visual": {
-     "type": "image",
-     "src": "voztre-concept.png",
-     "alt": "Concept visualization of a restaurant host stand with a telephone connected to a reservation book by a line of light",
-     "tag": "Concept visualization",
-     "fit": "cover"
-    },
-    "facts": [
-     {
-      "label": "Client",
-      "value": "FoodTech AI"
-     },
-     {
-      "label": "What it is",
-      "value": "Bilingual landing page with lead capture"
-     },
-     {
-      "label": "Date",
-      "value": "Apr 2026"
-     }
-    ],
-    "projectPage": "/work/voztre"
-   },
-   {
-    "order": 13,
-    "name": "Village Tenders",
-    "color": "ochre",
-    "visual": {
-     "type": "image",
-     "src": "village-tenders-concept.png",
-     "alt": "Concept visualization of a paper proposal folded into three browsable architectural doorways",
-     "tag": "Concept visualization",
-     "fit": "cover"
-    },
-    "facts": [
-     {
-      "label": "Client",
-      "value": "Village Tenders"
-     },
-     {
-      "label": "What it is",
-      "value": "A proposal built as a live site"
-     },
-     {
-      "label": "Date",
-      "value": "Apr–May 2026"
-     }
-    ],
-    "projectPage": "/work/village-tenders"
-   },
-   {
-    "order": 14,
-    "name": "Coca-Cola FEMSA",
-    "color": "ink",
-    "visual": {
-     "type": "image",
-     "src": "coca-cola-femsa-laptop.png",
-     "alt": "A laptop on a wooden desk showing the Coca-Cola FEMSA corporate website and its product portfolio page",
-     "tag": "Corporate communications",
-     "fit": "cover"
-    },
-    "facts": [
-     {
-      "label": "Client",
-      "value": "Coca-Cola FEMSA"
-     },
-     {
-      "label": "Role",
-      "value": "Project lead for the agency Ingenia"
-     },
-     {
-      "label": "Scope",
-      "value": "Audience navigation, content management and team training"
-     },
-     {
-      "label": "Platform",
-      "value": "MODX CMS"
-     }
-    ],
-    "projectPage": "/work/coca-cola-femsa"
-   }
-  ],
-  "music": []
- },
- {
-  "slug": "campaigns",
-  "index": "04",
-  "name": "Campaigns, photo and film",
-  "deliverables": [
-   "Campaign plan and calendar",
-   "Email campaigns and automated follow-ups",
-   "Organic social, written and scheduled",
-   "Paid social and search ads",
-   "Streaming TV spots",
-   "Blog articles",
-   "Brand and campaign films",
-   "Lifestyle and product photography",
-   "AI-made images and film",
-   "Short video for social"
-  ],
-  "color": "teal",
-  "caption": "Creative tied to an action.",
-  "intro": "Campaign ideas carried into photography, film and the channels people use. AI shapes the current imagery and film; the music films predate it.",
-  "layers": [
-   "The story"
-  ],
-  "projects": [
-   {
-    "order": 1,
-    "name": "Home Field",
-    "color": "sage",
-    "visual": {
-     "type": "image",
-     "src": "home-field-shot.jpg",
-     "alt": "A player lines up a shot in the Home Field campaign",
-     "tag": "Fall sitewide",
-     "fit": "cover"
-    },
-    "facts": [
-     {
-      "label": "Runs",
-      "value": "Sep 14–Oct 11, 2026"
-     },
-     {
-      "label": "Line",
-      "value": "This year, everyone comes to you."
-     },
-     {
-      "label": "Made in",
-      "value": "Higgsfield"
-     },
-     {
-      "label": "Shipped through",
-      "value": "Engine Room, Content Factory"
-     }
-    ],
-    "projectPage": "/work/home-field"
-   },
-   {
-    "order": 2,
-    "name": "C.L. Bailey Factory Event",
-    "color": "teal",
-    "visual": {
-     "type": "image",
-     "src": "cl-bailey-factory-event-still.jpg",
-     "alt": "An AI-created city billboard scene from the C.L. Bailey Factory Event campaign film",
-     "tag": "AI campaign · October 2026",
-     "fit": "cover"
-    },
-    "facts": [
-     {
-      "label": "Planned",
-      "value": "Oct 16–31, 2026"
-     },
-     {
-      "label": "Offer",
-      "value": "10% off C.L. Bailey and Velocity"
-     },
-     {
-      "label": "Lanes",
-      "value": "The Table Is Open · The Long Game · On The Floor"
-     },
-     {
-      "label": "Creative",
-      "value": "AI film, campaign artwork and landing page"
-     }
-    ],
-    "projectPage": "/work/c-l-bailey-factory-event"
-   },
-   {
-    "order": 3,
-    "name": "Savor Chef Series",
-    "color": "ochre",
-    "visual": {
-     "type": "image",
-     "src": "savor-chef-series.jpg",
-     "alt": "Three frames from the Savor chef series: croissants, Clement Goyffon at ONE65, a plated dish",
-     "tag": "Chef series",
-     "fit": "cover"
-    },
-    "facts": [
-     {
-      "label": "Kitchens",
-      "value": "Atelier Crenn · SingleThread · ONE65 · Jane the Bakery"
-     },
-     {
-      "label": "Role",
-      "value": "Content and storytelling, close with the client"
-     },
-     {
-      "label": "Hired through",
-      "value": "IDW Studio"
-     },
-     {
-      "label": "Watch",
-      "value": "Case study ↗",
-      "href": "https://idw.studio/cs/savor"
-     }
-    ],
-    "projectPage": "/work/savor-chef-series"
-   },
-   {
-    "order": 4,
-    "name": "Preferred Customer Event",
-    "color": "burgundy",
-    "visual": {
-     "type": "image",
-     "src": "preferred-customer-event.png",
-     "alt": "Preferred Customer Event campaign artwork with the October 15 ball and sales tax offer",
-     "tag": "Campaign artwork",
-     "fit": "contain"
-    },
-    "facts": [
-     {
-      "label": "Event",
-      "value": "Thu Oct 15, 2026"
-     },
-     {
-      "label": "Where",
-      "value": "12 showrooms · in store only"
-     },
-     {
-      "label": "Social",
-      "value": "Planned countdown, six days out to Today"
-     }
-    ],
-    "projectPage": "/work/preferred-customer-event"
-   },
-   {
-    "order": 5,
-    "name": "Landing pages",
-    "color": "ink",
-    "visual": {
-     "type": "skyline",
-     "images": [
-      "strip-new-arrivals.jpg",
-      "strip-designers.jpg",
-      "strip-sitewide-sale.jpg",
-      "strip-labor-day-sale.jpg",
-      "strip-custom.jpg",
-      "strip-home-field.jpg",
-      "strip-financing.jpg",
-      "strip-cl-bailey-factory-event.jpg"
-     ],
-     "tag": "Eight pages, full length"
-    },
-    "facts": [
-     {
-      "label": "Pages",
-      "value": "Ten, eight live"
-     },
-     {
-      "label": "CRM foundation",
-      "value": "GoHighLevel · sales team connected"
-     },
-     {
-      "label": "Built with",
-      "value": "Claude Code · Higgsfield"
-     },
-     {
-      "label": "Inside",
-      "value": "Open the project →",
-      "href": "/work/landing-pages"
-     }
-    ],
-    "projectPage": "/work/landing-pages"
-   },
-   {
-    "order": 6,
-    "name": "Messes Happen",
-    "color": "sage",
-    "visual": {
-     "type": "image",
-     "src": "messes-happen-production-frame.png",
-     "alt": "Production frame from the Messes Happen TV spot footage with two people beside a pool table",
-     "tag": "Production frame",
-     "fit": "cover"
-    },
-    "facts": [
-     {
-      "label": "Client",
-      "value": "Billiard Factory · Allstate Protection Plans"
-     },
-     {
-      "label": "Role",
-      "value": "Produced and cut, music added"
-     },
-     {
-      "label": "Made with",
-      "value": "Higgsfield · Claude Design · HyperFrames"
-     },
-     {
-      "label": "Planned TV window",
-      "value": "Oct 2026"
-     }
-    ],
-    "projectPage": "/work/messes-happen"
-   },
-   {
-    "order": 7,
-    "name": "Season Opener",
-    "color": "ink",
-    "visual": {
-     "type": "image",
-     "src": "season-opener-artwork.png",
-     "alt": "Original Season Opener campaign banner shown in full within a dark green frame",
-     "tag": "Campaign artwork",
-     "fit": "cover"
-    },
-    "facts": [
-     {
-      "label": "Runs",
-      "value": "Aug 5–15, 2026"
-     },
-     {
-      "label": "Role",
-      "value": "Brief and creative direction"
-     },
-     {
-      "label": "Shipped through",
-      "value": "Engine Room"
-     }
-    ],
-    "projectPage": "/work/season-opener"
-   },
-   {
-    "order": 8,
-    "name": "Labor Day Sale",
-    "color": "ochre",
-    "visual": {
-     "type": "image",
-     "src": "labor-day-page.jpg",
-     "alt": "The Labor Day Sale landing page",
-     "tag": "/labor-day-sale",
-     "fit": "cover"
-    },
-    "facts": [
-     {
-      "label": "Live",
-      "value": "Aug 17, 2026"
-     },
-     {
-      "label": "Offer",
-      "value": "Up to $1,000 off sitewide"
-     },
-     {
-      "label": "Role",
-      "value": "Creative direction"
-     },
-     {
-      "label": "Page",
-      "value": "Build and search copy by the team"
-     }
-    ],
-    "projectPage": "/work/labor-day-sale"
-   },
-   {
-    "order": 9,
-    "name": "Product films",
-    "color": "burgundy",
-    "visual": {
-     "type": "image",
-     "src": "custom-built-workshop.jpg",
-     "alt": "A finished X-base table in the workshop, from the Custom Built film",
-     "tag": "Custom Built",
-     "fit": "cover"
-    },
-    "facts": [
-     {
-      "label": "Films",
-      "value": "Custom Built · New Arrivals · Shuffleboard"
-     },
-     {
-      "label": "Client",
-      "value": "Billiard Factory"
-     },
-     {
-      "label": "Runs on",
-      "value": "billiardfactory.com"
-     }
-    ],
-    "projectPage": "/work/product-films"
-   }
-  ],
-  "music": [
-   {
-    "order": 1,
-    "name": "Robert Glasper album releases",
-    "color": "teal",
-    "visual": {
-     "type": "image",
-     "src": "glasper-selected-cover-art.png",
-     "alt": "Selected release artwork for Robert Glasper’s Let Go and Code Derivation, shown side by side",
-     "tag": "Selected release artwork",
-     "fit": "cover"
-    },
-    "facts": [
-     {
-      "label": "Artist",
-      "value": "Robert Glasper"
-     },
-     {
-      "label": "Releases",
-      "value": "Black Radio III Supreme · Let Go · Code Derivation · Keys to the City"
-     },
-     {
-      "label": "Role",
-      "value": "Part of the release team"
-     }
-    ],
-    "projectPage": "/work/robert-glasper-album-releases"
-   },
-   {
-    "order": 2,
-    "name": "Art Science and R+R=NOW release films",
-    "color": "burgundy",
-    "visual": {
-     "type": "image",
-     "src": "glasper-r-r-now-still.jpg",
-     "alt": "Frame from the Robert Glasper R+R=NOW record-release and tour film",
-     "tag": "R+R=NOW / Film frame",
-     "fit": "cover"
-    },
-    "facts": [
-     {
-      "label": "Films",
-      "value": "Art Science · R+R=NOW"
-     },
-     {
-      "label": "Role",
-      "value": "Directed, shot and edited"
-     }
-    ],
-    "projectPage": "/work/art-science-and-r-r-now-release-films"
-   },
-   {
-    "order": 3,
-    "name": "Robtober",
-    "color": "ink",
-    "visual": {
-     "type": "image",
-     "src": "robtober-2026-poster-clean.png",
-     "alt": "Robtober NYC 2026 Season 8 event poster announcing October 1 through November 1 and 11 episodes at Blue Note New York",
-     "tag": "Robtober 2026 / Season 8",
-     "fit": "cover",
-     "position": "50% 0%"
-    },
-    "facts": [
-     {
-      "label": "What it is",
-      "value": "Glasper's annual October residency"
-     },
-     {
-      "label": "Where",
-      "value": "Blue Note New York"
-     },
-     {
-      "label": "2026 season",
-      "value": "Season 8 · 11 episodes"
-     },
-     {
-      "label": "Dates",
-      "value": "October 1–November 1, 2026"
-     },
-     {
-      "label": "Role",
-      "value": "Residency content, five years"
-     }
-    ],
-    "projectPage": "/work/robtober"
-   },
-   {
-    "order": 4,
-    "name": "Blue Note Los Angeles",
-    "color": "burgundy",
-    "visual": {
-     "type": "image",
-     "src": "blue-note-la-band.jpg",
-     "alt": "Robert Glasper and band performing beneath red and blue curtains at Blue Note Los Angeles",
-     "tag": "Opening night / August 2025",
-     "fit": "cover"
-    },
-    "facts": [
-     {
-      "label": "Opened",
-      "value": "Aug 14, 2025, Hollywood"
-     },
-     {
-      "label": "Grand opening",
-      "value": "Robert Glasper"
-     },
-     {
-      "label": "Role",
-      "value": "Launch and opening content"
-     }
-    ],
-    "projectPage": "/work/blue-note-los-angeles"
-   },
-   {
-    "order": 5,
-    "name": "Black Radio Experience",
-    "color": "sage",
-    "visual": {
-     "type": "image",
-     "src": "black-radio-experience-stage-clean.png",
-     "alt": "The Black Radio Experience stage with festival signage above the performers and audience",
-     "tag": "Napa Valley",
-     "fit": "cover"
-    },
-    "facts": [
-     {
-      "label": "Festival",
-      "value": "Blue Note Jazz Festival, Napa"
-     },
-     {
-      "label": "Curated by",
-      "value": "Robert Glasper"
-     },
-     {
-      "label": "Role",
-      "value": "Content Director, four years"
-     }
-    ],
-    "projectPage": "/work/black-radio-experience"
-   },
-   {
-    "order": 6,
-    "name": "Color of Noize",
-    "color": "ochre",
-    "visual": {
-     "type": "image",
-     "src": "color-of-noize.jpg",
-     "alt": "Derrick Hodge conducting the Color of Noize orchestra on stage",
-     "tag": "Derrick Hodge",
-     "fit": "cover"
-    },
-    "facts": [
-     {
-      "label": "Artist",
-      "value": "Derrick Hodge"
-     },
-     {
-      "label": "Orchestra",
-      "value": "Color of Noize"
-     },
-     {
-      "label": "Role",
-      "value": "Tour content"
-     }
-    ],
-    "projectPage": "/work/color-of-noize"
-   }
-  ]
- }
+  {
+    "slug": "concept",
+    "index": "01",
+    "name": "Concept",
+    "line": "What it is, what it stands for and what it looks like. Brands, products and places.",
+    "aiLine": "Tierra was designed with AI, from the first pattern to factory artwork. Room concepts are visualized with AI before anything is built.",
+    "thread": "“Who’s on your list?” Eight recipient stories, picked by the Stick family.",
+    "projects": [
+      {
+        "name": "Tierra cue line",
+        "projectPage": "/work/tierra-cue-line",
+        "tier": "lead",
+        "stops": [
+          "concept"
+        ],
+        "ai": "Designed with AI",
+        "client": "Billiard Factory",
+        "year": "2026",
+        "line": "Three cue designs for Billiard Factory’s own line, from the first pattern to factory artwork.",
+        "card": {
+          "kind": "image",
+          "src": "tierra-cover.png",
+          "alt": "Concept renders of the Cascabel, Brasa and Cauce cue butts against terracotta",
+          "plate": "orange"
+        },
+        "color": "burgundy",
+        "visual": {
+          "type": "image",
+          "src": "tierra-cover.png",
+          "alt": "Concept renders of the Cascabel, Brasa and Cauce cue butts against terracotta",
+          "tag": "Concept renders",
+          "fit": "cover"
+        },
+        "facts": [
+          {
+            "label": "Client",
+            "value": "Billiard Factory"
+          },
+          {
+            "label": "Role",
+            "value": "I designed the line, pitch and factory artwork with AI"
+          },
+          {
+            "label": "What it is",
+            "value": "Three designs for Billiard Factory’s own cue line"
+          },
+          {
+            "label": "Status",
+            "value": "All three approved · launching February"
+          }
+        ]
+      },
+      {
+        "name": "Spring Gallery",
+        "projectPage": "/work/spring-stuebner-store",
+        "tier": "lead",
+        "stops": [
+          "concept",
+          "experience"
+        ],
+        "ai": "Room concepts visualized with AI",
+        "client": "Billiard Factory",
+        "year": "2026",
+        "line": "A 34-station showroom plan, carried online as 27 shoppable room stories.",
+        "card": {
+          "kind": "image",
+          "src": "spring-gallery-skylar-live.jpg",
+          "alt": "The live Skylar Pit Lane collection page showing a rendered room and shoppable product hotspots",
+          "plate": "burgundy"
+        },
+        "color": "ochre",
+        "visual": {
+          "type": "image",
+          "src": "spring-gallery-collections-live.jpg",
+          "alt": "The live room collections page on billiardfactory.com, with rendered rooms grouped as shoppable collections",
+          "tag": "Live page · rendered rooms",
+          "fit": "cover"
+        },
+        "facts": [
+          {
+            "label": "Client",
+            "value": "Billiard Factory"
+          },
+          {
+            "label": "Showroom",
+            "value": "34-station design system"
+          },
+          {
+            "label": "Online",
+            "value": "27 live shoppable room stories"
+          },
+          {
+            "label": "Status",
+            "value": "Gallery open; redesign progressing"
+          }
+        ]
+      },
+      {
+        "name": "Noxguard",
+        "projectPage": "/work/noxguard",
+        "tier": "lead",
+        "stops": [
+          "concept",
+          "story",
+          "experience"
+        ],
+        "ai": null,
+        "client": "Noxguard",
+        "year": null,
+        "line": "A rebrand for the warehouse, the road and the distributor’s sales pitch.",
+        "card": {
+          "kind": "image",
+          "src": "noxguard-packaging.webp",
+          "alt": "Packaging mockup of Noxguard branded DEF cartons stacked on a pallet",
+          "plate": "ochre"
+        },
+        "color": "teal",
+        "visual": {
+          "type": "image",
+          "src": "noxguard-packaging.webp",
+          "alt": "Packaging mockup of Noxguard branded DEF cartons stacked on a pallet",
+          "tag": "Untold.works project · Packaging concept",
+          "fit": "cover"
+        },
+        "facts": [
+          {
+            "label": "Client",
+            "value": "Noxguard"
+          },
+          {
+            "label": "Program",
+            "value": "Brand identity, site and campaign"
+          },
+          {
+            "label": "Practice",
+            "value": "Untold.works project"
+          },
+          {
+            "label": "Scope",
+            "value": "Rebrand, website, photo/video and marketing-process work"
+          }
+        ]
+      },
+      {
+        "name": "C.L. Bailey Brand Bible",
+        "projectPage": "/work/c-l-bailey-brand-bible",
+        "tier": "record",
+        "stops": [
+          "concept"
+        ],
+        "ai": "Sets the rules for AI imagery",
+        "client": "C.L. Bailey",
+        "year": "2026",
+        "line": "Eleven modules that give the dealer network one brand standard.",
+        "card": {
+          "kind": "image",
+          "src": "clb-brand-bible.jpg",
+          "alt": "The C.L. Bailey Guidelines Engine home page",
+          "plate": "teal"
+        },
+        "color": "ink",
+        "visual": {
+          "type": "image",
+          "src": "clb-brand-bible.jpg",
+          "alt": "The C.L. Bailey Guidelines Engine home page",
+          "tag": "Guidelines Engine",
+          "fit": "cover"
+        },
+        "facts": [
+          {
+            "label": "Client",
+            "value": "C.L. Bailey"
+          },
+          {
+            "label": "What it is",
+            "value": "Eleven modules, one standard"
+          },
+          {
+            "label": "Built for",
+            "value": "The dealer network"
+          },
+          {
+            "label": "Status",
+            "value": "Live ↗",
+            "href": "https://clbailey-brand-bible.netlify.app"
+          }
+        ]
+      },
+      {
+        "name": "Brand Hub",
+        "projectPage": "/work/brand-hub",
+        "tier": "record",
+        "stops": [
+          "concept"
+        ],
+        "ai": null,
+        "client": "Billiard Factory",
+        "year": "2026",
+        "line": "Living brand guidelines and a creative hub for every build.",
+        "card": {
+          "kind": "image",
+          "src": "brand-hub.jpg",
+          "alt": "The Billiard Factory Brand Hub home page",
+          "plate": "sage"
+        },
+        "color": "sage",
+        "visual": {
+          "type": "image",
+          "src": "brand-hub.jpg",
+          "alt": "The Billiard Factory Brand Hub home page",
+          "tag": "Brand guidelines",
+          "fit": "cover"
+        },
+        "facts": [
+          {
+            "label": "Client",
+            "value": "Billiard Factory"
+          },
+          {
+            "label": "What it is",
+            "value": "Living brand guidelines and creative hub"
+          },
+          {
+            "label": "One source",
+            "value": "Design tokens and guidance for builds"
+          },
+          {
+            "label": "Status",
+            "value": "Live ↗",
+            "href": "https://billiard-factory-brand-hub.netlify.app"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "story",
+    "index": "02",
+    "name": "Story",
+    "line": "Photography and film. A photographer’s eye, a filmmaker’s instinct and a new set of tools.",
+    "aiLine": "The Factory Event film, the Holiday TV spot and PaperBoy were made with AI. The music films were made before it, with a camera.",
+    "thread": "Room and lifestyle imagery made with AI in Higgsfield.",
+    "projects": [
+      {
+        "name": "Robert Glasper & Blue Note",
+        "projectPage": "/work/robert-glasper-blue-note",
+        "tier": "lead",
+        "stops": [
+          "story"
+        ],
+        "ai": "Release films made before AI",
+        "client": "Robert Glasper · Blue Note",
+        "year": "Ongoing",
+        "line": "Records, films and the rooms where the music lives.",
+        "card": {
+          "kind": "image",
+          "src": "glasper-r-r-now-still.jpg",
+          "alt": "Frame from the R+R=NOW record-release and tour film",
+          "plate": "ember"
+        },
+        "facts": [
+          {
+            "label": "Artist",
+            "value": "Robert Glasper"
+          },
+          {
+            "label": "With",
+            "value": "Second Son Productions"
+          },
+          {
+            "label": "Roles",
+            "value": "Release team, release films, residency, venue and festival content"
+          }
+        ],
+        "chapters": [
+          {
+            "id": "releases",
+            "name": "Album releases"
+          },
+          {
+            "id": "release-films",
+            "name": "Art Science and R+R=NOW release films"
+          },
+          {
+            "id": "robtober",
+            "name": "Robtober"
+          },
+          {
+            "id": "blue-note-los-angeles",
+            "name": "Blue Note Los Angeles"
+          },
+          {
+            "id": "black-radio-experience",
+            "name": "Black Radio Experience"
+          },
+          {
+            "id": "color-of-noize",
+            "name": "Color of Noize"
+          }
+        ]
+      },
+      {
+        "name": "PaperBoy for Big Al’s",
+        "projectPage": "/work/paperboy",
+        "tier": "lead",
+        "stops": [
+          "concept",
+          "story"
+        ],
+        "ai": "AI-assisted film",
+        "client": "Big Al’s",
+        "year": "2026",
+        "line": "An arcade classic, reimagined as a 0:56 launch film with a character of its own.",
+        "card": {
+          "kind": "poster",
+          "src": null,
+          "alt": "",
+          "plate": "ink"
+        },
+        "facts": [
+          {
+            "label": "Client",
+            "value": "Big Al’s"
+          },
+          {
+            "label": "Film",
+            "value": "0:56 launch film"
+          },
+          {
+            "label": "Credit",
+            "value": "Concept, creative direction & AI-assisted film"
+          }
+        ]
+      },
+      {
+        "name": "Product films",
+        "projectPage": "/work/product-films",
+        "tier": "record",
+        "stops": [
+          "story"
+        ],
+        "ai": null,
+        "client": "Billiard Factory",
+        "year": "2026",
+        "line": "Short films inside the store’s product pages: Custom Built, New Arrivals and Shuffleboard.",
+        "card": {
+          "kind": "image",
+          "src": "custom-built-workshop.jpg",
+          "alt": "A finished X-base table in the workshop, from the Custom Built film",
+          "plate": "orange"
+        },
+        "color": "burgundy",
+        "visual": {
+          "type": "image",
+          "src": "custom-built-workshop.jpg",
+          "alt": "A finished X-base table in the workshop, from the Custom Built film",
+          "tag": "Custom Built",
+          "fit": "cover"
+        },
+        "facts": [
+          {
+            "label": "Films",
+            "value": "Custom Built · New Arrivals · Shuffleboard"
+          },
+          {
+            "label": "Client",
+            "value": "Billiard Factory"
+          },
+          {
+            "label": "Runs on",
+            "value": "billiardfactory.com"
+          }
+        ]
+      },
+      {
+        "name": "Messes Happen",
+        "projectPage": "/work/messes-happen",
+        "tier": "record",
+        "stops": [
+          "story",
+          "experience",
+          "campaign"
+        ],
+        "ai": "Produced with AI tools",
+        "client": "Billiard Factory · Allstate Protection Plans",
+        "year": "2026",
+        "line": "A TV spot for protection plans, and the warranty page redesigned around it.",
+        "card": {
+          "kind": "image",
+          "src": "messes-happen-production-frame.png",
+          "alt": "Production frame from the Messes Happen TV spot footage with two people beside a pool table",
+          "plate": "burgundy"
+        },
+        "color": "sage",
+        "visual": {
+          "type": "image",
+          "src": "messes-happen-production-frame.png",
+          "alt": "Production frame from the Messes Happen TV spot footage with two people beside a pool table",
+          "tag": "Production frame",
+          "fit": "cover"
+        },
+        "facts": [
+          {
+            "label": "Client",
+            "value": "Billiard Factory · Allstate Protection Plans"
+          },
+          {
+            "label": "Role",
+            "value": "Produced and cut, music added"
+          },
+          {
+            "label": "Made with",
+            "value": "Higgsfield · Claude Design · HyperFrames"
+          },
+          {
+            "label": "Planned TV window",
+            "value": "Oct 2026"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "experience",
+    "index": "03",
+    "name": "Experience",
+    "line": "Somewhere to act: websites, stores and rooms people can shop.",
+    "aiLine": "Lalah Hathaway’s site was designed and built with AI. Three of the four buying guides were built with Claude Code.",
+    "thread": "Three shoppable guide editions: Black Friday, Cyber Week and Holiday.",
+    "projects": [
+      {
+        "name": "Lalah Hathaway",
+        "projectPage": "/work/lalah-hathaway",
+        "tier": "lead",
+        "stops": [
+          "concept",
+          "experience"
+        ],
+        "ai": "Designed and built with AI",
+        "client": "Lalah Hathaway",
+        "year": "2026",
+        "line": "The objects in the artist’s room became the navigation for her album, Made in Chicago.",
+        "card": {
+          "kind": "image",
+          "src": "lalah-made-in-chicago-live.png",
+          "alt": "The Made in Chicago artist website for Lalah Hathaway, set in a music room lined with records",
+          "plate": "ochre"
+        },
+        "color": "sage",
+        "visual": {
+          "type": "image",
+          "src": "lalah-made-in-chicago-live.png",
+          "alt": "The Made in Chicago artist website for Lalah Hathaway, set in a music room lined with records",
+          "tag": "Built with AI",
+          "fit": "cover"
+        },
+        "facts": [
+          {
+            "label": "Role",
+            "value": "Creative development · Design · Build"
+          },
+          {
+            "label": "Connected work",
+            "value": "Artist website · Newsletter · Merchandise operations"
+          },
+          {
+            "label": "Audience migration",
+            "value": "Over 5,000 audience records reviewed"
+          },
+          {
+            "label": "Status",
+            "value": "Website live; public merch checkout awaiting launch",
+            "href": "https://lalahhathaway.com"
+          }
+        ]
+      },
+      {
+        "name": "Shopify transition",
+        "projectPage": "/work/off-storis",
+        "tier": "lead",
+        "stops": [
+          "experience",
+          "systems"
+        ],
+        "ai": "AI-assisted catalog and search development",
+        "client": "Billiard Factory",
+        "year": "2026",
+        "line": "A rebuilt storefront and a Shopify checkout, launched October 16, 2026.",
+        "card": {
+          "kind": "image",
+          "src": "shopify-commerce.svg",
+          "alt": "Shopify logo above Billiard Factory room photography, introducing the ecommerce transformation",
+          "plate": "teal"
+        },
+        "color": "burgundy",
+        "visual": {
+          "type": "image",
+          "src": "shopify-commerce.svg",
+          "alt": "Shopify logo above Billiard Factory room photography, introducing the ecommerce transformation",
+          "tag": "Commerce transition",
+          "fit": "cover"
+        },
+        "facts": [
+          {
+            "label": "Client",
+            "value": "Billiard Factory"
+          },
+          {
+            "label": "Shopify Plus",
+            "value": "October 16, 2026 checkout launch documented"
+          },
+          {
+            "label": "ERP",
+            "value": "Xorosoft XoroERP, signed Sep 30, 2026"
+          },
+          {
+            "label": "Status",
+            "value": "Checkout launched; ERP transition continues"
+          }
+        ]
+      },
+      {
+        "name": "Buying guides",
+        "projectPage": "/work/buying-guides",
+        "tier": "lead",
+        "stops": [
+          "experience"
+        ],
+        "ai": "Three of four built with Claude Code",
+        "client": "Billiard Factory",
+        "year": "2026",
+        "line": "Four guides that answer the shopper’s question before the sale.",
+        "card": {
+          "kind": "poster",
+          "src": null,
+          "alt": "",
+          "plate": "sage"
+        },
+        "facts": [
+          {
+            "label": "Client",
+            "value": "Billiard Factory"
+          },
+          {
+            "label": "Guides",
+            "value": "Rugs · Lighting · Pool tables · Art"
+          },
+          {
+            "label": "Role",
+            "value": "I designed the series and built three of the four"
+          }
+        ]
+      },
+      {
+        "name": "Succabone Supper Club",
+        "projectPage": "/work/succabone-supper-club",
+        "tier": "lead",
+        "stops": [
+          "concept",
+          "story",
+          "experience"
+        ],
+        "ai": "AI-assisted image work and launch content",
+        "client": "Succabone Supper Club",
+        "year": "2026",
+        "line": "A private-chef website, eight hosting guides and a prepared social launch kit.",
+        "card": {
+          "kind": "image",
+          "src": "succabone-homepage.jpg",
+          "alt": "Succabone Supper Club’s live homepage with a black-and-white chef image and private-dining invitation",
+          "plate": "ember"
+        },
+        "color": "burgundy",
+        "visual": {
+          "type": "image",
+          "src": "succabone-homepage.jpg",
+          "alt": "Succabone Supper Club’s live homepage with a black-and-white chef image and private-dining invitation",
+          "tag": "Website live · Social kit prepared",
+          "fit": "cover"
+        },
+        "facts": [
+          {
+            "label": "Client",
+            "value": "Succabone Supper Club"
+          },
+          {
+            "label": "Scope",
+            "value": "Creative direction, website and launch content"
+          },
+          {
+            "label": "Delivered",
+            "value": "14 public pages · 8 articles · 28 prepared social pieces"
+          },
+          {
+            "label": "Website",
+            "value": "Live private-chef website",
+            "href": "https://succabonesupperclub.com/"
+          }
+        ]
+      },
+      {
+        "name": "Savor",
+        "projectPage": "/work/savor",
+        "tier": "lead",
+        "stops": [
+          "story",
+          "experience"
+        ],
+        "ai": null,
+        "client": "Savor, with IDW Studio",
+        "year": null,
+        "line": "Familiar food and chef content explain a new process for making fats.",
+        "card": {
+          "kind": "image",
+          "src": "savor-site.jpg",
+          "alt": "The savor.it home page: Feel good fats from scratch",
+          "plate": "ink"
+        },
+        "color": "burgundy",
+        "visual": {
+          "type": "image",
+          "src": "savor-site.jpg",
+          "alt": "The savor.it home page: Feel good fats from scratch",
+          "tag": "savor.it",
+          "fit": "cover"
+        },
+        "facts": [
+          {
+            "label": "Client",
+            "value": "Savor, food tech"
+          },
+          {
+            "label": "Role",
+            "value": "Website, content and storytelling"
+          },
+          {
+            "label": "Hired through",
+            "value": "IDW Studio"
+          },
+          {
+            "label": "Status",
+            "value": "Live ↗",
+            "href": "https://www.savor.it"
+          }
+        ]
+      },
+      {
+        "name": "Coca-Cola FEMSA",
+        "projectPage": "/work/coca-cola-femsa",
+        "tier": "lead",
+        "stops": [
+          "experience"
+        ],
+        "ai": "Before AI",
+        "client": "Coca-Cola FEMSA",
+        "year": null,
+        "line": "A corporate redesign with a clear way in for journalists, shareholders and job seekers.",
+        "card": {
+          "kind": "image",
+          "src": "coca-cola-femsa-laptop.png",
+          "alt": "A laptop on a wooden desk showing the Coca-Cola FEMSA corporate website and its product portfolio page",
+          "plate": "orange"
+        },
+        "color": "ink",
+        "visual": {
+          "type": "image",
+          "src": "coca-cola-femsa-laptop.png",
+          "alt": "A laptop on a wooden desk showing the Coca-Cola FEMSA corporate website and its product portfolio page",
+          "tag": "Corporate communications",
+          "fit": "cover"
+        },
+        "facts": [
+          {
+            "label": "Client",
+            "value": "Coca-Cola FEMSA"
+          },
+          {
+            "label": "Role",
+            "value": "Project lead for the agency Ingenia"
+          },
+          {
+            "label": "Scope",
+            "value": "Audience navigation, content management and team training"
+          },
+          {
+            "label": "Platform",
+            "value": "MODX CMS"
+          }
+        ]
+      },
+      {
+        "name": "Elena Pinderhughes",
+        "projectPage": "/work/elena-pinderhughes",
+        "tier": "record",
+        "stops": [
+          "experience"
+        ],
+        "ai": null,
+        "client": "Elena Pinderhughes",
+        "year": "2026",
+        "line": "A site for her debut album, I Hope You Feel It Too.",
+        "card": {
+          "kind": "image",
+          "src": "elena-home.jpg",
+          "alt": "The home page of elenapinderhughes.com",
+          "plate": "burgundy"
+        },
+        "color": "burgundy",
+        "visual": {
+          "type": "image",
+          "src": "elena-home.jpg",
+          "alt": "The home page of elenapinderhughes.com",
+          "tag": "elenapinderhughes.com",
+          "fit": "cover"
+        },
+        "facts": [
+          {
+            "label": "Debut album site",
+            "value": "2026"
+          },
+          {
+            "label": "Album",
+            "value": "I Hope You Feel It Too"
+          },
+          {
+            "label": "Status",
+            "value": "Live ↗",
+            "href": "https://elenapinderhughes.com"
+          }
+        ]
+      },
+      {
+        "name": "Derrick Hodge",
+        "projectPage": "/work/derrick-hodge",
+        "tier": "record",
+        "stops": [
+          "experience"
+        ],
+        "ai": null,
+        "client": "Derrick Hodge",
+        "year": "2026",
+        "line": "An artist site preview for the Blue Note composer and orchestrator.",
+        "card": {
+          "kind": "image",
+          "src": "derrick-hodge-site.jpg",
+          "alt": "The Derrick Hodge artist site preview home page",
+          "plate": "ochre"
+        },
+        "color": "burgundy",
+        "visual": {
+          "type": "image",
+          "src": "derrick-hodge-site.jpg",
+          "alt": "The Derrick Hodge artist site preview home page",
+          "tag": "Artist site preview",
+          "fit": "cover"
+        },
+        "facts": [
+          {
+            "label": "Artist site",
+            "value": "Feb–Mar 2026"
+          },
+          {
+            "label": "Artist",
+            "value": "Derrick Hodge, Blue Note composer and orchestrator"
+          },
+          {
+            "label": "Status",
+            "value": "Project preview"
+          },
+          {
+            "label": "Preview",
+            "value": "Explore the build ↗",
+            "href": "https://derrickhodge.netlify.app"
+          }
+        ]
+      },
+      {
+        "name": "Qmillion",
+        "projectPage": "/work/qmillion",
+        "tier": "record",
+        "stops": [
+          "experience"
+        ],
+        "ai": null,
+        "client": "Qmillion",
+        "year": "2026",
+        "line": "A portfolio site for a producer and mixer.",
+        "card": {
+          "kind": "image",
+          "src": "qmillion.jpg",
+          "alt": "The Qmillion producer and mixer site preview",
+          "plate": "teal"
+        },
+        "color": "ink",
+        "visual": {
+          "type": "image",
+          "src": "qmillion.jpg",
+          "alt": "The Qmillion producer and mixer site preview",
+          "tag": "Project preview",
+          "fit": "cover"
+        },
+        "facts": [
+          {
+            "label": "Producer and mixer site",
+            "value": "Mar 2026"
+          },
+          {
+            "label": "Status",
+            "value": "Project preview"
+          },
+          {
+            "label": "Preview",
+            "value": "Explore the build ↗",
+            "href": "https://qmillion.netlify.app"
+          }
+        ]
+      },
+      {
+        "name": "Second Son Productions",
+        "projectPage": "/work/second-son-productions",
+        "tier": "record",
+        "stops": [
+          "experience"
+        ],
+        "ai": null,
+        "client": "Second Son Productions",
+        "year": "2026",
+        "line": "A roster site with a page for every artist and their tour dates.",
+        "card": {
+          "kind": "image",
+          "src": "second-son-roster.jpg",
+          "alt": "The Second Son Productions roster page",
+          "plate": "sage"
+        },
+        "color": "ink",
+        "visual": {
+          "type": "image",
+          "src": "second-son-roster.jpg",
+          "alt": "The Second Son Productions roster page",
+          "tag": "Project preview",
+          "fit": "cover"
+        },
+        "facts": [
+          {
+            "label": "Roster site",
+            "value": "Feb–Mar 2026"
+          },
+          {
+            "label": "Inside",
+            "value": "Artist pages, Bandsintown tour dates"
+          },
+          {
+            "label": "Status",
+            "value": "Preview build"
+          },
+          {
+            "label": "Preview",
+            "value": "Explore the build ↗",
+            "href": "https://secondsonproductions.netlify.app/"
+          }
+        ]
+      },
+      {
+        "name": "Ki’bok Coffee",
+        "projectPage": "/work/kibok-coffee",
+        "tier": "record",
+        "stops": [
+          "experience"
+        ],
+        "ai": null,
+        "client": "Ki’bok Coffee",
+        "year": "2026",
+        "line": "A café site in English, Spanish and Japanese.",
+        "card": {
+          "kind": "image",
+          "src": "kibok-home.jpg",
+          "alt": "The Ki'bok Coffee SMA home page",
+          "plate": "ember"
+        },
+        "color": "ochre",
+        "visual": {
+          "type": "image",
+          "src": "kibok-home.jpg",
+          "alt": "The Ki'bok Coffee SMA home page",
+          "tag": "kibokcoffeesma.com",
+          "fit": "cover"
+        },
+        "facts": [
+          {
+            "label": "Café site",
+            "value": "Mar–Apr 2026"
+          },
+          {
+            "label": "Languages",
+            "value": "EN · ES · JA"
+          },
+          {
+            "label": "Status",
+            "value": "Live ↗",
+            "href": "https://kibokcoffeesma.com"
+          }
+        ]
+      },
+      {
+        "name": "Casa Schuck",
+        "projectPage": "/work/casa-schuck",
+        "tier": "record",
+        "stops": [
+          "experience"
+        ],
+        "ai": null,
+        "client": "Casa Schuck",
+        "year": "2026",
+        "line": "A 13-page hotel site in English and Spanish.",
+        "card": {
+          "kind": "image",
+          "src": "casa-schuck.jpg",
+          "alt": "The Casa Schuck hotel site home page",
+          "plate": "ink"
+        },
+        "color": "teal",
+        "visual": {
+          "type": "image",
+          "src": "casa-schuck.jpg",
+          "alt": "The Casa Schuck hotel site home page",
+          "tag": "Casa Schuck",
+          "fit": "cover"
+        },
+        "facts": [
+          {
+            "label": "Hotel site",
+            "value": "Feb–Jun 2026"
+          },
+          {
+            "label": "Pages",
+            "value": "13, English and Spanish"
+          },
+          {
+            "label": "Status",
+            "value": "View ↗",
+            "href": "https://csnewsite.netlify.app/en"
+          }
+        ]
+      },
+      {
+        "name": "Regal Billiards",
+        "projectPage": "/work/regal-billiards",
+        "tier": "record",
+        "stops": [
+          "experience"
+        ],
+        "ai": null,
+        "client": "Regal Billiards",
+        "year": "2026",
+        "line": "A retail site for a C.L. Bailey dealer.",
+        "card": {
+          "kind": "image",
+          "src": "regal-billiards.jpg",
+          "alt": "A pool table in a loft, the Regal Billiards site hero",
+          "plate": "orange"
+        },
+        "color": "ochre",
+        "visual": {
+          "type": "image",
+          "src": "regal-billiards.jpg",
+          "alt": "A pool table in a loft, the Regal Billiards site hero",
+          "tag": "Retail site",
+          "fit": "cover"
+        },
+        "facts": [
+          {
+            "label": "Retail site",
+            "value": "Mar 24–25, 2026"
+          },
+          {
+            "label": "For",
+            "value": "A C.L. Bailey dealer"
+          },
+          {
+            "label": "Status",
+            "value": "Built"
+          }
+        ]
+      },
+      {
+        "name": "Lexington Billiards and Spas",
+        "projectPage": "/work/lexington-billiards-and-spas",
+        "tier": "record",
+        "stops": [
+          "experience"
+        ],
+        "ai": "Includes an AI-search visibility audit",
+        "client": "Lexington Billiards and Spas",
+        "year": "2026",
+        "line": "A retail site with a clear entrance for every product line.",
+        "card": {
+          "kind": "image",
+          "src": "lexington-billiards.jpg",
+          "alt": "A family around a backyard grill, the Lexington site hero",
+          "plate": "burgundy"
+        },
+        "color": "sage",
+        "visual": {
+          "type": "image",
+          "src": "lexington-billiards.jpg",
+          "alt": "A family around a backyard grill, the Lexington site hero",
+          "tag": "Retail site",
+          "fit": "cover"
+        },
+        "facts": [
+          {
+            "label": "Retail site",
+            "value": "Mar 12–30, 2026"
+          },
+          {
+            "label": "Plus",
+            "value": "A search and AI-search visibility audit"
+          },
+          {
+            "label": "Status",
+            "value": "Built"
+          }
+        ]
+      },
+      {
+        "name": "Voztre",
+        "projectPage": "/work/voztre",
+        "tier": "record",
+        "stops": [
+          "experience"
+        ],
+        "ai": "Explains an AI service in plain terms",
+        "client": "FoodTech AI",
+        "year": "2026",
+        "line": "A bilingual landing page with lead capture for a restaurant phone assistant.",
+        "card": {
+          "kind": "image",
+          "src": "voztre-concept.png",
+          "alt": "Concept visualization of a restaurant host stand with a telephone connected to a reservation book by a line of light",
+          "plate": "ochre"
+        },
+        "color": "teal",
+        "visual": {
+          "type": "image",
+          "src": "voztre-concept.png",
+          "alt": "Concept visualization of a restaurant host stand with a telephone connected to a reservation book by a line of light",
+          "tag": "Concept visualization",
+          "fit": "cover"
+        },
+        "facts": [
+          {
+            "label": "Client",
+            "value": "FoodTech AI"
+          },
+          {
+            "label": "What it is",
+            "value": "Bilingual landing page with lead capture"
+          },
+          {
+            "label": "Date",
+            "value": "Apr 2026"
+          }
+        ]
+      },
+      {
+        "name": "Village Tenders",
+        "projectPage": "/work/village-tenders",
+        "tier": "record",
+        "stops": [
+          "experience"
+        ],
+        "ai": null,
+        "client": "Village Tenders",
+        "year": "2026",
+        "line": "A proposal built as a live site.",
+        "card": {
+          "kind": "image",
+          "src": "village-tenders-concept.png",
+          "alt": "Concept visualization of a paper proposal folded into three browsable architectural doorways",
+          "plate": "teal"
+        },
+        "color": "ochre",
+        "visual": {
+          "type": "image",
+          "src": "village-tenders-concept.png",
+          "alt": "Concept visualization of a paper proposal folded into three browsable architectural doorways",
+          "tag": "Concept visualization",
+          "fit": "cover"
+        },
+        "facts": [
+          {
+            "label": "Client",
+            "value": "Village Tenders"
+          },
+          {
+            "label": "What it is",
+            "value": "A proposal built as a live site"
+          },
+          {
+            "label": "Date",
+            "value": "Apr–May 2026"
+          }
+        ]
+      },
+      {
+        "name": "Game Room Furniture Partners",
+        "projectPage": "/work/game-room-furniture-partners",
+        "tier": "record",
+        "stops": [
+          "experience"
+        ],
+        "ai": null,
+        "client": "Billiard Factory",
+        "year": "2026",
+        "line": "A trade-only showroom site for interior designers at Dallas Market Center.",
+        "card": {
+          "kind": "image",
+          "src": "grfp-home-live.png",
+          "alt": "Game Room Furniture Partners’ live website, identifying it as a Billiard Factory company and a trade-only showroom at Dallas Market Center",
+          "plate": "sage"
+        },
+        "color": "ink",
+        "visual": {
+          "type": "image",
+          "src": "grfp-home-live.png",
+          "alt": "Game Room Furniture Partners’ live website, identifying it as a Billiard Factory company and a trade-only showroom at Dallas Market Center",
+          "tag": "Trade only",
+          "fit": "cover"
+        },
+        "facts": [
+          {
+            "label": "Part of",
+            "value": "Billiard Factory",
+            "href": "/work/billiard-factory-and-c-l-bailey"
+          },
+          {
+            "label": "Audience",
+            "value": "Trade only · Interior designers"
+          },
+          {
+            "label": "Trade showroom",
+            "value": "Dallas Market Center"
+          },
+          {
+            "label": "Catalog",
+            "value": "421 items · October 2026"
+          },
+          {
+            "label": "Status",
+            "value": "Live ↗",
+            "href": "https://gameroomfurniturepartners.com"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "campaign",
+    "index": "04",
+    "name": "Campaign",
+    "line": "The story out in the world: social, email, streaming TV, paid media and the showroom floor.",
+    "aiLine": "Campaign imagery and TV creative are made with AI, then directed and finished by hand.",
+    "thread": "Social, email, showroom screens and a 30-second streaming TV spot.",
+    "projects": [
+      {
+        "name": "Holiday Gift Guide",
+        "projectPage": "/work/holiday-gift-guide",
+        "tier": "lead",
+        "stops": [
+          "concept",
+          "story",
+          "experience",
+          "campaign",
+          "systems",
+          "data-studio"
+        ],
+        "ai": "Imagery and TV spot made with AI",
+        "client": "Billiard Factory",
+        "year": "2026",
+        "line": "Eight recipient stories, three shoppable editions and a 30-second streaming TV spot.",
+        "card": {
+          "kind": "poster",
+          "src": null,
+          "alt": "",
+          "plate": "ember"
+        },
+        "facts": [
+          {
+            "label": "Client",
+            "value": "Billiard Factory"
+          },
+          {
+            "label": "Editions",
+            "value": "Black Friday · Cyber Week · Holiday"
+          },
+          {
+            "label": "Role",
+            "value": "Campaign concept, creative direction, AI imagery, social and streaming TV"
+          }
+        ]
+      },
+      {
+        "name": "Home Field",
+        "projectPage": "/work/home-field",
+        "tier": "lead",
+        "stops": [
+          "story",
+          "experience",
+          "campaign",
+          "systems"
+        ],
+        "ai": "Imagery and film made with AI in Higgsfield",
+        "client": "Billiard Factory",
+        "year": "2026",
+        "line": "A fall campaign carried from AI-made rooms and film into a working lead page.",
+        "card": {
+          "kind": "image",
+          "src": "home-field-shot.jpg",
+          "alt": "A player lines up a shot in the Home Field campaign",
+          "plate": "ink"
+        },
+        "color": "sage",
+        "visual": {
+          "type": "image",
+          "src": "home-field-shot.jpg",
+          "alt": "A player lines up a shot in the Home Field campaign",
+          "tag": "Fall sitewide",
+          "fit": "cover"
+        },
+        "facts": [
+          {
+            "label": "Runs",
+            "value": "Sep 14–Oct 11, 2026"
+          },
+          {
+            "label": "Line",
+            "value": "This year, everyone comes to you."
+          },
+          {
+            "label": "Made in",
+            "value": "Higgsfield"
+          },
+          {
+            "label": "Shipped through",
+            "value": "Engine Room, Content Factory"
+          }
+        ]
+      },
+      {
+        "name": "C.L. Bailey Factory Event",
+        "projectPage": "/work/c-l-bailey-factory-event",
+        "tier": "lead",
+        "stops": [
+          "story",
+          "experience",
+          "campaign",
+          "systems"
+        ],
+        "ai": "Film made with AI",
+        "client": "C.L. Bailey",
+        "year": "2026",
+        "line": "A campaign film, advertising concepts and a landing page for a two-week event.",
+        "card": {
+          "kind": "image",
+          "src": "cl-bailey-factory-event-still.jpg",
+          "alt": "An AI-created city billboard scene from the C.L. Bailey Factory Event campaign film",
+          "plate": "orange"
+        },
+        "color": "teal",
+        "visual": {
+          "type": "image",
+          "src": "cl-bailey-factory-event-still.jpg",
+          "alt": "An AI-created city billboard scene from the C.L. Bailey Factory Event campaign film",
+          "tag": "AI campaign · October 2026",
+          "fit": "cover"
+        },
+        "facts": [
+          {
+            "label": "Planned",
+            "value": "Oct 16–31, 2026"
+          },
+          {
+            "label": "Offer",
+            "value": "10% off C.L. Bailey and Velocity"
+          },
+          {
+            "label": "Lanes",
+            "value": "The Table Is Open · The Long Game · On The Floor"
+          },
+          {
+            "label": "Creative",
+            "value": "AI film, campaign artwork and landing page"
+          }
+        ]
+      },
+      {
+        "name": "Preferred Customer Event",
+        "projectPage": "/work/preferred-customer-event",
+        "tier": "record",
+        "stops": [
+          "experience",
+          "campaign"
+        ],
+        "ai": null,
+        "client": "Billiard Factory",
+        "year": "2026",
+        "line": "An in-store event across 12 showrooms, with a six-day social countdown.",
+        "card": {
+          "kind": "image",
+          "src": "preferred-customer-event.png",
+          "alt": "Preferred Customer Event campaign artwork with the October 15 ball and sales tax offer",
+          "plate": "burgundy"
+        },
+        "color": "burgundy",
+        "visual": {
+          "type": "image",
+          "src": "preferred-customer-event.png",
+          "alt": "Preferred Customer Event campaign artwork with the October 15 ball and sales tax offer",
+          "tag": "Campaign artwork",
+          "fit": "contain"
+        },
+        "facts": [
+          {
+            "label": "Event",
+            "value": "Thu Oct 15, 2026"
+          },
+          {
+            "label": "Where",
+            "value": "12 showrooms · in store only"
+          },
+          {
+            "label": "Social",
+            "value": "Planned countdown, six days out to Today"
+          }
+        ]
+      },
+      {
+        "name": "Season Opener",
+        "projectPage": "/work/season-opener",
+        "tier": "record",
+        "stops": [
+          "campaign",
+          "systems"
+        ],
+        "ai": null,
+        "client": "Billiard Factory",
+        "year": "2026",
+        "line": "An August campaign, briefed and shipped through Engine Room.",
+        "card": {
+          "kind": "image",
+          "src": "season-opener-artwork.png",
+          "alt": "Original Season Opener campaign banner shown in full within a dark green frame",
+          "plate": "ochre"
+        },
+        "color": "ink",
+        "visual": {
+          "type": "image",
+          "src": "season-opener-artwork.png",
+          "alt": "Original Season Opener campaign banner shown in full within a dark green frame",
+          "tag": "Campaign artwork",
+          "fit": "cover"
+        },
+        "facts": [
+          {
+            "label": "Runs",
+            "value": "Aug 5–15, 2026"
+          },
+          {
+            "label": "Role",
+            "value": "Brief and creative direction"
+          },
+          {
+            "label": "Shipped through",
+            "value": "Engine Room"
+          }
+        ]
+      },
+      {
+        "name": "Labor Day Sale",
+        "projectPage": "/work/labor-day-sale",
+        "tier": "record",
+        "stops": [
+          "experience",
+          "campaign"
+        ],
+        "ai": null,
+        "client": "Billiard Factory",
+        "year": "2026",
+        "line": "Creative direction and a page template for the Labor Day sale.",
+        "card": {
+          "kind": "image",
+          "src": "labor-day-page.jpg",
+          "alt": "The Labor Day Sale landing page",
+          "plate": "teal"
+        },
+        "color": "ochre",
+        "visual": {
+          "type": "image",
+          "src": "labor-day-page.jpg",
+          "alt": "The Labor Day Sale landing page",
+          "tag": "/labor-day-sale",
+          "fit": "cover"
+        },
+        "facts": [
+          {
+            "label": "Live",
+            "value": "Aug 17, 2026"
+          },
+          {
+            "label": "Offer",
+            "value": "Up to $1,000 off sitewide"
+          },
+          {
+            "label": "Role",
+            "value": "Creative direction"
+          },
+          {
+            "label": "Page",
+            "value": "Build and search copy by the team"
+          }
+        ]
+      },
+      {
+        "name": "Landing pages",
+        "projectPage": "/work/landing-pages",
+        "tier": "record",
+        "stops": [
+          "experience",
+          "campaign"
+        ],
+        "ai": "Built with Claude Code and Higgsfield",
+        "client": "Billiard Factory",
+        "year": "2026",
+        "line": "Ten campaign pages, eight live, with the sales team’s CRM set up first.",
+        "card": {
+          "kind": "poster",
+          "src": null,
+          "alt": "",
+          "plate": "sage"
+        },
+        "color": "ink",
+        "visual": {
+          "type": "skyline",
+          "images": [
+            "strip-new-arrivals.jpg",
+            "strip-designers.jpg",
+            "strip-sitewide-sale.jpg",
+            "strip-labor-day-sale.jpg",
+            "strip-custom.jpg",
+            "strip-home-field.jpg",
+            "strip-financing.jpg",
+            "strip-cl-bailey-factory-event.jpg"
+          ],
+          "tag": "Eight pages, full length"
+        },
+        "facts": [
+          {
+            "label": "Pages",
+            "value": "Ten, eight live"
+          },
+          {
+            "label": "CRM foundation",
+            "value": "GoHighLevel · sales team connected"
+          },
+          {
+            "label": "Built with",
+            "value": "Claude Code · Higgsfield"
+          },
+          {
+            "label": "Inside",
+            "value": "Open the project →",
+            "href": "/work/landing-pages"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "systems",
+    "index": "05",
+    "name": "Systems",
+    "line": "The tools that run the work: planning, publishing, dealer and sales tools.",
+    "aiLine": "Engine Room was designed and built with Claude Code.",
+    "thread": "The three editions run as Engine Room campaigns, with the eight recipient stories beneath them.",
+    "projects": [
+      {
+        "name": "Engine Room",
+        "projectPage": "/work/engine-room",
+        "tier": "lead",
+        "stops": [
+          "systems"
+        ],
+        "ai": "Built with Claude Code",
+        "client": "Billiard Factory",
+        "year": "2026",
+        "line": "Campaign briefs, assets, owners and approvals in one place.",
+        "card": {
+          "kind": "image",
+          "src": "home-field-shot.jpg",
+          "alt": "Home Field campaign image of a player lining up a pool shot, made and run through Engine Room",
+          "plate": "ember"
+        },
+        "color": "ink",
+        "visual": {
+          "type": "image",
+          "src": "home-field-shot.jpg",
+          "alt": "Home Field campaign image of a player lining up a pool shot, made and run through Engine Room",
+          "tag": "Marketing platform · Built with AI",
+          "fit": "cover"
+        },
+        "facts": [
+          {
+            "label": "Client",
+            "value": "Billiard Factory"
+          },
+          {
+            "label": "Role",
+            "value": "Platform design, build and campaign direction"
+          },
+          {
+            "label": "Connects",
+            "value": "Briefs, assets, review, schedules and channels"
+          },
+          {
+            "label": "Built with",
+            "value": "Claude Code"
+          }
+        ]
+      },
+      {
+        "name": "Content Factory",
+        "projectPage": "/work/content-factory",
+        "tier": "lead",
+        "stops": [
+          "systems"
+        ],
+        "ai": "AI-assisted posts, approved by people",
+        "client": "Billiard Factory",
+        "year": "2026",
+        "line": "A publishing workflow designed for a post and a story every day.",
+        "card": {
+          "kind": "image",
+          "src": "content-factory-concept.png",
+          "alt": "Concept visualization of billiards photography contact sheets moving through a physical review and publishing workflow",
+          "plate": "ink"
+        },
+        "color": "teal",
+        "visual": {
+          "type": "image",
+          "src": "content-factory-concept.png",
+          "alt": "Concept visualization of billiards photography contact sheets moving through a physical review and publishing workflow",
+          "tag": "Concept visualization",
+          "fit": "cover"
+        },
+        "facts": [
+          {
+            "label": "Client",
+            "value": "Billiard Factory"
+          },
+          {
+            "label": "Target cadence",
+            "value": "A post and a story every day"
+          },
+          {
+            "label": "Credit",
+            "value": "Designed and directed"
+          },
+          {
+            "label": "Built by",
+            "value": "The team"
+          }
+        ]
+      },
+      {
+        "name": "C.L. Bailey portal and concierge",
+        "projectPage": "/work/c-l-bailey-portal-and-concierge",
+        "tier": "lead",
+        "stops": [
+          "experience",
+          "systems"
+        ],
+        "ai": "AI showroom concierge",
+        "client": "C.L. Bailey",
+        "year": "2026",
+        "line": "A bilingual digital showroom with an AI concierge, and a private portal for dealers.",
+        "card": {
+          "kind": "image",
+          "src": "clbailey-concierge.jpg",
+          "alt": "The clbailey.com home page with the AI showroom concierge open",
+          "plate": "orange"
+        },
+        "color": "ochre",
+        "visual": {
+          "type": "image",
+          "src": "clbailey-concierge.jpg",
+          "alt": "The clbailey.com home page with the AI showroom concierge open",
+          "tag": "AI showroom concierge",
+          "fit": "cover"
+        },
+        "facts": [
+          {
+            "label": "Client",
+            "value": "C.L. Bailey"
+          },
+          {
+            "label": "Dealer portal",
+            "value": "Authenticated assets; ops screens demo"
+          },
+          {
+            "label": "Site",
+            "value": "Bilingual, AI concierge, dealer locator"
+          },
+          {
+            "label": "Public site",
+            "value": "Live ↗",
+            "href": "https://clbailey.com"
+          }
+        ]
+      },
+      {
+        "name": "TekniPlex digital business cards",
+        "projectPage": "/work/tekniplex",
+        "tier": "record",
+        "stops": [
+          "systems"
+        ],
+        "ai": "Before AI",
+        "client": "TekniPlex",
+        "year": null,
+        "line": "Digital business cards and a request tool for sales teams.",
+        "card": {
+          "kind": "image",
+          "src": "tekniplex-request-form.png",
+          "alt": "A person typing on a laptop that shows the TekniPlex Digital Business Card request form",
+          "plate": "burgundy"
+        },
+        "color": "sage",
+        "visual": {
+          "type": "image",
+          "src": "tekniplex-request-form.png",
+          "alt": "A person typing on a laptop that shows the TekniPlex Digital Business Card request form",
+          "tag": "Digital business cards",
+          "fit": "cover"
+        },
+        "facts": [
+          {
+            "label": "Client",
+            "value": "TekniPlex"
+          },
+          {
+            "label": "Role",
+            "value": "Project lead for the agency Ingenia"
+          },
+          {
+            "label": "Platform",
+            "value": "Digital business cards with QR and wallet passes"
+          },
+          {
+            "label": "Reach",
+            "value": "Multiple TekniPlex divisions"
+          }
+        ]
+      },
+      {
+        "name": "OMI lead intake",
+        "projectPage": "/work/omi-lead-intake",
+        "tier": "record",
+        "stops": [
+          "systems"
+        ],
+        "ai": null,
+        "client": "OMI Growth",
+        "year": "2024–2025",
+        "line": "Lead intake and routing, connected to the CRM.",
+        "card": {
+          "kind": "image",
+          "src": "omi.jpg",
+          "alt": "OMI Mexico expansion artwork",
+          "plate": "ochre"
+        },
+        "color": "burgundy",
+        "visual": {
+          "type": "image",
+          "src": "omi.jpg",
+          "alt": "OMI Mexico expansion artwork",
+          "tag": "OMI Growth",
+          "fit": "cover"
+        },
+        "facts": [
+          {
+            "label": "Client",
+            "value": "OMI Growth"
+          },
+          {
+            "label": "What it is",
+            "value": "Lead intake and routing"
+          },
+          {
+            "label": "Connected to",
+            "value": "The CRM"
+          },
+          {
+            "label": "Years",
+            "value": "2024–2025"
+          }
+        ]
+      },
+      {
+        "name": "Casa Schuck ops dashboard",
+        "projectPage": "/work/casa-schuck-ops-dashboard",
+        "tier": "record",
+        "stops": [
+          "systems"
+        ],
+        "ai": null,
+        "client": "Casa Schuck",
+        "year": null,
+        "line": "A hotel operations dashboard, built as a full demo.",
+        "card": {
+          "kind": "image",
+          "src": "casa-schuck-dashboard-demo.png",
+          "alt": "Casa Schuck Command Center demo showing sample occupancy, room status and activity data",
+          "plate": "teal"
+        },
+        "color": "sage",
+        "visual": {
+          "type": "image",
+          "src": "casa-schuck-dashboard-demo.png",
+          "alt": "Casa Schuck Command Center demo showing sample occupancy, room status and activity data",
+          "tag": "Demo · sample data",
+          "fit": "cover"
+        },
+        "facts": [
+          {
+            "label": "Client",
+            "value": "Casa Schuck"
+          },
+          {
+            "label": "What it is",
+            "value": "Hotel operations dashboard"
+          },
+          {
+            "label": "Status",
+            "value": "Full demo, no live data yet"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "data-studio",
+    "index": "06",
+    "name": "Data Studio",
+    "line": "What customers actually did, read in one place, so the next brief starts from evidence.",
+    "aiLine": "AI drafts the analysis and the proposals. People decide.",
+    "thread": "Email, social, TV, page behavior, follow-up and recorded sales, read together.",
+    "projects": [
+      {
+        "name": "Data Studio",
+        "projectPage": "/data-studio",
+        "tier": "lead",
+        "stops": [
+          "data-studio"
+        ],
+        "ai": "AI-assisted analysis. People decide.",
+        "client": "Billiard Factory · C.L. Bailey",
+        "year": "2026",
+        "line": "Campaign response, site behavior, follow-up and recorded sales, read in one place.",
+        "card": {
+          "kind": "poster",
+          "src": null,
+          "alt": "",
+          "plate": "sage"
+        },
+        "facts": [
+          {
+            "label": "Client",
+            "value": "Billiard Factory · C.L. Bailey"
+          },
+          {
+            "label": "Views",
+            "value": "Fourteen, in four areas"
+          },
+          {
+            "label": "Credit",
+            "value": "I direct Data Studio. It is built through Untold.works for the Billiard Factory team."
+          }
+        ]
+      }
+    ]
+  }
 ]

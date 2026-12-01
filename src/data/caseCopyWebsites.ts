@@ -2,7 +2,7 @@ import type { CaseOpenerProps } from '../components/CaseOpener';
 
 /** Project copy grounded in the shipped sites, local source and portfolio handoff. */
 export const caseCopyWebsites = {
-  'websites/kibok-coffee': {
+  '/work/kibok-coffee': {
     value: "Visitors can check the menu, understand the beans and find the café in English, Spanish or Japanese. Keeping those paths in the same structure reduces the chance that practical visit information disappears in translation.",
     headline: 'A café you can find, taste and understand in three languages.',
     lead: "A digital home for Ki'bok Coffee in San Miguel de Allende, with English, Spanish and Japanese paths through the menu, beans, story and visit information.",
@@ -18,7 +18,7 @@ export const caseCopyWebsites = {
       { eyebrow: 'Structure', title: 'Give the coffee its own chapter.', body: 'A separate beans section introduces origin and blends, while the journal adds room for longer stories about coffee and San Miguel. All three language versions share the same navigation structure.' },
     ],
   },
-  'websites/savor': {
+  '/work/savor': {
     value: "The site connects a novel production process to familiar food and culinary use. That sequence gives visitors a way to understand what Savor makes before deciding whether to explore the science or contact the company.",
     headline: 'Explain fats made from carbon through familiar food.',
     lead: 'Website and content storytelling for Savor, a food technology company that makes fats from carbon. IDW Studio led the brief, production and post; I worked on the website, content and storytelling.',
@@ -31,11 +31,11 @@ export const caseCopyWebsites = {
     ],
     details: [
       { eyebrow: 'Message', title: 'Start with food people recognize.', body: 'The live site introduces the product as versatile fats, then connects the process to familiar foods and culinary applications. That sequence gives the science a human entry point.' },
-      { eyebrow: 'Information design', title: 'Move from curiosity to evidence.', body: 'Process, foods, mission and journal each have their own place in the site. The structure lets visitors explore the technology at their own pace and find a clear next step.' },
+      { eyebrow: 'Information design', title: 'Move from curiosity to evidence.', body: 'Process, foods, mission and journal each have their own place in the site. With that structure, visitors explore the technology at their own pace and find a clear next step.' },
     ],
   },
-  'websites/game-room-furniture-partners': {
-    value: "A year-round catalog lets interior designers shortlist products and specifications before a Dallas Market Center visit. The website turns a physical trade showroom into a planning tool for complete room projects.",
+  '/work/game-room-furniture-partners': {
+    value: "With a year-round catalog, interior designers shortlist products and specifications before a Dallas Market Center visit. The website turns a physical trade showroom into a planning tool for complete room projects.",
     parent: { label: 'Billiard Factory', to: '/work/billiard-factory-and-c-l-bailey' },
     headline: 'A showroom the trade can browse before market.',
     lead: 'Game Room Furniture Partners is Billiard Factory’s trade-only showroom for interior designers at Dallas Market Center. Its website brings the collections, custom pool tables and showroom visit into one place.',
@@ -57,7 +57,7 @@ export const caseCopyWebsites = {
       { label: 'Browse the collections and catalog', href: 'https://gameroomfurniturepartners.com/products/' },
     ],
   },
-  'websites/casa-schuck': {
+  '/work/casa-schuck': {
     value: "Suite details and local experiences help guests picture a specific stay. English and Spanish paths, together with reservation or WhatsApp actions, connect that interest to an inquiry.",
     links: [{ label: 'Explore the staff dashboard demo', href: '/work/casa-schuck-ops-dashboard' }],
     headline: 'A hotel told room by room, in two languages.',
@@ -74,7 +74,7 @@ export const caseCopyWebsites = {
       { eyebrow: 'Booking path', title: 'Keep interest moving toward a conversation.', body: 'Availability prompts and room-level calls to action direct visitors toward a reservation link when configured, or a WhatsApp inquiry. The journey stays usable across both paths.' },
     ],
   },
-  'websites/derrick-hodge': {
+  '/work/derrick-hodge': {
     value: "The site shows Hodge’s composition, orchestration and live projects alongside his albums. That gives collaborators and audiences a fuller account of his practice and a path to the work relevant to them.",
     headline: 'A body of work bigger than a discography.',
     lead: 'An artist site preview for Derrick Hodge, connecting his recordings to composition, orchestration, film work and Color of Noize.',
@@ -90,23 +90,23 @@ export const caseCopyWebsites = {
       { eyebrow: 'Work architecture', title: 'Connect projects to their context.', body: 'Selected work has its own index and individual pages. Color of Noize is given a dedicated route, while album pages carry the recordings as part of the larger story.' },
     ],
   },
-  'websites/qmillion': {
-    value: "Credits organized by role and genre, with music visitors can hear, let potential collaborators evaluate the work rather than relying on a client list. Service and contact routes then turn that evaluation into an inquiry.",
+  '/work/qmillion': {
+    value: "Credits organized by role and genre, with music visitors can hear, help potential collaborators evaluate the work rather than relying on a client list. Service and contact routes then turn that evaluation into an inquiry.",
     headline: 'A producer’s credits made navigable.',
     lead: 'A portfolio preview for Qmillion that brings mixing, production and composition into one place, with a listening-led discography.',
     storyTitle: 'Put the credit beside the record.',
-    story: 'A collaborator can open the discography, see Qmillion’s mixing credit on Robert Glasper Experiment’s Black Radio and hear the record. The wider archive lets them browse by genre before asking about a session.',
+    story: 'A collaborator can open the discography, see Qmillion’s mixing credit on Robert Glasper Experiment’s Black Radio and hear the record. In the wider archive they browse by genre before asking about a session.',
     focus: [
       { label: 'Format', text: 'Producer and mixer portfolio.' },
       { label: 'Practice', text: 'Mixing · production · composition.' },
       { label: 'Inside', text: 'Featured albums · genre-filtered credits · press · contact.' },
     ],
     details: [
-      { eyebrow: 'Music', title: 'Let the work lead.', body: 'Featured albums combine artwork, role and release year with an embedded listening option. A broader credit archive can be filtered by genre, so the breadth of the work stays usable.' },
+      { eyebrow: 'Music', title: 'The work leads.', body: 'Featured albums combine artwork, role and release year with an embedded listening option. A broader credit archive can be filtered by genre, so the breadth of the work stays usable.' },
       { eyebrow: 'Business', title: 'Turn recognition into an inquiry.', body: 'The site pairs the creative portfolio with an about page, press coverage and a contact form. Those routes give collaborators a way to understand the practice and reach out.' },
     ],
   },
-  'websites/second-son-productions': {
+  '/work/second-son-productions': {
     value: "Individual artist pages give the company a consistent publishing structure without flattening the artists into one roster card. Tour-date lookups keep supported live-show information useful, with a fallback when no date is returned.",
     headline: 'A company site with room for each artist.',
     lead: 'A February–March 2026 site preview for Second Son Productions with dedicated artist pages, production context and tour-date lookups through Bandsintown.',
@@ -118,11 +118,11 @@ export const caseCopyWebsites = {
       { label: 'Live data', text: 'Bandsintown tour-date lookups.' },
     ],
     details: [
-      { eyebrow: 'Editorial structure', title: 'Give every artist more than a thumbnail.', body: 'The roster opens into pages with biographies, recordings, visuals and links. That depth lets the company speak as one organization while each artist retains a distinct profile.' },
+      { eyebrow: 'Editorial structure', title: 'Give every artist more than a thumbnail.', body: 'The roster opens into pages with biographies, recordings, visuals and links. With that depth, the company speaks as one organization while each artist retains a distinct profile.' },
       { eyebrow: 'Current information', title: 'Keep the touring story useful.', body: 'The site requests event data from Bandsintown for supported artists and offers a fallback link when dates are unavailable. Visitors can move from the artist profile toward the next live show.' },
     ],
   },
-  'websites/regal-billiards': {
+  '/work/regal-billiards': {
     value: "New and used tables, filters and product pages help buyers narrow choices before contacting the showroom. Service and installation inquiry paths support customers who need help beyond a product purchase.",
     headline: 'Make a showroom easier to shop and contact.',
     lead: 'A bilingual retail site for Regal Billiards, a C.L. Bailey dealer, built March 24–25, 2026.',
@@ -139,7 +139,7 @@ export const caseCopyWebsites = {
       { eyebrow: 'Service', title: 'Give the showroom a useful second route.', body: 'Alongside products, the site has service-center and contact pages, an installation-oriented quote form, a gallery and buying guidance. Shoppers can browse, then ask for the help they need.' },
     ],
   },
-  'websites/lexington-billiards-and-spas': {
+  '/work/lexington-billiards-and-spas': {
     value: "A broad showroom needs clear entrances for different products. Category pages, local service information and structured FAQs help visitors move from search or AI discovery to a relevant product, service or visit.",
     headline: 'One retail site for an entire home experience.',
     lead: 'A website for Lexington Billiards & Spas that brings pool tables, hot tubs, grills, arcade machines and services into one browseable system.',
@@ -155,7 +155,7 @@ export const caseCopyWebsites = {
       { eyebrow: 'Local intent', title: 'Answer the practical questions.', body: 'Service, financing, contact and blog pages sit alongside product browsing. The homepage also includes structured FAQ data addressing products, installation, history, financing and the showroom.' },
     ],
   },
-  'websites/voztre': {
+  '/work/voztre': {
     value: "Restaurant operators first see the calls and messages the assistant handles, then a way to request a conversation. The bilingual page connects an AI capability to an operational problem and a lead path.",
     headline: 'Make an AI service easy to grasp and act on.',
     lead: 'A bilingual landing page with lead capture for Voztre, FoodTech AI’s phone and messaging assistant for restaurant operations.',
@@ -171,8 +171,8 @@ export const caseCopyWebsites = {
       { eyebrow: 'Action', title: 'Close with a clear next step.', body: 'The landing-page scope includes lead capture, connecting the product explanation to a sales conversation. The client’s public product site also offers a demo-booking route.' },
     ],
   },
-  'websites/village-tenders': {
-    value: "A live web proposal lets stakeholders review layout, pacing and interaction in the medium being proposed. It makes the concept tangible at the decision stage; the documented deliverable is the proposal, not a launched product.",
+  '/work/village-tenders': {
+    value: "In a live web proposal, stakeholders review layout, pacing and interaction in the medium being proposed. It makes the concept tangible at the decision stage; the documented deliverable is the proposal, not a launched product.",
     headline: 'A proposal people could actually explore.',
     lead: 'A Village Tenders proposal delivered in April–May 2026 as a live website instead of a presentation deck.',
     storyTitle: 'Show the experience in its own medium.',
@@ -187,7 +187,7 @@ export const caseCopyWebsites = {
       { eyebrow: 'Deliverable', title: 'An address instead of an attachment.', body: 'The documented deliverable was a single HTML proposal deployed to the web. It was ready to open and explore in a browser.' },
     ],
   },
-  'websites/coca-cola-femsa': {
+  '/work/coca-cola-femsa': {
     next: { label: 'TekniPlex digital business cards', to: '/work/tekniplex' },
     value: 'Journalists, shareholders and job seekers each have a clear starting point. The internal team can publish and update its own content.',
     headline: 'Who comes here, and what do they need?',

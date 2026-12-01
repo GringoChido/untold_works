@@ -1,7 +1,7 @@
 import type { CaseOpenerProps } from '../components/CaseOpener';
 
 export const caseCopySystems = {
-  'platforms/c-l-bailey-portal-and-concierge': {
+  '/work/c-l-bailey-portal-and-concierge': {
     value: "Customers can answer room-fit and product questions before contacting a dealer; authorized dealers can download the same product and brand materials behind a private login. That keeps a dealer-led buying journey connected without presenting the portal’s demo screens as live operations.",
     headline: 'One site for buyers. A portal for dealers.',
     lead: 'A bilingual digital showroom for C.L. Bailey, with an AI concierge and dealer locator for customers and a separate portal for authorized dealers.',
@@ -18,7 +18,7 @@ export const caseCopySystems = {
       { eyebrow: 'The other audience', title: 'Equip the people who sell it.', body: 'A rep preparing a quote can sign in to the dealer portal, look up a table’s dimensions and download the product image for the buyer. The inventory and order screens use demonstration data.' },
     ],
   },
-  'platforms/engine-room': {
+  '/work/engine-room': {
     value: "A shared campaign record keeps the brief, assets, owners, dates and channel status together. Teams can see missing assets and upcoming handoffs without reconstructing the plan from separate files; reusable kits give the next campaign a starting point.",
     headline: 'A campaign system, built with AI.',
     lead: 'I designed and built Engine Room with Claude Code to connect Billiard Factory’s campaign strategy, briefs, creative assets, review, scheduling and channel delivery.',
@@ -32,12 +32,12 @@ export const caseCopySystems = {
     ],
     details: [
       { eyebrow: 'From brief to kit', title: 'The calendar carries the work.', body: 'Campaign tiers connect the scale of a campaign to reusable deliverable kits. Supporting briefs create distinct stories while retaining the parent campaign’s dates and offer rules.' },
-      { eyebrow: 'Parallel channels', title: 'Make the handoff visible.', body: 'Paid, Organic, Email, Production and SEO have their own work lanes. Linked files let teammates open or download campaign assets, while asset-presence indicators show gaps. The October working-plan count includes items at different completion states.' },
+      { eyebrow: 'Parallel channels', title: 'Make the handoff visible.', body: 'Paid, Organic, Email, Production and SEO have their own work lanes. Teammates open or download campaign assets from linked files, while asset-presence indicators show gaps. The October working-plan count includes items at different completion states.' },
       { eyebrow: 'Social publishing', title: 'Engine Room coordinates. Content Factory publishes.', body: 'Content Factory creates, reviews, schedules and publishes social posts after human approval. Engine Room displays those scheduled and published records inside the related campaign, so the team can compare the plan with what went out. I designed and directed Content Factory; the team built it.' },
       { eyebrow: 'The sales path', title: 'Give the campaign a next step.', body: 'Home Field’s landing page carries the campaign story into GoHighLevel lead capture. The sales team was connected to the CRM before the campaign system was built, giving inquiries a path to follow-up.' },
     ],
   },
-  'platforms/content-factory': {
+  '/work/content-factory': {
     links: [{ label: 'Explore Data Studio workflows', href: '/data-studio#compare' }],
     value: "AI can help make enough creative for a daily publishing cadence, while product references and human approval protect accuracy. Approved posts move into the schedule, and their status remains visible inside the related campaign in Engine Room.",
     headline: 'AI-assisted posts with approval before publishing.',
@@ -57,7 +57,7 @@ export const caseCopySystems = {
       { eyebrow: 'The feedback', title: 'The response informs the next brief.', body: 'Data Studio brings published activity together with social performance by format, campaign and content pillar, plus email and website response, so the team can choose what to make or test next. Content Factory remains the production and publishing workflow; people approve the creative and the decisions.' },
     ],
   },
-  'platforms/off-storis': {
+  '/work/off-storis': {
     value: 'The customer experience connects room inspiration and product discovery to the choices, prices and delivery requirements of a real retail order.',
     headline: 'Connect brand, product discovery and ecommerce.',
     lead: 'Buying a pool table involves more than choosing a finish. I directed the storefront rebuild so shoppers could select the table, add the right accessories and arrange delivery in one order.',
@@ -65,7 +65,7 @@ export const caseCopySystems = {
     story: 'When a shopper picks premium felt, the cart keeps that upgrade with the table it belongs to. They can choose curbside delivery or have the table installed, then review the order in Shopify. The Billiard Factory team launched the new checkout on October 16, 2026. The next stage, the Xorosoft ERP migration, continues.',
     focus: [
       { label: 'Role', text: 'Direction of the website rebuild and Shopify transition, spanning brand, customer experience and ecommerce.' },
-      { label: 'Implementation', text: 'The Billiard Factory team built the storefront, integrated Shopify and brought the catalog online.' },
+      { label: 'Implementation', text: 'Brady Stick and the Billiard Factory web team built the storefront, integrated Shopify and brought the catalog online.' },
       { label: 'Project scale', text: '1,235 mapped product records and 16,366 variant mappings in the October 18 source snapshot, including active and draft products.' },
       { label: 'Status', text: 'October 16 checkout launch documented in project records; broader ERP and operational transition continues.' },
     ],
@@ -77,7 +77,7 @@ export const caseCopySystems = {
       { eyebrow: 'Continuing work', title: 'Checkout launch is one stage of the transition.', body: 'Staff still enter Shopify orders into STORIS by hand. Connecting those systems and automating order entry are part of the ongoing operational work.' },
     ],
   },
-  'platforms/omi-lead-intake': {
+  '/work/omi-lead-intake': {
     value: "Routing an inquiry into the CRM gives the team a record it can assign and follow up. The work covered the form and the handoff to the sales team.",
     headline: 'Route inquiries into the sales CRM.',
     lead: 'Untold.works connected OMI Growth’s inquiry form to the CRM used by its sales team.',
@@ -88,8 +88,8 @@ export const caseCopySystems = {
       { label: 'Period', text: 'Work from 2024 to 2025.' },
     ],
   },
-  'platforms/casa-schuck-ops-dashboard': {
-    value: "A single daily view lets the hotel team assess room, arrival and alert workflows together before funding integrations. The demo makes the operating design reviewable without presenting sample records as live data.",
+  '/work/casa-schuck-ops-dashboard': {
+    value: "In a single daily view, the hotel team assesses room, arrival and alert workflows together before funding integrations. The demo makes the operating design reviewable without presenting sample records as live data.",
     links: [{ label: 'See the guest experience at Casa Schuck', href: '/work/casa-schuck' }],
     headline: 'The day in one view.',
     lead: 'A working dashboard demo for Casa Schuck, bringing the hotel’s rooms, arrivals, reservations and daily signals into one interface.',
@@ -105,9 +105,9 @@ export const caseCopySystems = {
       { eyebrow: 'Prototype boundary', title: 'The whole shape is visible.', body: 'Reservation tables, an occupancy heatmap, channel mix, guest segments and review views are implemented as interface screens. They use local mock records, making the scope of the tool reviewable without implying a live booking or property-management integration.' },
     ],
   },
-  'brand-and-product/spring-gallery': {
+  '/work/spring-stuebner-store': {
     galleryColumns: 2,
-    value: "The 34-station plan gives the physical redesign a shared reference. The 27 published room stories and four new décor categories let shoppers consider a complete setting, then move to its products or a showroom visit.",
+    value: "The 34-station plan gives the physical redesign a shared reference. The 27 published room stories and four new décor categories give shoppers a complete setting to consider, then a path to its products or a showroom visit.",
     headline: 'A room system you can shop.',
     lead: 'A 34-station redesign of Billiard Factory’s Spring showroom connects to 27 live, shoppable room stories and a broader room-finishing assortment.',
     storyTitle: 'From station plan to storefront.',
@@ -134,7 +134,7 @@ export const caseCopySystems = {
       { label: 'Visit the Spring Gallery ↗', href: 'https://billiardfactory.com/spring-tx' },
     ],
   },
-  'brand-and-product/brand-hub': {
+  '/work/brand-hub': {
     value: "Shared tokens and usage rules give the web, campaign and showroom teams the same reference. A new asset or page can follow established color, type, voice and image decisions instead of creating another version of the brand.",
     headline: 'One source for the brand.',
     lead: 'Billiard Factory’s Brand Hub turns guidelines into a working reference for creative, digital and physical work.',
@@ -150,7 +150,7 @@ export const caseCopySystems = {
       { eyebrow: 'Governance', title: 'A brand has to survive handoffs.', body: 'Applications include signage, wayfinding, social, email and other touchpoints. The guidance also records usage rules and open decisions, so a new property can use the system without quietly inventing another version of it.' },
     ],
   },
-  'brand-and-product/c-l-bailey-brand-bible': {
+  '/work/c-l-bailey-brand-bible': {
     value: "Dealers and vendors need a usable standard, not just a logo file. The eleven modules make co-branding, bilingual copy and product-image rules available wherever the brand is presented, including AI-generated work.",
     headline: 'A standard dealers can actually use.',
     lead: 'The C.L. Bailey Brand Bible and Guidelines Engine give a dealer-only brand a shared language across web, sales materials and physical spaces.',
@@ -168,7 +168,7 @@ export const caseCopySystems = {
       { eyebrow: 'AI with rules', title: 'Generated work still needs product truth.', body: 'The photography and AI modules distinguish lifestyle exploration from proof surfaces such as product studies and workshop imagery. They require real-product references and human review before generated imagery can represent the brand.' },
     ],
   },
-  'brand-and-product/tierra-cue-line': {
+  '/work/tierra-cue-line': {
     value: "I designed the Tierra cue line for Billiard Factory with AI. All three designs are approved and launch in February.",
     headline: 'Three designs. One approved collection.',
     lead: 'I designed Tierra, a new cue line carrying Billiard Factory’s name. I used AI to develop, render and pitch Cascabel, Brasa and Cauce, then carried the patterns into factory artwork. All three designs are approved and launching in February.',
@@ -195,7 +195,7 @@ export const caseCopySystems = {
       { eyebrow: 'Approved collection', title: 'Next stop: February.', body: 'All three Tierra designs are approved for the February launch. The images here are design renders; the earlier factory iterations show how I protected the pattern, color and proportions as the line moved toward production.' },
     ],
   },
-  'platforms/tekniplex-digital-business-cards': {
+  '/work/tekniplex': {
     next: { label: 'Noxguard', to: '/work/noxguard' },
     value: 'Sales reps can share contact details from a phone, and marketing can manage the brand across divisions.',
     headline: 'A business card for the trade-show floor.',

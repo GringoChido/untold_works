@@ -2,11 +2,10 @@
 import { mkdir, readFile, stat, writeFile } from 'fs/promises';
 import sharp from 'sharp';
 import { join } from 'path';
-import { routes } from './routes.mjs';
+import { routes, stops } from './routes.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const SITE = 'https://untold.works';
-const categories = JSON.parse(await readFile(join(ROOT, 'src/data/projects.json'), 'utf-8'));
 const metadata = JSON.parse(await readFile(join(ROOT, 'src/data/seo.json'), 'utf-8'));
 const escapeXml = (value) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
 if (routes.some((route) => !metadata[route]) || Object.keys(metadata).some((route) => !routes.includes(route))) {
@@ -47,15 +46,15 @@ ${films.filter((film) => film.pages.includes(route)).map((film) => `    <video:v
 
 const describe = (project) => {
   const facts = project.facts.map((f) => `${f.label}: ${f.value}${f.href && /^https?:/.test(f.href) ? ` (${f.href})` : ''}`).join('; ');
-  const page = project.projectPage;
-  return `- ${project.name}. ${facts}.${page ? ` Project page: ${SITE}${page}` : ''}`;
+  const reached = stops.filter((stop) => project.stops.includes(stop.slug)).map((stop) => stop.name).join(', ');
+  return `- [${project.name}](${SITE}${project.projectPage}): ${project.line} ${project.client}${project.year ? `, ${project.year}` : ''}. ${facts}.${project.ai ? ` AI: ${project.ai}.` : ''} Reached: ${reached}.`;
 };
 
 const llms = `# Untold.works
 
-> Untold.works is the portfolio and creative practice of Joshua Semolik, Director of Integrated Marketing | Creative Direction & Applied AI. Joshua is based in Austin, Texas, remains Head of Brand & Concept (contract) at Billiard Factory, and is exploring full-time leadership roles with agencies and brands.
+> Untold.works is the portfolio of Joshua Semolik, Director of Integrated Marketing | Creative Direction & Applied AI. Joshua takes a project from the first concept to Data Studio and works in everything in between, with AI throughout. He is Head of Brand & Concept (contract) at Billiard Factory, since June 2026, and is open to full-time leadership roles.
 
-Joshua's foundation is photography, film, design and brand. His practice now runs into interactive experiences, integrated marketing and AI-assisted business systems: he shapes the story, builds the experience and learns from the response. AI is a major tool across the work; creative direction, judgment and accountability stay human. Case pages credit what Joshua led, personally made, built with AI or directed others to implement.
+The site is organized as one chain of six stops: Concept, Story, Experience, Campaign, Systems and Data Studio. Every project is filed once, under its home stop, and marks every stop it reached. AI is a major tool across the work; creative direction, judgment and accountability stay human. Project pages credit what Joshua led, personally made, built with AI or directed others to implement.
 
 Email: joshua@untold.works. LinkedIn: https://www.linkedin.com/in/semolik/. Résumé: https://untold.works/resume.
 
@@ -63,43 +62,24 @@ This file is a supplementary content index. The linked pages are the primary sou
 
 ## Pages
 
-- [Photo / Video](${SITE}/photography-and-video): Creative direction and AI-assisted imagery and films for brands and agencies. Existing photography or simple product references can start the process. Includes C.L. Bailey Factory Event, Billiard Factory Holiday Gift Guide and the final PaperBoy film.
-
-- [Home](${SITE}/): Joshua Semolik's portfolio: selected work, collaborators, the connected practice, Data Studio, film, leadership and contact.
-- [Work](${SITE}/work): Selected case studies, more range and the full archive of project records.
+- [Home](${SITE}/): Joshua Semolik, the six-stop chain, one campaign followed from start to finish, the first six months at Billiard Factory and C.L. Bailey, how he leads, and contact.
+- [Work](${SITE}/work): All forty projects on the chain, stop by stop.
+- [Billiard Factory & C.L. Bailey](${SITE}/work/billiard-factory-and-c-l-bailey): An overview of Joshua's current role, since June 2026: the first six months, the projects at each stop, and the decisions, tradeoffs and open work. He directed the storefront rebuild and Shopify transition, which Brady Stick and the Billiard Factory web team built. Shopify checkout launched October 16, 2026; the XoroERP migration continues.
+- [About](${SITE}/about): Joshua's path from NBA Entertainment and broadcast production (two regional Emmy nominations) through global product launches, brand and growth roles and agency strategy to integrated marketing and applied AI. MIT Sloan Executive Education.
 - [Résumé](${SITE}/resume): Roles, dates and responsibilities.
 - [Contact](${SITE}/contact): Talk with Joshua about a full-time leadership role. Email, LinkedIn and résumé.
-${categories.map((c) => `- [${c.name}](${SITE}/${c.slug}): ${c.intro}`).join('\n')}
-- [Landing pages](${SITE}/work/landing-pages): The sales team was connected to GoHighLevel first; Untold.works then developed ten campaign pages with the Billiard Factory team, which built and adapted several of them.
-- [Billiard Factory + C.L. Bailey](${SITE}/work/billiard-factory-and-c-l-bailey): AI-assisted retail and commerce work across the new Billiard Factory front end, 27 live digital room stories, campaigns, CRM, creative systems and C.L. Bailey. Joshua directed the storefront rebuild and Shopify transition, which the team implemented, and directed the showroom plan behind the digital Gallery. He leads paid media and search with a contractor team, creates the ads and directs the Vibe streaming TV campaign. Shopify checkout launched October 16, 2026. The XoroERP migration continues.
-- [Savor](${SITE}/work/savor): Website and content storytelling through IDW Studio; IDW led the wider Chef Series production and post work.
-- [Noxguard](${SITE}/work/noxguard): Through Untold.works, Joshua delivered the rebrand, website, photo and video campaign and marketing-process work. Visuals shown are identity concepts.
-- [Second Son Productions and related music work](${SITE}/work/robert-glasper-blue-note): Work with an artist management company and related teams across artist sites, Robert Glasper releases and films, Robtober content, separate Blue Note venue and festival roles, and independent Elena Pinderhughes and Qmillion collaborations.
-- [Game Room Furniture Partners](${SITE}/work/game-room-furniture-partners): Billiard Factory’s trade-only showroom at Dallas Market Center, focused on interior designers. Part of the Billiard Factory engagement.
-- [Other Projects](${SITE}/work/other-projects): Savor, Noxguard and further independent or agency collaborations, with live and demo status distinguished.
-- [Elena Pinderhughes](${SITE}/work/elena-pinderhughes): The debut album site for I Hope You Feel It Too.
-- [Lalah Hathaway](${SITE}/work/lalah-hathaway): Made in Chicago connects an immersive artist website with newsletter migration and custom merchandise operations, built with AI around supplied artist media. Joshua designed and built the site; the project moved the subscribed contacts to the new newsletter and set up the merchandise backend and staff tools. The artist site is live; public vinyl and T-shirt checkout awaits launch.
-- [The art of prompting](${SITE}/art-of-prompting): An evolving practice of turning ideas and product references into precise prompts, still images, lifestyle scenes, motion, edits and campaign assets. The AI-created C.L. Bailey Factory Event film leads, with an interactive illustrative prompt and supporting work.
-- [About](${SITE}/about): Joshua's path from NBA Entertainment and broadcast production (two regional Emmy nominations) through global product launches, brand and growth roles and agency strategy to integrated marketing and applied AI. MIT Sloan Executive Education. Leadership evidence and a working toolkit: Claude Code, Codex, Claude Cowork, ChatGPT, Higgsfield and Adobe Premiere.
-- [Data Studio](${SITE}/data-studio): How campaign response, website behaviour, CRM follow-up and recorded sales inform the next decision. Fourteen views in the Billiard Factory implementation; five illustrative workflows and a synthetic evidence trace. Public examples use invented data; coverage depends on connected sources and maintained records.
-- [Website design and rebuilds](${SITE}/website-design-rebuilds): From Joshua's independent practice: a focused website engagement connecting positioning, design, content, development and agreed CRM, commerce and tracking needs.
-- [How we help](${SITE}/how-we-help): From Joshua's independent practice: four connected stages from foundation to review.
 
-## Work
-${categories
-  .map(
-    (c) => `
-### ${c.index}. ${c.name} (${c.projects.length + c.music.length} projects)
+## The chain
+${stops.map((stop) => `
+### ${stop.index}. ${stop.name} (${SITE}/${stop.slug})
 
-${c.caption} ${c.intro}
+${stop.line} ${stop.aiLine}
 
-${c.music.length ? `Music and live work:\n\n${c.music.map(describe).join('\n')}\n\nMore campaigns:\n\n` : ''}${c.projects.map(describe).join('\n')}`,
-  )
-  .join('\n')}
+${stop.projects.map(describe).join('\n')}`).join('\n')}
 
 ## Credits
 
-Joshua directed the Spring showroom visuals and station plan; the Billiard Factory team built the digital Gallery. He designed and built Engine Room with Claude Code, and designed and directed Content Factory, which the team built. Untold.works supplied the Labor Day creative direction and page template; the team built the page, wrote the search copy and adapted the other landing pages. Data Studio was built through Untold.works for the Billiard Factory team. Savor work was through IDW Studio, which led the brief, production and post. This site was built with Claude.
+Joshua directed the Spring showroom visuals and station plan; the Billiard Factory team built the digital Gallery. He designed and built Engine Room with Claude Code, and designed and directed Content Factory, which the team built. Brady Stick and the Billiard Factory web team built the Shopify storefront that Joshua directed. Untold.works supplied the Labor Day creative direction and page template; the team built the page, wrote the search copy and adapted the other landing pages. Joshua directs Data Studio; it is built through Untold.works for the Billiard Factory team. Savor work was through IDW Studio, which led the brief, production and post. This site was built with Claude.
 `;
 
 await writeFile(join(ROOT, 'public/sitemap.xml'), sitemap);
@@ -121,7 +101,7 @@ await writeFile(join(ROOT, 'public/llms.txt'), llms);
 // Generate exact URL aliases from the same route inventory used to build pages.
 const legacyRedirects = await readFile(join(ROOT, 'scripts/legacy-redirects.txt'), 'utf-8');
 const aliases = routes.flatMap((route) => route === '/' ? ['/index.html / 301!', '/index / 301!'] : [`${route}.html ${route} 301!`, `${route}/ ${route} 301`]);
-const copies = ['index', 'brand-and-product', 'platforms', 'websites', 'campaigns'].flatMap((name) => [
+const copies = ['index', 'concept', 'story', 'experience', 'campaign', 'systems'].flatMap((name) => [
   `/${name}%202 ${name === 'index' ? '/' : '/' + name} 301!`,
   `/${name}%202.html ${name === 'index' ? '/' : '/' + name} 301!`,
 ]);
