@@ -205,6 +205,14 @@
    2400
   ]
  },
+ "brand-hub-card.jpg": {
+  "base": "brand-hub-card",
+  "width": 360,
+  "height": 535,
+  "widths": [
+   360
+  ]
+ },
  "brand-hub.jpg": {
   "base": "brand-hub",
   "width": 1600,
@@ -216,6 +224,32 @@
    1600
   ]
  },
+ "buying-guides-card.jpg": {
+  "base": "buying-guides-card",
+  "width": 360,
+  "height": 188,
+  "widths": [
+   360
+  ]
+ },
+ "c-l-bailey-portal-and-concierge-card.jpg": {
+  "base": "c-l-bailey-portal-and-concierge-card",
+  "width": 1050,
+  "height": 700,
+  "widths": [
+   480,
+   800,
+   1050
+  ]
+ },
+ "casa-schuck-card.jpg": {
+  "base": "casa-schuck-card",
+  "width": 480,
+  "height": 320,
+  "widths": [
+   480
+  ]
+ },
  "casa-schuck-dashboard-demo.png": {
   "base": "casa-schuck-dashboard-demo",
   "width": 1440,
@@ -225,6 +259,15 @@
    800,
    1200,
    1440
+  ]
+ },
+ "casa-schuck-ops-dashboard-card.png": {
+  "base": "casa-schuck-ops-dashboard-card",
+  "width": 760,
+  "height": 260,
+  "widths": [
+   480,
+   760
   ]
  },
  "casa-schuck.jpg": {
@@ -383,6 +426,15 @@
    1280
   ]
  },
+ "derrick-hodge-card.jpg": {
+  "base": "derrick-hodge-card",
+  "width": 710,
+  "height": 345,
+  "widths": [
+   480,
+   710
+  ]
+ },
  "derrick-hodge-site.jpg": {
   "base": "derrick-hodge-site",
   "width": 1440,
@@ -413,6 +465,25 @@
    800,
    1200,
    1600
+  ]
+ },
+ "elena-pinderhughes-card.jpg": {
+  "base": "elena-pinderhughes-card",
+  "width": 560,
+  "height": 540,
+  "widths": [
+   480,
+   560
+  ]
+ },
+ "engine-room-card.png": {
+  "base": "engine-room-card",
+  "width": 980,
+  "height": 350,
+  "widths": [
+   480,
+   800,
+   980
   ]
  },
  "engine-room-cover-2026.png": {
@@ -627,6 +698,15 @@
    1000
   ]
  },
+ "holiday-gift-guide-card.jpg": {
+  "base": "holiday-gift-guide-card",
+  "width": 780,
+  "height": 520,
+  "widths": [
+   480,
+   780
+  ]
+ },
  "home-field-shot.jpg": {
   "base": "home-field-shot",
   "width": 1400,
@@ -647,6 +727,15 @@
    800,
    1200,
    1224
+  ]
+ },
+ "kibok-coffee-card.jpg": {
+  "base": "kibok-coffee-card",
+  "width": 610,
+  "height": 235,
+  "widths": [
+   480,
+   610
   ]
  },
  "kibok-home.jpg": {
@@ -670,6 +759,15 @@
    960
   ]
  },
+ "lalah-hathaway-card.jpg": {
+  "base": "lalah-hathaway-card",
+  "width": 800,
+  "height": 1000,
+  "widths": [
+   480,
+   800
+  ]
+ },
  "lalah-made-in-chicago-live.png": {
   "base": "lalah-made-in-chicago-live",
   "width": 2400,
@@ -680,6 +778,22 @@
    1200,
    1600,
    2400
+  ]
+ },
+ "landing-pages-card.jpg": {
+  "base": "landing-pages-card",
+  "width": 345,
+  "height": 315,
+  "widths": [
+   345
+  ]
+ },
+ "lexington-billiards-and-spas-card.jpg": {
+  "base": "lexington-billiards-and-spas-card",
+  "width": 300,
+  "height": 350,
+  "widths": [
+   300
   ]
  },
  "lexington-billiards.jpg": {
@@ -748,6 +862,15 @@
    1564
   ]
  },
+ "messes-happen-card.jpg": {
+  "base": "messes-happen-card",
+  "width": 630,
+  "height": 420,
+  "widths": [
+   480,
+   630
+  ]
+ },
  "messes-happen-production-frame.png": {
   "base": "messes-happen-production-frame",
   "width": 1920,
@@ -758,6 +881,15 @@
    1200,
    1600,
    1920
+  ]
+ },
+ "noxguard-card.jpg": {
+  "base": "noxguard-card",
+  "width": 600,
+  "height": 750,
+  "widths": [
+   480,
+   600
   ]
  },
  "noxguard-truck.jpg": {
@@ -793,6 +925,23 @@
    1440
   ]
  },
+ "paperboy-card.jpg": {
+  "base": "paperboy-card",
+  "width": 720,
+  "height": 900,
+  "widths": [
+   480,
+   720
+  ]
+ },
+ "preferred-customer-event-card.png": {
+  "base": "preferred-customer-event-card",
+  "width": 190,
+  "height": 250,
+  "widths": [
+   190
+  ]
+ },
  "preferred-customer-event.png": {
   "base": "preferred-customer-event",
   "width": 1200,
@@ -801,6 +950,15 @@
    480,
    800,
    1200
+  ]
+ },
+ "product-films-card.jpg": {
+  "base": "product-films-card",
+  "width": 780,
+  "height": 520,
+  "widths": [
+   480,
+   780
   ]
  },
  "prompting-aberdeen-kitchen.jpg": {
@@ -869,6 +1027,14 @@
    1440
   ]
  },
+ "regal-billiards-card.jpg": {
+  "base": "regal-billiards-card",
+  "width": 430,
+  "height": 480,
+  "widths": [
+   430
+  ]
+ },
  "regal-billiards.jpg": {
   "base": "regal-billiards",
   "width": 1440,
@@ -900,6 +1066,16 @@
    800,
    1200,
    1600
+  ]
+ },
+ "robert-glasper-blue-note-card.jpg": {
+  "base": "robert-glasper-blue-note-card",
+  "width": 990,
+  "height": 660,
+  "widths": [
+   480,
+   800,
+   990
   ]
  },
  "robert-glasper-portrait.jpg": {
@@ -1153,6 +1329,18 @@
    480,
    800,
    1080
+  ]
+ },
+ "succabone-supper-club-card.jpg": {
+  "base": "succabone-supper-club-card",
+  "width": 1620,
+  "height": 1080,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   1620
   ]
  },
  "tekniplex-card.png": {

@@ -6,6 +6,19 @@ import type { Project, Stop } from '../data/categories';
 
 type Props = { project: Project; stop: Stop; size?: 'lead' | 'record'; heading?: 'h2' | 'h3' | 'h4'; eager?: boolean };
 
+/** Size the poster name so its longest word fits the plate and the whole name clears the inset. Units are cqi of the art. */
+const posterSize = (name: string, height: number, insetTop: number | null, max: number) => {
+  const glyph = 0.47;
+  const longest = Math.max(...name.split(/\s+/).map((word) => word.length));
+  const room = (insetTop ?? height - 7) - 10;
+  for (let size = max; size > 6; size -= 0.5) {
+    if (longest * glyph * size > 86) continue;
+    const lines = Math.ceil((name.length * glyph * size) / 80);
+    if (lines * 0.86 * size <= room) return size;
+  }
+  return 6;
+};
+
 const Art = ({ project, size, eager }: { project: Project; size: 'lead' | 'record'; eager?: boolean }) => {
   const { card } = project;
   const sizes = size === 'lead' ? '(max-width: 760px) 100vw, 46vw' : '(max-width: 560px) 100vw, (max-width: 1100px) 50vw, 24vw';
@@ -14,9 +27,13 @@ const Art = ({ project, size, eager }: { project: Project; size: 'lead' | 'recor
     ? <img src={src} alt={alt} className={className} style={style} loading={eager ? 'eager' : 'lazy'} decoding="async" />
     : <Img src={src} alt={alt} sizes={sizes} className={className} style={style} eager={eager} />;
   if (card.kind === 'image' && card.src) return <div className={`pc-art pc-art--image plate-${card.plate}`}>{image(card.src, card.alt)}</div>;
+  const portrait = size === 'lead' && card.orientation === 'portrait';
+  const height = size === 'record' ? 75 : portrait ? 125 : 66.7;
+  const inset = portrait ? 52 : 40;
+  const nameSize = posterSize(project.name, height, card.src ? height - 7 - inset * 0.75 : null, portrait ? 17 : 15);
   return (
     <div className={`pc-art pc-art--poster plate-${card.plate}${card.src ? ' has-inset' : ''}`}>
-      <span className="pc-poster-name" aria-hidden="true">{project.name}</span>
+      <span className="pc-poster-name" aria-hidden="true" style={{ fontSize: `${nameSize}cqi` }}>{project.name}</span>
       {card.src && <span className="pc-inset">{image(card.src, card.alt)}</span>}
     </div>
   );

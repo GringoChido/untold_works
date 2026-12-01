@@ -46,10 +46,8 @@
 .pc-art--poster { background: var(--plate); color: var(--plate-ink); box-shadow: var(--px) var(--py) 0 var(--plate-offset); }
 .pc-poster-name {
   position: absolute; inset: 7cqi 7cqi auto; display: block; font-size: 15cqi; font-weight: 900; font-stretch: 62%;
-  line-height: .86; letter-spacing: -.02em; text-wrap: balance; overflow-wrap: anywhere;
+  line-height: .86; letter-spacing: -.02em; text-wrap: balance;
 }
-.pc--portrait .pc-poster-name { font-size: 17cqi; }
-.pc-art--poster.has-inset .pc-poster-name { right: 30cqi; }
 .pc-inset { position: absolute; right: 7cqi; bottom: 7cqi; width: 40cqi; aspect-ratio: 4 / 3; overflow: hidden; box-shadow: 0 0 0 2px var(--plate-ink); }
 .pc--portrait .pc-inset { width: 52cqi; }
 .pc-credit { margin: 6px 0 0; font-size: 12px; line-height: 1.4; color: var(--pf-muted); }
@@ -154,3 +152,11 @@
 .cr-note { margin: 10px 0 0; padding: 6px 8px; background: rgb(31 31 27 / 6%); font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
 @media (max-width: 1000px) { .cr-grid--lead { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cr-grid--record { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .cr-grid--lead, .cr-grid--record { grid-template-columns: minmax(0, 1fr); } }
+
+@media print { .chain-rail { display: none; } }
+
+/* Focus inside scroll containers: draw the ring inside so overflow cannot clip it. */
+.chain-rail a:focus-visible { outline-offset: -4px; }
+.pf-home .chain-rail { --focus-ring: var(--ink); }
+.home-chain-row .pc:has(.pf-stretch:focus-visible) { outline-offset: -3px; }
+.home-chain-row :is(.home-stop-name a, .home-stop-more, .pc-chapters a):focus-visible { outline-offset: -2px; }

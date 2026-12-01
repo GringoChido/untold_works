@@ -73,6 +73,28 @@ const images = [
   ['assets/concepts/blue-note-la-concept.png', 'blue-note-la-concept'],
   ['assets/spring-gallery/collections-live.jpg', 'spring-gallery-collections-live', 'spring-gallery-collections-live.jpg'],
   ['assets/spring-gallery/skylar-pit-lane-live.jpg', 'spring-gallery-skylar-live', 'spring-gallery-skylar-live.jpg'],
+  // Card art: crops and film frames chosen for the chain cards (see /cards-review).
+  ['assets/cards/brand-hub-card.jpg', 'brand-hub-card', 'brand-hub-card.jpg'],
+  ['assets/cards/buying-guides-card.jpg', 'buying-guides-card', 'buying-guides-card.jpg'],
+  ['assets/cards/c-l-bailey-portal-and-concierge-card.jpg', 'c-l-bailey-portal-and-concierge-card', 'c-l-bailey-portal-and-concierge-card.jpg'],
+  ['assets/cards/casa-schuck-card.jpg', 'casa-schuck-card', 'casa-schuck-card.jpg'],
+  ['assets/cards/casa-schuck-ops-dashboard-card.png', 'casa-schuck-ops-dashboard-card', 'casa-schuck-ops-dashboard-card.png'],
+  ['assets/cards/derrick-hodge-card.jpg', 'derrick-hodge-card', 'derrick-hodge-card.jpg'],
+  ['assets/cards/elena-pinderhughes-card.jpg', 'elena-pinderhughes-card', 'elena-pinderhughes-card.jpg'],
+  ['assets/cards/engine-room-card.png', 'engine-room-card', 'engine-room-card.png'],
+  ['assets/cards/holiday-gift-guide-card.jpg', 'holiday-gift-guide-card', 'holiday-gift-guide-card.jpg'],
+  ['assets/cards/kibok-coffee-card.jpg', 'kibok-coffee-card', 'kibok-coffee-card.jpg'],
+  ['assets/cards/lalah-hathaway-card.jpg', 'lalah-hathaway-card', 'lalah-hathaway-card.jpg'],
+  ['assets/cards/landing-pages-card.jpg', 'landing-pages-card', 'landing-pages-card.jpg'],
+  ['assets/cards/lexington-billiards-and-spas-card.jpg', 'lexington-billiards-and-spas-card', 'lexington-billiards-and-spas-card.jpg'],
+  ['assets/cards/messes-happen-card.jpg', 'messes-happen-card', 'messes-happen-card.jpg'],
+  ['assets/cards/noxguard-card.jpg', 'noxguard-card', 'noxguard-card.jpg'],
+  ['assets/cards/paperboy-card.jpg', 'paperboy-card', 'paperboy-card.jpg'],
+  ['assets/cards/preferred-customer-event-card.png', 'preferred-customer-event-card', 'preferred-customer-event-card.png'],
+  ['assets/cards/product-films-card.jpg', 'product-films-card', 'product-films-card.jpg'],
+  ['assets/cards/regal-billiards-card.jpg', 'regal-billiards-card', 'regal-billiards-card.jpg'],
+  ['assets/cards/robert-glasper-blue-note-card.jpg', 'robert-glasper-blue-note-card', 'robert-glasper-blue-note-card.jpg'],
+  ['assets/cards/succabone-supper-club-card.jpg', 'succabone-supper-club-card', 'succabone-supper-club-card.jpg'],
 ];
 
 await mkdir(destination, { recursive: true });

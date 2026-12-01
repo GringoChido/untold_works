@@ -68,7 +68,7 @@ export const BilliardFactoryEngagement = () => {
             <p>I direct the full creative and marketing program across Billiard Factory and C.L. Bailey: product design, room styling, campaigns, film, commerce and the systems behind the customer journey. I designed the Tierra cue collection, directed the Holiday Gift Guide and website experience, and lead the Data Studio work that brings the response into the team’s next decision.</p>
             <CaseLink to="/resume">Résumé</CaseLink>
           </div>
-          <div className="bf-program-visual"><figure><Img src="tierra-cover.png" alt="The three approved Tierra cues I designed for Billiard Factory" eager /><figcaption>Tierra · Product design · AI-assisted render · Approved for February</figcaption></figure><figure><img src="/images/holiday-teen.webp" width="864" height="1080" alt="Holiday Gift Guide social campaign: Warning, may cause rematches" /><figcaption>Holiday · Campaign direction · AI imagery</figcaption></figure></div>
+          <div className="bf-program-visual"><figure><Img src="tierra-line.png" alt="The three approved Tierra cues I designed for Billiard Factory, Cascabel, Brasa and Cauce, at full length" eager /><figcaption>Tierra · Product design · AI-assisted render · Approved for February</figcaption></figure><figure><img src="/images/holiday-teen.webp" width="864" height="1080" alt="Holiday Gift Guide social campaign: Warning, may cause rematches" /><figcaption>Holiday · Campaign direction · AI imagery</figcaption></figure></div>
         </section>
 
         <CaseOpener {...opener} />

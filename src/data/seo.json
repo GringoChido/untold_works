@@ -88,8 +88,8 @@
   "description": "Engine Room, designed and built by Joshua Semolik with Claude Code: one place for Billiard Factory's marketing team to plan campaigns, review assets, track delivery.",
   "type": "WebPage",
   "image": {
-   "src": "/images/home-field-shot-1200.webp",
-   "alt": "Home Field campaign image, made with AI in Higgsfield",
+   "src": "/images/engine-room-studio-artwork-1200.webp",
+   "alt": "The Engine Room studio view",
    "width": 1200,
    "height": 750,
    "type": "image/webp"
@@ -100,11 +100,11 @@
   "description": "Content Factory is an AI-assisted publishing workflow for Billiard Factory and C.L. Bailey, designed around a daily post and story cadence.",
   "type": "WebPage",
   "image": {
-   "src": "/images/content-factory-concept-1200.webp",
-   "alt": "Concept visualization of billiards photography contact sheets moving through a physical review and publishing workflow",
+   "src": "/images/joshua-semolik-portfolio-og.png",
+   "alt": "Untold.works portfolio of Joshua Semolik",
    "width": 1200,
-   "height": 671,
-   "type": "image/webp"
+   "height": 630,
+   "type": "image/png"
   }
  },
  "/work/off-storis": {
@@ -304,10 +304,10 @@
   "description": "A fall campaign with one invitation, “This year, everyone comes to you,” carried from AI-made rooms and film into a working lead page.",
   "type": "WebPage",
   "image": {
-   "src": "/images/home-field-shot-1200.webp",
-   "alt": "A player lines up a shot in the Home Field campaign",
-   "width": 1200,
-   "height": 750,
+   "src": "/images/hf-shuffleboard-1000.webp",
+   "alt": "Two friends playing shuffleboard in a loft, an AI-made Home Field image",
+   "width": 1000,
+   "height": 1241,
    "type": "image/webp"
   }
  },
@@ -352,10 +352,10 @@
   "description": "A Billiard Factory TV spot for Allstate Protection Plans, produced and cut as a finished moving-image piece with music.",
   "type": "WebPage",
   "image": {
-   "src": "/images/messes-happen-production-frame-1200.webp",
-   "alt": "Production frame from the Messes Happen TV spot footage with two people beside a pool table",
+   "src": "/images/warranty-page-desktop-1200.webp",
+   "alt": "The Billiard Factory warranty page redesigned around the Messes Happen film",
    "width": 1200,
-   "height": 675,
+   "height": 1650,
    "type": "image/webp"
   }
  },
