@@ -55,6 +55,10 @@ Redirects: `/work-together` → `/contact` (301), `/consulting` → `/contact`; 
 | Claim | Status | Source |
 |---|---|---|
 | Head of Brand & Concept (contract), Billiard Factory, Jun 2026–present | Established | Joshua, November 30, 2026 |
+| At Ingenia, ran creator and influencer programs and managed the agencies and content partners behind them (no AI claim: 2020–2023) | Established | Joshua, December 1, 2026 |
+| Works with Billiard Factory showroom teams (12 showrooms) and C.L. Bailey dealer territories | Established | Joshua, December 1, 2026 |
+| Tests hooks, cuts and offers as part of the process; described only at a high level, never with figures | Established | Joshua, December 1, 2026 |
+| No TikTok work to show; the site does not name TikTok as a channel Joshua ran. Pets and nutrition are not claimed | Not claimed | Joshua, December 1, 2026 |
 | Directed website rebuild and Shopify transition; team implemented; checkout launch documented Oct 16, 2026; ERP transition continues | Established | Résumé, `caseCopySystems.ts` |
 | Leads paid media and SEO/AEO, manages contractor team; directs Vibe CTV campaign and builds its ads | Established | Résumé |
 | Designed and built Engine Room with Claude Code; one plan held 131 deliverables (scale, not ROI) | Established | Résumé, Engine Room source notes |
