@@ -41,3 +41,14 @@
   .wk-stop-records span:not(.wk-stop-arrow) { grid-column: 1; grid-row: 2; }
   .wk-stop-arrow { grid-row: 1; grid-column: 2; }
 }
+@media (min-width: 1280px) {
+  .wk-stop-leads { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 36px 22px; }
+  .wk-stop-leads .pc-title { font-size: 21px; }
+  .wk-stop-leads .pc-line { font-size: 14px; }
+  .wk-stop-leads .pc-art { --px: 7px; --py: 7px; }
+}
+@media (min-width: 1280px) {
+  .wk-stop { padding-top: 44px; }
+  .wk-stop-leads { margin-top: 26px; }
+  .wk-stop-records { margin-top: 26px; }
+}

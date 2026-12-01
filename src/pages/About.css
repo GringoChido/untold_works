@@ -194,5 +194,5 @@
 .pf-site .pf-about .ab-make-kit dl div:nth-child(even) { border-top-color: var(--riso-oxblood); }
 @media (max-width: 600px) { .pf-site .pf-about .ab-chapter::before { left: 13px; } .pf-site .pf-about .ab-station { width: 30px; height: 30px; } }
 
-.pf-site .pf-about .ab-path { padding-block: clamp(56px, 5vw, 72px) clamp(44px, 4vw, 60px); }
+.pf-site .pf-about .ab-path { padding-block: clamp(48px, 4.4vw, 64px) clamp(36px, 3.4vw, 48px); }
 .pf-site .pf-about .ab-record { padding-top: clamp(56px, 5vw, 72px); }

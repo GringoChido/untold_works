@@ -213,13 +213,7 @@ export const LandingPages = () => {
             n="03"
             name="The images"
             aside={
-              <div className="flex flex-col gap-3">
-                <div className="grid grid-cols-2 gap-3">
-                  <Shot src="hf-shuffleboard.jpg" alt="AI-made Home Field image: two friends playing shuffleboard in a loft" ratio="aspect-[4/5]" sizes="20vw" />
-                  <Shot src="hf-foosball.jpg" alt="AI-made Home Field image: two people playing foosball on a deck at golden hour" ratio="aspect-[4/5]" sizes="20vw" />
-                </div>
-                <Shot src="hf-filmstill.jpg" alt="A still from the AI-made Home Field film: a player lining up a shot" ratio="aspect-video" sizes="(min-width: 768px) 40vw, 100vw" />
-              </div>
+              <Shot src="hf-shuffleboard.jpg" alt="AI-made Home Field image: two friends playing shuffleboard in a loft" ratio="aspect-[4/5]" sizes="(min-width: 768px) 30vw, 100vw" />
             }
           >
             <Pull>Rooms, stills and the film, made in Higgsfield.</Pull>

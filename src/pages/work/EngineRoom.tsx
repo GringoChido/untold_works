@@ -72,9 +72,9 @@ export const EngineRoom = () => {
 
         <figure className="cs-figure">
           <div className="cs-frame cs-frame--native">
-            <Img src="home-field-shot.jpg" alt="Home Field campaign image of a player lining up a pool shot in a game room" sizes="(min-width: 1440px) 1312px, 100vw" eager fetchPriority="high" />
+            <Img src="engine-room-studio-artwork.png" alt="The Engine Room studio view: a campaign’s briefs, assets, owners and dates on one screen" sizes="(min-width: 1440px) 1312px, 100vw" eager fetchPriority="high" />
           </div>
-          <figcaption className="cs-cap"><span>Home Field campaign creative, made with AI in Higgsfield.</span></figcaption>
+          <figcaption className="cs-cap"><span>Engine Room’s studio view. App screenshot; designed and built with Claude Code.</span></figcaption>
         </figure>
 
         <CaseOpener {...opener} />
