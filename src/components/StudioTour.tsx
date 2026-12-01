@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import './StudioTour.css';
 
 const chapters = [
@@ -17,21 +18,25 @@ export function StudioTour() {
     <header><p className="pf-meta">Inside the working system <span>Directed by Joshua Semolik</span></p><h2 id="studio-tour-title">Fourteen views. One connected practice.</h2><p>I directed Data Studio for Billiard Factory and C.L. Bailey to bring marketing, sales and the customer experience into the same conversation. This tour describes the live internal system; the client’s financial figures and customer records stay private.</p></header>
     <div className="studio-tour-buttons" role="group" aria-label="Explore Data Studio capabilities">{chapters.map((item,i)=><button key={item.id} type="button" aria-pressed={active===i} aria-controls="studio-tour-detail" onClick={()=>setActive(i)}><span>0{i+1}</span>{item.label}</button>)}</div>
     <div id="studio-tour-detail" className="studio-tour-detail" aria-live="polite">
-      <div><p className="studio-tour-views">{chapter.views}</p><h3>{chapter.title}</h3><p>{chapter.copy}</p><a className="pf-link" href={`#view-${chapter.link}`}>Read the view details <span aria-hidden="true">↓</span></a></div>
+      <div><p className="studio-tour-views">{chapter.views}</p><h3>{chapter.title}</h3><p>{chapter.copy}</p><a className="pf-link" href={`#view-${chapter.link}`}>Read the view details <span aria-hidden="true">↑</span></a></div>
       <div className="studio-tour-map"><p className="studio-tour-map-label">How the work connects</p><ol>{chapter.path.map((step,i)=><li key={step}><span>0{i+1}</span><strong>{step}</strong></li>)}</ol><ul>{chapter.features.map(item=><li key={item}>{item}</li>)}</ul></div>
       <p className="studio-tour-decision"><strong>The decision it supports</strong>{chapter.decision}</p>
     </div>
     <footer><p>Live internal application · Public capability tour, no client records</p><a href={`https://data.billiardfactory.com/#${chapter.route}`} target="_blank" rel="noopener noreferrer">Open team app <span>(sign-in required) ↗</span></a></footer>
-    <section className="studio-shipped" aria-labelledby="studio-shipped-title">
-      <p className="pf-meta">A change shipped <span>November 2026</span></p>
-      <h3 id="studio-shipped-title">Keep the campaign attached to the purchase.</h3>
-      <p>One example from the commerce program I directed: when customers moved from the BF site into Shopify checkout, the original campaign source was getting lost.</p>
-      <ol>
-        <li><strong>The evidence</strong><p>Order journeys pointed back to the store homepage without the campaign tags needed to understand which work brought the customer there.</p></li>
-        <li><strong>The change</strong><p>The team carried the first and latest campaign sources into the cart and through to the order, while respecting visitor opt-outs. The change was merged November 9.</p></li>
-        <li><strong>The next decision</strong><p>Compare creative and channels against recorded purchases with a better source trail. Older, offline and unmatched orders remain unattributed; this is a measurement improvement, not a claimed sales lift.</p></li>
-      </ol>
-      <a className="pf-link" href="/work/billiard-factory-and-c-l-bailey#commerce">See the commerce work <span aria-hidden="true">→</span></a>
-    </section>
+  </section>;
+}
+
+/** The real example: one change that shipped, told as evidence, change and next decision. */
+export function StudioShipped() {
+  return <section className="studio-shipped" id="change-shipped" aria-labelledby="studio-shipped-title">
+    <p className="pf-meta">A change shipped <span>November 2026</span></p>
+    <h2 id="studio-shipped-title">Keep the campaign attached to the purchase.</h2>
+    <p>One example from the commerce program I directed: when customers moved from the BF site into Shopify checkout, the original campaign source was getting lost.</p>
+    <ol>
+      <li><strong>The evidence</strong><p>Order journeys pointed back to the store homepage without the campaign tags needed to understand which work brought the customer there.</p></li>
+      <li><strong>The change</strong><p>The team carried the first and latest campaign sources into the cart and through to the order, while respecting visitor opt-outs. The change was merged November 9.</p></li>
+      <li><strong>The next decision</strong><p>Compare creative and channels against recorded purchases with a better source trail. Older, offline and unmatched orders remain unattributed; this is a measurement improvement, not a claimed sales lift.</p></li>
+    </ol>
+    <Link className="pf-link" to="/work/off-storis">See the commerce work <span aria-hidden="true">→</span></Link>
   </section>;
 }

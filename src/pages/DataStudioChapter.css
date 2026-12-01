@@ -44,11 +44,19 @@
 
 /* 1. Opener */
 .pf-site .dsc-open { padding-block: clamp(36px, 5vw, 72px) 0; }
-.pf-site .dsc-open h1 { margin-top: clamp(16px, 2vw, 26px); max-width: 15ch; font-size: clamp(54px, 9.6vw, 146px); font-weight: 850; font-stretch: 75%; line-height: .9; letter-spacing: -.03em; word-spacing: .08em; text-wrap: balance; }
-.pf-site .dsc-open-body { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr); gap: 32px clamp(32px, 6vw, 112px); align-items: start; margin-top: clamp(28px, 3.6vw, 52px); }
+.pf-site .dsc-open h1 { margin-top: clamp(14px, 1.6vw, 22px); max-width: 19ch; font-size: clamp(52px, 8vw, 118px); font-weight: 850; font-stretch: 75%; line-height: .9; letter-spacing: -.03em; word-spacing: .08em; text-wrap: balance; }
+.pf-site .dsc-open-body { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr); gap: 24px clamp(32px, 6vw, 112px); align-items: start; margin-top: clamp(22px, 2.6vw, 36px); }
 .pf-site .dsc-open-lead { max-width: 44ch; font-size: clamp(20px, 1.75vw, 25px); line-height: 1.42; letter-spacing: -.01em; }
 .pf-site .dsc-open-copy p + p { max-width: 58ch; margin-top: 18px; font-size: 17px; line-height: 1.6; }
+.pf-site .dsc-open-ai { display: flex; gap: 10px; align-items: baseline; max-width: 52ch; margin-top: 14px; font-size: 17px; line-height: 1.5; }
+.pf-site .dsc-open-ai::before { content: ''; flex: none; width: 10px; height: 10px; background: var(--orange); transform: translateY(-1px); }
 .pf-site .dsc-open-aside { padding-top: 14px; border-top: 2px solid var(--ink); }
+.pf-site .dsc .thread { margin-top: clamp(48px, 5vw, 72px); }
+.pf-site .dsc-deeper { margin-top: clamp(64px, 8vw, 120px); padding-top: 18px; border-top: 2px solid var(--ink); }
+.pf-site .dsc-deeper-head { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr) minmax(0, .8fr); gap: 24px clamp(24px, 4vw, 64px); align-items: start; }
+.pf-site .dsc-deeper-head h2 { margin: 0; font-size: clamp(44px, 6vw, 88px); font-weight: 800; font-stretch: 78%; line-height: .92; letter-spacing: -.03em; }
+.pf-site .dsc-deeper-copy p + p { max-width: 58ch; margin-top: 16px; font-size: 17px; line-height: 1.6; }
+.pf-site .dsc-deeper .dsc-jump { margin-top: 0; }
 .pf-site .dsc-open-credit { font-size: 15px; font-weight: 700; line-height: 1.45; }
 .pf-site .dsc-open-note { margin-top: 6px; font-size: 14px; line-height: 1.45; color: var(--pf-muted); }
 .pf-site .dsc-jump { display: grid; margin-top: 20px; border-top: 1px solid var(--pf-rule); }
@@ -60,7 +68,7 @@
 .pf-site .dsc-jump a:hover span { transform: translateY(3px); }
 
 /* The launch line: the work before publication, and the response after it */
-.pf-site .dsc-launch { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.5fr); align-items: start; margin-top: clamp(40px, 5vw, 72px); }
+.pf-site .dsc-launch { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.5fr); align-items: start; margin-top: clamp(36px, 4vw, 56px); }
 .pf-site .dsc-launch > p { position: relative; padding-top: 30px; }
 .pf-site .dsc-launch-before::before, .pf-site .dsc-launch-after::before { content: ''; position: absolute; top: 9px; left: 0; right: 0; height: 6px; background: var(--ink); }
 .pf-site .dsc-launch-after::before { right: 14px; background: var(--orange); transform-origin: left; }
@@ -150,10 +158,11 @@
 
 /* 4. Fourteen views in four areas. The heading sits above its rule; each area is a column of question, views and workflows,
    with the name and question aligned across columns. */
-.pf-site .dsc-views { padding-top: clamp(72px, 9vw, 128px); }
-.pf-site .dsc-views-head { margin-bottom: clamp(32px, 4vw, 52px); }
-.pf-site .dsc-views-head h2 { padding-bottom: 18px; border-bottom: 2px solid var(--ink); font-size: clamp(48px, 6.6vw, 96px); }
-.pf-site .dsc-views-head p { max-width: 62ch; margin-top: 18px; font-size: 17px; line-height: 1.55; }
+.pf-site .dsc-views { padding-top: clamp(40px, 4vw, 56px); }
+.pf-site .dsc-views-head { margin-bottom: clamp(24px, 2.6vw, 36px); }
+.pf-site .dsc-views-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px clamp(24px, 4vw, 64px); align-items: end; padding-bottom: 16px; border-bottom: 2px solid var(--ink); }
+.pf-site .dsc-views-head h2 { font-size: clamp(36px, 4.4vw, 64px); }
+.pf-site .dsc-views-head p { max-width: 62ch; font-size: 16px; line-height: 1.5; }
 .pf-site .dsc-area-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(18px, 2vw, 32px); margin: 0; padding: 0; list-style: none; }
 .pf-site .dsc-area-list > li { display: flex; flex-direction: column; }
 @supports (grid-template-rows: subgrid) {
@@ -163,7 +172,7 @@
 .pf-site .dsc-bullet { grid-row: span 2; width: 36px; height: 36px; background: var(--area-swatch); box-shadow: 5px 5px 0 rgb(34 32 29 / 16%); }
 .pf-site .dsc-area-name h3 { align-self: end; font-size: clamp(24px, 2.1vw, 30px); font-weight: 800; font-stretch: 85%; line-height: 1; letter-spacing: -.02em; }
 .pf-site .dsc-area-name p { align-self: start; margin-top: 3px; font-size: 14px; line-height: 1.35; color: var(--pf-muted); }
-.pf-site .dsc-area-q { padding-block: 18px 22px; font-size: clamp(19px, 1.55vw, 22px); font-weight: 600; line-height: 1.28; letter-spacing: -.01em; text-wrap: pretty; }
+.pf-site .dsc-area-q { padding-block: 14px 16px; font-size: clamp(17px, 1.35vw, 19px); font-weight: 600; line-height: 1.28; letter-spacing: -.01em; text-wrap: pretty; }
 .pf-site .dsc-area-label { padding-bottom: 6px; border-bottom: 1px solid var(--ink); font-size: 13px; font-weight: 750; line-height: 1.3; }
 .pf-site .dsc-area-views details { padding: 0; border-top: 0; border-bottom: 1px solid var(--pf-rule); }
 .pf-site .dsc-area-views summary {
@@ -310,7 +319,7 @@
   .pf-site .dsc-how { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 900px) {
-  .pf-site .dsc-head, .pf-site .dsc-system-head, .pf-site .dsc-open-body { grid-template-columns: 1fr; }
+  .pf-site .dsc-head, .pf-site .dsc-system-head, .pf-site .dsc-open-body, .pf-site .dsc-views-head, .pf-site .dsc-deeper-head { grid-template-columns: 1fr; }
   .pf-site .dsc-loop { grid-template-columns: 1fr; }
   .pf-site .dsc-loop-art { position: static; width: min(100%, 440px); margin-inline: auto; }
   .pf-site .dsc-rules { grid-template-columns: 1fr; }

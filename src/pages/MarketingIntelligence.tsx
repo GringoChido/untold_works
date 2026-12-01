@@ -3,11 +3,14 @@ import { Link, useLocation } from 'react-router-dom';
 import { Header } from '../components/Header';
 import { Layout } from '../components/Layout';
 import { Footer } from '../components/Footer';
-import { StudioTour } from '../components/StudioTour';
+import { StudioShipped, StudioTour } from '../components/StudioTour';
 import { StudioExplorer } from '../components/StudioExplorer';
 import { StudioRoute } from '../components/StudioRoute';
 import { EvidenceTrace } from '../components/EvidenceTrace';
 import { CaseNext } from '../components/CaseNext';
+import { StopNav } from '../components/Stop';
+import { ThroughLine } from '../components/ThroughLine';
+import { stopBySlug } from '../data/categories';
 import { attributionLabels, studioScenarios, studioViews, type Attribution } from '../data/dataStudio';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useReveal } from '../hooks/useReveal';
@@ -37,6 +40,9 @@ const principles = [
   { title: 'Send the learning back to the creative.', line: 'The payoff for a brand or agency team is the next brief: a sharper image, a clearer page, a better-timed send, a media test with a defined outcome.' },
 ];
 
+const stop = stopBySlug('data-studio');
+const credit = 'I direct Data Studio. It is built through Untold.works for the Billiard Factory team.';
+
 const workflowLabel = (id: string) => studioScenarios.find((scenario) => scenario.id === id)?.label ?? id;
 const openView = (id: string) => {
   const view = document.getElementById(`view-${id}`);
@@ -53,31 +59,82 @@ export function MarketingIntelligence() {
 
   return <Layout className="offer-site"><Header crumbs={[{ label: 'Data Studio' }]} /><main id="main" className="dsc" ref={page}>
     <header className="dsc-open">
-      <p className="pf-meta">Data Studio{' '}<span>Billiard Factory &amp; C.L. Bailey</span></p>
+      <p className="pf-meta">{stop.index} / 06 · {stop.name}{' '}<span>Billiard Factory &amp; C.L. Bailey</span></p>
       <h1>The story keeps moving after launch.</h1>
       <div className="dsc-open-body">
         <div className="dsc-open-copy">
-          <p className="dsc-open-lead">I build Data Studio tools that connect campaign, customer and sales performance, so what we learn shapes the next creative decision. It is part of how I lead the work across platforms: make the story, build the experience, keep it working and use the response to decide what changes next.</p>
-          <p>The Billiard Factory and C.L. Bailey build brings together fourteen live views: executive reporting, 99 KPIs, live activity, paid media and TV, email forecasts, social creative, lead scoring, sales follow-up, customer journeys and website behavior. AI-assisted analysis, proposals and prediction checks help turn that evidence into the next brief or operational change.</p>
+          <p className="dsc-open-lead">{stop.line}</p>
+          <p className="dsc-open-ai">{stop.aiLine}</p>
         </div>
         <div className="dsc-open-aside">
-          <p className="dsc-open-credit">My role: building and directing Data Studio through Untold.works, shaping its decision workflows and connecting it to the creative and marketing program. Built for the Billiard Factory team.</p>
+          <p className="dsc-open-credit">{credit}</p>
           <p className="dsc-open-note">Working internal application. The capability tour describes the actual system; the interactive evidence example uses invented records.</p>
-          <nav className="dsc-jump" aria-label="On this page">
-            <a href="#working-system">Inside the working system <span aria-hidden="true">↓</span></a>
-            <a href="#trace">Trace one example <span aria-hidden="true">↓</span></a>
-            <a href="#system">How it connects <span aria-hidden="true">↓</span></a>
-            <a href="#views">Fourteen views <span aria-hidden="true">↓</span></a>
-            <a href="#compare">Five workflows <span aria-hidden="true">↓</span></a>
-          </nav>
         </div>
+      </div>
+    </header>
+
+    <StudioShipped />
+
+    <section className="dsc-views" id="views" aria-labelledby="views-title">
+      <div className="dsc-views-head">
+        <h2 id="views-title">Fourteen views. Four areas.</h2>
+        <p>These are the views in the Billiard Factory build, grouped into four areas. Each area starts from a plain question and points to the workflows where someone acts. Open a view to see what it brings together, the useful next step and the limit that keeps the reading honest.</p>
+      </div>
+      <ul className="dsc-area-list">
+        {areas.map((area) => {
+          const slug = area.name.toLowerCase();
+          const views = studioViews.filter((view) => view.group === area.name);
+          return <li key={area.name} data-area={slug}>
+            <div className="dsc-area-name">
+              <span className="dsc-bullet" aria-hidden="true" />
+              <h3 id={`area-${slug}`}>{area.name}</h3>
+              <p>{area.who}</p>
+            </div>
+            <p className="dsc-area-q">{area.question}</p>
+            <div>
+              <div className="dsc-area-views" role="group" aria-labelledby={`area-${slug} area-${slug}-views`}>
+                <p className="dsc-area-label" id={`area-${slug}-views`}>{views.length} views</p>
+                {views.map((view) => <details key={view.id} id={`view-${view.id}`}>
+                  <summary><strong>{view.name}</strong></summary>
+                  <dl>
+                    <div><dt>The question</dt><dd>{view.question}</dd></div>
+                    <div><dt>What it brings together</dt><dd>{view.evidence}</dd></div>
+                    <div><dt>The useful next step</dt><dd>{view.action}</dd></div>
+                    <div className="dsc-view-limit"><dt>Limit</dt><dd>{view.limit}</dd></div>
+                  </dl>
+                </details>)}
+              </div>
+              <p className="dsc-area-flows"><span>Workflows</span>{area.workflows.map((id) => <a key={id} href={`#workflow-${id}`}>{workflowLabel(id)}</a>)}</p>
+            </div>
+          </li>;
+        })}
+      </ul>
+    </section>
+
+    <ThroughLine stop={stop} />
+
+    <section className="dsc-deeper" id="go-deeper" aria-labelledby="deeper-title">
+      <div className="dsc-deeper-head">
+        <h2 id="deeper-title">Go deeper</h2>
+        <div className="dsc-deeper-copy">
+          <p className="dsc-open-lead">Data Studio connects campaign, customer and sales performance, so what the team learns shapes the next creative decision. It is part of how I lead the work across platforms: make the story, build the experience, keep it working and use the response to decide what changes next.</p>
+          <p>The Billiard Factory and C.L. Bailey build brings together fourteen live views: executive reporting, 99 KPIs, live activity, paid media and TV, email forecasts, social creative, lead scoring, sales follow-up, customer journeys and website behavior. AI-assisted analysis, proposals and prediction checks help turn that evidence into the next brief or operational change.</p>
+          <p>My role: directing Data Studio, shaping its decision workflows and connecting it to the creative and marketing program.</p>
+        </div>
+        <nav className="dsc-jump" aria-label="Go deeper">
+          <a href="#working-system">Inside the working system <span aria-hidden="true">↓</span></a>
+          <a href="#trace">Trace one example <span aria-hidden="true">↓</span></a>
+          <a href="#system">How it connects <span aria-hidden="true">↓</span></a>
+          <a href="#compare">Five workflows <span aria-hidden="true">↓</span></a>
+          <a href="#method">The method <span aria-hidden="true">↓</span></a>
+        </nav>
       </div>
       <div className="dsc-launch">
         <p className="dsc-launch-before"><strong>Before launch</strong>{' '}<span>The brief, the image, the film, the page.</span></p>
         <p className="dsc-launch-mark"><span>Launch</span></p>
         <p className="dsc-launch-after"><strong>After launch</strong>{' '}<span>Who responded, who asked, who bought, and what to make next.</span></p>
       </div>
-    </header>
+    </section>
 
     <StudioTour />
 
@@ -100,41 +157,6 @@ export function MarketingIntelligence() {
 
     <StudioRoute />
 
-    <section className="dsc-views" id="views" aria-labelledby="views-title">
-      <div className="dsc-views-head">
-        <h2 id="views-title">Fourteen views. Four areas.</h2>
-        <p>These are the views in the Billiard Factory build, grouped into four areas. Each area starts from a plain question and points to the workflows where someone acts. Open a view to see what it brings together, the useful next step and the limit that keeps the reading honest.</p>
-      </div>
-      <ul className="dsc-area-list">
-        {areas.map((area) => {
-          const slug = area.name.toLowerCase();
-          const views = studioViews.filter((view) => view.group === area.name);
-          return <li key={area.name} data-area={slug}>
-            <div className="dsc-area-name">
-              <span className="dsc-bullet" aria-hidden="true" />
-              <h3 id={`area-${slug}`}>{area.name}</h3>
-              <p>{area.who}</p>
-            </div>
-            <p className="dsc-area-q">{area.question}</p>
-            <div>
-              <div className="dsc-area-views" role="group" aria-labelledby={`area-${slug} area-${slug}-views`}>
-                <p className="dsc-area-label" id={`area-${slug}-views`}>{views.length} views</p>
-                {views.map((view) => <details key={view.id} id={`view-${view.id}`}>
-                  <summary><strong>{view.name}</strong><span>{view.question}</span></summary>
-                  <dl>
-                    <div><dt>What it brings together</dt><dd>{view.evidence}</dd></div>
-                    <div><dt>The useful next step</dt><dd>{view.action}</dd></div>
-                    <div className="dsc-view-limit"><dt>Limit</dt><dd>{view.limit}</dd></div>
-                  </dl>
-                </details>)}
-              </div>
-              <p className="dsc-area-flows"><span>Workflows</span>{area.workflows.map((id) => <a key={id} href={`#workflow-${id}`}>{workflowLabel(id)}</a>)}</p>
-            </div>
-          </li>;
-        })}
-      </ul>
-    </section>
-
     <section className="dsc-compare" id="compare" aria-labelledby="compare-title">
       <div className="dsc-head">
         <h2 id="compare-title">A signal becomes someone’s next step.</h2>
@@ -143,7 +165,7 @@ export function MarketingIntelligence() {
       <StudioExplorer />
     </section>
 
-    <section className="dsc-rules" aria-labelledby="rules-title">
+    <section className="dsc-rules" id="method" aria-labelledby="rules-title">
       <div className="dsc-rules-head">
         <h2 id="rules-title">Show the source. Keep the context.</h2>
         <p>Three rules for reading the evidence, so a number on the screen means what people think it means.</p>
@@ -187,7 +209,7 @@ export function MarketingIntelligence() {
         <h2 id="how-title">What this shows about how I work.</h2>
         <p>I lead the strategy and stay close to what happens after launch. That means maintaining the website, improving the shopping experience, adjusting the campaign and helping the team act on what customers do. Data Studio connects those decisions across platforms. In an agency or brand team, that means evidence in the brief, a clear handoff to sales and an agreed next step after every review.</p>
         <div className="dsc-how-links">
-          <Link className="pf-link" to="/work/billiard-factory-and-c-l-bailey#data-studio">The Billiard Factory engagement <span aria-hidden="true">→</span></Link>
+          <Link className="pf-link" to="/work/billiard-factory-and-c-l-bailey">The Billiard Factory engagement <span aria-hidden="true">→</span></Link>
           <Link className="pf-link" to="/work/holiday-gift-guide">Holiday Gift Guide <span aria-hidden="true">→</span></Link>
           <Link className="pf-link" to="/work/engine-room">Engine Room <span aria-hidden="true">→</span></Link>
         </div>
@@ -197,6 +219,7 @@ export function MarketingIntelligence() {
       </ul>
     </section>
 
-    <CaseNext next={{ to: '/work/billiard-factory-and-c-l-bailey', label: 'Billiard Factory & C.L. Bailey', line: 'The engagement Data Studio grew out of.', image: '/images/cl-bailey-film-game-room-800.webp', credit: 'Factory Event film. AI-created.' }} />
+    <StopNav stop={stop} />
+    <CaseNext next={null} />
   </main><Footer /></Layout>;
 }
