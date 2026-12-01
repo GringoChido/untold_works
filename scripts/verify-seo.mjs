@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFile, readdir, access } from 'node:fs/promises';
 import { basename, join, resolve } from 'node:path';
-import { routes } from './routes.mjs';
+import { reviewRoutes, routes } from './routes.mjs';
 import sharp from 'sharp';
 
 const root = join(import.meta.dirname, '..');
@@ -100,7 +100,13 @@ for (const [route, page] of pages) {
 }
 for (const [route, parents] of inbound) assert(parents.size, `${route}: orphan page`);
 for (const asset of assets) await access(join(dist, asset));
-const allowed = new Set([...routes.map((r) => r === '/' ? 'index.html' : r.slice(1) + '.html'), '404.html']);
+// The card review page is prerendered for approval only: noindex, unlinked, outside the sitemap and the orphan check.
+for (const route of reviewRoutes) {
+  const review = await readFile(join(dist, route.slice(1) + '.html'), 'utf8');
+  assert(/<meta name="robots" content="noindex/.test(review), `${route}: must be noindex`);
+  for (const [from, page] of pages) assert(!page.anchors.some((a) => a.origin === origin && a.pathname === route), `${route}: linked from ${from}`);
+}
+const allowed = new Set([...[...routes, ...reviewRoutes].map((r) => r === '/' ? 'index.html' : r.slice(1) + '.html'), '404.html']);
 for (const file of await readdir(dist, { recursive: true })) {
   // iCloud Drive writes "name 2" copies when a synced folder is deleted and rebuilt. They must never be published.
   assert(!/ \d+(\.[^./]+)?$/.test(basename(file)), `Numbered duplicate in the build: ${file}. Build outside the synced folder with npm run build:publish.`);
