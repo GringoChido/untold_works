@@ -15,12 +15,12 @@ import './CreativeDirection.css';
 import './HomePortfolio.css';
 
 const howILead = [
-  { title: 'Make with AI.', line: 'I create AI-assisted images and films, then direct and finish them by hand.' },
-  { title: 'Build with AI.', line: 'Sites and working tools I design and build with AI, like Engine Room and Lalah Hathaway’s Made in Chicago.' },
-  { title: 'Bring the team onto it.', line: 'I teach colleagues to use the same tools in their daily work, so the standard lives with the team and not only with me.' },
-  { title: 'Sit with Sales.', line: 'I work shoulder to shoulder with showroom teams and dealer territories: campaigns built on the sales CRM, every inquiry routed to a person, follow-up read next to spend.' },
-  { title: 'Build systems, not one-off posts.', line: 'From creator and influencer programs at Ingenia to a post and a story every day at Billiard Factory, the work runs as a system, and a person approves every piece.' },
-  { title: 'Approve, challenge, improve.', line: 'I’ve led the agency side and managed agencies and content partners from the client side, so I know what a clear brief and an honest review do for both.' },
+  { title: 'Make with AI.', line: 'Images and films made with AI, finished by hand.' },
+  { title: 'Build with AI.', line: 'Sites and working tools I design and build myself.' },
+  { title: 'Bring the team onto it.', line: 'I teach my teams the same tools, so the standard stays with them.' },
+  { title: 'Sit with Sales.', line: 'Campaigns built on the sales CRM, every inquiry routed to a person.' },
+  { title: 'Build systems, not one-off posts.', line: 'Creator programs and daily publishing that run as a system.' },
+  { title: 'Approve, challenge, improve.', line: 'I’ve sat on both sides of agency work, so I know what a clear brief does.' },
 ] as const;
 
 /** The six stops on one grid: three across, two across on tablets, one on phones. Every row lines up on a subgrid. */
@@ -33,9 +33,8 @@ const ChainGrid = () => (
           <p className="home-stop-n">{stop.index}</p>
           <h3 className="home-stop-name"><Link to={stopPath(stop.slug)}>{stop.name}</Link></h3>
           <p className="home-stop-line">{stop.line}</p>
-          {first && <ProjectCard project={first} stop={stop} heading="h4" />}
+          {first && <ProjectCard project={first} heading="h4" />}
           <Link className="home-stop-more" to={stopPath(stop.slug)}>{stop.projects.length} {stop.projects.length === 1 ? 'project' : 'projects'} <span aria-hidden="true">→</span></Link>
-          <p className="home-stop-thread">{stop.thread}</p>
         </li>
       );
     })}
@@ -50,7 +49,7 @@ export const Home = () => {
       <div className="pf-masthead-grid">
         <div className="pf-masthead-copy">
           <p className="pf-title">Director of Integrated Marketing | Creative Direction &amp; Applied AI</p>
-          <p className="pf-lede">From the first concept to the data that shapes the next one. I lead the product, the story, the experience, the campaign and the systems behind them, with AI as the build team and the team in the loop.</p>
+          <p className="pf-lede">I lead creative and marketing teams from the first idea to the results. I use AI to make and build faster, and I teach my teams to do the same.</p>
           <div className="pf-actions"><a className="pf-btn" href="#chain">See the work <span aria-hidden="true">↓</span></a><Link className="pf-btn pf-btn--line" to="/resume">Résumé <span aria-hidden="true">→</span></Link></div>
         </div>
         <HeroLoop />
@@ -59,7 +58,7 @@ export const Home = () => {
 
     <section className="home-chain" id="chain" aria-labelledby="chain-title">
       <header className="home-chain-head">
-        <h2 id="chain-title">Concept to Data Studio. <span>And everything in between.</span></h2>
+        <h2 id="chain-title">Concept to Results. <span>And everything in between.</span></h2>
       </header>
       <ChainGrid />
       <Link className="home-thread-label" to="/work/holiday-gift-guide">{THREAD_LABEL} <span aria-hidden="true">→</span></Link>

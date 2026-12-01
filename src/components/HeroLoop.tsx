@@ -40,7 +40,7 @@ export const HeroLoop = () => {
           <span>{playing ? 'Pause' : 'Play'}</span>
         </button>}
       </div>
-      <figcaption>PaperBoy, Velocity, the Factory Event and the Holiday Gift Guide, made with AI. R+R=NOW, which I directed, shot and edited, and the Black Radio Experience, where I was content director.</figcaption>
+      <figcaption>Cuts from films I made with AI, and music films I shot or worked on.</figcaption>
     </figure>
   );
 };
