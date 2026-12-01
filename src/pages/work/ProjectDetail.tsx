@@ -119,12 +119,12 @@ export const ProjectDetail = () => {
             </div>
           </section>
         ) : (
-        <section className="py-10 md:py-14" aria-labelledby="project-story-title">
-          <div>
-            <h2 id="project-story-title" className="name m-0 max-w-[930px] text-[clamp(38px,4.2vw,64px)] leading-[0.98]">
+        <section className="py-10 md:py-12" aria-labelledby="project-story-title">
+          <div className="grid gap-6 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-start md:gap-x-14">
+            <h2 id="project-story-title" className="name m-0 text-[clamp(38px,4.2vw,64px)] leading-[0.98]">
               {copy.storyTitle}
             </h2>
-            <p className="voice m-0 mt-7 max-w-[850px] text-[clamp(19px,1.8vw,24px)] leading-[1.48]">{copy.story}</p>
+            <p className="voice m-0 text-[clamp(19px,1.8vw,24px)] leading-[1.48] md:pt-2">{copy.story}</p>
           </div>
         </section>
         )}

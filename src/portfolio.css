@@ -171,8 +171,8 @@
 .pf-site .pf-tag--prototype, .pf-site .pf-tag--concept { border-style: dotted; border-width: 2px; }
 
 .pf-site .pf-next {
-  position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: end;
-  gap: 32px clamp(32px, 5vw, 88px); margin-top: clamp(56px, 7vw, 104px); padding-block: clamp(44px, 5.5vw, 84px); color: var(--paper); --focus-ring: var(--paper);
+  position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center;
+  gap: 32px clamp(32px, 5vw, 88px); margin-top: clamp(40px, 5vw, 72px); padding-block: clamp(36px, 4.5vw, 64px); color: var(--paper); --focus-ring: var(--paper);
 }
 .pf-site .pf-next::before { content: ''; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); background: var(--ink); }
 .pf-site .pf-next .pf-btn { background: var(--paper); border-color: var(--paper); color: var(--ink); }
@@ -191,7 +191,7 @@
 .pf-site .pf-next-copy > span:not(.pf-next-kicker) { font-size: 16px; line-height: 1.45; }
 .pf-site .pf-next-arrow { display: inline-block; font-size: .8em; white-space: nowrap; transition: transform .25s var(--ease-out-quart); }
 .pf-site .pf-next-case:hover .pf-next-arrow { transform: translateX(6px); }
-.pf-site .pf-next-hire h2 { font-size: clamp(44px, 5.4vw, 80px); font-weight: 850; font-stretch: 78%; line-height: .94; letter-spacing: -.03em; text-wrap: balance; text-shadow: var(--print-offset); }
+.pf-site .pf-next-hire h2 { font-size: clamp(48px, 6.4vw, 104px); font-weight: 850; font-stretch: 78%; line-height: .94; letter-spacing: -.03em; text-wrap: balance; text-shadow: var(--print-offset); }
 .pf-site .pf-next-hire p { max-width: 42ch; margin-top: 16px; font-size: 18px; line-height: 1.5; }
 .pf-site .pf-next-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin: 26px 0 0; padding: 0; list-style: none; }
 
