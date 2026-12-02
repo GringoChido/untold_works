@@ -116,6 +116,21 @@ for (const [route, page] of html) {
   for (const names of imagesIn(visible)) for (const name of names) seen.set(name, (seen.get(name) ?? 0) + 1);
   for (const [name, count] of seen) if (count > 1) fail(`${route}: image ${name} appears ${count} times in <main>`);
 }
+// December 2026: no repeats across the site. Outside project cards, a card's art appears only on its own project
+// page, and every other image appears on one page. Collaborator logos are the one shared set.
+const bodyPages = new Map();
+for (const [route, page] of html) {
+  const body = mainOf(page)
+    .replace(/<li\b[^>]*aria-hidden="true"[^>]*>[\s\S]*?<\/li>/g, '')
+    .replace(/<article class="pc"[\s\S]*?<\/article>/g, '')
+    .replace(/<img\b[^>]*src="\/images\/collaborators\/[^>]*>/g, '');
+  for (const names of imagesIn(body)) for (const name of names) bodyPages.set(name, (bodyPages.get(name) ?? new Set()).add(route));
+}
+for (const [name, pages] of bodyPages) {
+  const own = owner.get(name);
+  const elsewhere = own ? [...pages].filter((route) => route !== own) : pages.size > 1 ? [...pages] : [];
+  if (elsewhere.length) fail(own ? `repeat: ${own}'s card art ${name} also appears on ${elsewhere.join(', ')}` : `repeat: image ${name} appears on ${elsewhere.join(', ')}`);
+}
 
 // 4. Home: identity, sections in order, no location, the hero loop.
 if (!/<h1[^>]*>\s*Joshua Semolik\s*<\/h1>/.test(home)) fail('home: the h1 must be "Joshua Semolik"');
@@ -244,4 +259,4 @@ if (failures.length) {
   console.error('\n' + failures.length + ' problem(s):\n' + failures.map((failure) => '  ✗ ' + failure).join('\n'));
   process.exit(1);
 }
-console.log(`✓ Six stops in order with the chain rail on ${html.size} pages; ${projects.length} projects each filed once and listed on /work; card art unique and mockup-free; no image twice on a page; home, Data Studio, Story and case facts verified; no banned claims, no unapproved media, no WebGL`);
+console.log(`✓ Six stops in order with the chain rail on ${html.size} pages; ${projects.length} projects each filed once and listed on /work; card art unique and mockup-free; no image twice on a page or on two pages; home, Data Studio, Story and case facts verified; no banned claims, no unapproved media, no WebGL`);
