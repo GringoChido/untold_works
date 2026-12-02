@@ -825,7 +825,7 @@
         "ai": null,
         "client": "Derrick Hodge",
         "year": "2026",
-        "line": "An artist site preview.",
+        "line": "An artist site preview and the Color of Noize film.",
         "card": {
           "kind": "image",
           "src": "derrick-hodge-card.jpg",
@@ -1533,7 +1533,7 @@
         ]
       },
       {
-        "name": "OMI lead intake",
+        "name": "OMI",
         "projectPage": "/work/omi-lead-intake",
         "tier": "record",
         "stops": [
@@ -1542,7 +1542,7 @@
         "ai": null,
         "client": "OMI Growth",
         "year": "2024–2025",
-        "line": "Lead intake, routed to the CRM.",
+        "line": "A brand film and lead intake, routed to the CRM.",
         "card": {
           "kind": "graphic",
           "graphic": "omi-lead-intake",

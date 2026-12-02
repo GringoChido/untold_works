@@ -45,14 +45,15 @@ export const caseCopyWebsites = {
   '/work/derrick-hodge': {
     value: "The site shows Hodge’s composition, orchestration and live projects alongside his albums. That gives collaborators and audiences a fuller account of his practice and a path to the work relevant to them.",
     headline: 'More than a discography.',
-    lead: 'An artist site preview for Derrick Hodge: albums, composition, orchestration and film work in one place.',
+    lead: 'An artist site preview for Derrick Hodge, and the Color of Noize film I shot and edited.',
     storyTitle: 'Start from the work you came for.',
     story: 'A presenter can go straight to his orchestral credits. A listener can start with the albums.',
     focus: [
       { label: 'Artist', text: 'Derrick Hodge, Blue Note recording artist.' },
       { label: 'Inside', text: 'Work archive · albums · Color of Noize · about · contact.' },
-      { label: 'Related work', text: 'Content for the Color of Noize tour.' },
+      { label: 'Related work', text: 'I shot and edited the Color of Noize film with Derrick Hodge, Angélique Kidjo and the orchestra, from rehearsal to Carnegie Hall, and made content for the tour.' },
     ],
+    youtubeFilms: [{ id: 'ba3KhYBhMys', title: 'Color of Noize: Derrick Hodge, Angélique Kidjo and Carnegie Hall', poster: 'color-of-noize-carnegie.jpg', posterAlt: 'A singer at the microphone in front of the Color of Noize orchestra on a blue-lit stage', caption: 'I shot and edited the Color of Noize film.' }],
     details: [
       { eyebrow: 'Two visitors', title: 'Different doors into one practice.', body: 'A presenter looking for Derrick’s orchestral work can open Selected Work and go straight to the Academy Awards entry to see his orchestration and conducting credits. A listener can explore his three Blue Note solo albums or the Color of Noize chapter.' },
       { eyebrow: 'Creative direction', title: 'Open with the artist at scale.', body: 'A full-screen conducting portrait establishes presence before the site turns to the work. The structure then moves beyond the hero into an archive of projects and recordings.' },

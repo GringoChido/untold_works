@@ -393,6 +393,18 @@
    2224
   ]
  },
+ "color-of-noize-carnegie.jpg": {
+  "base": "color-of-noize-carnegie",
+  "width": 1920,
+  "height": 1080,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   1920
+  ]
+ },
  "color-of-noize.jpg": {
   "base": "color-of-noize",
   "width": 1440,
@@ -914,6 +926,18 @@
    800,
    1200,
    1344
+  ]
+ },
+ "omi-brand-film.jpg": {
+  "base": "omi-brand-film",
+  "width": 1920,
+  "height": 1080,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   1920
   ]
  },
  "omi.jpg": {

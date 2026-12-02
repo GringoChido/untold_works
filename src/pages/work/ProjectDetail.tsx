@@ -82,7 +82,7 @@ export const ProjectDetail = () => {
               <div className="mt-6 flex max-w-[890px] flex-col items-start gap-4">
                 <p className="voice m-0 text-[clamp(21px,2vw,28px)] leading-[1.32]">{copy.lead}</p>
                 {copy.pitch && <a href={copy.pitch.href} className="pf-link">{copy.pitch.label} <span aria-hidden="true">↗</span></a>}
-                {copy.films?.length ? <a href="#project-films" className="pf-link">{copy.films.length > 1 ? 'Watch the films' : 'Watch the film'} <span aria-hidden="true">↓</span></a> : null}
+                {(copy.films?.length ?? 0) + (copy.youtubeFilms?.length ?? 0) ? <a href="#project-films" className="pf-link">{(copy.films?.length ?? 0) + (copy.youtubeFilms?.length ?? 0) > 1 ? 'Watch the films' : 'Watch the film'} <span aria-hidden="true">↓</span></a> : null}
               </div>
               {credits.length > 0 && (
                 <dl className="cs-credits" aria-label="Role and credits">
@@ -133,12 +133,13 @@ export const ProjectDetail = () => {
         {project.projectPage === '/work/coca-cola-femsa' && <FemsaNavigation />}
         {project.projectPage === '/work/tekniplex' && <TekniPlexCardFlow />}
 
-        {copy.films && copy.films.length > 0 && (
+        {(copy.films?.length || copy.youtubeFilms?.length) ? (
           <section id="project-films" className="flex scroll-mt-6 flex-col gap-7 pb-20 md:pb-28" aria-labelledby="project-films-title">
             <LabelRow left={<span id="project-films-title">Watch the work</span>} right="Selected films" />
-            {copy.films.map((film) => <CaseFilm key={film.id} {...film} />)}
+            {copy.films?.map((film) => <CaseFilm key={film.id} {...film} />)}
+            {copy.youtubeFilms?.map((film) => <YouTubeFilm key={film.id} {...film} />)}
           </section>
-        )}
+        ) : null}
 
         {copy.pageCapture && (
           <section className="flex flex-col gap-7 pb-20 md:pb-28" aria-labelledby="project-capture-title">

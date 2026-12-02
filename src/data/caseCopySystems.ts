@@ -82,15 +82,17 @@ export const caseCopySystems = {
   },
   '/work/omi-lead-intake': {
     value: "Routing an inquiry into the CRM gives the team a record it can assign and follow up. The work covered the form and the handoff to the sales team.",
-    headline: 'Route inquiries into the sales CRM.',
-    lead: 'Untold.works connected OMI Growth’s inquiry form to its sales CRM.',
+    headline: 'A brand film, and a path to Sales.',
+    lead: 'I directed the OMI brand video, and Untold.works connected OMI Growth’s inquiry form to its sales CRM.',
     storyTitle: 'Form submission → CRM record → sales owner',
     story: 'Each inquiry becomes a record sales can assign.',
     focus: [
       { label: 'System', text: 'Lead intake and routing connected to the CRM.' },
       { label: 'Scope', text: 'The inquiry form and the handoff to the sales team. When a prospect submits the form, sales gets a record it can assign to the person handling the reply.' },
       { label: 'Period', text: 'Work from 2024 to 2025.' },
+      { label: 'Film', text: 'The OMI brand video, which I directed in 2024, cut for 16:9, square and vertical screens, with logo animations and Instagram Stories teasers.' },
     ],
+    youtubeFilms: [{ id: 'k7Mh38JEXDM', title: 'OMI brand video', poster: 'omi-brand-film.jpg', posterAlt: 'An OMI motor and chassis on a dark test track under a single light', caption: 'I directed the OMI brand video.' }],
   },
   '/work/casa-schuck-ops-dashboard': {
     value: "In a single daily view, the hotel team assesses room, arrival and alert workflows together before funding integrations. The demo makes the operating design reviewable without presenting sample records as live data.",

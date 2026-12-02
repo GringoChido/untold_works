@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { Img } from './Img';
 
-type Props = { id: string; title: string; poster: string; posterAlt: string };
+type Props = { id: string; title: string; poster: string; posterAlt: string; caption?: string };
 
 /** A film hosted on YouTube: a local poster until someone presses play, then the privacy-enhanced player with sound. */
-export const YouTubeFilm = ({ id, title, poster, posterAlt }: Props) => {
+export const YouTubeFilm = ({ id, title, poster, posterAlt, caption }: Props) => {
   const [playing, setPlaying] = useState(false);
   return (
     <figure className="m-0">
@@ -24,7 +24,7 @@ export const YouTubeFilm = ({ id, title, poster, posterAlt }: Props) => {
         </button>
       )}
       <figcaption className="flex flex-wrap items-baseline justify-between gap-3 border-b border-current py-4">
-        <span className="name text-[24px] leading-tight">{title}</span>
+        <span className="flex flex-col gap-1"><span className="name text-[24px] leading-tight">{title}</span>{caption && <span className="text-[15px] leading-snug">{caption}</span>}</span>
         <a className="text-link" href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener noreferrer">Watch on YouTube <span aria-hidden="true">↗</span></a>
       </figcaption>
     </figure>
