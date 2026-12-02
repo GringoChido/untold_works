@@ -76,6 +76,7 @@ export const PhotoVideo = () => {
   usePageMeta({ ...metadata['/story'], path: '/story' });
   const main = useReveal<HTMLElement>();
   const [youtube, setYoutube] = useState<string | null>(null);
+  const [customBuilt, setCustomBuilt] = useState(false);
   const stopLocalFilms = () => main.current?.querySelectorAll('video').forEach((video) => video.pause());
 
   return <Layout className="pv-page stop-page"><Header crumbs={[{ label: 'Work', to: '/work' }, { label: 'Story' }]} />
@@ -127,6 +128,10 @@ export const PhotoVideo = () => {
             <p className="pv-kicker">Billiard Factory · 0:30 · AI-created film</p><h3>One idea. More ways to use it.</h3><p>The Holiday Gift Guide, cut for streaming TV.</p><p className="pv-credit">Directed by Joshua Semolik.</p><Link className="pv-text-link" to="/work/holiday-gift-guide">Explore the campaign</Link>
           </article>
           <div className="pv-more-films" data-reveal><p className="pv-kicker">Product films</p>
+            <article className="pv-youtube">
+              {customBuilt ? <video controls autoPlay playsInline width={1920} height={1080} aria-label="Custom Built"><source src="/video/custom-built-mobile.mp4" type="video/mp4" media="(max-width: 767px)" /><source src="/video/custom-built.mp4" type="video/mp4" /></video> : <button className="pv-youtube-play" onClick={() => setCustomBuilt(true)} aria-label="Play Custom Built"><span className="pv-play-symbol" aria-hidden="true">▷</span><span><strong>Custom Built</strong><small>Built once, for one room. AI-created film.</small></span><span className="pv-duration">0:53</span></button>}
+              <a className="pv-source" href="https://billiardfactory.com/custom" target="_blank" rel="noopener noreferrer">See it on the Custom Built page</a>
+            </article>
             {[
               { id: 'a6SBB8zyits', title: 'New Arrivals', line: 'A new collection, seen in a new light.', time: '0:31' },
               { id: 'PQPKLvWnTHc', title: 'Shoot Pool, Not People!', line: 'The people and the moments around the table.', time: '0:42' },

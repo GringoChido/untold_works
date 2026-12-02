@@ -59,6 +59,7 @@
 .pv-page .pv-source { display: inline-block; padding-block: 10px; font-size: 13px; text-underline-offset: 4px; }
 .pv-page .pv-more-films > .pv-credit { margin-top: 20px; }
 .pv-page .pv-youtube iframe { width: 100%; aspect-ratio: 16/9; border: 0; }
+.pv-page .pv-youtube video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; background: var(--ink); }
 .pv-page .pv-photo-grid { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: 64px 36px; align-items: start; }
 .pv-page .pv-photo img { width: 100%; height: auto; }
 .pv-page .pv-photo--tomahawk { grid-column: 1/5; }
