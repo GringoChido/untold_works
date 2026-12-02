@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 
+/** Browsers keep /video/ files for a week (netlify.toml), so bump this whenever the loop or its poster changes. */
+const VERSION = '2026-12-01-13cuts';
+
 /** A silent loop of cuts from films I made. Muted, inline, with a visible pause control; poster only under reduced motion. */
 export const HeroLoop = () => {
   const video = useRef<HTMLVideoElement>(null);
@@ -30,10 +33,10 @@ export const HeroLoop = () => {
   return (
     <figure className="hero-loop">
       <div className="hero-loop-frame">
-        <video ref={(element) => { video.current = element; if (element) { element.muted = true; element.setAttribute('muted', ''); } }} muted loop playsInline preload="none" poster="/video/home-loop-poster.webp" width={1280} height={720}
+        <video ref={(element) => { video.current = element; if (element) { element.muted = true; element.setAttribute('muted', ''); } }} muted loop playsInline preload="none" poster={`/video/home-loop-poster.webp?v=${VERSION}`} width={1280} height={720}
           aria-label="A silent loop of 13 cuts from films Joshua Semolik made, directed or worked on"
           onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}>
-          <source src="/video/home-loop.mp4" type="video/mp4" />
+          <source src={`/video/home-loop.mp4?v=${VERSION}`} type="video/mp4" />
         </video>
         {!still && <button type="button" className="hero-loop-toggle" onClick={toggle} aria-label={playing ? 'Pause the film loop' : 'Play the film loop'}>
           {playing ? <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor" /></svg> : <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor" /></svg>}

@@ -67,7 +67,7 @@ for (const route of routes) {
     const a = attrs(match[0]);
     if (match[0].startsWith('<img')) assert('alt' in a, `${route}: image missing alt`);
     for (const url of [a.src, a.poster, ...(a.srcset ? a.srcset.split(',').map((part) => part.trim().split(/\s+/)[0]) : []), ...(a.rel === 'stylesheet' || a.rel === 'modulepreload' ? [a.href] : [])]) {
-      if (url?.startsWith('/')) assets.add(url);
+      if (url?.startsWith('/')) assets.add(url.split('?')[0]);
     }
   }
   assets.add(seo[route].image.src);
