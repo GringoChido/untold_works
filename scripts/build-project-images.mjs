@@ -136,6 +136,7 @@ const images = [
   ['assets/cards/buying-guides-eye-level.jpg', 'buying-guides-eye-level', 'buying-guides-eye-level.jpg'],
   ['assets/cards/we-were-here-crosswalk.jpg', 'we-were-here-crosswalk', 'we-were-here-crosswalk.jpg'],
   ['assets/cards/succabone-cocktails.jpg', 'succabone-cocktails', 'succabone-cocktails.jpg'],
+  ['assets/cards/labor-day-sale-couple.jpg', 'labor-day-sale-couple', 'labor-day-sale-couple.jpg'],
   // Film posters that are not also a cut in the home loop.
   ['assets/films/color-of-noize-violin.jpg', 'color-of-noize-violin', 'color-of-noize-violin.jpg'],
   ['assets/films/omi-brand-film-ride.jpg', 'omi-brand-film-ride', 'omi-brand-film-ride.jpg'],

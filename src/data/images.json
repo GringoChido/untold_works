@@ -946,6 +946,18 @@
    960
   ]
  },
+ "labor-day-sale-couple.jpg": {
+  "base": "labor-day-sale-couple",
+  "width": 1800,
+  "height": 1200,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   1800
+  ]
+ },
  "lalah-hathaway-card.jpg": {
   "base": "lalah-hathaway-card",
   "width": 800,
