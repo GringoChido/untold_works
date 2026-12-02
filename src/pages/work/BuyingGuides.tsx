@@ -53,9 +53,8 @@ export const BuyingGuides = () => {
             <figure className="bf-series-devices" data-reveal>
               <div className="bf-series-set">
                 <img src="/images/bf-guide-eye-level-1440.webp" srcSet="/images/bf-guide-eye-level-800.webp 800w, /images/bf-guide-eye-level-1440.webp 1440w" sizes="(max-width: 900px) 100vw, 58vw" width="1440" height="900" loading="eager" decoding="async" alt="Eye Level, the art buying guide: a pool table under two framed photographs, with the guide title and buttons to meet the pieces and shop all artwork" />
-                <img className="bf-series-phone" src="/images/bf-guide-eye-level-mobile.webp" width="375" height="812" loading="lazy" decoding="async" alt="The same guide on a phone" />
               </div>
-              <figcaption>Eye Level on desktop and phone. Offers are from that version; gallery rooms are AI visualizations.</figcaption>
+              <figcaption>Eye Level, the art guide. Offers are from that version; gallery rooms are AI visualizations.</figcaption>
             </figure>
           </div>
           <figure className="bf-series-detail" data-reveal>

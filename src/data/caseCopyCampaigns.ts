@@ -102,9 +102,7 @@ export const caseCopyCampaigns = {
       title: 'The page it lives on.',
       caption: 'Page design: Joshua Semolik. Storefront: the Billiard Factory web team.',
       images: [
-        { src: 'warranty-page-desktop.png', alt: 'The Billiard Factory warranty page at desktop width: a navy hero with the Allstate Protection Plans lockup and “Messes happen. You’re covered.” over a child’s hand tipping red juice onto a pool-table rail, three cards for stains, ink and juice, then the Messes Happen film beside “One plan, every piece in your game room.”' },
-        { src: 'warranty-page-mobile.png', alt: 'The same warranty page at phone width: the hero and its two buttons, the stains, ink and juice cards stacked, and the Messes Happen film at full width at the end of the navy band.' },
-      ],
+        { src: 'warranty-page-desktop.png', alt: 'The Billiard Factory warranty page at desktop width: a navy hero with the Allstate Protection Plans lockup and “Messes happen. You’re covered.” over a child’s hand tipping red juice onto a pool-table rail, three cards for stains, ink and juice, then the Messes Happen film beside “One plan, every piece in your game room.”' },      ],
     },
   },
   '/work/season-opener': {

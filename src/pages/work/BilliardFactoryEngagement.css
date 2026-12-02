@@ -75,9 +75,9 @@
 .pf-site .bf-story .bf-series-list p { max-width: 44ch; margin-top: 8px; font-size: 16px; line-height: 1.5; }
 .pf-site .bf-story .bf-series-list .bf-series-meta { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 14px; font-weight: 750; }
 .pf-site .bf-story .bf-series-meta span { font-weight: 500; color: var(--pf-muted); }
-.pf-site .bf-story .bf-series-set { position: relative; padding: 0 0 clamp(28px, 4vw, 56px) 0; }
-.pf-site .bf-story .bf-series-set > img:first-child { width: 92%; height: auto; box-shadow: 12px 12px 0 var(--riso-oxblood); }
-.pf-site .bf-story .bf-series-phone { position: absolute; right: 10px; bottom: 10px; width: 24%; height: auto; border: 6px solid var(--ink); border-radius: 18px; box-shadow: 8px 8px 0 var(--riso-orange); }
+.pf-site .bf-story .bf-series-devices { align-self: center; }
+.pf-site .bf-story .bf-series-set { padding: 0 12px 12px 0; }
+.pf-site .bf-story .bf-series-set > img:first-child { display: block; width: 100%; height: auto; box-shadow: 12px 12px 0 var(--riso-oxblood); }
 .pf-site .bf-story .bf-series-detail { margin-top: clamp(32px, 4vw, 56px); }
 .pf-site .bf-story .bf-series-detail img { width: 100%; height: auto; border: 1px solid var(--pf-rule); }
 @media (max-width: 900px) {

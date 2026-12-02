@@ -168,4 +168,4 @@
 /* A page capture pair: desktop beside phone, both whole. */
 .cs-capture-pair { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 1fr); gap: clamp(16px, 2.4vw, 40px); align-items: start; }
 .cs-capture-frame { overflow: hidden; border: 1.5px solid var(--ink); background: var(--ink); }
-@media (max-width: 767px) { .cs-capture-pair { grid-template-columns: minmax(0, 1fr); } .cs-capture-frame:last-child { width: 62%; justify-self: center; } }
+@media (max-width: 767px) { .cs-capture-pair { grid-template-columns: minmax(0, 1fr); } .cs-capture-pair .cs-capture-frame:last-child { width: 62%; justify-self: center; } }
