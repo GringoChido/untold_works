@@ -57,6 +57,8 @@ Redirects: `/work-together` → `/contact` (301), `/consulting` → `/contact`; 
 | Head of Brand & Concept (contract), Billiard Factory, Jun 2026–present | Established | Joshua, November 30, 2026 |
 | At Ingenia, ran creator and influencer programs and managed the agencies and content partners behind them (no AI claim: 2020–2023) | Established | Joshua, December 1, 2026 |
 | Works with Billiard Factory showroom teams (12 showrooms) and C.L. Bailey dealer territories | Established | Joshua, December 1, 2026 |
+| Directed the OMI brand video (2024; master in 16:9, square and vertical in the OMI Rebranding folder; youtube.com/watch?v=k7Mh38JEXDM). No AI claimed | Established | Joshua, December 1, 2026 |
+| Shot and edited the Color of Noize film (Derrick Hodge, Angélique Kidjo, Carnegie Hall; youtube.com/watch?v=ba3KhYBhMys). No AI claimed | Established | Joshua, December 1, 2026 |
 | Directed NorCal Cannabis Company's brand launch film, We Were Here (released August 12, 2019 on NorCal's Vimeo): led preproduction, edited with the agency, cut it for social, TV, out-of-home and presentations. Made with a camera, no AI | Established | Joshua, December 1, 2026; vimeo.com/353405354 |
 | Tests hooks, cuts and offers as part of the process; described only at a high level, never with figures | Established | Joshua, December 1, 2026 |
 | No TikTok work to show; the site does not name TikTok as a channel Joshua ran. Pets and nutrition are not claimed | Not claimed | Joshua, December 1, 2026 |

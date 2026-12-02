@@ -164,17 +164,17 @@ const chapters: Chapter[] = [
     name: 'Color of Noize',
     kicker: 'Tour content · Derrick Hodge',
     title: 'An orchestra on the road.',
-    line: 'Tour content for Derrick Hodge’s Color of Noize, as a Blue Note album grew onto the orchestral stage.',
+    line: 'The Color of Noize film, which I shot and edited, as Derrick Hodge’s Blue Note album grew onto the orchestral stage.',
     figures: [{ src: 'color-of-noize.jpg', alt: 'Derrick Hodge conducting the Color of Noize orchestra on stage', caption: 'Derrick Hodge, Angélique Kidjo, Carnegie Hall. Supplied image.' }],
     facts: [
       { label: 'Artist', value: 'Derrick Hodge.' },
       { label: 'Orchestra', value: 'Color of Noize.' },
-      { label: 'Role', value: 'Color of Noize tour content.' },
+      { label: 'Role', value: 'Shot and edited the Color of Noize film; tour content.' },
       { label: 'Also', value: <Link to="/work/derrick-hodge">Derrick Hodge artist site</Link> },
     ],
     notes: [
       { title: 'A project built to expand.', body: 'Blue Note released Color of Noize in 2020 as an album, band and concept by Hodge. Its cross-genre sound later expanded onto orchestral stages.' },
-      { title: 'Content around the tour.', body: 'I made tour content for Color of Noize. Separately, I built Hodge’s artist site preview as part of my work with the Second Son Productions roster.' },
+      { title: 'Content around the tour.', body: 'I shot and edited the Color of Noize film and made tour content. Separately, I built Hodge’s artist site preview as part of my work with the Second Son Productions roster.' },
     ],
     boundary: 'Tour content shows how an album and band concept changes on stage, including its orchestral chapter.',
     links: [
