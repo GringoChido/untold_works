@@ -32,8 +32,8 @@ const months: { key: MonthKey; name: string; n: string; year: string; plate: Pla
 const tiles: Record<What, Tile> = {
   'Engagement begins': {
     month: 'jun', iso: '2026-06', plate: 'ink',
-    art: { kind: 'image', src: '/images/bf-storefront-poster.jpg', width: 1280, height: 464, position: '50% 50%', alt: 'Frame from the Billiard Factory storefront film showing the entrance and exterior sign' },
-    note: 'Head of Brand & Concept (contract) for Billiard Factory and C.L. Bailey.', credit: 'Frame from the Billiard Factory storefront film.',
+    art: { kind: 'type', text: 'Billiard Factory + C.L. Bailey.', size: 14 },
+    note: 'Head of Brand & Concept (contract) for Billiard Factory and C.L. Bailey.',
   },
   'Storefront rebuild begins': {
     month: 'aug', iso: '2026-08', plate: 'ink',
