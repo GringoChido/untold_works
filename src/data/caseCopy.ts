@@ -21,6 +21,7 @@ export type CaseCopy = {
   focus: ReadonlyArray<{ label: string; text: string }>;
   pitch?: { href: string; label: string };
   films?: ReadonlyArray<CaseFilmProps>;
+  youtube?: { id: string; title: string; poster: string; posterAlt: string };
   gallery?: ReadonlyArray<{ src: string; alt: string; caption: string; layout?: 'wide' | 'portrait' | 'landscape'; fit?: 'contain' | 'cover' }>;
   galleryNote?: string;
   galleryColumns?: 2 | 3;

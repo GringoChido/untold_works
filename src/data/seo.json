@@ -359,6 +359,18 @@
    "type": "image/png"
   }
  },
+ "/work/we-were-here": {
+  "title": "We Were Here, NorCal Cannabis Company Launch Film | Joshua Semolik",
+  "description": "The brand launch film Joshua Semolik directed for NorCal Cannabis Company in 2019, then cut for social, TV, out-of-home and presentations.",
+  "type": "WebPage",
+  "image": {
+   "src": "/images/we-were-here-farm-1200.webp",
+   "alt": "A grower walking past a red barn, from the We Were Here launch film",
+   "width": 1200,
+   "height": 675,
+   "type": "image/webp"
+  }
+ },
  "/about": {
   "title": "About Joshua Semolik | Creative Direction & Integrated Marketing",
   "description": "Creative and marketing leader Joshua Semolik connects AI storytelling, websites, Shopify and Data Studio, from strategy through ongoing improvement.",

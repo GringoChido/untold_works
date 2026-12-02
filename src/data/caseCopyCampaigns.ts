@@ -143,6 +143,24 @@ export const caseCopyCampaigns = {
     ],
     links: [{ label: 'See the Labor Day page ↗', href: 'https://billiardfactory.com/labor-day-sale' }],
   },
+  '/work/we-were-here': {
+    value: 'A launch film gives a new company one story to tell everywhere: the same film, cut for every channel.',
+    headline: 'One launch film, cut for every channel.',
+    lead: 'I directed the brand launch film for NorCal Cannabis Company, then cut it for social, TV, out-of-home and presentations.',
+    storyTitle: 'We were here, growing.',
+    story: 'The film moves from the first seedlings to the grow facility and the team behind it, then lands on the company’s line: strong roots, bright future.',
+    youtube: { id: 'iQBpjgxBET4', title: 'We Were Here, NorCal Cannabis Company', poster: 'we-were-here-farm.jpg', posterAlt: 'A long-haired grower in a cap walking past a red barn, with a crew loading a van behind him' },
+    focus: [
+      { label: 'Role', text: 'Director. I led preproduction and edited the film with the agency.' },
+      { label: 'Cuts', text: 'Social cuts, a TV cut, out-of-home marketing and presentation versions, all from the same film.' },
+      { label: 'Client', text: 'NorCal Cannabis Company.' },
+      { label: 'Released', text: 'August 2019, on NorCal Cannabis Company’s own channel. Made with a camera, before AI.' },
+    ],
+    links: [
+      { label: 'Watch it on NorCal’s Vimeo ↗', href: 'https://vimeo.com/353405354' },
+      { label: 'Visit NorCal Cannabis Company ↗', href: 'https://norcalcann.com/' },
+    ],
+  },
   '/work/product-films': {
     value: "The films sit inside the product journey where they can explain options and show use, then hand shoppers to a consultation or showroom visit. Their placement gives the motion a job beyond filling a video gallery.",
     headline: 'Product films, placed where people shop.',

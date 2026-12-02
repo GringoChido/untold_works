@@ -109,6 +109,8 @@ https://untoldworks1.netlify.app/* https://untold.works/:splat 301!
 /work/robert-glasper-blue-note/ /work/robert-glasper-blue-note 301
 /work/paperboy.html /work/paperboy 301!
 /work/paperboy/ /work/paperboy 301
+/work/we-were-here.html /work/we-were-here 301!
+/work/we-were-here/ /work/we-were-here 301
 /work/product-films.html /work/product-films 301!
 /work/product-films/ /work/product-films 301
 /work/messes-happen.html /work/messes-happen 301!

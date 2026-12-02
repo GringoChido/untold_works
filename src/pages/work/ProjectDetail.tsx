@@ -1,5 +1,6 @@
 import { FemsaNavigation, TekniPlexCardFlow } from '../../components/IngeniaDiagrams';
 import { HomeFieldFilm } from '../../components/HomeFieldFilm';
+import { YouTubeFilm } from '../../components/YouTubeFilm';
 import { Link, useLocation } from 'react-router-dom';
 import { ShopifyShowcase } from './ShopifyShowcase';
 import { NotFound } from '../NotFound';
@@ -90,7 +91,7 @@ export const ProjectDetail = () => {
               )}
             </section>
 
-            {project.projectPage === '/work/home-field' ? <HomeFieldFilm /> : !copy.photoStory && visual && (
+            {project.projectPage === '/work/home-field' ? <HomeFieldFilm /> : copy.youtube ? <YouTubeFilm {...copy.youtube} /> : !copy.photoStory && visual && (
             <figure className="m-0">
               <ProjectVisual project={project} visual={visual} poster={copy.visualLayout === 'poster'} />
               <figcaption className="lbl flex flex-wrap items-center justify-between gap-4 border-b border-current py-4 text-[13px]">

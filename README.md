@@ -16,7 +16,7 @@ The site is one chain of six stops, and the chain is the navigation:
 
 ## The data model
 
-`src/data/projects.json` is the single source of truth: an array of six stops (`slug`, `index`, `name`, `line`, `aiLine`, `thread`, `projects`). `thread` is that stop's Holiday Gift Guide caption. Each of the 34 projects has:
+`src/data/projects.json` is the single source of truth: an array of six stops (`slug`, `index`, `name`, `line`, `aiLine`, `thread`, `projects`). `thread` is that stop's Holiday Gift Guide caption. Each of the 35 projects has:
 
 - `name`, `projectPage` (its route), `line` (one line on what it is), `client`, `year` (null where no year is documented)
 - `tier`: `lead` (large card) or `record` (compact card)

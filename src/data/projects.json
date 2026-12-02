@@ -353,6 +353,52 @@
         ]
       },
       {
+        "name": "We Were Here",
+        "projectPage": "/work/we-were-here",
+        "tier": "lead",
+        "stops": [
+          "story",
+          "campaign"
+        ],
+        "ai": null,
+        "client": "NorCal Cannabis Company",
+        "year": "2019",
+        "line": "A launch film for a California cannabis company.",
+        "card": {
+          "kind": "image",
+          "src": "we-were-here-card.jpg",
+          "alt": "Three crew members in blue scrubs standing in a grow facility under bright lights",
+          "plate": "ochre",
+          "position": "50% 50%"
+        },
+        "color": "ink",
+        "visual": {
+          "type": "image",
+          "src": "we-were-here-farm.jpg",
+          "alt": "A long-haired grower in a cap walking past a red barn, with a crew loading a van behind him",
+          "tag": "Launch film",
+          "fit": "cover"
+        },
+        "facts": [
+          {
+            "label": "Role",
+            "value": "Director, preproduction and edit"
+          },
+          {
+            "label": "Client",
+            "value": "NorCal Cannabis Company"
+          },
+          {
+            "label": "Released",
+            "value": "August 2019"
+          },
+          {
+            "label": "Film",
+            "value": "1:40, made with a camera"
+          }
+        ]
+      },
+      {
         "name": "Product films",
         "projectPage": "/work/product-films",
         "tier": "record",

@@ -95,6 +95,9 @@ const images = [
   ['assets/cards/regal-billiards-card.jpg', 'regal-billiards-card', 'regal-billiards-card.jpg'],
   ['assets/cards/robert-glasper-blue-note-card.jpg', 'robert-glasper-blue-note-card', 'robert-glasper-blue-note-card.jpg'],
   ['assets/cards/succabone-supper-club-card.jpg', 'succabone-supper-club-card', 'succabone-supper-club-card.jpg'],
+  ['assets/cards/we-were-here-card.jpg', 'we-were-here-card', 'we-were-here-card.jpg'],
+  // NorCal Cannabis Company launch film, We Were Here (2019): a frame from YouTube's preview images of Joshua's upload.
+  ['assets/films/we-were-here-farm.jpg', 'we-were-here-farm', 'we-were-here-farm.jpg'],
 ];
 
 await mkdir(destination, { recursive: true });

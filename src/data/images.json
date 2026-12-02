@@ -1563,5 +1563,26 @@
    480,
    780
   ]
+ },
+ "we-were-here-card.jpg": {
+  "base": "we-were-here-card",
+  "width": 960,
+  "height": 720,
+  "widths": [
+   480,
+   800,
+   960
+  ]
+ },
+ "we-were-here-farm.jpg": {
+  "base": "we-were-here-farm",
+  "width": 1280,
+  "height": 720,
+  "widths": [
+   480,
+   800,
+   1200,
+   1280
+  ]
  }
 }

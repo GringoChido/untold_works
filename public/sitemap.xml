@@ -57,6 +57,10 @@
     <image:image><image:loc>https://untold.works/images/photo-video/paperboy-ride-1600.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://untold.works/work/we-were-here</loc>
+    <image:image><image:loc>https://untold.works/images/we-were-here-farm-1200.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://untold.works/work/product-films</loc>
     <image:image><image:loc>https://untold.works/images/custom-built-workshop-1200.webp</image:loc></image:image>
   </url>
