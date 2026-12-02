@@ -7,7 +7,6 @@ const collaborators = [
   ['coca-cola-femsa', 'Coca-Cola FEMSA'],
   ['nba', 'NBA'],
   ['blue-note-entertainment-group', 'Blue Note Entertainment Group'],
-  ['superfly', 'Superfly'],
   ['tekniplex', 'TekniPlex'],
   ['wnba', 'WNBA'],
   ['bonnaroo', 'Bonnaroo Music & Arts Festival'],
