@@ -106,7 +106,9 @@ export const earlierExperience: readonly Role[] = [
     period: 'Jun 2016 – Dec 2019',
     bullets: [
       'Led brand and go-to-market work in a regulated category, coordinating product positioning, creative, channel plans and compliance review.',
+      'Directed the company’s 2019 brand launch film, We Were Here: led preproduction, edited with the agency and cut it for social, TV, out-of-home and presentations.',
     ],
+    work: [{ to: '/work/we-were-here', label: 'We Were Here' }],
   },
   {
     company: 'Lowepro / DayMen',

@@ -63,12 +63,12 @@ const chapters: Chapter[] = [
     to: '2019',
     title: 'Brand and product launches',
     lede: 'Then I learned to launch products around the world.',
-    body: <p>I led global product launches at Lowepro and DayMen, then brand and go-to-market work at NorCal Cannabis Company.</p>,
+    body: <p>I led global product launches at Lowepro and DayMen, then brand and go-to-market work at NorCal Cannabis Company, where I directed the brand launch film.</p>,
     roles: [
       { org: 'Lowepro / DayMen', title: 'Global product launch and go-to-market work', when: '2010–2016' },
       { org: 'NorCal Cannabis Company', title: 'Senior Brand & Growth Manager', when: '2016–2019' },
     ],
-    evidence: [{ to: '/resume', label: 'Roles and dates in the résumé' }],
+    evidence: [{ to: '/work/we-were-here', label: 'We Were Here, the NorCal launch film' }, { to: '/resume', label: 'Roles and dates in the résumé' }],
   },
   {
     id: 'integrated-marketing',
@@ -158,7 +158,7 @@ const details: { label: string; text: ReactNode }[] = [
   { label: 'NBA Entertainment & Sacramento Kings', text: 'At NBA Entertainment I produced and edited sports media and campaign work. At the Sacramento Kings I produced broadcast campaigns and the team’s stories. Regional Emmy nominations: Peja in Greece (2006, Production Supervisor) and The College Years: Kevin Martin (2007, Producer/Field Producer).' },
   { label: 'Robert Glasper & Blue Note', text: 'I directed, shot and edited the Art Science and R+R=NOW release films, and served as Content Director across four years of Blue Note’s Napa festival.' },
   { label: 'Lowepro / DayMen', text: 'Global product launch and go-to-market work across creative, product and regional teams. I supported the JOBY and Acme Made acquisitions on the creative and marketing side, then worked across both brands.' },
-  { label: 'NorCal Cannabis Company', text: 'Brand and go-to-market work in a regulated category, coordinating product positioning, creative, channel plans and compliance review.' },
+  { label: 'NorCal Cannabis Company', text: 'Brand and go-to-market work in a regulated category, coordinating product positioning, creative, channel plans and compliance review. I directed the 2019 brand launch film, We Were Here, led its preproduction, edited it with the agency and cut it for social, TV, out-of-home and presentations.' },
   { label: 'Ingenia', text: 'Brand and go-to-market strategy for clients entering the U.S. market, with KPI frameworks and executive reporting to guide marketing decisions. Agency project lead for Coca-Cola FEMSA’s digital redesign and TekniPlex’s digital business cards. I ran creator and influencer programs and managed the agencies and content partners behind them.' },
   { label: 'Billiard Factory & C.L. Bailey', text: 'One creative direction runs through room concepts, campaigns, the Shopify rebuild I directed, paid media, streaming TV and the sales team’s CRM. I work with showroom teams across 12 showrooms and with C.L. Bailey’s dealer territories. The sales team was in the CRM before the campaign pages went up. I approve, challenge and improve partner work against one brand voice, because I’ve also been the agency on the other side.' },
   { label: 'Untold.works & MIT Sloan', text: 'Untold.works began in 2017 as an independent practice for brands and artists in the U.S. and Mexico, alongside my other roles. MIT Sloan Executive Education in Artificial Intelligence: Implications for Business Strategy, October 2025 to January 2026, deepened the business side of the work.' },
