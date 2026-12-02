@@ -141,22 +141,6 @@ export const ProjectDetail = () => {
           </section>
         ) : null}
 
-        {copy.pageCapture && (
-          <section className="flex flex-col gap-7 pb-20 md:pb-28" aria-labelledby="project-capture-title">
-            <h2 id="project-capture-title" className="name m-0 text-[clamp(34px,3.6vw,56px)] leading-[1]">{copy.pageCapture.title}</h2>
-            <figure className="cs-capture m-0">
-              <div className={copy.pageCapture.images.length > 1 ? 'cs-capture-pair' : undefined}>
-                {copy.pageCapture.images.map((image, index, images) => (
-                  <div key={image.src} className="cs-capture-frame">
-                    <Img src={image.src} alt={image.alt} sizes={index ? '(min-width: 768px) 20vw, 60vw' : images.length > 1 ? '(min-width: 768px) 70vw, 100vw' : '(min-width: 1440px) 1312px, 100vw'} className="block h-auto w-full" />
-                  </div>
-                ))}
-              </div>
-              <figcaption className="lbl border-b border-current py-4 text-[13px]">{copy.pageCapture.caption}</figcaption>
-            </figure>
-          </section>
-        )}
-
         {copy.gallery && copy.gallery.length > 0 && (
           <section className="flex flex-col gap-7 pb-20 md:pb-28" aria-labelledby="project-gallery-title">
             <LabelRow left={<span id="project-gallery-title">The visual record</span>} right={copy.galleryNote ?? 'Project imagery'} />

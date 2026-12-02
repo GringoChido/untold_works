@@ -438,54 +438,6 @@
             "value": "billiardfactory.com"
           }
         ]
-      },
-      {
-        "name": "Messes Happen",
-        "projectPage": "/work/messes-happen",
-        "tier": "record",
-        "stops": [
-          "story",
-          "experience",
-          "campaign"
-        ],
-        "ai": "Produced with AI tools",
-        "client": "Billiard Factory · Allstate Protection Plans",
-        "year": "2026",
-        "line": "A TV spot and the page behind it.",
-        "card": {
-          "kind": "image",
-          "src": "messes-happen-card.jpg",
-          "alt": "A man laughs, leaning on a pool-table rail, as a tipped beer bottle sprays across it in a city-view apartment",
-          "plate": "ember",
-          "position": "40% 40%",
-          "credit": "Production frame"
-        },
-        "color": "sage",
-        "visual": {
-          "type": "image",
-          "src": "messes-happen-card.jpg",
-          "alt": "A man laughs, leaning on a pool-table rail, as a tipped beer bottle sprays across it in a city-view apartment",
-          "tag": "Production frame",
-          "fit": "cover"
-        },
-        "facts": [
-          {
-            "label": "Client",
-            "value": "Billiard Factory · Allstate Protection Plans"
-          },
-          {
-            "label": "Role",
-            "value": "Produced and cut, music added"
-          },
-          {
-            "label": "Made with",
-            "value": "Higgsfield · Claude Design · HyperFrames"
-          },
-          {
-            "label": "Planned TV window",
-            "value": "Oct 2026"
-          }
-        ]
       }
     ]
   },

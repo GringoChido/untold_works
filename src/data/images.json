@@ -1078,27 +1078,6 @@
    1564
   ]
  },
- "messes-happen-card.jpg": {
-  "base": "messes-happen-card",
-  "width": 630,
-  "height": 420,
-  "widths": [
-   480,
-   630
-  ]
- },
- "messes-happen-production-frame.png": {
-  "base": "messes-happen-production-frame",
-  "width": 1920,
-  "height": 1080,
-  "widths": [
-   480,
-   800,
-   1200,
-   1600,
-   1920
-  ]
- },
  "noxguard-card.jpg": {
   "base": "noxguard-card",
   "width": 600,
@@ -1889,26 +1868,6 @@
    800,
    1200,
    1344
-  ]
- },
- "warranty-page-desktop.png": {
-  "base": "warranty-page-desktop",
-  "width": 1440,
-  "height": 1980,
-  "widths": [
-   480,
-   800,
-   1200,
-   1440
-  ]
- },
- "warranty-page-mobile.png": {
-  "base": "warranty-page-mobile",
-  "width": 780,
-  "height": 4220,
-  "widths": [
-   480,
-   780
   ]
  },
  "we-were-here-card.jpg": {

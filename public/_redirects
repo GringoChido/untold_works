@@ -80,6 +80,9 @@ https://untoldworks1.netlify.app/* https://untold.works/:splat 301!
 /work/voztre                               /experience         301
 /work/village-tenders                      /experience         301
 
+# December 2026: Messes Happen removed from the site; its card lived on Story.
+/work/messes-happen                        /story              301
+
 # Generated canonical aliases. Edit scripts/write-static.mjs.
 /index.html / 301!
 /index / 301!
@@ -113,8 +116,6 @@ https://untoldworks1.netlify.app/* https://untold.works/:splat 301!
 /work/we-were-here/ /work/we-were-here 301
 /work/product-films.html /work/product-films 301!
 /work/product-films/ /work/product-films 301
-/work/messes-happen.html /work/messes-happen 301!
-/work/messes-happen/ /work/messes-happen 301
 /work/lalah-hathaway.html /work/lalah-hathaway 301!
 /work/lalah-hathaway/ /work/lalah-hathaway 301
 /work/off-storis.html /work/off-storis 301!

@@ -76,3 +76,6 @@
 /work/lexington-billiards-and-spas         /experience         301
 /work/voztre                               /experience         301
 /work/village-tenders                      /experience         301
+
+# December 2026: Messes Happen removed from the site; its card lived on Story.
+/work/messes-happen                        /story              301

@@ -11,7 +11,7 @@ This file is a supplementary content index. The linked pages are the primary sou
 ## Pages
 
 - [Home](https://untold.works/): Joshua Semolik, the six-stop chain, one campaign followed from start to finish, the first six months at Billiard Factory and C.L. Bailey, how he leads, and contact.
-- [Work](https://untold.works/work): All 35 projects on the chain, stop by stop.
+- [Work](https://untold.works/work): All 34 projects on the chain, stop by stop.
 - [Billiard Factory & C.L. Bailey](https://untold.works/work/billiard-factory-and-c-l-bailey): An overview of Joshua's current role, since June 2026: the first six months, the projects at each stop, and the decisions, tradeoffs and open work. He directed the storefront rebuild and Shopify transition, which Brady Stick and the Billiard Factory web team built. Shopify checkout launched October 16, 2026; the XoroERP migration continues.
 - [About](https://untold.works/about): Joshua's path from NBA Entertainment and broadcast production (two regional Emmy nominations) through global product launches, brand and growth roles and agency strategy to integrated marketing and applied AI. MIT Sloan Executive Education.
 - [Résumé](https://untold.works/resume): Roles, dates and responsibilities.
@@ -37,7 +37,6 @@ Photography and film. PaperBoy, the Factory Event and the Holiday spot were made
 - [PaperBoy for Big Al’s](https://untold.works/work/paperboy): An arcade classic, reimagined as a launch film. Big Al’s, 2026. Client: Big Al’s; Film: 0:56 launch film; Credit: Concept, creative direction & AI-assisted film. AI: AI-assisted film. Reached: Concept, Story.
 - [We Were Here](https://untold.works/work/we-were-here): A launch film for a California cannabis company. NorCal Cannabis Company, 2019. Role: Director, preproduction and edit; Client: NorCal Cannabis Company; Released: August 2019; Film: 1:40, made with a camera. Reached: Story, Campaign.
 - [Product films](https://untold.works/work/product-films): Short films inside the product pages. Billiard Factory, 2026. Films: Custom Built · New Arrivals · Shuffleboard; Client: Billiard Factory; Runs on: billiardfactory.com. Reached: Story.
-- [Messes Happen](https://untold.works/work/messes-happen): A TV spot and the page behind it. Billiard Factory · Allstate Protection Plans, 2026. Client: Billiard Factory · Allstate Protection Plans; Role: Produced and cut, music added; Made with: Higgsfield · Claude Design · HyperFrames; Planned TV window: Oct 2026. AI: Produced with AI tools. Reached: Story, Experience, Campaign.
 
 ### 03. Experience (https://untold.works/experience)
 

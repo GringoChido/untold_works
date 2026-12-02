@@ -164,8 +164,3 @@
 .pf-site .sv-chef-notes { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(36px, 4vw, 56px); padding-top: 16px; border-top: 1px solid var(--pf-rule); }
 .pf-site .sv-chef-boundary { max-width: 900px; margin-top: 24px; }
 @media (max-width: 860px) { .pf-site .sv-chef-notes { grid-template-columns: minmax(0, 1fr); } }
-
-/* A page capture pair: desktop beside phone, both whole. */
-.cs-capture-pair { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 1fr); gap: clamp(16px, 2.4vw, 40px); align-items: start; }
-.cs-capture-frame { overflow: hidden; border: 1.5px solid var(--ink); background: var(--ink); }
-@media (max-width: 767px) { .cs-capture-pair { grid-template-columns: minmax(0, 1fr); } .cs-capture-pair .cs-capture-frame:last-child { width: 62%; justify-self: center; } }

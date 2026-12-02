@@ -35,6 +35,7 @@ const retired: [string, string][] = [
   ['/work/lexington-billiards-and-spas', '/experience'],
   ['/work/voztre', '/experience'],
   ['/work/village-tenders', '/experience'],
+  ['/work/messes-happen', '/story'],
   ['/marketing-intelligence', '/data-studio'],
   ['/work-together', '/contact'],
   ['/for-your-business', '/'],

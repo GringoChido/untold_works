@@ -82,29 +82,6 @@ export const caseCopyCampaigns = {
       { eyebrow: 'The social system', title: 'Six days to today.', body: 'Planned social pieces use numbered billiard balls from six days out through “Tomorrow” and “Today.” The count is to the event date; the offer itself lasts one day in store.' },
     ],
   },
-  '/work/messes-happen': {
-    value: "A household accident gives shoppers a reason to consider protection when buying a pool table. The finished spot was prepared for Billiard Factory’s October 2026 TV plan; airing is not documented here.",
-    headline: 'A TV spot made with AI.',
-    lead: 'A Billiard Factory spot for Allstate Protection Plans. One household accident makes the case.',
-    storyTitle: 'Protection at the moment of purchase.',
-    story: 'The spot also anchors the warranty page, which I redesigned around it.',
-    focus: [
-      { label: 'Role', text: 'Produced, cut and added music.' },
-      { label: 'Status', text: 'Prepared for the October 2026 TV plan.' },
-      { label: 'Format', text: 'Finished TV spot with music.' },
-      { label: 'Airing', text: 'Whether it aired is not documented.' },
-      { label: 'Warranty page', text: 'Site capture, December 2026. I designed the page on the storefront built by the Billiard Factory web team.' },
-    ],
-    details: [
-      { eyebrow: 'Credit', title: 'Two brands, one message.', body: 'Billiard Factory is the retailer and Allstate Protection Plans is the protection-plan brand in the spot. The case credits both rather than treating the service as a Billiard Factory invention.' },
-    ],
-    pageCapture: {
-      title: 'The page it lives on.',
-      caption: 'Page design: Joshua Semolik. Storefront: the Billiard Factory web team.',
-      images: [
-        { src: 'warranty-page-desktop.png', alt: 'The Billiard Factory warranty page at desktop width: a navy hero with the Allstate Protection Plans lockup and “Messes happen. You’re covered.” over a child’s hand tipping red juice onto a pool-table rail, three cards for stains, ink and juice, then the Messes Happen film beside “One plan, every piece in your game room.”' },      ],
-    },
-  },
   '/work/season-opener': {
     value: "The home-gathering premise ties the campaign to the weeks before football returns. A defined brief and calendar window give the team a common direction for production rather than a collection of unrelated seasonal posts.",
     links: [{ label: 'See the campaign in Engine Room', href: '/work/engine-room' }],
