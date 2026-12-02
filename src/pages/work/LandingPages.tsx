@@ -39,12 +39,7 @@ const Body = ({ children }: { children: ReactNode }) => <p className="text-[18px
 const strips = [
   { path: '/new-arrivals', status: 'Live · Aug 2026', src: 'strip-new-arrivals.jpg', alt: 'The New Arrivals page, full length' },
   { path: '/designers', status: 'Live · Aug 2026', src: 'strip-designers.jpg', alt: 'The Designer Program page, full length' },
-  { path: '/sitewide-sale', status: 'Live · Aug 2026', src: 'strip-sitewide-sale.jpg', alt: 'The Sitewide Sale page, full length' },
-  { path: '/labor-day-sale', status: 'Live · Aug 2026', src: 'strip-labor-day-sale.jpg', alt: 'The Labor Day Sale page, full length' },
   { path: '/custom', status: 'Live · Sep 2026', src: 'strip-custom.jpg', alt: 'The Custom Built page, full length' },
-  { path: '/home-field', status: 'Live · Sep 2026', src: 'strip-home-field.jpg', alt: 'The Home Field page, full length' },
-  { path: '/financing', status: 'Live · Sep 2026', src: 'strip-financing.jpg', alt: 'The financing page, full length' },
-  { path: '/cl-bailey-factory-event', status: 'October 2026', src: 'strip-cl-bailey-factory-event.jpg', alt: 'The C.L. Bailey Factory Event page, full length' },
 ];
 
 const funnel = [
@@ -116,20 +111,6 @@ export const LandingPages = () => {
                 <Cap>October 2026</Cap>
               </div>
             </div>
-            <div className="grid grid-cols-3 gap-3.5 text-cream">
-              <div className="flex flex-col gap-2">
-                <Shot src="labor-day-page.jpg" alt="The Labor Day Sale landing page" ratio="aspect-[16/10]" sizes="15vw" />
-                <Cap>/labor-day-sale</Cap>
-              </div>
-              <div className="flex flex-col gap-2">
-                <Shot src="designers-page.jpg" alt="The Designer Program landing page" ratio="aspect-[16/10]" sizes="15vw" />
-                <Cap>/designers</Cap>
-              </div>
-              <div className="flex flex-col gap-2">
-                <Shot src="financing-page.jpg" alt="The financing landing page" ratio="aspect-[16/10]" sizes="15vw" />
-                <Cap>/financing</Cap>
-              </div>
-            </div>
           </div>
         </section>
 
@@ -188,7 +169,7 @@ export const LandingPages = () => {
             n="03"
             name="The images"
             aside={
-              <Shot src="hf-shuffleboard.jpg" alt="AI-made Home Field image: two friends playing shuffleboard in a loft" ratio="aspect-[4/5]" sizes="(min-width: 768px) 30vw, 100vw" />
+              <Shot src="hf-foosball.jpg" alt="AI-made Home Field image: two friends playing foosball on a sunlit deck" ratio="aspect-[4/5]" sizes="(min-width: 768px) 30vw, 100vw" />
             }
           >
             <Pull>Rooms, stills and the film, made with AI.</Pull>
@@ -225,21 +206,21 @@ export const LandingPages = () => {
 
         {/* Every page */}
         <section className="flex flex-col gap-8 px-5 py-16 md:px-16 md:py-24" aria-labelledby="every-headline">
-          <LabelRow left={<span id="every-headline">Campaign pages</span>} right="August–October 2026" />
-          <ol className="grid grid-cols-2 items-start gap-x-3.5 gap-y-7 sm:grid-cols-4 lg:grid-cols-8">
+          <LabelRow left={<span id="every-headline">Campaign pages</span>} right="August–September 2026" />
+          <ol className="grid grid-cols-3 items-start gap-x-3.5 gap-y-7">
             {strips.map((strip) => (
               <li key={strip.path} className="flex flex-col gap-3">
                 <div className="flex min-h-[64px] flex-col gap-1.5">
                   <Cap className="text-[14px] [overflow-wrap:anywhere]">{strip.path}</Cap>
                   <Cap className="mt-auto">{strip.status}</Cap>
                 </div>
-                <Img src={strip.src} alt={strip.alt} sizes="(min-width: 1024px) 12vw, (min-width: 640px) 25vw, 50vw" className="block h-auto w-full shadow-[0_0_0_1px_rgba(20,18,16,0.18)]" />
+                <Img src={strip.src} alt={strip.alt} sizes="33vw" className="block aspect-[320/1835] h-auto w-full object-cover object-top shadow-[0_0_0_1px_rgba(20,18,16,0.18)]" />
               </li>
             ))}
           </ol>
           <div className="flex flex-wrap justify-between gap-x-10 gap-y-2 border-t border-ink pt-3.5">
             <Cap className="text-[14px]">By Untold.works, most adapted by the Billiard Factory team</Cap>
-            <Cap className="text-[14px]">Full pages, top to bottom</Cap>
+            <Cap className="text-[14px]">Each page from the top</Cap>
           </div>
         </section>
         <section className="flex flex-col gap-5 border-t border-ink px-5 py-12 md:px-16" aria-labelledby="engine-link-title">

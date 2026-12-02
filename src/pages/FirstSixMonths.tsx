@@ -37,8 +37,8 @@ const tiles: Record<What, Tile> = {
   },
   'Storefront rebuild begins': {
     month: 'aug', iso: '2026-08', plate: 'ink',
-    art: { kind: 'image', src: '/images/bf-table-finder.webp', width: 1440, height: 900, position: '0% 0%', alt: 'Find your table: room, style, finish and budget guide shoppers toward three recommendations' },
-    note: 'I directed the move to headless Shopify Plus.', credit: 'The four-question finder. Project screenshot.',
+    art: { kind: 'type', text: 'Find your table.', size: 22 },
+    note: 'I directed the move to headless Shopify Plus.', credit: 'Headline from the four-question table finder.',
   },
   'Season Opener ran': {
     month: 'aug', iso: '2026-08-05', plate: 'sage',
@@ -47,13 +47,13 @@ const tiles: Record<What, Tile> = {
   },
   'Labor Day Sale live': {
     month: 'aug', iso: '2026-08-17', plate: 'ember',
-    art: { kind: 'image', src: 'labor-day-page.jpg', position: '50% 30%', alt: 'The Labor Day Sale landing page' },
-    note: 'Creative direction and a page template for the Labor Day sale.',
+    art: { kind: 'type', text: 'The room everyone ends up in.', size: 14 },
+    note: 'Creative direction and a page template for the Labor Day sale.', credit: 'Line from the sale page.',
   },
   'Home Field ran': {
     month: 'sep', iso: '2026-09-14', plate: 'orange',
-    art: { kind: 'image', src: 'hf-shuffleboard.jpg', position: '50% 40%', alt: 'Two friends playing table shuffleboard in a white brick loft, one sliding a red weight down the board' },
-    note: 'A fall campaign carried from AI-made rooms and film into a working lead page.', credit: 'Billiard Factory · AI-created imagery',
+    art: { kind: 'type', text: 'Home Field.', size: 26 },
+    note: 'A fall campaign carried from AI-made rooms and film into a working lead page.', credit: 'The campaign’s name.',
   },
   'First buying guide live (rugs)': {
     month: 'sep', iso: '2026-09-24', plate: 'ochre',
@@ -62,23 +62,23 @@ const tiles: Record<What, Tile> = {
   },
   'Lighting, pool table and art guides': {
     month: 'oct', iso: '2026-10-05', plate: 'teal',
-    art: { kind: 'image', src: '/images/bf-guide-eye-level-800.webp', srcSet: '/images/bf-guide-eye-level-800.webp 800w, /images/bf-guide-eye-level-1440.webp 1440w', width: 1440, height: 900, position: '40% 60%', alt: 'Eye Level, the art buying guide: a pool table under two framed photographs, with the guide title and buttons to meet the pieces and shop all artwork' },
-    note: 'I designed the series and built three of the four.',
+    art: { kind: 'type', text: 'Eye Level.', size: 30 },
+    note: 'I designed the series and built three of the four.', credit: 'Title of the art guide.',
   },
   'Preferred Customer Event, prepared for': {
     month: 'oct', iso: '2026-10-15', plate: 'ink',
-    art: { kind: 'image', src: 'preferred-customer-event.png', contain: true, alt: 'Preferred Customer Event campaign artwork with the October 15 ball and sales tax offer' },
-    note: 'An in-store event across 12 showrooms, with a six-day social countdown.', credit: 'Campaign artwork prepared for the Oct 15, 2026 event.',
+    art: { kind: 'type', text: 'Six-day countdown.', size: 19 },
+    note: 'An in-store event across 12 showrooms, with a six-day social countdown.',
   },
   'Shopify checkout launched': {
     month: 'oct', iso: '2026-10-16', plate: 'paper',
-    art: { kind: 'logo', src: '/images/shopify-primary.svg', width: 500, height: 143, alt: 'Shopify' },
+    art: { kind: 'type', text: 'Live on Shopify.', size: 20 },
     note: 'A rebuilt storefront and a Shopify checkout, launched October 16, 2026.', credit: 'I directed; Brady Stick and the Billiard Factory web team built.',
   },
   'C.L. Bailey Factory Event, prepared for': {
     month: 'oct', iso: '2026-10-16', plate: 'teal',
-    art: { kind: 'image', src: '/images/cl-bailey-film-newspaper-800.webp', srcSet: '/images/cl-bailey-film-newspaper-480.webp 480w, /images/cl-bailey-film-newspaper-800.webp 800w, /images/cl-bailey-film-newspaper-1280.webp 1280w', width: 1280, height: 720, position: '45% 50%', alt: 'A hand holds a newspaper open to a full-page C.L. Bailey Factory Event ad: 10% off, October 16–31' },
-    note: 'A campaign film, advertising concepts and a landing page for a two-week event.', credit: 'Film still. AI visualization; the ad is not a booked placement.',
+    art: { kind: 'image', src: 'clb-ooh-trestle-street.png', position: '35% 50%', alt: 'A C.L. Bailey Factory Event billboard on a city street corner: 10% off, October 16–31' },
+    note: 'A campaign film, advertising concepts and a landing page for a two-week event.', credit: 'Advertising concept. AI visualization; not a booked placement.',
   },
   'Campaign source carried through checkout': {
     month: 'nov', iso: '2026-11-09', plate: 'burgundy',
@@ -87,13 +87,13 @@ const tiles: Record<What, Tile> = {
   },
   'Holiday Gift Guide in three editions': {
     month: 'nov', iso: '2026-11', plate: 'burgundy',
-    art: { kind: 'image', src: 'holiday-gift-guide-card.jpg', position: '50% 50%', alt: 'Two teenagers face off at an air hockey table in a holiday-lit game room while a third watches' },
-    note: 'Eight recipient stories, three shoppable editions and a 30-second streaming TV spot.', credit: 'AI-created lifestyle imagery',
+    art: { kind: 'type', text: 'Who’s on your list?', size: 17 },
+    note: 'Eight recipient stories, three shoppable editions and a 30-second streaming TV spot.', credit: 'The guide’s opening line.',
   },
   'Tierra launches; all three designs approved': {
     month: 'feb', iso: '2027-02', plate: 'teal',
-    art: { kind: 'image', src: 'tierra-cover.png', position: '72% 50%', alt: 'Three Tierra cue butts, Cascabel, Brasa and Cauce, laid on a terracotta surface beside folded linen' },
-    note: 'Three cue designs for Billiard Factory’s own line, from the first pattern to factory artwork.', credit: 'Tierra cue line. AI concept render.',
+    art: { kind: 'image', src: 'tierra-brasa.png', position: '50% 50%', alt: 'Close-up of the Brasa cue butt: a Billiard Factory badge framed by red, black and turquoise Southwest patterns' },
+    note: 'Three cue designs for Billiard Factory’s own line, from the first pattern to factory artwork.', credit: 'Brasa. AI concept render.',
   },
 };
 

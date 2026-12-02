@@ -20,7 +20,7 @@ const assets = '/images/photo-video/';
 
 const photographs = [
   { slug: 'tomahawk', title: 'Make the arrival the moment.', credit: 'Succabone Supper Club · Image direction', alt: 'A chef carrying a tomahawk steak to the table, its long bone rising above the board against a dark background', width: 1124, height: 1399 },
-  { slug: 'pit-lane', title: 'Give the room a character.', credit: 'Billiard Factory · AI-created imagery', alt: 'A graphite Skylar pool table beneath a sculptural bronze light, surrounded by blue-violet plaid walls and a Le Mans racing photograph', width: 2400, height: 1340 },
+  { slug: 'fall-wall', title: 'Give the room a character.', credit: 'Billiard Factory · AI-created imagery', alt: 'Dark botanical wallpaper in rust and green around a framed landscape painting, with dried oak branches in a stoneware jar beside a pool table', width: 1100, height: 615 },
   { slug: 'terracotta', title: 'The light tells it.', credit: 'C.L. Bailey · AI-created imagery', alt: 'A Skylar shuffleboard in a terracotta room with arched windows, warm patterned rugs and late afternoon sunlight', width: 2000, height: 1493 },
   { slug: 'shared-table', title: 'Put us in the middle of it.', credit: 'Succabone Supper Club · Image direction', alt: 'An overhead view of hands reaching across a table filled with colorful dishes and wine', width: 1025, height: 1535 },
 ] as const;
@@ -100,7 +100,7 @@ export const PhotoVideo = () => {
           </div>
         </header>
         <div className="pv-opening-scenes">
-          <figure className="pv-scene pv-scene--room"><Photograph slug="skylar-evening" alt="Three people playing pool in a dramatic modern room, their movement caught around the dark Skylar table" width={2000} height={1493} eager /><figcaption><strong>After hours.</strong><span>C.L. Bailey · AI-created imagery</span></figcaption></figure>
+          <figure className="pv-scene pv-scene--room"><Photograph slug="finish-room" alt="A black pool table with navy cloth under a cluster of brass and glass pendants, set against dark botanical wallpaper beside a tall window" width={1080} height={603} eager /><figcaption><strong>Finish the room.</strong><span>Billiard Factory · AI-created imagery</span></figcaption></figure>
           <figure className="pv-scene pv-scene--food"><Photograph slug="chef-hands" alt="A chef’s hands carefully finishing a plate beside a pan, photographed from overhead in directional light" width={1025} height={1534} eager /><figcaption><strong>In good hands.</strong><span>Succabone · Image direction</span></figcaption></figure>
           <figure className="pv-scene pv-scene--character"><Photograph slug="paperboy-ride" alt="PaperBoy in a yellow cap and blue shirt riding a red bicycle through golden evening light" width={1080} height={1920} eager /><figcaption><strong>Meet PaperBoy.</strong><span>Big Al’s · AI-assisted film</span></figcaption></figure>
         </div>
@@ -117,13 +117,13 @@ export const PhotoVideo = () => {
       <section id="films" className="pv-films pv-section" aria-labelledby="pv-films-title">
         <div className="pv-section-heading" data-reveal><div><p className="pv-kicker">Selected films</p><h2 id="pv-films-title">Give the story<br />somewhere to go.</h2></div><p>Across a city. Into a living room.</p></div>
         <article className="pv-feature-film" data-reveal>
-          <Film src="/video/cl-bailey-factory-event.mp4" poster="factory-character.webp" title="C.L. Bailey — The Factory Event" />
+          <Film src="/video/cl-bailey-factory-event.mp4" poster="factory-film.webp" title="C.L. Bailey — The Factory Event" />
           <div className="pv-film-info"><div><p className="pv-kicker">C.L. Bailey · 1:05 · AI-created film</p><h3>The table keeps finding you.</h3></div><div><p>A city full of reminders, all the way to the game room.</p><p className="pv-credit">Concept, creative direction &amp; AI production: Joshua Semolik. Outdoor and transit scenes are creative visualizations.</p><Link className="pv-text-link" to="/work/c-l-bailey-factory-event">Explore the campaign</Link></div></div>
         </article>
 
         <div className="pv-film-duo">
           <article className="pv-holiday" data-reveal>
-            <Film src="/video/bf-holiday-tv.mp4" poster="holiday-family.webp" title="Billiard Factory — Holiday Gift Guide" />
+            <Film src="/video/bf-holiday-tv.mp4" poster="holiday-storefront.webp" title="Billiard Factory — Holiday Gift Guide" />
             <p className="pv-kicker">Billiard Factory · 0:30 · AI-created film</p><h3>One idea. More ways to use it.</h3><p>The Holiday Gift Guide, cut for streaming TV.</p><p className="pv-credit">Directed by Joshua Semolik.</p><Link className="pv-text-link" to="/work/holiday-gift-guide">Explore the campaign</Link>
           </article>
           <div className="pv-more-films" data-reveal><p className="pv-kicker">Product films</p>

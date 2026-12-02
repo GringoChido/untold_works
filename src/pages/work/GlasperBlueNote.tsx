@@ -188,7 +188,7 @@ const contextPhotos = [
   { src: 'blue-note-london-arrivals.jpg', alt: 'Guests and a black taxi outside Blue Note London on opening night', caption: 'Opening-night arrivals.', credit: 'Rob Jones' },
   { src: 'blue-note-london-marquee.jpg', alt: 'The illuminated Blue Note London marquee announcing the grand opening', caption: 'The new marquee.', credit: 'Rob Jones' },
   { src: 'blue-note-london-opening.jpg', alt: 'Opening remarks on stage beneath the Blue Note London sign', caption: 'Inside the room.', credit: 'Rob Jones' },
-  { src: 'chief-adjuah-live.jpg', alt: 'Chief Adjuah singing on stage with a gold-toned stringed instrument', caption: 'Chief Adjuah.', credit: 'Frédérique Ménard-Aubin' },
+  { src: 'glasper-london-portrait.jpg', alt: 'Robert Glasper in a denim jacket and cap, arms crossed, in front of a blue velvet curtain', caption: 'Glasper in London.', credit: 'Rob Jones' },
 ];
 
 const artistSites = [
@@ -317,9 +317,9 @@ export const GlasperBlueNote = () => {
 
         <figure className="cs-figure">
           <div className="cs-frame cs-frame--wide">
-            <Img src="blue-note-la-band.jpg" alt="Robert Glasper and his band on the red-curtained stage beneath the Blue Note Los Angeles sign" sizes="(min-width: 1440px) 1312px, 100vw" eager fetchPriority="high" />
+            <Img src="robert-glasper-blue-note-at-sea-john-abbott.jpg" alt="Robert Glasper at the piano under pink and blue stage light, his name in neon letters on the screen behind him" sizes="(min-width: 1440px) 1312px, 100vw" eager fetchPriority="high" />
           </div>
-          <figcaption className="cs-cap"><span><strong>Blue Note Los Angeles, opening night, August 14, 2025.</strong> Photograph: Todd Cooper.</span></figcaption>
+          <figcaption className="cs-cap"><span><strong>Robert Glasper at the piano, Blue Note at Sea.</strong> Photograph: John Abbott / Jazz Cruises.</span></figcaption>
         </figure>
 
         <CaseOpener
@@ -340,9 +340,9 @@ export const GlasperBlueNote = () => {
           <div className="cs-head">
             <div>
               <span className="cs-kicker">Context, not a production credit</span>
-              <h2 id="context-title" className="cs-h2">Blue Note London and the wider roster.</h2>
+              <h2 id="context-title" className="cs-h2">Blue Note London, opening night.</h2>
             </div>
-            <p>Blue Note London opened on September 23, 2026. Chief Adjuah is a Second Son Productions artist I work with.</p>
+            <p>Blue Note London opened on September 23, 2026, with the Robert Glasper Quartet.</p>
           </div>
           <div className="cs-quad">
             {contextPhotos.map((photo) => (

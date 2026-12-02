@@ -81,7 +81,7 @@ export const BilliardFactoryEngagement = () => {
             <p>I direct brand, product, campaigns, commerce and the systems behind them for two brands.</p>
             <CaseLink to="/resume">Résumé</CaseLink>
           </div>
-          <div className="bf-program-visual"><figure><Img src="tierra-line.png" alt="The three approved Tierra cues I designed for Billiard Factory, Cascabel, Brasa and Cauce, at full length" eager /><figcaption>Tierra cues · AI-assisted render · Approved for February</figcaption></figure><figure><img src="/images/holiday-teen.webp" width="864" height="1080" alt="Holiday Gift Guide social campaign: Warning, may cause rematches" /><figcaption>Holiday Gift Guide · AI imagery</figcaption></figure></div>
+          <div className="bf-program-visual"><figure><Img src="bf-fall-tunbridge.webp" alt="A Tunbridge pool table with a matching bench in a sunlit plaster room, autumn branches on the console behind" eager /><figcaption>Fall storefront · AI-created room imagery</figcaption></figure><figure><Img src="bf-fall-light.webp" alt="A pool table under a candlelit iron chandelier, the room dark around it as dusk shows through the window" /><figcaption>After hours · AI-created room imagery</figcaption></figure></div>
         </section>
 
         <CaseOpener {...opener} />

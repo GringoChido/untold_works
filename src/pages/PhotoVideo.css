@@ -62,7 +62,7 @@
 .pv-page .pv-photo-grid { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: 64px 36px; align-items: start; }
 .pv-page .pv-photo img { width: 100%; height: auto; }
 .pv-page .pv-photo--tomahawk { grid-column: 1/5; }
-.pv-page .pv-photo--pit-lane { grid-column: 6/13; margin-top: 90px; }
+.pv-page .pv-photo--fall-wall { grid-column: 6/13; margin-top: 90px; }
 .pv-page .pv-photo--terracotta { grid-column: 1/9; margin-top: 30px; }
 .pv-page .pv-photo--shared-table { grid-column: 10/13; }
 .pv-page .pv-photo figcaption { padding-top: 15px; border-top: 1px solid var(--pf-rule); margin-top: 12px; }

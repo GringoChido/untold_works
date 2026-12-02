@@ -92,7 +92,7 @@ export const caseCopySystems = {
       { label: 'Period', text: 'Work from 2024 to 2025.' },
       { label: 'Film', text: 'The OMI brand video, which I directed in 2024, cut for 16:9, square and vertical screens, with logo animations and Instagram Stories teasers.' },
     ],
-    youtubeFilms: [{ id: 'k7Mh38JEXDM', title: 'OMI brand video', poster: 'omi-brand-film.jpg', posterAlt: 'An OMI motor and chassis on a dark test track under a single light', caption: 'I directed the OMI brand video.' }],
+    youtubeFilms: [{ id: 'k7Mh38JEXDM', title: 'OMI brand video', poster: 'omi-brand-film-ride.jpg', posterAlt: 'A blue touring trike emerging from darkness under a single overhead light', caption: 'I directed the OMI brand video.' }],
   },
   '/work/casa-schuck-ops-dashboard': {
     value: "In a single daily view, the hotel team assesses room, arrival and alert workflows together before funding integrations. The demo makes the operating design reviewable without presenting sample records as live data.",

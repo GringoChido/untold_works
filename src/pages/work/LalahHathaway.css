@@ -1,7 +1,7 @@
-/* Made in Chicago case: the lit room beside its idea, opened states, the desktop/phone set and the audience and store.
+/* Made in Chicago case: an opened page beside the idea, a second opened page and the audience and store.
    Builds on CasePages.css (cs-*); scoped under .pf-site like the rest of the case system. */
 
-/* The lit speaker on the left, the idea on the right, both ending on one line */
+/* The Bio page on the left, the idea on the right, both ending on one line */
 .pf-site .lh-room { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); grid-template-areas: 'shot text'; align-items: end; gap: 32px clamp(24px, 3vw, 48px); margin-bottom: clamp(48px, 6vw, 88px); }
 .pf-site .lh-room > figure { grid-area: shot; }
 .pf-site .lh-room-text { grid-area: text; display: grid; gap: 16px; padding-top: 16px; border-top: 2px solid var(--ink); }
@@ -15,16 +15,7 @@
 .pf-site .lh-paths-to { font-weight: 750; text-align: right; }
 .pf-site .lh-paths-note { margin-top: 12px; font-size: 15px; line-height: 1.5; color: var(--pf-muted); }
 
-.pf-site .lh-opened { margin-bottom: 0; }
-.pf-site .lh-credit { margin-bottom: clamp(56px, 7vw, 104px); }
-
-/* Desktop and phone at one height: fr shares match each frame's aspect ratio (3:2 and 390:844) */
-.pf-site .lh-devices { margin-top: clamp(48px, 6vw, 88px); }
-.pf-site .lh-devices-set { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, .4621fr) minmax(0, .4621fr); align-items: start; gap: clamp(12px, 1.6vw, 24px); }
-.pf-site .lh-phone { overflow: hidden; background: var(--ink); }
-.pf-site .lh-phone img { display: block; width: 100%; height: auto; aspect-ratio: 390 / 844; object-fit: cover; }
-
-/* Audience and store beside the sign-up page, on the shared column template */
+/* Text beside an opened page (Music videos, then the sign-up page), on the shared column template */
 .pf-site .lh-behind { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: end; gap: 32px clamp(32px, 5.4vw, 96px); }
 .pf-site .lh-behind-text { display: grid; gap: clamp(28px, 3vw, 44px); }
 .pf-site .lh-behind-text p { margin: 12px 0 0; font-size: 18px; line-height: 1.55; }
@@ -34,8 +25,4 @@
 }
 @media (max-width: 860px) {
   .pf-site .lh-behind { grid-template-columns: minmax(0, 1fr); }
-  .pf-site .lh-devices-set { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pf-site .lh-devices-set > .cs-frame { grid-column: 1 / -1; }
-  .pf-site .lh-phone { width: 100%; max-width: 230px; justify-self: end; }
-  .pf-site .lh-phone + .lh-phone { justify-self: start; }
 }

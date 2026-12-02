@@ -129,7 +129,7 @@ export const EngineRoom = () => {
             </div>
             <p><CaseLink to="/work/c-l-bailey-factory-event">See the Factory Event campaign</CaseLink></p>
           </div>
-          <CaseFilm {...clBaileyFactoryFilm} id="engine-room-factory-event-film" poster="/images/cl-bailey-storefront-poster.jpg" />
+          <CaseFilm {...clBaileyFactoryFilm} id="engine-room-factory-event-film" poster="/images/engine-room-street-dog-1280.webp" />
         </section>
 
         <details className="mb-12 border-y border-current md:mb-16">

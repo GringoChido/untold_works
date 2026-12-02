@@ -20,7 +20,7 @@ export const factoryFilmScenes = [
 export const velocityLaunchFilm = {
   src: '/video/velocity-ball-launch.mp4',
   mobileSrc: '/video/velocity-ball-launch-mobile.mp4',
-  poster: '/images/velocity-ball-launch-poster.webp',
+  poster: '/images/velocity-ball-launch-poster-six-seven.webp',
   width: 720,
   height: 1280,
   label: 'Velocity billiard ball-set launch film with oversized balls rolling from a branded shipping container',

@@ -53,7 +53,7 @@ export const caseCopyWebsites = {
       { label: 'Inside', text: 'Work archive · albums · Color of Noize · about · contact.' },
       { label: 'Related work', text: 'I shot and edited the Color of Noize film with Derrick Hodge, Angélique Kidjo and the orchestra, from rehearsal to Carnegie Hall, and made content for the tour.' },
     ],
-    youtubeFilms: [{ id: 'ba3KhYBhMys', title: 'Color of Noize: Derrick Hodge, Angélique Kidjo and Carnegie Hall', poster: 'color-of-noize-carnegie.jpg', posterAlt: 'A singer at the microphone in front of the Color of Noize orchestra on a blue-lit stage', caption: 'I shot and edited the Color of Noize film.' }],
+    youtubeFilms: [{ id: 'ba3KhYBhMys', title: 'Color of Noize: Derrick Hodge, Angélique Kidjo and Carnegie Hall', poster: 'color-of-noize-violin.jpg', posterAlt: 'A young violinist in round glasses and a pink shirt plays in rehearsal, his bow crossing the frame', caption: 'I shot and edited the Color of Noize film.' }],
     details: [
       { eyebrow: 'Two visitors', title: 'Different doors into one practice.', body: 'A presenter looking for Derrick’s orchestral work can open Selected Work and go straight to the Academy Awards entry to see his orchestration and conducting credits. A listener can explore his three Blue Note solo albums or the Color of Noize chapter.' },
       { eyebrow: 'Creative direction', title: 'Open with the artist at scale.', body: 'A full-screen conducting portrait establishes presence before the site turns to the work. The structure then moves beyond the hero into an archive of projects and recordings.' },
