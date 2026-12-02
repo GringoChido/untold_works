@@ -240,6 +240,16 @@
    360
   ]
  },
+ "buying-guides-eye-level.jpg": {
+  "base": "buying-guides-eye-level",
+  "width": 900,
+  "height": 506,
+  "widths": [
+   480,
+   800,
+   900
+  ]
+ },
  "buying-guides-pit-lane.jpg": {
   "base": "buying-guides-pit-lane",
   "width": 607,
@@ -257,6 +267,15 @@
    480,
    800,
    1050
+  ]
+ },
+ "c-l-bailey-portal-shuffleboard.jpg": {
+  "base": "c-l-bailey-portal-shuffleboard",
+  "width": 624,
+  "height": 468,
+  "widths": [
+   480,
+   624
   ]
  },
  "casa-schuck-card.jpg": {
@@ -332,13 +351,15 @@
    1920
   ]
  },
- "clb-brand-bible-shuffleboard.jpg": {
-  "base": "clb-brand-bible-shuffleboard",
-  "width": 624,
-  "height": 468,
+ "clb-brand-bible-skylar.jpg": {
+  "base": "clb-brand-bible-skylar",
+  "width": 1600,
+  "height": 1194,
   "widths": [
    480,
-   624
+   800,
+   1200,
+   1600
   ]
  },
  "clb-brand-bible.jpg": {
@@ -395,6 +416,17 @@
    1508
   ]
  },
+ "clb-ooh-trestle-street.png": {
+  "base": "clb-ooh-trestle-street",
+  "width": 1536,
+  "height": 1024,
+  "widths": [
+   480,
+   800,
+   1200,
+   1536
+  ]
+ },
  "clbailey-concierge.jpg": {
   "base": "clbailey-concierge",
   "width": 1600,
@@ -441,6 +473,18 @@
    1920
   ]
  },
+ "color-of-noize-violin.jpg": {
+  "base": "color-of-noize-violin",
+  "width": 1920,
+  "height": 1080,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   1920
+  ]
+ },
  "color-of-noize.jpg": {
   "base": "color-of-noize",
   "width": 1440,
@@ -472,6 +516,17 @@
    800,
    1200,
    1280
+  ]
+ },
+ "data-studio-city-crossing.jpg": {
+  "base": "data-studio-city-crossing",
+  "width": 1227,
+  "height": 818,
+  "widths": [
+   480,
+   800,
+   1200,
+   1227
   ]
  },
  "data-studio-holiday-cue.jpg": {
@@ -567,6 +622,17 @@
    1280
   ]
  },
+ "engine-room-street-dog.jpg": {
+  "base": "engine-room-street-dog",
+  "width": 1280,
+  "height": 720,
+  "widths": [
+   480,
+   800,
+   1200,
+   1280
+  ]
+ },
  "engine-room-studio-artwork.png": {
   "base": "engine-room-studio-artwork",
   "width": 1440,
@@ -608,6 +674,18 @@
    480,
    800,
    960
+  ]
+ },
+ "glasper-at-sea-neon.jpg": {
+  "base": "glasper-at-sea-neon",
+  "width": 1800,
+  "height": 1200,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   1800
   ]
  },
  "glasper-blue-note-london.jpg": {
@@ -1062,6 +1140,18 @@
    1140
   ]
  },
+ "omi-brand-film-ride.jpg": {
+  "base": "omi-brand-film-ride",
+  "width": 1920,
+  "height": 1080,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   1920
+  ]
+ },
  "omi-brand-film.jpg": {
   "base": "omi-brand-film",
   "width": 1920,
@@ -1492,6 +1582,16 @@
    320
   ]
  },
+ "succabone-cocktails.jpg": {
+  "base": "succabone-cocktails",
+  "width": 1080,
+  "height": 720,
+  "widths": [
+   480,
+   800,
+   1080
+  ]
+ },
  "succabone-homepage.jpg": {
   "base": "succabone-homepage",
   "width": 1452,
@@ -1797,6 +1897,18 @@
    480,
    800,
    960
+  ]
+ },
+ "we-were-here-crosswalk.jpg": {
+  "base": "we-were-here-crosswalk",
+  "width": 1920,
+  "height": 1080,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   1920
   ]
  },
  "we-were-here-farm.jpg": {

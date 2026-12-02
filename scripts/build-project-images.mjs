@@ -113,7 +113,7 @@ const images = [
   // December 2026 card re-art-direction: crops of each project's own film frames, photography and campaign art.
   ['assets/cards/spring-gallery-fall-rug.jpg', 'spring-gallery-fall-rug', 'spring-gallery-fall-rug.jpg'],
   ['assets/cards/noxguard-crane-crew.jpg', 'noxguard-crane-crew', 'noxguard-crane-crew.jpg'],
-  ['assets/cards/clb-brand-bible-shuffleboard.jpg', 'clb-brand-bible-shuffleboard', 'clb-brand-bible-shuffleboard.jpg'],
+  ['assets/cards/c-l-bailey-portal-shuffleboard.jpg', 'c-l-bailey-portal-shuffleboard', 'c-l-bailey-portal-shuffleboard.jpg'],
   ['assets/cards/brand-hub-showroom.jpg', 'brand-hub-showroom', 'brand-hub-showroom.jpg'],
   ['assets/cards/glasper-r-r-now-trumpet.jpg', 'glasper-r-r-now-trumpet', 'glasper-r-r-now-trumpet.jpg'],
   ['assets/cards/we-were-here-planting.jpg', 'we-were-here-planting', 'we-were-here-planting.jpg'],
@@ -128,6 +128,18 @@ const images = [
   ['assets/cards/omi-brand-film-chassis.jpg', 'omi-brand-film-chassis', 'omi-brand-film-chassis.jpg'],
   ['assets/cards/casa-schuck-courtyard-arch.jpg', 'casa-schuck-courtyard-arch', 'casa-schuck-courtyard-arch.jpg'],
   ['assets/cards/data-studio-holiday-cue.jpg', 'data-studio-holiday-cue', 'data-studio-holiday-cue.jpg'],
+  // December 2026 no-repeat pass: every card photo appears only on its own project page.
+  ['assets/cards/glasper-at-sea-neon.jpg', 'glasper-at-sea-neon', 'glasper-at-sea-neon.jpg'],
+  ['assets/cards/data-studio-city-crossing.jpg', 'data-studio-city-crossing', 'data-studio-city-crossing.jpg'],
+  ['assets/cards/clb-brand-bible-skylar.jpg', 'clb-brand-bible-skylar', 'clb-brand-bible-skylar.jpg'],
+  ['assets/cards/engine-room-street-dog.jpg', 'engine-room-street-dog', 'engine-room-street-dog.jpg'],
+  ['assets/cards/buying-guides-eye-level.jpg', 'buying-guides-eye-level', 'buying-guides-eye-level.jpg'],
+  ['assets/cards/we-were-here-crosswalk.jpg', 'we-were-here-crosswalk', 'we-were-here-crosswalk.jpg'],
+  ['assets/cards/succabone-cocktails.jpg', 'succabone-cocktails', 'succabone-cocktails.jpg'],
+  // Film posters that are not also a cut in the home loop.
+  ['assets/films/color-of-noize-violin.jpg', 'color-of-noize-violin', 'color-of-noize-violin.jpg'],
+  ['assets/films/omi-brand-film-ride.jpg', 'omi-brand-film-ride', 'omi-brand-film-ride.jpg'],
+  ['assets/campaigns/clb-ooh-trestle-street.png', 'clb-ooh-trestle-street', 'clb-ooh-trestle-street.png'],
 ];
 
 await mkdir(destination, { recursive: true });

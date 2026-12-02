@@ -163,11 +163,11 @@
         "line": "One brand standard for every dealer.",
         "card": {
           "kind": "image",
-          "src": "clb-brand-bible-shuffleboard.jpg",
-          "alt": "Two children play a C.L. Bailey shuffleboard in a sunlit family room while their mother watches from the sofa. An AI image from the C.L. Bailey website, the imagery the Brand Bible sets rules for.",
+          "src": "clb-brand-bible-skylar.jpg",
+          "alt": "Three people play pool on a dark C.L. Bailey Skylar table in a modern room of stone, timber and brass light",
           "plate": "ink",
-          "position": "50% 50%",
-          "credit": "C.L. Bailey website imagery, made with AI"
+          "position": "45% 60%",
+          "credit": "C.L. Bailey · AI-created imagery"
         },
         "color": "ink",
         "visual": {
@@ -268,11 +268,11 @@
         "line": "Records, films and the rooms where the music lives.",
         "card": {
           "kind": "image",
-          "src": "glasper-r-r-now-trumpet.jpg",
-          "alt": "A trumpet player lit in hot orange and gold, the horn close to the lens. A frame from the R+R=NOW release film.",
+          "src": "glasper-at-sea-neon.jpg",
+          "alt": "Robert Glasper at the piano under pink and blue stage light, his name in neon letters on the screen behind him",
           "plate": "burgundy",
-          "position": "25% 50%",
-          "credit": "Film frame / I directed, filmed and edited the release film."
+          "position": "38% 45%",
+          "credit": "Robert Glasper · Photograph: John Abbott / Jazz Cruises"
         },
         "facts": [
           {
@@ -365,10 +365,10 @@
         "line": "A launch film for a California cannabis company.",
         "card": {
           "kind": "image",
-          "src": "we-were-here-planting.jpg",
-          "alt": "A grower kneels in golden light to press a young plant into the soil, hills behind him. A frame from the We Were Here launch film.",
+          "src": "we-were-here-crosswalk.jpg",
+          "alt": "Red shoes stride across a rainbow-striped crosswalk",
           "plate": "ochre",
-          "position": "58% 50%",
+          "position": "60% 50%",
           "credit": "Film frame, 2019. Made with a camera."
         },
         "color": "ink",
@@ -605,11 +605,11 @@
         "line": "Four guides that answer the shopper’s question.",
         "card": {
           "kind": "image",
-          "src": "buying-guides-pit-lane.jpg",
-          "alt": "A sculptural brass light over a black-and-white Le Mans race photograph on blue plaid wallpaper, the Skylar Pit Lane pairing in the Eye Level art guide. An AI room visualization.",
+          "src": "buying-guides-eye-level.jpg",
+          "alt": "A pale oak pool table beneath two framed poolside photographs and a woven pendant, in a blue-walled room",
           "plate": "ochre",
-          "position": "50% 50%",
-          "credit": "AI room visualization"
+          "position": "50% 45%",
+          "credit": "From the Eye Level art guide"
         },
         "facts": [
           {
@@ -641,10 +641,10 @@
         "line": "A private-chef site and launch kit.",
         "card": {
           "kind": "image",
-          "src": "succabone-shared-table.jpg",
-          "alt": "Hands reach across a table crowded with shared plates, figs, pomegranates and red wine, seen from above",
+          "src": "succabone-cocktails.jpg",
+          "alt": "A guest garnishes a martini with an olive beside an amber spritz on a marble side table",
           "plate": "burgundy",
-          "position": "50% 50%",
+          "position": "50% 45%",
           "credit": "Succabone Supper Club · Image direction"
         },
         "color": "burgundy",
@@ -1359,12 +1359,12 @@
         "line": "A digital showroom and a dealer portal.",
         "card": {
           "kind": "image",
-          "src": "c-l-bailey-portal-and-concierge-card.jpg",
-          "alt": "Close-up of a C.L. Bailey table corner: a leather pocket with woven net and fringe below a dark wood rail and blue cloth",
+          "src": "c-l-bailey-portal-shuffleboard.jpg",
+          "alt": "Two children play a C.L. Bailey shuffleboard in a sunlit family room while their mother watches from the sofa. An AI image from the C.L. Bailey website.",
           "plate": "teal",
-          "position": "50% 55%",
+          "position": "50% 50%",
           "orientation": "landscape",
-          "credit": "C.L. Bailey product imagery"
+          "credit": "C.L. Bailey website imagery, made with AI"
         },
         "color": "ochre",
         "visual": {
@@ -1407,10 +1407,10 @@
         "line": "Briefs, assets and approvals in one place.",
         "card": {
           "kind": "image",
-          "src": "engine-room-factory-cafe.jpg",
-          "alt": "A man sips coffee over his newspaper at a green café table, a frame from the AI-made C.L. Bailey Factory Event film, a campaign in the Engine Room calendar",
+          "src": "engine-room-street-dog.jpg",
+          "alt": "A terrier trots past a C.L. Bailey Factory Event billboard on a city street, its orange leash trailing",
           "plate": "ink",
-          "position": "62% 50%",
+          "position": "30% 60%",
           "credit": "Film frame · C.L. Bailey Factory Event"
         },
         "color": "ink",
@@ -1642,11 +1642,11 @@
         "line": "Campaigns, follow-up and sales, read in one place.",
         "card": {
           "kind": "image",
-          "src": "data-studio-holiday-cue.jpg",
-          "alt": "A father admires a new cue as his family crowds in, a frame from the AI-made Holiday Gift Guide TV spot, the campaign Data Studio follows from response to sale",
+          "src": "data-studio-city-crossing.jpg",
+          "alt": "A man smiles at his phone, sharp and still in a motion-blurred city crowd",
           "plate": "burgundy",
-          "position": "50% 5%",
-          "credit": "Film frame · Holiday Gift Guide TV spot"
+          "position": "55% 40%",
+          "credit": "Untold.works · AI-created imagery"
         },
         "facts": [
           {
