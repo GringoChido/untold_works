@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 /** Browsers keep /video/ files for a week (netlify.toml), so bump this whenever the loop or its poster changes. */
-const VERSION = '2026-12-01-15cuts';
+const VERSION = '2026-12-01-14cuts-clean';
 
 /** A silent loop of cuts from films I made. Muted, inline, with a visible pause control; poster only under reduced motion. */
 export const HeroLoop = () => {
@@ -34,7 +34,7 @@ export const HeroLoop = () => {
     <figure className="hero-loop">
       <div className="hero-loop-frame">
         <video ref={(element) => { video.current = element; if (element) { element.muted = true; element.setAttribute('muted', ''); } }} muted loop playsInline preload="none" poster={`/video/home-loop-poster.webp?v=${VERSION}`} width={1280} height={720}
-          aria-label="A silent loop of 15 cuts from films Joshua Semolik made, directed or worked on"
+          aria-label="A silent loop of 14 cuts from films Joshua Semolik made, directed or worked on"
           onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}>
           <source src={`/video/home-loop.mp4?v=${VERSION}`} type="video/mp4" />
         </video>
