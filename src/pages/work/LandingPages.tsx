@@ -39,7 +39,7 @@ const Body = ({ children }: { children: ReactNode }) => <p className="text-[18px
 const strips = [
   { path: '/new-arrivals', status: 'Live · Aug 2026', src: 'strip-new-arrivals.jpg', alt: 'The New Arrivals page, full length' },
   { path: '/designers', status: 'Live · Aug 2026', src: 'strip-designers.jpg', alt: 'The Designer Program page, full length' },
-  { path: '/custom', status: 'Live · Sep 2026', src: 'strip-custom.jpg', alt: 'The Custom Built page, full length' },
+  { path: '/custom', status: 'Live · Sep 2026 · Phone size', src: 'custom-built-phone.png', alt: 'The Custom Built page at phone size: Custom isn’t only pool tables, the four categories, Spec it, and the start of the swatch wall' },
 ];
 
 const funnel = [
@@ -220,7 +220,7 @@ export const LandingPages = () => {
           </ol>
           <div className="flex flex-wrap justify-between gap-x-10 gap-y-2 border-t border-ink pt-3.5">
             <Cap className="text-[14px]">By Untold.works, most adapted by the Billiard Factory team</Cap>
-            <Cap className="text-[14px]">Each page from the top</Cap>
+            <Cap className="text-[14px]">Two pages from the top · /custom at reading size</Cap>
           </div>
         </section>
         <section className="flex flex-col gap-5 border-t border-ink px-5 py-12 md:px-16" aria-labelledby="engine-link-title">

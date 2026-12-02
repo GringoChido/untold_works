@@ -59,6 +59,7 @@ const images = [
   ['assets/platforms/engine-room-studio.png', 'engine-room-studio'],
   ['assets/platforms/engine-room-studio-artwork.png', 'engine-room-studio-artwork'],
   ['assets/campaigns/season-opener-artwork.png', 'season-opener-artwork'],
+  ['assets/campaigns/custom-built-phone.png', 'custom-built-phone'],
   ['assets/campaigns/glasper-selected-cover-art.png', 'glasper-selected-cover-art'],
   ['assets/campaigns/glasper-let-go-cover.jpg', 'glasper-let-go-cover'],
   ['assets/campaigns/glasper-code-derivation-cover.jpg', 'glasper-code-derivation-cover'],

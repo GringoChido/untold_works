@@ -507,6 +507,16 @@
    1344
   ]
  },
+ "custom-built-phone.png": {
+  "base": "custom-built-phone",
+  "width": 860,
+  "height": 4932,
+  "widths": [
+   480,
+   800,
+   860
+  ]
+ },
  "custom-built-workshop.jpg": {
   "base": "custom-built-workshop",
   "width": 1280,
