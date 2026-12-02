@@ -533,6 +533,17 @@
    1440
   ]
  },
+ "factory-event-bodega.jpg": {
+  "base": "factory-event-bodega",
+  "width": 1280,
+  "height": 720,
+  "widths": [
+   480,
+   800,
+   1200,
+   1280
+  ]
+ },
  "financing-page.jpg": {
   "base": "financing-page",
   "width": 960,

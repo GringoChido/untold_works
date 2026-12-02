@@ -1129,8 +1129,8 @@
         "color": "teal",
         "visual": {
           "type": "image",
-          "src": "cl-bailey-factory-event-still.jpg",
-          "alt": "An AI-created city billboard scene from the C.L. Bailey Factory Event campaign film",
+          "src": "factory-event-bodega.jpg",
+          "alt": "The man from the Factory Event film walking past a corner market on a sunny city block",
           "tag": "AI campaign · October 2026",
           "fit": "cover"
         },

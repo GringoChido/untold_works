@@ -102,6 +102,8 @@ const images = [
   ['assets/films/omi-brand-film.jpg', 'omi-brand-film', 'omi-brand-film.jpg'],
   // Color of Noize film (Joshua shot and edited), frame from his YouTube upload.
   ['assets/films/color-of-noize-carnegie.jpg', 'color-of-noize-carnegie', 'color-of-noize-carnegie.jpg'],
+  // C.L. Bailey Factory Event film (AI), the man walking past the corner market: the case page's lead image.
+  ['assets/films/factory-event-bodega.jpg', 'factory-event-bodega', 'factory-event-bodega.jpg'],
 ];
 
 await mkdir(destination, { recursive: true });

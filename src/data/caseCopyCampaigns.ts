@@ -38,7 +38,7 @@ export const caseCopyCampaigns = {
     storyTitle: 'From film to shopping.',
     story: 'You keep putting it off, so the table starts showing up everywhere. The idea carries into a landing page for 10% off.',
     films: [{ ...clBaileyFactoryFilm, title: 'C.L. Bailey Factory Event / Campaign film', caption: 'A 1:05 film I created with AI. Ad scenes are visualizations.' }],
-    visualCredit: 'Film still. AI visualization, not a booked placement.',
+    visualCredit: 'Film still, made with AI.',
     galleryNote: 'Campaign mockups / creative visualizations',
     gallery: [
       { src: 'clb-ooh-celebration-la.png', alt: 'C.L. Bailey lifestyle campaign visual presented on a Los Angeles billboard mockup', caption: 'Campaign mockup / lifestyle billboard', layout: 'landscape' as const },
