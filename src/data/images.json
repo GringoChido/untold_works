@@ -213,6 +213,14 @@
    360
   ]
  },
+ "brand-hub-showroom.jpg": {
+  "base": "brand-hub-showroom",
+  "width": 434,
+  "height": 325,
+  "widths": [
+   434
+  ]
+ },
  "brand-hub.jpg": {
   "base": "brand-hub",
   "width": 1600,
@@ -232,6 +240,15 @@
    360
   ]
  },
+ "buying-guides-pit-lane.jpg": {
+  "base": "buying-guides-pit-lane",
+  "width": 607,
+  "height": 455,
+  "widths": [
+   480,
+   607
+  ]
+ },
  "c-l-bailey-portal-and-concierge-card.jpg": {
   "base": "c-l-bailey-portal-and-concierge-card",
   "width": 1050,
@@ -248,6 +265,16 @@
   "height": 320,
   "widths": [
    480
+  ]
+ },
+ "casa-schuck-courtyard-arch.jpg": {
+  "base": "casa-schuck-courtyard-arch",
+  "width": 1200,
+  "height": 900,
+  "widths": [
+   480,
+   800,
+   1200
   ]
  },
  "casa-schuck-dashboard-demo.png": {
@@ -303,6 +330,15 @@
    1200,
    1600,
    1920
+  ]
+ },
+ "clb-brand-bible-shuffleboard.jpg": {
+  "base": "clb-brand-bible-shuffleboard",
+  "width": 624,
+  "height": 468,
+  "widths": [
+   480,
+   624
   ]
  },
  "clb-brand-bible.jpg": {
@@ -438,6 +474,15 @@
    1280
   ]
  },
+ "data-studio-holiday-cue.jpg": {
+  "base": "data-studio-holiday-cue",
+  "width": 610,
+  "height": 458,
+  "widths": [
+   480,
+   610
+  ]
+ },
  "derrick-hodge-card.jpg": {
   "base": "derrick-hodge-card",
   "width": 1600,
@@ -509,6 +554,17 @@
    800,
    1200,
    1586
+  ]
+ },
+ "engine-room-factory-cafe.jpg": {
+  "base": "engine-room-factory-cafe",
+  "width": 1280,
+  "height": 720,
+  "widths": [
+   480,
+   800,
+   1200,
+   1280
   ]
  },
  "engine-room-studio-artwork.png": {
@@ -605,6 +661,17 @@
    1280
   ]
  },
+ "glasper-r-r-now-trumpet.jpg": {
+  "base": "glasper-r-r-now-trumpet",
+  "width": 1280,
+  "height": 720,
+  "widths": [
+   480,
+   800,
+   1200,
+   1280
+  ]
+ },
  "glasper-selected-cover-art.png": {
   "base": "glasper-selected-cover-art",
   "width": 1200,
@@ -635,6 +702,14 @@
    800,
    1200,
    1600
+  ]
+ },
+ "grfp-showroom.jpg": {
+  "base": "grfp-showroom",
+  "width": 440,
+  "height": 330,
+  "widths": [
+   440
   ]
  },
  "hf-capture.jpg": {
@@ -774,6 +849,15 @@
    1600
   ]
  },
+ "labor-day-ball-set.jpg": {
+  "base": "labor-day-ball-set",
+  "width": 507,
+  "height": 380,
+  "widths": [
+   480,
+   507
+  ]
+ },
  "labor-day-page.jpg": {
   "base": "labor-day-page",
   "width": 960,
@@ -791,6 +875,15 @@
   "widths": [
    480,
    800
+  ]
+ },
+ "lalah-hathaway-neon.jpg": {
+  "base": "lalah-hathaway-neon",
+  "width": 720,
+  "height": 540,
+  "widths": [
+   480,
+   720
   ]
  },
  "lalah-made-in-chicago-live.png": {
@@ -811,6 +904,14 @@
   "height": 315,
   "widths": [
    345
+  ]
+ },
+ "landing-pages-waterfront-skater.jpg": {
+  "base": "landing-pages-waterfront-skater",
+  "width": 480,
+  "height": 360,
+  "widths": [
+   480
   ]
  },
  "lexington-billiards-and-spas-card.jpg": {
@@ -917,6 +1018,18 @@
    600
   ]
  },
+ "noxguard-crane-crew.jpg": {
+  "base": "noxguard-crane-crew",
+  "width": 1733,
+  "height": 1300,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   1733
+  ]
+ },
  "noxguard-truck.jpg": {
   "base": "noxguard-truck",
   "width": 1440,
@@ -939,6 +1052,16 @@
    1344
   ]
  },
+ "omi-brand-film-chassis.jpg": {
+  "base": "omi-brand-film-chassis",
+  "width": 1140,
+  "height": 855,
+  "widths": [
+   480,
+   800,
+   1140
+  ]
+ },
  "omi-brand-film.jpg": {
   "base": "omi-brand-film",
   "width": 1920,
@@ -949,6 +1072,18 @@
    1200,
    1600,
    1920
+  ]
+ },
+ "omi-starter-motor.jpg": {
+  "base": "omi-starter-motor",
+  "width": 1728,
+  "height": 1080,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   1728
   ]
  },
  "omi.jpg": {
@@ -969,6 +1104,14 @@
   "widths": [
    480,
    720
+  ]
+ },
+ "pce-october-ball.jpg": {
+  "base": "pce-october-ball",
+  "width": 314,
+  "height": 235,
+  "widths": [
+   314
   ]
  },
  "preferred-customer-event-card.png": {
@@ -996,6 +1139,15 @@
   "widths": [
    480,
    780
+  ]
+ },
+ "product-films-craftsman.jpg": {
+  "base": "product-films-craftsman",
+  "width": 520,
+  "height": 390,
+  "widths": [
+   480,
+   520
   ]
  },
  "prompting-aberdeen-kitchen.jpg": {
@@ -1170,6 +1322,16 @@
    1440
   ]
  },
+ "savor-glaze.jpg": {
+  "base": "savor-glaze",
+  "width": 960,
+  "height": 720,
+  "widths": [
+   480,
+   800,
+   960
+  ]
+ },
  "savor-plated-dish.webp": {
   "base": "savor-plated-dish",
   "width": 1200,
@@ -1202,6 +1364,14 @@
    1600
   ]
  },
+ "season-opener-kickoff.jpg": {
+  "base": "season-opener-kickoff",
+  "width": 360,
+  "height": 270,
+  "widths": [
+   360
+  ]
+ },
  "second-son-roster.jpg": {
   "base": "second-son-roster",
   "width": 1440,
@@ -1223,6 +1393,16 @@
    1200,
    1600,
    1648
+  ]
+ },
+ "spring-gallery-fall-rug.jpg": {
+  "base": "spring-gallery-fall-rug",
+  "width": 1100,
+  "height": 825,
+  "widths": [
+   480,
+   800,
+   1100
   ]
  },
  "spring-gallery-skylar-live.jpg": {
@@ -1347,6 +1527,16 @@
  },
  "succabone-marrow-primary.svg": {
   "svg": true
+ },
+ "succabone-shared-table.jpg": {
+  "base": "succabone-shared-table",
+  "width": 1025,
+  "height": 769,
+  "widths": [
+   480,
+   800,
+   1025
+  ]
  },
  "succabone-social-carousel.jpg": {
   "base": "succabone-social-carousel",
@@ -1618,6 +1808,18 @@
    800,
    1200,
    1280
+  ]
+ },
+ "we-were-here-planting.jpg": {
+  "base": "we-were-here-planting",
+  "width": 1920,
+  "height": 1080,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   1920
   ]
  }
 }

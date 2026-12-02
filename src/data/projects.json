@@ -69,19 +69,18 @@
         "line": "A showroom plan, carried online as room stories.",
         "card": {
           "kind": "image",
-          "src": "bf-viking-room.jpg",
-          "alt": "The Viking Sunday Brunch room: a dining table set for brunch under a brass chandelier, against dark floral wallpaper and a blue patterned rug",
+          "src": "spring-gallery-fall-rug.jpg",
+          "alt": "A low view of a walnut pool table’s carved leg and leather corner pocket over a red and blue patterned rug in late sun, an AI room visualization from the live Billiard Factory storefront",
           "plate": "ochre",
           "position": "50% 50%",
-          "orientation": "landscape",
-          "credit": "AI room visualization"
+          "credit": "AI room visualization from the live storefront"
         },
         "color": "ochre",
         "visual": {
           "type": "image",
-          "src": "spring-gallery-collections-live.jpg",
-          "alt": "The live room collections page on billiardfactory.com, with rendered rooms grouped as shoppable collections",
-          "tag": "Live page · rendered rooms",
+          "src": "bf-viking-room.jpg",
+          "alt": "The Viking Sunday Brunch room story: a brunch table under a brass chandelier against dark floral wallpaper and a blue patterned rug. An AI room visualization.",
+          "tag": "Room story · AI visualization",
           "fit": "cover"
         },
         "facts": [
@@ -118,12 +117,11 @@
         "line": "A rebrand, from the warehouse to the road.",
         "card": {
           "kind": "image",
-          "src": "noxguard-card.jpg",
-          "alt": "Noxguard DEF cartons stacked on a wooden pallet, each printed with the black N mark and the Noxguard name",
+          "src": "noxguard-crane-crew.jpg",
+          "alt": "A Noxguard crew member in red ear defenders holds a blue hard hat with the Noxguard N, shot from below against a crane and a bright sky. From the Noxguard brand book.",
           "plate": "orange",
-          "position": "50% 50%",
-          "orientation": "portrait",
-          "credit": "Packaging concept"
+          "position": "50% 25%",
+          "credit": "Noxguard brand book photography"
         },
         "color": "teal",
         "visual": {
@@ -164,11 +162,12 @@
         "year": "2026",
         "line": "One brand standard for every dealer.",
         "card": {
-          "kind": "graphic",
-          "graphic": "brand-bible",
-          "src": null,
-          "alt": "Eleven numbered modules of the C.L. Bailey brand standard as a grid, the first in orange",
-          "plate": "ink"
+          "kind": "image",
+          "src": "clb-brand-bible-shuffleboard.jpg",
+          "alt": "Two children play a C.L. Bailey shuffleboard in a sunlit family room while their mother watches from the sofa. An AI image from the C.L. Bailey website, the imagery the Brand Bible sets rules for.",
+          "plate": "ink",
+          "position": "50% 50%",
+          "credit": "C.L. Bailey website imagery, made with AI"
         },
         "color": "ink",
         "visual": {
@@ -210,11 +209,12 @@
         "year": "2026",
         "line": "Living brand guidelines for every build.",
         "card": {
-          "kind": "graphic",
-          "graphic": "brand-hub",
-          "src": null,
-          "alt": "Billiard Factory’s line “America’s game room.” above four colours from its palette: forest green, gold, cream and ink",
-          "plate": "sage"
+          "kind": "image",
+          "src": "brand-hub-showroom.jpg",
+          "alt": "A couple walks toward a Billiard Factory showroom at golden hour, its green sign catching the light. The photograph on the Brand Hub home page.",
+          "plate": "sage",
+          "position": "50% 50%",
+          "credit": "The Brand Hub’s showroom photograph"
         },
         "color": "sage",
         "visual": {
@@ -268,11 +268,10 @@
         "line": "Records, films and the rooms where the music lives.",
         "card": {
           "kind": "image",
-          "src": "robert-glasper-blue-note-card.jpg",
-          "alt": "A keyboard player at a Yamaha Motif keyboard, a frame from the R+R=NOW release film",
+          "src": "glasper-r-r-now-trumpet.jpg",
+          "alt": "A trumpet player lit in hot orange and gold, the horn close to the lens. A frame from the R+R=NOW release film.",
           "plate": "burgundy",
-          "position": "50% 45%",
-          "orientation": "landscape",
+          "position": "25% 50%",
           "credit": "Film frame / I directed, filmed and edited the release film."
         },
         "facts": [
@@ -366,10 +365,11 @@
         "line": "A launch film for a California cannabis company.",
         "card": {
           "kind": "image",
-          "src": "we-were-here-card.jpg",
-          "alt": "Three crew members in blue scrubs standing in a grow facility under bright lights",
+          "src": "we-were-here-planting.jpg",
+          "alt": "A grower kneels in golden light to press a young plant into the soil, hills behind him. A frame from the We Were Here launch film.",
           "plate": "ochre",
-          "position": "50% 50%"
+          "position": "58% 50%",
+          "credit": "Film frame, 2019. Made with a camera."
         },
         "color": "ink",
         "visual": {
@@ -411,10 +411,10 @@
         "line": "Short films inside the product pages.",
         "card": {
           "kind": "image",
-          "src": "product-films-card.jpg",
-          "alt": "A pool table with a crossed X base on a red Persian rug in the workshop, from the Custom Built film",
+          "src": "product-films-craftsman.jpg",
+          "alt": "A craftsman wipes down the maple top of a custom pool table in the workshop, from the Custom Built film",
           "plate": "teal",
-          "position": "50% 60%",
+          "position": "50% 50%",
           "credit": "Film frame · Custom Built"
         },
         "color": "burgundy",
@@ -513,11 +513,10 @@
         "line": "An album you explore like a room.",
         "card": {
           "kind": "image",
-          "src": "lalah-hathaway-card.jpg",
-          "alt": "Lalah Hathaway leaning on a weathered table in front of shelves of records, beneath a neon light",
+          "src": "lalah-hathaway-neon.jpg",
+          "alt": "Lalah Hathaway in front of shelves of records and turntables, a red and blue neon sign glowing above her",
           "plate": "ember",
-          "position": "50% 35%",
-          "orientation": "portrait",
+          "position": "50% 50%",
           "credit": "Photograph supplied by the artist’s team."
         },
         "color": "sage",
@@ -605,11 +604,12 @@
         "year": "2026",
         "line": "Four guides that answer the shopper’s question.",
         "card": {
-          "kind": "graphic",
-          "graphic": "buying-guides",
-          "src": null,
-          "alt": "A measured drawing of one game-room wall: a rug under the pool table, a pendant above it and a framed piece at eye level",
-          "plate": "ochre"
+          "kind": "image",
+          "src": "buying-guides-pit-lane.jpg",
+          "alt": "A sculptural brass light over a black-and-white Le Mans race photograph on blue plaid wallpaper, the Skylar Pit Lane pairing in the Eye Level art guide. An AI room visualization.",
+          "plate": "ochre",
+          "position": "50% 50%",
+          "credit": "AI room visualization"
         },
         "facts": [
           {
@@ -641,11 +641,10 @@
         "line": "A private-chef site and launch kit.",
         "card": {
           "kind": "image",
-          "src": "succabone-supper-club-card.jpg",
-          "alt": "A long table set for dinner in a meadow at dusk, wooden folding chairs and a lit torch beside it",
+          "src": "succabone-shared-table.jpg",
+          "alt": "Hands reach across a table crowded with shared plates, figs, pomegranates and red wine, seen from above",
           "plate": "burgundy",
-          "position": "50% 60%",
-          "orientation": "landscape",
+          "position": "50% 50%",
           "credit": "Succabone Supper Club · Image direction"
         },
         "color": "burgundy",
@@ -690,12 +689,11 @@
         "line": "Chef content that explains a new product.",
         "card": {
           "kind": "image",
-          "src": "savor-butter.webp",
-          "alt": "Hands slicing butter into batons on a white cutting board",
+          "src": "savor-glaze.jpg",
+          "alt": "A pastry brush glazes a golden loaf in close-up, a frame from the food film on the Savor homepage",
           "plate": "sage",
-          "position": "48% 50%",
-          "orientation": "portrait",
-          "credit": "Imagery: Savor."
+          "position": "50% 50%",
+          "credit": "Film: Savor homepage."
         },
         "color": "burgundy",
         "visual": {
@@ -878,8 +876,7 @@
           "src": "/images/cards/qmillion-card.webp",
           "alt": "A hand resting on a large studio mixing console, rows of faders running into a wood-panelled room",
           "plate": "ochre",
-          "position": "50% 60%",
-          "credit": "Studio photograph from the project’s preview image."
+          "position": "50% 60%"
         },
         "color": "ink",
         "visual": {
@@ -963,11 +960,11 @@
         "year": "2026",
         "line": "A trade-only showroom site for designers.",
         "card": {
-          "kind": "graphic",
-          "graphic": "game-room-furniture-partners",
-          "src": null,
-          "alt": "A measured floor plan of a game room: a pool table on a rug with room to play around it, and a shuffleboard along the wall",
-          "plate": "sage"
+          "kind": "image",
+          "src": "grfp-showroom.jpg",
+          "alt": "Two children playing table shuffleboard in a bright showroom beside an olive tree and a canyon print, from the Game Room Furniture Partners site",
+          "plate": "sage",
+          "position": "50% 55%"
         },
         "color": "ink",
         "visual": {
@@ -1013,6 +1010,54 @@
     "lead": "Social, creators, paid and streaming TV, run as one plan.",
     "thread": "Social, email, showroom screens and a streaming TV spot.",
     "projects": [
+      {
+        "name": "C.L. Bailey Factory Event",
+        "projectPage": "/work/c-l-bailey-factory-event",
+        "tier": "lead",
+        "stops": [
+          "story",
+          "experience",
+          "campaign",
+          "systems"
+        ],
+        "ai": "Film made with AI",
+        "client": "C.L. Bailey",
+        "year": "2026",
+        "line": "A campaign film and event page.",
+        "card": {
+          "kind": "image",
+          "src": "factory-event-bodega.jpg",
+          "alt": "The man from the Factory Event film walking past a corner market on a sunny city block",
+          "plate": "teal",
+          "position": "55% 50%"
+        },
+        "color": "teal",
+        "visual": {
+          "type": "image",
+          "src": "factory-event-bodega.jpg",
+          "alt": "The man from the Factory Event film walking past a corner market on a sunny city block",
+          "tag": "AI campaign · October 2026",
+          "fit": "cover"
+        },
+        "facts": [
+          {
+            "label": "Planned",
+            "value": "Oct 16–31, 2026"
+          },
+          {
+            "label": "Offer",
+            "value": "10% off C.L. Bailey and Velocity"
+          },
+          {
+            "label": "Lanes",
+            "value": "The Table Is Open · The Long Game · On The Floor"
+          },
+          {
+            "label": "Creative",
+            "value": "AI film, campaign artwork and landing page"
+          }
+        ]
+      },
       {
         "name": "Holiday Gift Guide",
         "projectPage": "/work/holiday-gift-guide",
@@ -1104,56 +1149,6 @@
         ]
       },
       {
-        "name": "C.L. Bailey Factory Event",
-        "projectPage": "/work/c-l-bailey-factory-event",
-        "tier": "lead",
-        "stops": [
-          "story",
-          "experience",
-          "campaign",
-          "systems"
-        ],
-        "ai": "Film made with AI",
-        "client": "C.L. Bailey",
-        "year": "2026",
-        "line": "A campaign film and event page.",
-        "card": {
-          "kind": "image",
-          "src": "cl-bailey-factory-event-still.jpg",
-          "alt": "A street-corner billboard for the C.L. Bailey Factory Event, 10% off October 16–31, with pedestrians crossing below",
-          "plate": "teal",
-          "position": "58% 50%",
-          "orientation": "landscape",
-          "credit": "Film still. AI visualization; the billboard is not a booked placement."
-        },
-        "color": "teal",
-        "visual": {
-          "type": "image",
-          "src": "factory-event-bodega.jpg",
-          "alt": "The man from the Factory Event film walking past a corner market on a sunny city block",
-          "tag": "AI campaign · October 2026",
-          "fit": "cover"
-        },
-        "facts": [
-          {
-            "label": "Planned",
-            "value": "Oct 16–31, 2026"
-          },
-          {
-            "label": "Offer",
-            "value": "10% off C.L. Bailey and Velocity"
-          },
-          {
-            "label": "Lanes",
-            "value": "The Table Is Open · The Long Game · On The Floor"
-          },
-          {
-            "label": "Creative",
-            "value": "AI film, campaign artwork and landing page"
-          }
-        ]
-      },
-      {
         "name": "Preferred Customer Event",
         "projectPage": "/work/preferred-customer-event",
         "tier": "record",
@@ -1166,11 +1161,11 @@
         "year": "2026",
         "line": "An in-store event across 12 showrooms.",
         "card": {
-          "kind": "graphic",
-          "graphic": "preferred-customer-event",
-          "src": null,
-          "alt": "The October countdown: six outlined days, 9 to 14, then the 15th in orange, marked Today",
-          "plate": "ink"
+          "kind": "image",
+          "src": "pce-october-ball.jpg",
+          "alt": "A maroon 15 ball beneath the word October, from the Preferred Customer Event artwork",
+          "plate": "ink",
+          "position": "30% 60%"
         },
         "color": "burgundy",
         "visual": {
@@ -1208,11 +1203,11 @@
         "year": "2026",
         "line": "An August campaign, run through Engine Room.",
         "card": {
-          "kind": "graphic",
-          "graphic": "season-opener",
-          "src": null,
-          "alt": "An August 2026 calendar with the campaign window, August 5 to 15, in orange",
-          "plate": "sage"
+          "kind": "image",
+          "src": "season-opener-kickoff.jpg",
+          "alt": "A man laughing with a pool cue in hand beside a big screen showing a football game, from the Season Opener campaign artwork",
+          "plate": "sage",
+          "position": "60% 40%"
         },
         "color": "ink",
         "visual": {
@@ -1250,11 +1245,12 @@
         "year": "2026",
         "line": "Creative direction and a page template.",
         "card": {
-          "kind": "graphic",
-          "graphic": "labor-day-sale",
-          "src": null,
-          "alt": "A five-step savings ladder, the top step in orange",
-          "plate": "teal"
+          "kind": "image",
+          "src": "labor-day-ball-set.jpg",
+          "alt": "The $150 Billiard Factory Elite ball set in its open box, the free gift the Labor Day Sale page offered with a pool table",
+          "plate": "teal",
+          "position": "50% 50%",
+          "credit": "The page’s ball-set offer"
         },
         "color": "ochre",
         "visual": {
@@ -1296,11 +1292,12 @@
         "year": "2026",
         "line": "Campaign pages wired to the sales CRM.",
         "card": {
-          "kind": "graphic",
-          "graphic": "landing-pages",
-          "src": null,
-          "alt": "Eight campaign pages side by side, each drawn at its real length, Home Field in orange",
-          "plate": "ochre"
+          "kind": "image",
+          "src": "landing-pages-waterfront-skater.jpg",
+          "alt": "A skateboarder pops an ollie on a waterfront lot, a city skyline behind him. A frame from the AI-made C.L. Bailey Factory Event film, one of the campaigns these pages carried.",
+          "plate": "ochre",
+          "position": "50% 50%",
+          "credit": "Film frame · C.L. Bailey Factory Event"
         },
         "color": "ink",
         "visual": {
@@ -1349,6 +1346,55 @@
     "thread": "Each guide edition runs as an Engine Room campaign.",
     "projects": [
       {
+        "name": "C.L. Bailey portal and concierge",
+        "projectPage": "/work/c-l-bailey-portal-and-concierge",
+        "tier": "lead",
+        "stops": [
+          "experience",
+          "systems"
+        ],
+        "ai": "AI showroom concierge",
+        "client": "C.L. Bailey",
+        "year": "2026",
+        "line": "A digital showroom and a dealer portal.",
+        "card": {
+          "kind": "image",
+          "src": "c-l-bailey-portal-and-concierge-card.jpg",
+          "alt": "Close-up of a C.L. Bailey table corner: a leather pocket with woven net and fringe below a dark wood rail and blue cloth",
+          "plate": "teal",
+          "position": "50% 55%",
+          "orientation": "landscape",
+          "credit": "C.L. Bailey product imagery"
+        },
+        "color": "ochre",
+        "visual": {
+          "type": "image",
+          "src": "clbailey-concierge.jpg",
+          "alt": "The clbailey.com home page with the AI showroom concierge open",
+          "tag": "AI showroom concierge",
+          "fit": "cover"
+        },
+        "facts": [
+          {
+            "label": "Client",
+            "value": "C.L. Bailey"
+          },
+          {
+            "label": "Dealer portal",
+            "value": "Authenticated assets; ops screens demo"
+          },
+          {
+            "label": "Site",
+            "value": "Bilingual, AI concierge, dealer locator"
+          },
+          {
+            "label": "Public site",
+            "value": "Live ↗",
+            "href": "https://clbailey.com"
+          }
+        ]
+      },
+      {
         "name": "Engine Room",
         "projectPage": "/work/engine-room",
         "tier": "lead",
@@ -1360,11 +1406,12 @@
         "year": "2026",
         "line": "Briefs, assets and approvals in one place.",
         "card": {
-          "kind": "graphic",
-          "graphic": "engine-room",
-          "src": null,
-          "alt": "Engine Room’s campaign calendar from September to November: Home Field in orange, then the Preferred Customer Event, the C.L. Bailey Factory Event, Veterans Day and Black Friday",
-          "plate": "ink"
+          "kind": "image",
+          "src": "engine-room-factory-cafe.jpg",
+          "alt": "A man sips coffee over his newspaper at a green café table, a frame from the AI-made C.L. Bailey Factory Event film, a campaign in the Engine Room calendar",
+          "plate": "ink",
+          "position": "62% 50%",
+          "credit": "Film frame · C.L. Bailey Factory Event"
         },
         "color": "ink",
         "visual": {
@@ -1438,55 +1485,6 @@
         ]
       },
       {
-        "name": "C.L. Bailey portal and concierge",
-        "projectPage": "/work/c-l-bailey-portal-and-concierge",
-        "tier": "lead",
-        "stops": [
-          "experience",
-          "systems"
-        ],
-        "ai": "AI showroom concierge",
-        "client": "C.L. Bailey",
-        "year": "2026",
-        "line": "A digital showroom and a dealer portal.",
-        "card": {
-          "kind": "image",
-          "src": "c-l-bailey-portal-and-concierge-card.jpg",
-          "alt": "Close-up of a C.L. Bailey table corner: a leather pocket with woven net and fringe below a dark wood rail and blue cloth",
-          "plate": "teal",
-          "position": "50% 55%",
-          "orientation": "landscape",
-          "credit": "C.L. Bailey product imagery"
-        },
-        "color": "ochre",
-        "visual": {
-          "type": "image",
-          "src": "clbailey-concierge.jpg",
-          "alt": "The clbailey.com home page with the AI showroom concierge open",
-          "tag": "AI showroom concierge",
-          "fit": "cover"
-        },
-        "facts": [
-          {
-            "label": "Client",
-            "value": "C.L. Bailey"
-          },
-          {
-            "label": "Dealer portal",
-            "value": "Authenticated assets; ops screens demo"
-          },
-          {
-            "label": "Site",
-            "value": "Bilingual, AI concierge, dealer locator"
-          },
-          {
-            "label": "Public site",
-            "value": "Live ↗",
-            "href": "https://clbailey.com"
-          }
-        ]
-      },
-      {
         "name": "TekniPlex digital business cards",
         "projectPage": "/work/tekniplex",
         "tier": "record",
@@ -1544,18 +1542,19 @@
         "year": "2024–2025",
         "line": "A brand film and lead intake, routed to the CRM.",
         "card": {
-          "kind": "graphic",
-          "graphic": "omi-lead-intake",
-          "src": null,
-          "alt": "An inquiry form, the CRM record it creates and its sales owner in orange, joined by arrows",
-          "plate": "teal"
+          "kind": "image",
+          "src": "omi-brand-film-chassis.jpg",
+          "alt": "An OMI starter motor bolted to a motorcycle chassis, lit on a dark test track, from the OMI brand video",
+          "plate": "teal",
+          "position": "50% 50%",
+          "credit": "Film frame · OMI brand video"
         },
         "color": "burgundy",
         "visual": {
           "type": "image",
-          "src": "omi.jpg",
-          "alt": "OMI Mexico expansion artwork",
-          "tag": "OMI Growth",
+          "src": "omi-starter-motor.jpg",
+          "alt": "Close-up of the OMI starter motor, its red and yellow wiring and a glowing control board, from the OMI brand video",
+          "tag": "OMI brand video",
           "fit": "cover"
         },
         "facts": [
@@ -1589,11 +1588,12 @@
         "year": null,
         "line": "A hotel operations dashboard demo.",
         "card": {
-          "kind": "graphic",
-          "graphic": "casa-schuck-ops-dashboard",
-          "src": null,
-          "alt": "The demo’s room board for the day: nine Casa Schuck rooms, occupied rooms filled, rooms without guests outlined and today’s arrival in orange",
-          "plate": "sage"
+          "kind": "image",
+          "src": "casa-schuck-courtyard-arch.jpg",
+          "alt": "The blue-and-white tiled front hall of the Casa Schuck hotel, an arch opening onto a garden courtyard",
+          "plate": "sage",
+          "position": "50% 50%",
+          "credit": "Hotel photograph"
         },
         "color": "sage",
         "visual": {
@@ -1641,11 +1641,12 @@
         "year": "2026",
         "line": "Campaigns, follow-up and sales, read in one place.",
         "card": {
-          "kind": "graphic",
-          "graphic": "data-studio",
-          "src": null,
-          "alt": "Campaign, site, follow-up and sale in one line, with an orange path from the sale back to the next brief",
-          "plate": "burgundy"
+          "kind": "image",
+          "src": "data-studio-holiday-cue.jpg",
+          "alt": "A father admires a new cue as his family crowds in, a frame from the AI-made Holiday Gift Guide TV spot, the campaign Data Studio follows from response to sale",
+          "plate": "burgundy",
+          "position": "50% 5%",
+          "credit": "Film frame · Holiday Gift Guide TV spot"
         },
         "facts": [
           {

@@ -41,15 +41,6 @@
       <video:duration>56</video:duration>
     </video:video>
   </url>
-  <url><loc>https://untold.works/work/holiday-gift-guide</loc>
-    <video:video>
-      <video:thumbnail_loc>https://untold.works/images/bf-holiday-tv-title.webp</video:thumbnail_loc>
-      <video:title>Holiday Gift Guide, 30-second streaming TV spot</video:title>
-      <video:description>Billiard Factory&apos;s Holiday Gift Guide cut for streaming TV, made with AI and directed by Joshua Semolik. It follows the guide&apos;s shopping lists, from a new cue for Dad to a game room rug for Mom.</video:description>
-      <video:content_loc>https://untold.works/video/bf-holiday-tv.mp4</video:content_loc>
-      <video:duration>30</video:duration>
-    </video:video>
-  </url>
   <url><loc>https://untold.works/work/c-l-bailey-factory-event</loc>
     <video:video>
       <video:thumbnail_loc>https://untold.works/images/cl-bailey-storefront-poster.jpg</video:thumbnail_loc>
@@ -57,6 +48,15 @@
       <video:description>A 1:05 campaign film Joshua Semolik created with AI for C.L. Bailey&apos;s Factory Event: a city, a newspaper, a train and finally the game room. The outdoor and transit advertising scenes are creative visualizations, not booked placements.</video:description>
       <video:content_loc>https://untold.works/video/cl-bailey-factory-event.mp4</video:content_loc>
       <video:duration>65</video:duration>
+    </video:video>
+  </url>
+  <url><loc>https://untold.works/work/holiday-gift-guide</loc>
+    <video:video>
+      <video:thumbnail_loc>https://untold.works/images/bf-holiday-tv-title.webp</video:thumbnail_loc>
+      <video:title>Holiday Gift Guide, 30-second streaming TV spot</video:title>
+      <video:description>Billiard Factory&apos;s Holiday Gift Guide cut for streaming TV, made with AI and directed by Joshua Semolik. It follows the guide&apos;s shopping lists, from a new cue for Dad to a game room rug for Mom.</video:description>
+      <video:content_loc>https://untold.works/video/bf-holiday-tv.mp4</video:content_loc>
+      <video:duration>30</video:duration>
     </video:video>
   </url>
   <url><loc>https://untold.works/work/engine-room</loc>

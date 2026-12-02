@@ -96,6 +96,10 @@ const images = [
   ['assets/cards/robert-glasper-blue-note-card.jpg', 'robert-glasper-blue-note-card', 'robert-glasper-blue-note-card.jpg'],
   ['assets/cards/succabone-supper-club-card.jpg', 'succabone-supper-club-card', 'succabone-supper-club-card.jpg'],
   ['assets/cards/we-were-here-card.jpg', 'we-were-here-card', 'we-were-here-card.jpg'],
+  // Colour-corrected crops of the campaigns' own artwork (the banners carry a dark overlay).
+  ['assets/cards/season-opener-kickoff.jpg', 'season-opener-kickoff', 'season-opener-kickoff.jpg'],
+  ['assets/cards/grfp-showroom.jpg', 'grfp-showroom', 'grfp-showroom.jpg'],
+  ['assets/cards/pce-october-ball.jpg', 'pce-october-ball', 'pce-october-ball.jpg'],
   // NorCal Cannabis Company launch film, We Were Here (2019): a frame from YouTube's preview images of Joshua's upload.
   ['assets/films/we-were-here-farm.jpg', 'we-were-here-farm', 'we-were-here-farm.jpg'],
   // OMI brand video (Joshua directed, 2024), frame from the 1920x1080 master in his OMI Rebranding folder.
@@ -104,6 +108,26 @@ const images = [
   ['assets/films/color-of-noize-carnegie.jpg', 'color-of-noize-carnegie', 'color-of-noize-carnegie.jpg'],
   // C.L. Bailey Factory Event film (AI), the man walking past the corner market: the case page's lead image.
   ['assets/films/factory-event-bodega.jpg', 'factory-event-bodega', 'factory-event-bodega.jpg'],
+  // OMI brand video, the starter motor close-up at 29 s, cropped to 16:10 for the case page's opening image.
+  ['assets/films/omi-starter-motor.jpg', 'omi-starter-motor', 'omi-starter-motor.jpg'],
+  // December 2026 card re-art-direction: crops of each project's own film frames, photography and campaign art.
+  ['assets/cards/spring-gallery-fall-rug.jpg', 'spring-gallery-fall-rug', 'spring-gallery-fall-rug.jpg'],
+  ['assets/cards/noxguard-crane-crew.jpg', 'noxguard-crane-crew', 'noxguard-crane-crew.jpg'],
+  ['assets/cards/clb-brand-bible-shuffleboard.jpg', 'clb-brand-bible-shuffleboard', 'clb-brand-bible-shuffleboard.jpg'],
+  ['assets/cards/brand-hub-showroom.jpg', 'brand-hub-showroom', 'brand-hub-showroom.jpg'],
+  ['assets/cards/glasper-r-r-now-trumpet.jpg', 'glasper-r-r-now-trumpet', 'glasper-r-r-now-trumpet.jpg'],
+  ['assets/cards/we-were-here-planting.jpg', 'we-were-here-planting', 'we-were-here-planting.jpg'],
+  ['assets/cards/product-films-craftsman.jpg', 'product-films-craftsman', 'product-films-craftsman.jpg'],
+  ['assets/cards/lalah-hathaway-neon.jpg', 'lalah-hathaway-neon', 'lalah-hathaway-neon.jpg'],
+  ['assets/cards/buying-guides-pit-lane.jpg', 'buying-guides-pit-lane', 'buying-guides-pit-lane.jpg'],
+  ['assets/cards/succabone-shared-table.jpg', 'succabone-shared-table', 'succabone-shared-table.jpg'],
+  ['assets/cards/savor-glaze.jpg', 'savor-glaze', 'savor-glaze.jpg'],
+  ['assets/cards/labor-day-ball-set.jpg', 'labor-day-ball-set', 'labor-day-ball-set.jpg'],
+  ['assets/cards/landing-pages-waterfront-skater.jpg', 'landing-pages-waterfront-skater', 'landing-pages-waterfront-skater.jpg'],
+  ['assets/cards/engine-room-factory-cafe.jpg', 'engine-room-factory-cafe', 'engine-room-factory-cafe.jpg'],
+  ['assets/cards/omi-brand-film-chassis.jpg', 'omi-brand-film-chassis', 'omi-brand-film-chassis.jpg'],
+  ['assets/cards/casa-schuck-courtyard-arch.jpg', 'casa-schuck-courtyard-arch', 'casa-schuck-courtyard-arch.jpg'],
+  ['assets/cards/data-studio-holiday-cue.jpg', 'data-studio-holiday-cue', 'data-studio-holiday-cue.jpg'],
 ];
 
 await mkdir(destination, { recursive: true });
