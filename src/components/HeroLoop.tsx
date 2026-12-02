@@ -31,7 +31,7 @@ export const HeroLoop = () => {
     <figure className="hero-loop">
       <div className="hero-loop-frame">
         <video ref={(element) => { video.current = element; if (element) { element.muted = true; element.setAttribute('muted', ''); } }} muted loop playsInline preload="none" poster="/video/home-loop-poster.webp" width={1280} height={720}
-          aria-label="A silent loop of 10 cuts from films Joshua Semolik made or worked on"
+          aria-label="A silent loop of 13 cuts from films Joshua Semolik made, directed or worked on"
           onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}>
           <source src="/video/home-loop.mp4" type="video/mp4" />
         </video>
@@ -40,7 +40,7 @@ export const HeroLoop = () => {
           <span>{playing ? 'Pause' : 'Play'}</span>
         </button>}
       </div>
-      <figcaption>Cuts from films I made with AI, and music films I shot or worked on.</figcaption>
+      <figcaption>Cuts from films I made with AI, launch and brand films I directed, and music films I shot or worked on.</figcaption>
     </figure>
   );
 };
