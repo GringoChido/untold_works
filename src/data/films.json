@@ -61,5 +61,17 @@
     "pages": [
       "/work/paperboy"
     ]
+  },
+  {
+    "id": "custom-built",
+    "name": "Custom Built, Billiard Factory product film",
+    "description": "A 53-second AI-created film for Billiard Factory's Custom Built page: from the timber yard and the shop floor to a finished table, built to the customer's spec. It plays on the page between Spec it and Deliver it.",
+    "contentUrl": "/video/custom-built.mp4",
+    "thumbnailUrl": "/images/custom-built-workshop-1280.webp",
+    "duration": "PT53S",
+    "creator": true,
+    "pages": [
+      "/work/product-films"
+    ]
   }
 ]

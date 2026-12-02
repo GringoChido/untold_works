@@ -41,6 +41,15 @@
       <video:duration>56</video:duration>
     </video:video>
   </url>
+  <url><loc>https://untold.works/work/product-films</loc>
+    <video:video>
+      <video:thumbnail_loc>https://untold.works/images/custom-built-workshop-1280.webp</video:thumbnail_loc>
+      <video:title>Custom Built, Billiard Factory product film</video:title>
+      <video:description>A 53-second AI-created film for Billiard Factory&apos;s Custom Built page: from the timber yard and the shop floor to a finished table, built to the customer&apos;s spec. It plays on the page between Spec it and Deliver it.</video:description>
+      <video:content_loc>https://untold.works/video/custom-built.mp4</video:content_loc>
+      <video:duration>53</video:duration>
+    </video:video>
+  </url>
   <url><loc>https://untold.works/work/c-l-bailey-factory-event</loc>
     <video:video>
       <video:thumbnail_loc>https://untold.works/images/cl-bailey-storefront-poster.jpg</video:thumbnail_loc>

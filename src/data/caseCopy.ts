@@ -22,6 +22,7 @@ export type CaseCopy = {
   pitch?: { href: string; label: string };
   films?: ReadonlyArray<CaseFilmProps>;
   youtube?: { id: string; title: string; poster: string; posterAlt: string };
+  heroFilm?: CaseFilmProps;
   youtubeFilms?: ReadonlyArray<{ id: string; title: string; poster: string; posterAlt: string; caption?: string }>;
   gallery?: ReadonlyArray<{ src: string; alt: string; caption: string; layout?: 'wide' | 'portrait' | 'landscape'; fit?: 'contain' | 'cover' }>;
   galleryNote?: string;

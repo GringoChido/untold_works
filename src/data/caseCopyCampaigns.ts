@@ -142,6 +142,16 @@ export const caseCopyCampaigns = {
     lead: 'Product films for Billiard Factory, each placed beside the choices it explains.',
     storyTitle: 'Each film has a job.',
     story: 'On Custom Built, watch the film, explore the table options, then ask about a custom build.',
+    heroFilm: {
+      id: 'custom-built-film',
+      src: '/video/custom-built.mp4',
+      mobileSrc: '/video/custom-built-mobile.mp4',
+      poster: '/images/custom-built-workshop-1280.webp',
+      width: 1920,
+      height: 1080,
+      title: 'Custom Built',
+      caption: 'Billiard Factory · 0:53 · AI-created film. From the timber yard to the finished table.',
+    },
     focus: [
       { label: 'Films', text: 'Custom Built, New Arrivals and Shuffleboard, each with its own film and shopping context.' },
       { label: 'Client', text: 'Billiard Factory.' },
