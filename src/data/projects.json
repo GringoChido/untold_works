@@ -329,11 +329,10 @@
         "line": "An arcade classic, reimagined as a launch film.",
         "card": {
           "kind": "image",
-          "src": "paperboy-card.jpg",
-          "alt": "First-person view of hands on the handlebar controls of a Paperboy arcade cabinet, the game glowing on the screen above",
+          "src": "paperboy-throw.jpg",
+          "alt": "PaperBoy in a yellow cap flings a pack toward a mint-green house while a woman waters the lawn",
           "plate": "ochre",
-          "position": "50% 50%",
-          "orientation": "portrait",
+          "position": "50% 0%",
           "credit": "Big Al’s · AI-assisted film"
         },
         "facts": [
@@ -365,10 +364,10 @@
         "line": "A launch film for a California cannabis company.",
         "card": {
           "kind": "image",
-          "src": "we-were-here-crosswalk.jpg",
-          "alt": "Red shoes stride across a rainbow-striped crosswalk",
+          "src": "we-were-here-street.jpg",
+          "alt": "A woman in a yellow jacket and blue scarf looks up on a sunlit street of red awnings, palms and a rainbow-striped signal pole",
           "plate": "ochre",
-          "position": "60% 50%",
+          "position": "55% 50%",
           "credit": "Film frame, 2019. Made with a camera."
         },
         "color": "ink",

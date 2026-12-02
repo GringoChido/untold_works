@@ -1208,6 +1208,16 @@
    720
   ]
  },
+ "paperboy-throw.jpg": {
+  "base": "paperboy-throw",
+  "width": 1080,
+  "height": 1080,
+  "widths": [
+   480,
+   800,
+   1080
+  ]
+ },
  "pce-october-ball.jpg": {
   "base": "pce-october-ball",
   "width": 314,
@@ -1936,6 +1946,18 @@
  },
  "we-were-here-planting.jpg": {
   "base": "we-were-here-planting",
+  "width": 1920,
+  "height": 1080,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   1920
+  ]
+ },
+ "we-were-here-street.jpg": {
+  "base": "we-were-here-street",
   "width": 1920,
   "height": 1080,
   "widths": [
