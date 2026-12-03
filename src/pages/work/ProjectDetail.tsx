@@ -82,7 +82,7 @@ export const ProjectDetail = () => {
               <div className="mt-6 flex max-w-[890px] flex-col items-start gap-4">
                 <p className="voice m-0 text-[clamp(21px,2vw,28px)] leading-[1.32]">{copy.lead}</p>
                 {copy.pitch && <a href={copy.pitch.href} className="pf-link">{copy.pitch.label} <span aria-hidden="true">↗</span></a>}
-                {(copy.films?.length ?? 0) + (copy.youtubeFilms?.length ?? 0) ? <a href="#project-films" className="pf-link">{(copy.films?.length ?? 0) + (copy.youtubeFilms?.length ?? 0) > 1 ? 'Watch the films' : 'Watch the film'} <span aria-hidden="true">↓</span></a> : null}
+                {!copy.heroFilm && (copy.films?.length ?? 0) + (copy.youtubeFilms?.length ?? 0) ? <a href="#project-films" className="pf-link">{(copy.films?.length ?? 0) + (copy.youtubeFilms?.length ?? 0) > 1 ? 'Watch the films' : 'Watch the film'} <span aria-hidden="true">↓</span></a> : null}
               </div>
               {credits.length > 0 && (
                 <dl className="cs-credits" aria-label="Role and credits">

@@ -140,8 +140,8 @@ export const caseCopyCampaigns = {
     value: "The films sit inside the product journey where they can explain options and show use, then hand shoppers to a consultation or showroom visit. Their placement gives the motion a job beyond filling a video gallery.",
     headline: 'Product films, placed where people shop.',
     lead: 'Product films for Billiard Factory, each placed beside the choices it explains.',
-    storyTitle: 'Each film has a job.',
-    story: 'On Custom Built, watch the film, explore the table options, then ask about a custom build.',
+    storyTitle: 'Two films, two next steps.',
+    story: 'Custom Built explains a process before the consult. New Arrivals introduces a collection before the showroom visit.',
     heroFilm: {
       id: 'custom-built-film',
       src: '/video/custom-built.mp4',
@@ -150,16 +150,15 @@ export const caseCopyCampaigns = {
       width: 1920,
       height: 1080,
       title: 'Custom Built',
-      caption: 'Billiard Factory · 0:53 · AI-created film. From the timber yard to the finished table.',
+      caption: 'Billiard Factory · 0:53 · AI-created film. It plays on the Custom Built page, between Spec it and Deliver it.',
     },
+    youtubeFilms: [
+      { id: 'a6SBB8zyits', title: 'New Arrivals', poster: 'new-arrivals-film.png', posterAlt: 'A player in a rust shirt lines up a shot on green cloth, the cue ball in the foreground, from the New Arrivals film', caption: 'Billiard Factory · 0:31. It plays on the New Arrivals page, after the tables and accessories and before the invitation to a showroom.' },
+    ],
     focus: [
       { label: 'Films', text: 'Custom Built, New Arrivals and Shuffleboard, each with its own film and shopping context.' },
       { label: 'Client', text: 'Billiard Factory.' },
       { label: 'Placement', text: 'Billiard Factory website and campaign pages.' },
-    ],
-    details: [
-      { eyebrow: 'Custom Built', title: 'Put the film next to the configuration choices.', body: 'The Custom Built page places its film between “Spec it” and “Deliver it.” The motion supports a page about selecting the table’s size, timber, stain, cloth, leather and base, then moving toward a design consultation through its separate GoHighLevel Ask an Expert form.' },
-      { eyebrow: 'New Arrivals', title: 'A film inside the product edit.', body: 'The New Arrivals page places a film after the table and game-accessory assortment, before the invitation to visit a showroom. The film is part of the page’s editorial rhythm rather than a separate video archive.' },
     ],
     links: [
       { label: 'See Custom Built ↗', href: 'https://billiardfactory.com/custom' },

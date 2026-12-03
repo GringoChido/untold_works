@@ -99,6 +99,7 @@ const images = [
   ['assets/cards/pce-october-ball.jpg', 'pce-october-ball', 'pce-october-ball.jpg'],
   // NorCal Cannabis Company launch film, We Were Here (2019): a frame from YouTube's preview images of Joshua's upload.
   ['assets/films/we-were-here-farm.jpg', 'we-were-here-farm', 'we-were-here-farm.jpg'],
+  ['assets/films/new-arrivals-film.png', 'new-arrivals-film'],
   // OMI brand video (Joshua directed, 2024), frame from the 1920x1080 master in his OMI Rebranding folder.
   ['assets/films/omi-brand-film.jpg', 'omi-brand-film', 'omi-brand-film.jpg'],
   // Color of Noize film (Joshua shot and edited), frame from his YouTube upload.

@@ -1088,6 +1088,17 @@
    1564
   ]
  },
+ "new-arrivals-film.png": {
+  "base": "new-arrivals-film",
+  "width": 1280,
+  "height": 720,
+  "widths": [
+   480,
+   800,
+   1200,
+   1280
+  ]
+ },
  "noxguard-card.jpg": {
   "base": "noxguard-card",
   "width": 600,
