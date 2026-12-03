@@ -11,9 +11,6 @@ const manifestPath = join(root, 'src/data/images.json');
 const keys = [
   'prompting-bar-cart-reference.jpg',
   'prompting-bar-cart-lifestyle.jpg',
-  'prompting-aberdeen-kitchen.jpg',
-  'prompting-astra-bar.jpg',
-  'prompting-industrial-shelf.jpg',
 ];
 
 await mkdir(destination, { recursive: true });
