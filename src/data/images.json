@@ -496,6 +496,36 @@
    1440
   ]
  },
+ "content-factory-after-dinner.png": {
+  "base": "content-factory-after-dinner",
+  "width": 1080,
+  "height": 1350,
+  "widths": [
+   480,
+   800,
+   1080
+  ]
+ },
+ "content-factory-bench-or-chair-story.png": {
+  "base": "content-factory-bench-or-chair-story",
+  "width": 1080,
+  "height": 1920,
+  "widths": [
+   480,
+   800,
+   1080
+  ]
+ },
+ "content-factory-brass-or-silver-story.png": {
+  "base": "content-factory-brass-or-silver-story",
+  "width": 1080,
+  "height": 1920,
+  "widths": [
+   480,
+   800,
+   1080
+  ]
+ },
  "content-factory-concept.png": {
   "base": "content-factory-concept",
   "width": 1344,
@@ -505,6 +535,96 @@
    800,
    1200,
    1344
+  ]
+ },
+ "content-factory-let-the-room-breathe.png": {
+  "base": "content-factory-let-the-room-breathe",
+  "width": 1080,
+  "height": 1350,
+  "widths": [
+   480,
+   800,
+   1080
+  ]
+ },
+ "content-factory-library.png": {
+  "base": "content-factory-library",
+  "width": 1080,
+  "height": 1350,
+  "widths": [
+   480,
+   800,
+   1080
+  ]
+ },
+ "content-factory-nine-or-twelve-story.png": {
+  "base": "content-factory-nine-or-twelve-story",
+  "width": 1080,
+  "height": 1920,
+  "widths": [
+   480,
+   800,
+   1080
+  ]
+ },
+ "content-factory-open-sky.png": {
+  "base": "content-factory-open-sky",
+  "width": 1080,
+  "height": 1350,
+  "widths": [
+   480,
+   800,
+   1080
+  ]
+ },
+ "content-factory-orbis-post.png": {
+  "base": "content-factory-orbis-post",
+  "width": 1080,
+  "height": 1350,
+  "widths": [
+   480,
+   800,
+   1080
+  ]
+ },
+ "content-factory-pull-up-a-chair.png": {
+  "base": "content-factory-pull-up-a-chair",
+  "width": 1080,
+  "height": 1350,
+  "widths": [
+   480,
+   800,
+   1080
+  ]
+ },
+ "content-factory-reel-poster.png": {
+  "base": "content-factory-reel-poster",
+  "width": 1080,
+  "height": 1920,
+  "widths": [
+   480,
+   800,
+   1080
+  ]
+ },
+ "content-factory-table-is-set.png": {
+  "base": "content-factory-table-is-set",
+  "width": 1080,
+  "height": 1350,
+  "widths": [
+   480,
+   800,
+   1080
+  ]
+ },
+ "content-factory-will-it-fit-story.png": {
+  "base": "content-factory-will-it-fit-story",
+  "width": 1080,
+  "height": 1920,
+  "widths": [
+   480,
+   800,
+   1080
   ]
  },
  "custom-built-phone.png": {

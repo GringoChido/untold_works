@@ -7,6 +7,7 @@ import { NotFound } from '../NotFound';
 import { CaseFilm } from '../../components/CaseFilm';
 import { CaseNext } from '../../components/CaseNext';
 import { CaseOpener } from '../../components/CaseOpener';
+import { ContentFactoryDay, ContentFactoryMonth } from '../../components/ContentFactoryShowcase';
 import { Footer } from '../../components/Footer';
 import { Header } from '../../components/Header';
 import { Img } from '../../components/Img';
@@ -91,7 +92,7 @@ export const ProjectDetail = () => {
               )}
             </section>
 
-            {project.projectPage === '/work/home-field' ? <HomeFieldFilm /> : copy.youtube ? <YouTubeFilm {...copy.youtube} /> : copy.heroFilm ? <CaseFilm {...copy.heroFilm} /> : !copy.photoStory && visual && (
+            {project.projectPage === '/work/home-field' ? <HomeFieldFilm /> : project.projectPage === '/work/content-factory' ? <ContentFactoryDay /> : copy.youtube ? <YouTubeFilm {...copy.youtube} /> : copy.heroFilm ? <CaseFilm {...copy.heroFilm} /> : !copy.photoStory && visual && (
             <figure className="m-0">
               <ProjectVisual project={project} visual={visual} poster={copy.visualLayout === 'poster'} />
               <figcaption className="lbl flex flex-wrap items-center justify-between gap-4 border-b border-current py-4 text-[13px]">
@@ -132,6 +133,7 @@ export const ProjectDetail = () => {
 
         {project.projectPage === '/work/coca-cola-femsa' && <FemsaNavigation />}
         {project.projectPage === '/work/tekniplex' && <TekniPlexCardFlow />}
+        {project.projectPage === '/work/content-factory' && <ContentFactoryMonth />}
 
         {(copy.films?.length || copy.youtubeFilms?.length) ? (
           <section id="project-films" className="flex scroll-mt-6 flex-col gap-7 pb-20 md:pb-28" aria-labelledby="project-films-title">

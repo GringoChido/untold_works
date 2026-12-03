@@ -77,4 +77,13 @@
       <video:duration>65</video:duration>
     </video:video>
   </url>
+  <url><loc>https://untold.works/work/content-factory</loc>
+    <video:video>
+      <video:thumbnail_loc>https://untold.works/images/content-factory-reel-poster-1080.webp</video:thumbnail_loc>
+      <video:title>One room, three evenings, a C.L. Bailey reel from Content Factory</video:title>
+      <video:description>A 16-second C.L. Bailey reel from Content Factory, approved by a person before it ran: the Viking table set for play, then dinner, then a gathering, in one room.</video:description>
+      <video:content_loc>https://untold.works/video/content-factory-reel.mp4</video:content_loc>
+      <video:duration>16</video:duration>
+    </video:video>
+  </url>
 </urlset>

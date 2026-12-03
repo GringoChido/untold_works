@@ -100,6 +100,18 @@ const images = [
   // NorCal Cannabis Company launch film, We Were Here (2019): a frame from YouTube's preview images of Joshua's upload.
   ['assets/films/we-were-here-farm.jpg', 'we-were-here-farm', 'we-were-here-farm.jpg'],
   ['assets/films/new-arrivals-film.png', 'new-arrivals-film'],
+  ['assets/content-factory/content-factory-orbis-post.png', 'content-factory-orbis-post'],
+  ['assets/content-factory/content-factory-brass-or-silver-story.png', 'content-factory-brass-or-silver-story'],
+  ['assets/content-factory/content-factory-table-is-set.png', 'content-factory-table-is-set'],
+  ['assets/content-factory/content-factory-pull-up-a-chair.png', 'content-factory-pull-up-a-chair'],
+  ['assets/content-factory/content-factory-let-the-room-breathe.png', 'content-factory-let-the-room-breathe'],
+  ['assets/content-factory/content-factory-library.png', 'content-factory-library'],
+  ['assets/content-factory/content-factory-open-sky.png', 'content-factory-open-sky'],
+  ['assets/content-factory/content-factory-after-dinner.png', 'content-factory-after-dinner'],
+  ['assets/content-factory/content-factory-will-it-fit-story.png', 'content-factory-will-it-fit-story'],
+  ['assets/content-factory/content-factory-bench-or-chair-story.png', 'content-factory-bench-or-chair-story'],
+  ['assets/content-factory/content-factory-nine-or-twelve-story.png', 'content-factory-nine-or-twelve-story'],
+  ['assets/content-factory/content-factory-reel-poster.png', 'content-factory-reel-poster'],
   // OMI brand video (Joshua directed, 2024), frame from the 1920x1080 master in his OMI Rebranding folder.
   ['assets/films/omi-brand-film.jpg', 'omi-brand-film', 'omi-brand-film.jpg'],
   // Color of Noize film (Joshua shot and edited), frame from his YouTube upload.
