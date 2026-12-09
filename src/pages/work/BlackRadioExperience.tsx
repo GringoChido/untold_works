@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { CaseFilm } from '../../components/CaseFilm';
+import { CaseFilm, type CaseFilmProps } from '../../components/CaseFilm';
 import { CaseNext } from '../../components/CaseNext';
 import { Header } from '../../components/Header';
 import { HouseBar } from '../../components/HouseBar';
@@ -29,12 +29,20 @@ const jobs = [
   { n: '03', name: 'The socials', line: 'The festival’s Instagram and Facebook, run with the site so every channel tells the same weekend.' },
 ];
 
+/** Three of the reels made for the festival's socials over the 2025 weekend, from Joshua's Black Radio folder. */
+const reels: CaseFilmProps[] = [
+  { id: 'bre-reel-friday-hip-hop', src: '/video/bre-reel-friday-hip-hop.mp4', poster: '/images/bre-reel-friday-hip-hop-poster.jpg', width: 720, height: 1280, title: 'Friday, hip-hop night', caption: 'August 29, 2025 · 0:36' },
+  { id: 'bre-reel-glasper-set', src: '/video/bre-reel-glasper-set.mp4', poster: '/images/bre-reel-glasper-set-poster.jpg', width: 720, height: 1280, title: 'Saturday, Robert Glasper’s set', caption: 'August 30, 2025 · 0:45' },
+  { id: 'bre-reel-saturday-recap', src: '/video/bre-reel-saturday-recap.mp4', poster: '/images/bre-reel-saturday-recap-poster.jpg', width: 720, height: 1280, title: 'Saturday, the recap', caption: 'August 31, 2025 · 0:50' },
+];
+
 const details = [
   { label: 'Festival', text: 'Blue Note Jazz Festival, Napa Valley. In 2024 the Napa festival became the Black Radio Experience.' },
   { label: 'Artist in residence', text: 'Robert Glasper.' },
   { label: 'Where and when', text: 'The Meritage Resort and Spa, Napa. Three days over Labor Day weekend.' },
   { label: 'My role', text: 'I built and managed the festival’s digital: the site, the content and the socials. I was also Content Director across four years of Blue Note’s Napa festival, including the year it took the Black Radio Experience name.' },
   { label: 'Socials', text: 'Instagram and Facebook, @bluenotejazzfestival, linked from the festival site.' },
+  { label: 'Reels', text: 'Three of the reels made for the festival’s socials over the 2025 weekend, August 29 to 31, shown at 720 by 1280 with their sound. No filming credit is claimed.' },
   { label: 'Recap films', text: 'The recap shows the scale and setting of the weekend. My role was Content Director; no filming or editing credit is claimed.' },
   { label: 'Benefiting', text: 'Aldea Children and Family Services, through a portion of the proceeds.' },
   { label: 'Pictures', text: 'The stage at night is a supplied photograph, upscaled with AI. The desktop and phone views are captures of the live page in December 2026, with the floating accessibility button hidden.' },
@@ -123,6 +131,18 @@ export const BlackRadioExperience = () => {
             <a className="text-link" href="https://www.youtube.com/watch?v=P9wOi_TjPWs&t=7s" target="_blank" rel="noopener noreferrer">Watch the 2024 recap ↗</a>
             <a className="text-link" href="https://www.youtube.com/watch?v=000xjrlHSnQ" target="_blank" rel="noopener noreferrer">Watch the 2025 recap ↗</a>
             <a className="text-link" href="https://www.instagram.com/bluenotejazzfestival/" target="_blank" rel="noopener noreferrer">See the socials ↗</a>
+          </div>
+        </section>
+
+        {/* The socials */}
+        <section className="flex flex-col gap-8 border-t border-ink px-5 py-16 md:px-16 md:py-24" aria-labelledby="socials-headline">
+          <LabelRow left="03 · The socials" right="Three reels from the 2025 weekend" />
+          <div className="grid gap-x-16 gap-y-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-end">
+            <h2 id="socials-headline" className="name text-[clamp(36px,4.2vw,60px)] leading-[0.95] tracking-[-0.03em] [text-wrap:balance]">Friday night’s reel was ready on Friday night.</h2>
+            <p className="max-w-[560px] text-[18px] leading-[1.5]">Three of the reels made for the festival’s Instagram and Facebook over the 2025 weekend. Friday’s and Saturday’s were finished the same night as the sets they show. No filming credit is claimed.</p>
+          </div>
+          <div className="grid gap-8 md:grid-cols-3 md:gap-6">
+            {reels.map((reel) => <CaseFilm key={reel.id} {...reel} />)}
           </div>
         </section>
 
