@@ -34,10 +34,10 @@ const legend: readonly { kind: Attribution; line: string }[] = [
 ];
 
 const principles = [
-  { title: 'Start from a decision someone has to make.', line: 'Every view starts from a plain question someone on the team needs answered. The evidence comes second.' },
-  { title: 'Put a name beside the evidence.', line: 'A signal is useful only when someone owns the next step and can take it in the tool they already use: the CRM, the email platform, the page.' },
-  { title: 'Keep the measures honest.', line: 'A platform’s claim, a recorded sale and a possible match stay separate. A gap in the data is shown as a gap.' },
-  { title: 'Send the learning back to the creative.', line: 'The payoff for a brand or agency team is the next brief: a sharper image, a clearer page, a better-timed send, a media test with a defined outcome.' },
+  'Start from a decision someone has to make.',
+  'Put a name beside the evidence.',
+  'Keep the measures honest.',
+  'Send the learning back to the creative.',
 ];
 
 const stop = stopBySlug('data-studio');
@@ -97,7 +97,7 @@ export function MarketingIntelligence() {
         </div>
       </div>
       <ul className="dsc-how-list">
-        {principles.map((item) => <li key={item.title} data-reveal><h3>{item.title}</h3></li>)}
+        {principles.map((item) => <li key={item} data-reveal><h3>{item}</h3></li>)}
       </ul>
     </section>
 
@@ -225,16 +225,6 @@ export function MarketingIntelligence() {
           </ol>
           <p className="dsc-rhythm-note">The team works in its existing tools. Data Studio supports decisions; it does not automatically change budgets, send customer messages or close deals.</p>
         </div>
-      </section>
-
-      <section className="dsc-how" aria-labelledby="principles-title">
-        <div className="dsc-how-head">
-          <h2 id="principles-title">How I work, in full.</h2>
-          <p>I lead the strategy and stay close to what happens after launch. That means maintaining the website, improving the shopping experience, adjusting the campaign and helping the team act on what customers do. Data Studio connects those decisions across platforms. In an agency or brand team, that means evidence in the brief, a clear handoff to sales and an agreed next step after every review.</p>
-        </div>
-        <ul className="dsc-how-list">
-          {principles.map((item) => <li key={item.title}><h3>{item.title}</h3><p>{item.line}</p></li>)}
-        </ul>
       </section>
 
       <dl className="dsc-notes">

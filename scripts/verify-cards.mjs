@@ -270,6 +270,8 @@ const studioText = decode(studio);
 const shipped = studioText.indexOf('A change shipped'), deeper = studioText.indexOf('Go deeper');
 if (shipped < 0 || deeper < 0 || shipped > deeper) fail('/data-studio: "A change shipped" must come before "Go deeper"');
 expectIn(studioText, 'I direct Data Studio. It is built through Untold.works for the Billiard Factory team.', '/data-studio');
+// December 2026: the four how-I-work points appear once (Joshua kept the short version).
+if (studioText.split('Start from a decision someone has to make.').length !== 2 || studioText.includes('How I work, in full')) fail('/data-studio: how-I-work points must appear once');
 for (const phrase of ['source', 'incomplete records', 'illustrative scenarios', 'first human reply', 'CRM', 'recorded', 'Fourteen', 'Synthetic example']) expectIn(studioText, phrase, 'data studio evidence boundaries');
 expectIn(studio, 'class="dsc-loop', 'data studio system map');
 for (const needle of ['dsc-route', 'Interchange', 'the whole line']) if (studio.includes(needle)) fail('data studio: transit-line graphic or wording: ' + needle);
