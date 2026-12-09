@@ -456,3 +456,9 @@ Each step is short, can be looked at on its own, and ends with `npm run build`, 
 - Whether "No shoot days" is true for the whole program.
 - How you want the numbers credited (team or yours), and both brands' OK.
 - Price or no price on the pilot.
+
+## December 9: the landing, redesigned (Joshua: "Find your problem needs a redesign", "Visual Cards, NOT A LIST")
+
+- **What we do.** A short statement and two paragraphs under the reel, for video and photo: what we make, how it starts (a camera or AI, directed shot by shot), and that a person checks every frame.
+- **What we make.** The five mixed tiles became three offer cards of one size: Commercials, Product photos and Every launch, each with its problem quote, one line from its page and a link. They keep `data-tile`, so their art follows the tile rule. The pilot box and the camera box left the block: the pilot stays in the hero and the close, and the intro links to the camera section.
+- **Every film.** The three grouped lists ("Made with AI", "Shot with a camera, before AI", "More films") became one wall of eleven film cards, one frame each, plus a "Your film next" card that starts a brief, so every row is full at four, three and two columns. Frames and sources are listed in `assets/README.md`.

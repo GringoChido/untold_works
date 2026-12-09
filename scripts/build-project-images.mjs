@@ -171,6 +171,18 @@ const images = [
   // Film cards on the case pages whose films now play in the Studio: frames that appear nowhere else.
   ['assets/studio/studio-fe-truck.jpg', 'studio-fe-truck', 'studio-fe-truck.jpg'],
   ['assets/studio/studio-holiday-rug.jpg', 'studio-holiday-rug', 'studio-holiday-rug.jpg'],
+  // The Studio's film cards: one frame from each film, cropped 4:5, shown nowhere else.
+  ['assets/studio/films/studio-film-factory-event.jpg', 'studio-film-factory-event', 'studio-film-factory-event.jpg'],
+  ['assets/studio/films/studio-film-paperboy.jpg', 'studio-film-paperboy', 'studio-film-paperboy.jpg'],
+  ['assets/studio/films/studio-film-shoot-pool.jpg', 'studio-film-shoot-pool', 'studio-film-shoot-pool.jpg'],
+  ['assets/studio/films/studio-film-custom-built.jpg', 'studio-film-custom-built', 'studio-film-custom-built.jpg'],
+  ['assets/studio/films/studio-film-succabone.jpg', 'studio-film-succabone', 'studio-film-succabone.jpg'],
+  ['assets/studio/films/studio-film-black-friday.jpg', 'studio-film-black-friday', 'studio-film-black-friday.jpg'],
+  ['assets/studio/films/studio-film-holiday.jpg', 'studio-film-holiday', 'studio-film-holiday.jpg'],
+  ['assets/studio/films/studio-film-we-were-here.jpg', 'studio-film-we-were-here', 'studio-film-we-were-here.jpg'],
+  ['assets/studio/films/studio-film-r-r-now.jpg', 'studio-film-r-r-now', 'studio-film-r-r-now.jpg'],
+  ['assets/studio/films/studio-film-omi.jpg', 'studio-film-omi', 'studio-film-omi.jpg'],
+  ['assets/studio/films/studio-film-new-arrivals.jpg', 'studio-film-new-arrivals', 'studio-film-new-arrivals.jpg'],
 ];
 
 await mkdir(destination, { recursive: true });

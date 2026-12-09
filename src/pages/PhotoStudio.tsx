@@ -10,7 +10,7 @@ import { ThroughLine } from '../components/ThroughLine';
 import { stopBySlug } from '../data/categories';
 import metadata from '../data/seo.json';
 import { usePageMeta } from '../hooks/usePageMeta';
-import { STUDIO_PILOT_HREF } from '../site';
+import { STUDIO_BRIEF_HREF, STUDIO_PILOT_HREF } from '../site';
 import './PhotoStudio.css';
 
 const months = ['06', '07', '08', '09', '10', '11'];
@@ -23,27 +23,21 @@ const stages = [
   { name: 'Deliver', people: 'We finish it for every place it runs.', ai: 'Nothing. People sign it off.' },
 ];
 
-type Film = { title: string; client: string; role?: string; length: string; to: string; where: string };
+type Film = { title: string; client: string; length: string; to: string; where: string; frame: string; alt: string };
 
-/** Every film on the site that Joshua directed, and the one page where each plays. Roles as the case pages state them. */
-const films: { made: string; list: Film[] }[] = [
-  { made: 'Made with AI', list: [
-    { title: 'The Factory Event', client: 'C.L. Bailey', role: 'Concept, creative direction and AI production', length: '1:05', to: '/work/c-l-bailey-factory-event', where: 'Factory Event' },
-    { title: 'PaperBoy', client: 'Big Al’s', role: 'Concept, creative direction and AI-assisted film', length: '0:56', to: '/work/paperboy', where: 'PaperBoy' },
-    { title: 'Shoot Pool, Not People!', client: 'Billiard Factory', role: 'Creative direction', length: '0:43', to: '/work/home-field', where: 'Home Field' },
-    { title: 'Custom Built', client: 'Billiard Factory', role: 'Creative direction', length: '0:53', to: '/work/product-films', where: 'Product films' },
-    { title: 'Didn’t Cook. We Did.', client: 'Succabone Supper Club', role: 'Creative direction and AI production', length: '0:21', to: '/studio/commercial', where: 'Commercials' },
-    { title: 'Black Friday Gift Guide', client: 'Billiard Factory', role: 'Directed', length: '0:30', to: '/studio/every-month', where: 'Every launch' },
-    { title: 'Holiday Gift Guide', client: 'Billiard Factory', role: 'Directed', length: '0:30', to: '/studio/every-month', where: 'Every launch' },
-  ] },
-  { made: 'Shot with a camera, before AI', list: [
-    { title: 'We Were Here', client: 'NorCal Cannabis Company', role: 'Director, preproduction and edit', length: '1:39', to: '/work/we-were-here', where: 'We Were Here' },
-    { title: 'R+R=NOW', client: 'Robert Glasper, Blue Note', role: 'Directed, shot and edited', length: '0:51', to: '/work/robert-glasper-blue-note#release-films', where: 'Robert Glasper' },
-  ] },
-  { made: 'More films', list: [
-    { title: 'OMI brand video', client: 'OMI Growth', role: 'Director', length: '1:25', to: '/work/omi-lead-intake', where: 'OMI' },
-    { title: 'New Arrivals', client: 'Billiard Factory', length: '0:31', to: '/work/product-films', where: 'Product films' },
-  ] },
+/** Every film on the site that Joshua directed: one frame from the film itself, shown nowhere else, and the one page where it plays. */
+const films: Film[] = [
+  { title: 'PaperBoy', client: 'Big Al’s', length: '0:56', to: '/work/paperboy', where: 'PaperBoy', frame: 'studio-film-paperboy.jpg', alt: 'A PaperBoy pack hits a window and cracks the glass' },
+  { title: 'R+R=NOW', client: 'Robert Glasper, Blue Note', length: '0:51', to: '/work/robert-glasper-blue-note#release-films', where: 'Robert Glasper', frame: 'studio-film-r-r-now.jpg', alt: 'Hands on a trumpet’s valves in hot orange light' },
+  { title: 'We Were Here', client: 'NorCal Cannabis Company', length: '1:39', to: '/work/we-were-here', where: 'We Were Here', frame: 'studio-film-we-were-here.jpg', alt: 'A man studies a cannabis plant through a lit magnifying glass' },
+  { title: 'Didn’t Cook. We Did.', client: 'Succabone Supper Club', length: '0:21', to: '/studio/commercial', where: 'Commercials', frame: 'studio-film-succabone.jpg', alt: 'A man in a tie laughs back in his armchair, drink in hand, as a chef waits by the drinks cart' },
+  { title: 'Shoot Pool, Not People!', client: 'Billiard Factory', length: '0:43', to: '/work/home-field', where: 'Home Field', frame: 'studio-film-shoot-pool.jpg', alt: 'A woman throws both arms up, a cowboy hat in one hand' },
+  { title: 'Custom Built', client: 'Billiard Factory', length: '0:53', to: '/work/product-films', where: 'Product films', frame: 'studio-film-custom-built.jpg', alt: 'The oak legs of a pool table base crossing in an X' },
+  { title: 'The Factory Event', client: 'C.L. Bailey', length: '1:05', to: '/work/c-l-bailey-factory-event', where: 'Factory Event', frame: 'studio-film-factory-event.jpg', alt: 'A man with a cigar browses pool tables on his phone' },
+  { title: 'OMI brand video', client: 'OMI Growth', length: '1:25', to: '/work/omi-lead-intake', where: 'OMI', frame: 'studio-film-omi.jpg', alt: 'A combine harvester cutting through golden wheat' },
+  { title: 'Black Friday Gift Guide', client: 'Billiard Factory', length: '0:30', to: '/studio/every-month', where: 'Every launch', frame: 'studio-film-black-friday.jpg', alt: 'A woman lines up a shot on a blue pool table, the red ball on the lip of the corner pocket, her family by the fire' },
+  { title: 'New Arrivals', client: 'Billiard Factory', length: '0:31', to: '/work/product-films', where: 'Product films', frame: 'studio-film-new-arrivals.jpg', alt: 'A man lines up a shot on green cloth in a glass room at dusk' },
+  { title: 'Holiday Gift Guide', client: 'Billiard Factory', length: '0:30', to: '/studio/every-month', where: 'Every launch', frame: 'studio-film-holiday.jpg', alt: 'A red ribbon and bow on a cream box, the film’s opening frame' },
 ];
 
 /** Stop 02, the Studio: photo and film made with AI, for brands. The one part of the site that sells a service, and it speaks as "we". */
@@ -61,40 +55,60 @@ export const PhotoStudio = () => {
           <h1 id="ps-title">Six months of campaign photo and film, made with AI.</h1>
           <p className="ps-hero-sub">Directed by people who spent years behind a camera.</p>
           <div className="ps-actions">
-            <a className="ps-btn" href="#problems">Find your problem <span aria-hidden="true">↓</span></a>
+            <a className="ps-btn" href="#problems">See what we make <span aria-hidden="true">↓</span></a>
             <a className="ps-btn ps-btn--line" href={STUDIO_PILOT_HREF}>Send us one product photo <span aria-hidden="true">→</span></a>
           </div>
         </div>
         <p className="ps-hero-credit">Reel: shots from the finished films PaperBoy for Big Al’s, C.L. Bailey’s Factory Event, and Billiard Factory’s Custom Built and Shoot Pool, Not People! All made with AI. <a href="#films">Every film, and where it plays <span aria-hidden="true">↓</span></a></p>
       </section>
 
-      <section id="problems" className="ps-problems" aria-labelledby="ps-problems-title">
-        <h2 id="ps-problems-title" className="ps-h2">Find your problem.</h2>
-        <div className="ps-tiles">
-          <Link to="/studio/commercial" data-tile="/studio/commercial" className="ps-tile ps-tile--commercial plate-burgundy">
-            <span className="ps-tile-art"><StudioLoop src="/video/studio-paperboy-tile.mp4" poster="/images/studio-paperboy-tile-poster-800.webp" width={540} height={960} label="PaperBoy rides his red bike with a basket full of PaperBoy packs, then a woman on her porch holds one up, from the final film made with AI" control={false} /></span>
-            <span className="ps-tile-text"><span className="ps-tile-n">01 · Commercials</span><strong>“We need a commercial and can’t afford a shoot.”</strong><span className="ps-tile-go" aria-hidden="true">→</span></span>
-          </Link>
-          <Link to="/studio/catalog" data-tile="/studio/catalog" className="ps-tile ps-tile--catalog plate-ochre">
-            <span className="ps-tile-art ps-tile-split">
-              <Img src="studio-cards-catalog.jpg" alt="A leather card case with two decks, a score pad and pencil, photographed on white" sizes="(max-width: 767px) 50vw, 25vw" />
-              <Img src="studio-cards-table.jpg" alt="The same card case on a wooden table between three friends laughing over a hand of cards" sizes="(max-width: 767px) 50vw, 25vw" />
+      <section className="ps-intro" aria-labelledby="ps-intro-title">
+        <p className="ps-label">What we do</p>
+        <h2 id="ps-intro-title">Films and photographs for brands that need to be seen this week, not next quarter.</h2>
+        <div className="ps-intro-copy">
+          <p>We make commercials, product photos and a steady stream of content for every launch. Some of it starts on a set <a href="#camera">with a camera</a>. Some of it starts with AI, directed shot by shot against your real product.</p>
+          <p>The tools changed. The taste didn’t. A person picks, cuts and checks every frame before your audience ever sees it.</p>
+        </div>
+      </section>
+
+      <section id="problems" className="ps-offers" aria-labelledby="ps-offers-title">
+        <div className="ps-section-head">
+          <h2 id="ps-offers-title" className="ps-h2">What we make.</h2>
+          <p>Three problems we hear, and what we make for each. Pick the one that sounds like yours.</p>
+        </div>
+        <div className="ps-offer-grid">
+          <Link to="/studio/commercial" data-tile="/studio/commercial" className="ps-offer plate-burgundy">
+            <span className="ps-offer-art"><StudioLoop src="/video/studio-paperboy-tile.mp4" poster="/images/studio-paperboy-tile-poster-800.webp" width={540} height={960} label="PaperBoy rides his red bike with a basket full of PaperBoy packs, then a woman on her porch holds one up, from the final film made with AI" control={false} /></span>
+            <span className="ps-offer-text">
+              <span className="ps-offer-n">01 · Commercials</span>
+              <strong>“We need a commercial and can’t afford a shoot.”</strong>
+              <span className="ps-offer-line">A 15 to 60 second film with a cast, locations and music. No crew on location.</span>
+              <span className="ps-offer-go">See commercials <span aria-hidden="true">→</span></span>
             </span>
-            <span className="ps-tile-text"><span className="ps-tile-n">02 · Product photos</span><strong>“Our photos look like a catalog.”</strong><span className="ps-tile-go" aria-hidden="true">→</span></span>
           </Link>
-          <Link to="/studio/every-month" data-tile="/studio/every-month" className="ps-tile ps-tile--month plate-teal">
-            <span className="ps-tile-art ps-tile-cycle">
-              {months.map((month, index) => <Img key={month} src={`studio-month-${month}.jpg`} alt="" sizes="(max-width: 767px) 50vw, 25vw" style={{ '--i': index } as CSSProperties} />)}
+          <Link to="/studio/catalog" data-tile="/studio/catalog" className="ps-offer plate-ochre">
+            <span className="ps-offer-art">
+              <Img src="studio-cards-table.jpg" alt="A leather card case on a wooden table between three friends laughing over a hand of cards" sizes="(max-width: 767px) 100vw, 33vw" />
+              <span className="ps-offer-inset"><span className="ps-offer-chip">Your photo</span><Img src="studio-cards-catalog.jpg" alt="The same card case with two decks, a score pad and pencil, photographed on white" sizes="(max-width: 767px) 40vw, 14vw" /></span>
             </span>
-            <span className="ps-tile-text"><span className="ps-tile-n">03 · Every launch</span><strong>“We launch something every month.”</strong><span className="ps-tile-go" aria-hidden="true">→</span></span>
+            <span className="ps-offer-text">
+              <span className="ps-offer-n">02 · Product photos</span>
+              <strong>“Our photos look like a catalog.”</strong>
+              <span className="ps-offer-line">Your catalog photo, placed in a room your customer would actually live in.</span>
+              <span className="ps-offer-go">See product photos <span aria-hidden="true">→</span></span>
+            </span>
           </Link>
-          <a href={STUDIO_PILOT_HREF} className="ps-tile ps-tile--pilot plate-orange">
-            <span className="ps-tile-text"><span className="ps-tile-n">Not sure?</span><strong>Send us one product photo.</strong><span className="ps-tile-small">Three finished frames back in a week.</span><span className="ps-tile-go" aria-hidden="true">→</span></span>
-          </a>
-          <a href="#camera" data-tile="/studio" className="ps-tile ps-tile--camera plate-ink">
-            <span className="ps-tile-art"><Img src="studio-camera-reach.jpg" alt="A bass player reaches up to tune, his back to the camera, in black and white" sizes="(max-width: 767px) 50vw, 25vw" /></span>
-            <span className="ps-tile-text"><span className="ps-tile-n">Shot</span><strong>When it has to be real, we bring a camera.</strong><span className="ps-tile-go" aria-hidden="true">↓</span></span>
-          </a>
+          <Link to="/studio/every-month" data-tile="/studio/every-month" className="ps-offer plate-teal">
+            <span className="ps-offer-art ps-offer-cycle">
+              {months.map((month, index) => <Img key={month} src={`studio-month-${month}.jpg`} alt="" sizes="(max-width: 767px) 100vw, 33vw" style={{ '--i': index } as CSSProperties} />)}
+            </span>
+            <span className="ps-offer-text">
+              <span className="ps-offer-n">03 · Every launch</span>
+              <strong>“We launch something every month.”</strong>
+              <span className="ps-offer-line">A campaign’s worth of stills and film every month, made to one look.</span>
+              <span className="ps-offer-go">See every launch <span aria-hidden="true">→</span></span>
+            </span>
+          </Link>
         </div>
       </section>
 
@@ -111,20 +125,20 @@ export const PhotoStudio = () => {
           <h2 id="ps-films-title" className="ps-h2">Every film, and where it plays.</h2>
           <p>Each one plays in one place: the page that tells its story.</p>
         </div>
-        {films.map((group) => <div key={group.made} className="ps-reel-group">
-          <h3 className="ps-label">{group.made}</h3>
-          <ol className="ps-reel-list">
-            {group.list.map((film) => <li key={film.title}>
-              <Link to={film.to}>
-                <strong>{film.title}</strong>
-                <span>{film.client}</span>
-                <span>{film.role}</span>
-                <span>{film.length}</span>
-                <span className="ps-reel-where">{film.where} <span aria-hidden="true">→</span></span>
-              </Link>
-            </li>)}
-          </ol>
-        </div>)}
+        <div className="ps-filmgrid">
+          {films.map((film) => <Link key={film.title} to={film.to} className="ps-film">
+            <span className="ps-film-art"><Img src={film.frame} alt={film.alt} sizes="(max-width: 899px) 50vw, (max-width: 1099px) 33vw, 25vw" /></span>
+            <strong>{film.title}</strong>
+            <span className="ps-film-meta">{film.client} · {film.length}</span>
+            <span className="ps-film-where"><em>Plays on</em>{film.where}{'\u00a0'}<span aria-hidden="true">→</span></span>
+          </Link>)}
+          <a href={STUDIO_BRIEF_HREF} className="ps-film ps-film--next plate-orange">
+            <span className="ps-film-art"><span className="ps-film-next">Your film next.</span></span>
+            <strong>Tell us what you’re launching.</strong>
+            <span className="ps-film-meta">The product, the date and where it runs.</span>
+            <span className="ps-film-where">Start a brief{'\u00a0'}<span aria-hidden="true">→</span></span>
+          </a>
+        </div>
       </section>
 
       <section className="ps-how" aria-labelledby="ps-how-title">

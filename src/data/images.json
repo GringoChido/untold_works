@@ -1747,6 +1747,112 @@
    1280
   ]
  },
+ "studio-film-black-friday.jpg": {
+  "base": "studio-film-black-friday",
+  "width": 512,
+  "height": 640,
+  "widths": [
+   480,
+   512
+  ]
+ },
+ "studio-film-custom-built.jpg": {
+  "base": "studio-film-custom-built",
+  "width": 864,
+  "height": 1080,
+  "widths": [
+   480,
+   800,
+   864
+  ]
+ },
+ "studio-film-factory-event.jpg": {
+  "base": "studio-film-factory-event",
+  "width": 576,
+  "height": 720,
+  "widths": [
+   480,
+   576
+  ]
+ },
+ "studio-film-holiday.jpg": {
+  "base": "studio-film-holiday",
+  "width": 576,
+  "height": 720,
+  "widths": [
+   480,
+   576
+  ]
+ },
+ "studio-film-new-arrivals.jpg": {
+  "base": "studio-film-new-arrivals",
+  "width": 576,
+  "height": 720,
+  "widths": [
+   480,
+   576
+  ]
+ },
+ "studio-film-omi.jpg": {
+  "base": "studio-film-omi",
+  "width": 864,
+  "height": 1080,
+  "widths": [
+   480,
+   800,
+   864
+  ]
+ },
+ "studio-film-paperboy.jpg": {
+  "base": "studio-film-paperboy",
+  "width": 1080,
+  "height": 1350,
+  "widths": [
+   480,
+   800,
+   1080
+  ]
+ },
+ "studio-film-r-r-now.jpg": {
+  "base": "studio-film-r-r-now",
+  "width": 864,
+  "height": 1080,
+  "widths": [
+   480,
+   800,
+   864
+  ]
+ },
+ "studio-film-shoot-pool.jpg": {
+  "base": "studio-film-shoot-pool",
+  "width": 864,
+  "height": 1080,
+  "widths": [
+   480,
+   800,
+   864
+  ]
+ },
+ "studio-film-succabone.jpg": {
+  "base": "studio-film-succabone",
+  "width": 1080,
+  "height": 1350,
+  "widths": [
+   480,
+   800,
+   1080
+  ]
+ },
+ "studio-film-we-were-here.jpg": {
+  "base": "studio-film-we-were-here",
+  "width": 864,
+  "height": 1080,
+  "widths": [
+   480,
+   800,
+   864
+  ]
+ },
  "studio-holiday-rug.jpg": {
   "base": "studio-holiday-rug",
   "width": 1280,
