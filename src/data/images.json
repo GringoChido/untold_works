@@ -1691,6 +1691,270 @@
    320
   ]
  },
+ "studio-airhockey-catalog.jpg": {
+  "base": "studio-airhockey-catalog",
+  "width": 2048,
+  "height": 1360,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2048
+  ]
+ },
+ "studio-airhockey-corrected.jpg": {
+  "base": "studio-airhockey-corrected",
+  "width": 2048,
+  "height": 1360,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2048
+  ]
+ },
+ "studio-airhockey-first.jpg": {
+  "base": "studio-airhockey-first",
+  "width": 2048,
+  "height": 1360,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2048
+  ]
+ },
+ "studio-camera-bass.jpg": {
+  "base": "studio-camera-bass",
+  "width": 1280,
+  "height": 720,
+  "widths": [
+   480,
+   800,
+   1200,
+   1280
+  ]
+ },
+ "studio-camera-console.jpg": {
+  "base": "studio-camera-console",
+  "width": 1280,
+  "height": 720,
+  "widths": [
+   480,
+   800,
+   1200,
+   1280
+  ]
+ },
+ "studio-camera-drums.jpg": {
+  "base": "studio-camera-drums",
+  "width": 1280,
+  "height": 720,
+  "widths": [
+   480,
+   800,
+   1200,
+   1280
+  ]
+ },
+ "studio-camera-keys.jpg": {
+  "base": "studio-camera-keys",
+  "width": 1280,
+  "height": 720,
+  "widths": [
+   480,
+   800,
+   1200,
+   1280
+  ]
+ },
+ "studio-camera-reach.jpg": {
+  "base": "studio-camera-reach",
+  "width": 1280,
+  "height": 720,
+  "widths": [
+   480,
+   800,
+   1200,
+   1280
+  ]
+ },
+ "studio-camera-sax.jpg": {
+  "base": "studio-camera-sax",
+  "width": 1280,
+  "height": 720,
+  "widths": [
+   480,
+   800,
+   1200,
+   1280
+  ]
+ },
+ "studio-cards-catalog.jpg": {
+  "base": "studio-cards-catalog",
+  "width": 2048,
+  "height": 1360,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2048
+  ]
+ },
+ "studio-cards-table.jpg": {
+  "base": "studio-cards-table",
+  "width": 2048,
+  "height": 1360,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2048
+  ]
+ },
+ "studio-fe-corner-poster.jpg": {
+  "base": "studio-fe-corner-poster",
+  "width": 2206,
+  "height": 946,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2206
+  ]
+ },
+ "studio-fe-corner-still.jpg": {
+  "base": "studio-fe-corner-still",
+  "width": 3168,
+  "height": 1344,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2400
+  ]
+ },
+ "studio-fe-truck.jpg": {
+  "base": "studio-fe-truck",
+  "width": 1280,
+  "height": 720,
+  "widths": [
+   480,
+   800,
+   1200,
+   1280
+  ]
+ },
+ "studio-holiday-rug.jpg": {
+  "base": "studio-holiday-rug",
+  "width": 1280,
+  "height": 720,
+  "widths": [
+   480,
+   800,
+   1200,
+   1280
+  ]
+ },
+ "studio-month-06.jpg": {
+  "base": "studio-month-06",
+  "width": 614,
+  "height": 768,
+  "widths": [
+   480,
+   614
+  ]
+ },
+ "studio-month-07.jpg": {
+  "base": "studio-month-07",
+  "width": 614,
+  "height": 768,
+  "widths": [
+   480,
+   614
+  ]
+ },
+ "studio-month-08.jpg": {
+  "base": "studio-month-08",
+  "width": 1152,
+  "height": 1440,
+  "widths": [
+   480,
+   800,
+   1152
+  ]
+ },
+ "studio-month-09.jpg": {
+  "base": "studio-month-09",
+  "width": 1433,
+  "height": 1792,
+  "widths": [
+   480,
+   800,
+   1200,
+   1433
+  ]
+ },
+ "studio-month-10.jpg": {
+  "base": "studio-month-10",
+  "width": 1216,
+  "height": 1520,
+  "widths": [
+   480,
+   800,
+   1200,
+   1216
+  ]
+ },
+ "studio-month-11.jpg": {
+  "base": "studio-month-11",
+  "width": 704,
+  "height": 880,
+  "widths": [
+   480,
+   704
+  ]
+ },
+ "studio-paperboy-tile-poster.jpg": {
+  "base": "studio-paperboy-tile-poster",
+  "width": 1080,
+  "height": 1920,
+  "widths": [
+   480,
+   800,
+   1080
+  ]
+ },
+ "studio-reel-poster.jpg": {
+  "base": "studio-reel-poster",
+  "width": 1280,
+  "height": 720,
+  "widths": [
+   480,
+   800,
+   1200,
+   1280
+  ]
+ },
+ "studio-times-square-poster.jpg": {
+  "base": "studio-times-square-poster",
+  "width": 2206,
+  "height": 946,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2206
+  ]
+ },
  "succabone-cocktails.jpg": {
   "base": "succabone-cocktails",
   "width": 1080,

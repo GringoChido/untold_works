@@ -152,7 +152,33 @@ const images = [
   // Film posters that are not also a cut in the home loop.
   ['assets/films/color-of-noize-violin.jpg', 'color-of-noize-violin', 'color-of-noize-violin.jpg'],
   ['assets/films/omi-brand-film-ride.jpg', 'omi-brand-film-ride', 'omi-brand-film-ride.jpg'],
-  ['assets/campaigns/clb-ooh-trestle-street.png', 'clb-ooh-trestle-street', 'clb-ooh-trestle-street.png'],
+  ['assets/campaigns/clb-ooh-trestle-street.png', 'clb-ooh-trestle-street', 'clb-ooh-trestle-street.png'],  // The Studio, December 2026: frames and stills from Joshua's own Higgsfield account (see assets/README.md), and
+  // black-and-white frames from the R+R=NOW release film he directed, shot and edited.
+  ['assets/studio/studio-reel-poster.jpg', 'studio-reel-poster', 'studio-reel-poster.jpg'],
+  ['assets/studio/studio-paperboy-tile-poster.jpg', 'studio-paperboy-tile-poster', 'studio-paperboy-tile-poster.jpg'],
+  ['assets/studio/studio-times-square-poster.jpg', 'studio-times-square-poster', 'studio-times-square-poster.jpg'],
+  ['assets/studio/studio-fe-corner-still.jpg', 'studio-fe-corner-still', 'studio-fe-corner-still.jpg'],
+  ['assets/studio/studio-fe-corner-poster.jpg', 'studio-fe-corner-poster', 'studio-fe-corner-poster.jpg'],
+  ['assets/studio/studio-cards-catalog.jpg', 'studio-cards-catalog', 'studio-cards-catalog.jpg'],
+  ['assets/studio/studio-cards-table.jpg', 'studio-cards-table', 'studio-cards-table.jpg'],
+  ['assets/studio/studio-airhockey-catalog.jpg', 'studio-airhockey-catalog', 'studio-airhockey-catalog.jpg'],
+  ['assets/studio/studio-airhockey-first.jpg', 'studio-airhockey-first', 'studio-airhockey-first.jpg'],
+  ['assets/studio/studio-airhockey-corrected.jpg', 'studio-airhockey-corrected', 'studio-airhockey-corrected.jpg'],
+  ['assets/studio/studio-month-06.jpg', 'studio-month-06', 'studio-month-06.jpg'],
+  ['assets/studio/studio-month-07.jpg', 'studio-month-07', 'studio-month-07.jpg'],
+  ['assets/studio/studio-month-08.jpg', 'studio-month-08', 'studio-month-08.jpg'],
+  ['assets/studio/studio-month-09.jpg', 'studio-month-09', 'studio-month-09.jpg'],
+  ['assets/studio/studio-month-10.jpg', 'studio-month-10', 'studio-month-10.jpg'],
+  ['assets/studio/studio-month-11.jpg', 'studio-month-11', 'studio-month-11.jpg'],
+  ['assets/studio/studio-camera-drums.jpg', 'studio-camera-drums', 'studio-camera-drums.jpg'],
+  ['assets/studio/studio-camera-keys.jpg', 'studio-camera-keys', 'studio-camera-keys.jpg'],
+  ['assets/studio/studio-camera-sax.jpg', 'studio-camera-sax', 'studio-camera-sax.jpg'],
+  ['assets/studio/studio-camera-bass.jpg', 'studio-camera-bass', 'studio-camera-bass.jpg'],
+  ['assets/studio/studio-camera-console.jpg', 'studio-camera-console', 'studio-camera-console.jpg'],
+  ['assets/studio/studio-camera-reach.jpg', 'studio-camera-reach', 'studio-camera-reach.jpg'],
+  // Film cards on the case pages whose films now play in the Studio: frames that appear nowhere else.
+  ['assets/studio/studio-fe-truck.jpg', 'studio-fe-truck', 'studio-fe-truck.jpg'],
+  ['assets/studio/studio-holiday-rug.jpg', 'studio-holiday-rug', 'studio-holiday-rug.jpg'],
 ];
 
 await mkdir(destination, { recursive: true });
