@@ -5,7 +5,7 @@ https://untoldworks1.netlify.app/* https://untold.works/:splat 301!
 # Old routes from the site before October 2026, each to the nearest new route.
 /portfolio/noxguard-brand-rebrand          /work/noxguard        301
 /portfolio/omi-lead-intake-qualification   /work/omi-lead-intake 301
-/portfolio/black-radio-experience         /work/robert-glasper-blue-note#black-radio-experience 301
+/portfolio/black-radio-experience         /work/black-radio-experience 301
 /portfolio/billiard-factory-retail-architecture /work/billiard-factory-and-c-l-bailey 301
 /portfolio/casa-schuck                   /experience     301
 /portfolio/qmillion                      /work/qmillion        301
@@ -69,7 +69,6 @@ https://untoldworks1.netlify.app/* https://untold.works/:splat 301!
 /work/art-science-and-r-r-now-release-films /work/robert-glasper-blue-note#release-films 301
 /work/robtober                             /work/robert-glasper-blue-note#robtober 301
 /work/blue-note-los-angeles                /work/robert-glasper-blue-note#blue-note-los-angeles 301
-/work/black-radio-experience               /work/robert-glasper-blue-note#black-radio-experience 301
 /work/color-of-noize                       /work/robert-glasper-blue-note#color-of-noize 301
 /work/savor-chef-series                    /work/savor#chef-series 301
 
@@ -146,6 +145,8 @@ https://untoldworks1.netlify.app/* https://untold.works/:splat 301!
 /work/holiday-gift-guide/ /work/holiday-gift-guide 301
 /work/home-field.html /work/home-field 301!
 /work/home-field/ /work/home-field 301
+/work/black-radio-experience.html /work/black-radio-experience 301!
+/work/black-radio-experience/ /work/black-radio-experience 301
 /work/preferred-customer-event.html /work/preferred-customer-event 301!
 /work/preferred-customer-event/ /work/preferred-customer-event 301
 /work/season-opener.html /work/season-opener 301!
