@@ -29,7 +29,6 @@ const loaders = {
   Succabone: () => import('./pages/work/Succabone').then((m) => m.Succabone),
   PaperBoy: () => import('./pages/work/PaperBoy').then((m) => m.PaperBoy),
   BuyingGuides: () => import('./pages/work/BuyingGuides').then((m) => m.BuyingGuides),
-  FirstSixMonths: () => import('./pages/FirstSixMonths').then((m) => m.FirstSixMonths),
 };
 type PageName = keyof typeof loaders;
 type PageProps = { slug?: string };
@@ -44,7 +43,7 @@ export const loadPage = (name: PageName) => {
 };
 
 const routePages: Record<string, PageName> = {
-  '/': 'Home', '/work': 'Work', '/about': 'About', '/contact': 'Contact', '/resume': 'Resume', '/first-six-months': 'FirstSixMonths',
+  '/': 'Home', '/work': 'Work', '/about': 'About', '/contact': 'Contact', '/resume': 'Resume',
   '/concept': 'Category', '/studio': 'PhotoStudio', '/experience': 'Category', '/campaign': 'Category', '/systems': 'Category', '/data-studio': 'MarketingIntelligence',
   '/studio/commercial': 'PhotoStudioCommercial', '/studio/catalog': 'PhotoStudioCatalog', '/studio/every-month': 'PhotoStudioEveryMonth',
   '/work/holiday-gift-guide': 'HolidayGiftGuide', '/work/elena-pinderhughes': 'ElenaPinderhughes', '/work/engine-room': 'EngineRoom',

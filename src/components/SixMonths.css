@@ -1,16 +1,9 @@
-/* /first-six-months: the engagement as a wall calendar. Month pages and dated tiles share one grid; an orange thread runs through every date. */
-.six-page { --six-gap: 22px; }
+/* The first six months on the Billiard Factory page: the engagement as a wall calendar. Month pages and dated tiles share one grid; an orange thread runs through every date. */
+.six-cal { --six-gap: 22px; }
 .plate-paper { --plate: var(--paper); --plate-ink: var(--ink); --plate-offset: #c96e48; }
 
-.six-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 20px clamp(28px, 4vw, 72px); align-items: end; padding: clamp(32px, 4vw, 60px) 0 clamp(24px, 3vw, 40px); border-bottom: 2px solid var(--ink); }
-.six-hero h1 { margin: 12px 0 0; font-size: clamp(58px, 9.4vw, 148px); font-weight: 900; font-stretch: 62%; line-height: .84; letter-spacing: -.03em; text-wrap: balance; }
-.six-lede { margin: 0; max-width: 56ch; font-size: clamp(17px, 1.35vw, 20px); line-height: 1.5; }
-.six-jump ol { display: flex; flex-wrap: wrap; gap: 0 16px; margin: 14px 0 0; padding: 0; list-style: none; }
-.six-jump a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 15px; font-weight: 700; text-underline-offset: 5px; }
-.six-jump a span { color: var(--orange-text); font-variant-numeric: tabular-nums; }
-
 /* The calendar grid: 20 cells, so 5, 4, 2 and 1 columns all fill their rows. */
-.six-cal { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: var(--six-gap); row-gap: 44px; margin: clamp(32px, 4vw, 52px) 0 clamp(56px, 6vw, 88px); padding: 0; list-style: none; }
+.six-cal { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: var(--six-gap); row-gap: 44px; margin: clamp(32px, 4vw, 52px) 0 0; padding: 0; list-style: none; }
 .six-cell { position: relative; display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; min-width: 0; scroll-margin-top: 16px; }
 
 /* The thread and its pins */
@@ -37,7 +30,7 @@
 
 /* A month is a calendar page: the number large behind, the name set to fill the width. */
 .six-month-n { position: absolute; top: -.08em; right: 4cqi; font-size: 64cqi; font-weight: 900; font-stretch: 62%; line-height: 1; letter-spacing: -.04em; opacity: .2; font-variant-numeric: tabular-nums; }
-.pf-site .six-month-name { position: absolute; left: 7cqi; bottom: 6cqi; margin: 0; font-weight: 900; font-stretch: 62%; line-height: .84; letter-spacing: -.02em; text-shadow: none; animation: none; }
+.pf-site .six-cal .six-month-name { position: absolute; left: 7cqi; bottom: 6cqi; margin: 0; font-weight: 900; font-stretch: 62%; line-height: .84; letter-spacing: -.02em; text-shadow: none; animation: none; }
 .six-month.is-next .six-art { outline: 3px dashed var(--plate-ink); outline-offset: -12px; }
 
 /* Text under each tile */
@@ -59,14 +52,13 @@
   .six-cell:nth-child(4n) .six-date::before { right: 0; }
 }
 @media (max-width: 999px) {
-  .six-hero { grid-template-columns: minmax(0, 1fr); }
   .six-cal { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .six-cell:nth-child(4n) .six-date::before { right: calc(-1 * var(--six-gap)); }
   .six-cell:nth-child(2n) .six-date::before { right: 0; }
 }
 /* Phones: one column, each date a row with its picture beside the words. */
 @media (max-width: 599px) {
-  .six-page { --six-gap: 0px; }
+  .six-cal { --six-gap: 0px; }
   .six-cal { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
   .six-cell { grid-row: auto; grid-template-rows: auto auto; grid-template-columns: minmax(0, .42fr) minmax(0, .58fr); column-gap: 14px; }
   .six-cell .six-date::before { right: 0; }
@@ -74,7 +66,7 @@
   .six-art { grid-column: 1; margin: 0 6px 6px 0; box-shadow: 6px 6px 0 var(--plate-offset); }
   .six-text { grid-column: 2; padding-top: 0; }
   .six-month .six-art { grid-column: 1 / -1; aspect-ratio: auto; height: 92px; }
-  .pf-site .six-month-name { font-size: min(64px, 17vw) !important; bottom: 12px; left: 16px; }
+  .pf-site .six-cal .six-month-name { font-size: min(64px, 17vw) !important; bottom: 12px; left: 16px; }
   .six-month-n { font-size: 120px; top: -18px; right: 12px; }
   .six-month .six-count { grid-column: 1 / -1; padding-top: 8px; }
   .pf-site .six-what { font-size: 18px; }

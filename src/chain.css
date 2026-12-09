@@ -106,12 +106,6 @@
 .six-months-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px clamp(24px, 4vw, 64px); align-items: end; padding-top: 18px; border-top: 2px solid var(--ink); }
 .pf-site .six-months .six-months-head h2 { margin: 0; font-size: clamp(44px, 6vw, 88px); font-weight: 800; font-stretch: 78%; line-height: .92; letter-spacing: -.03em; }
 .six-months-head p { margin: 0; max-width: 48ch; font-size: 17px; line-height: 1.55; }
-.six-months-strip { display: flex; flex-wrap: wrap; margin: clamp(28px, 3vw, 44px) 0 0; padding: 0; list-style: none; border-top: 5px solid var(--ink); }
-.six-months-strip li { flex: 1 1 150px; display: flex; flex-direction: column; gap: 4px; padding: 12px 14px 16px 0; border-bottom: 1px solid var(--pf-rule); }
-.six-months-when { font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--orange-text); }
-.six-months-strip a, .six-months-what { font-size: 15px; font-weight: 600; line-height: 1.35; }
-.six-months-strip a { text-underline-offset: 4px; text-decoration-thickness: 1px; }
-.six-months-strip a:hover { text-decoration-thickness: 2px; }
 @media (max-width: 760px) { .six-months-head { grid-template-columns: minmax(0, 1fr); } }
 
 @media print { .chain-rail { display: none; } }

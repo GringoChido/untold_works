@@ -18,7 +18,6 @@ export const routes = [...new Set([
   ...projectRoutes,
   '/work/billiard-factory-and-c-l-bailey',
   '/work',
-  '/first-six-months',
   '/studio/commercial',
   '/studio/catalog',
   '/studio/every-month',

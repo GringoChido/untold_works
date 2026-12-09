@@ -87,7 +87,7 @@ export const BilliardFactoryEngagement = () => {
         <CaseOpener {...opener} />
 
         <SixMonths>
-          <p>What the teams shipped and prepared since June 2026.</p>
+          <p>What the teams shipped and prepared since June 2026, dated as each project records it, on one calendar.</p>
         </SixMonths>
 
         <section id="by-stop" className="bf-chapter" aria-labelledby="by-stop-title">

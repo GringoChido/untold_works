@@ -68,6 +68,7 @@
 /work/blue-note-los-angeles                /work/robert-glasper-blue-note#blue-note-los-angeles 301
 /work/color-of-noize                       /work/robert-glasper-blue-note#color-of-noize 301
 /work/savor-chef-series                    /work/savor#chef-series 301
+/first-six-months                          /work/billiard-factory-and-c-l-bailey#first-six-months 301
 
 # December 2026: six smaller website projects removed from the site; each goes to Experience.
 /work/kibok-coffee                         /experience         301

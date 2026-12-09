@@ -253,12 +253,16 @@ const homeText = decode(home);
 if (homeText.includes('Austin')) fail('home: shows a location');
 ['Director of Integrated Marketing | Creative Direction & Applied AI', 'Concept to Results.', 'One campaign, start to finish: Holiday Gift Guide 2026', 'Employers, clients, artists & collaborators', 'I lead the strategy.', 'What’s', 'Let’s talk about your team.'].forEach((phrase) => expectIn(homeText, phrase, 'home'));
 { let last = -1; for (const id of ['chain', 'collaborator-title', 'how-i-lead', 'contact']) { const at = home.indexOf('id="' + id + '"'); if (at <= last) fail('home: section missing or out of order: ' + id); last = at; } }
-// December 2026 review: no availability banner on Home or the case closes; the six months live on their own page.
+// December 2026 review: no availability banner on Home or the case closes.
 if (homeText.includes('Open to full-time') || home.includes('id="first-six-months"')) fail('home: shows the availability line or the six-months strip');
 for (const [route, page] of html) if (decode(page).includes('exploring full-time leadership roles')) fail(route + ': repeats the availability line');
-const six = await pageHtml('/first-six-months');
-if (!/<h1[^>]*>\s*The first six months\.\s*<\/h1>/.test(six)) fail('/first-six-months: the h1 must be "The first six months."');
-expectIn(await pageHtml('/work'), 'href="/first-six-months"', 'link to the six months from /work');
+// December 9, 2026: the six-months calendar lives on the Billiard Factory page (Joshua: "Fold it in"); its old address redirects there and nothing links to it.
+const bfCase = html.get('/work/billiard-factory-and-c-l-bailey') ?? '';
+expectIn(bfCase, 'id="first-six-months"', 'Billiard Factory six months');
+expectIn(bfCase, 'class="six-cal"', 'Billiard Factory six months calendar');
+if ((bfCase.match(/class="six-cell /g) ?? []).length !== 20) fail('Billiard Factory six months: the calendar must keep 20 cells so every row fills');
+for (const [route, page] of html) if (page.includes('href="/first-six-months"')) fail(route + ': links to the retired /first-six-months');
+if (!/^\/first-six-months\s+\/work\/billiard-factory-and-c-l-bailey#first-six-months\s+301$/m.test(await readFile(join(ROOT, 'scripts/legacy-redirects.txt'), 'utf-8'))) fail('/first-six-months must 301 to the Billiard Factory six months');
 if (!/<video\b[^>]*width="1920"[^>]*height="1080"/.test(home)) fail('home: the hero loop must be 16:9 (1920 by 1080)');
 if (!home.includes('/video/home-loop-mobile.mp4') || !/id="hero-loop-note"/.test(home) || !/aria-describedby="hero-loop-note"/.test(home)) fail('home: the hero loop needs its phone file and its caption beside it');
 const loop = home.match(/<video\b[^>]*>[\s\S]*?<\/video>/)?.[0] ?? '';
