@@ -1,7 +1,9 @@
 // Acceptance check on the prerendered build: the six-stop chain, one home stop per project, card art rules,
 // the hiring journey, and the claims that must stay out.
+import { createHash } from 'crypto';
 import { readdir, readFile, stat } from 'fs/promises';
 import { basename, join, resolve } from 'path';
+import sharp from 'sharp';
 import { projects, routes, stopRoutes, stops } from './routes.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -130,6 +132,102 @@ for (const [name, pages] of bodyPages) {
   const own = owner.get(name);
   const elsewhere = own ? [...pages].filter((route) => route !== own) : pages.size > 1 ? [...pages] : [];
   if (elsewhere.length) fail(own ? `repeat: ${own}'s card art ${name} also appears on ${elsewhere.join(', ')}` : `repeat: image ${name} appears on ${elsewhere.join(', ')}`);
+}
+
+// The Studio, December 2026: the same picture under any name. Every image, poster and film in <main> is compared by
+// file content and, for images, by a 16 x 16 difference hash plus colour, so one frame saved under two names or sizes
+// still counts as one. Card art may also appear on its own project page; a Studio tile's art may also appear on the
+// page the tile opens (data-tile). Every other picture appears on one page, and every film plays on one page.
+const elementsIn = (fragment) => {
+  const found = [];
+  let rest = fragment;
+  for (const pattern of [/<video\b[\s\S]*?<\/video>/g, /<picture\b[\s\S]*?<\/picture>/g]) {
+    for (const match of rest.match(pattern) ?? []) { found.push(match); rest = rest.replace(match, ''); }
+  }
+  return [...found, ...(rest.match(/<img\b[^>]*>/g) ?? [])];
+};
+const urlsIn = (element) => [...element.matchAll(/(?:src|srcset|poster)="([^"]+)"/g)]
+  .flatMap((m) => m[1].split(',').map((part) => part.trim().split(/\s+/)[0]))
+  .filter((url) => url.startsWith('/'));
+const isFilm = (url) => /\.(?:mp4|webm|mov)$/i.test(url.split(/[?#]/)[0]);
+const isPicture = (url) => /\.(?:webp|jpe?g|png|avif)$/i.test(url.split(/[?#]/)[0]);
+const distPath = (url) => join(DIST, decodeURIComponent(url.split(/[?#]/)[0]));
+const contentHashes = new Map();
+const contentHash = (url) => {
+  if (!contentHashes.has(url)) contentHashes.set(url, readFile(distPath(url)).then((bytes) => createHash('sha256').update(bytes).digest('hex')).catch(() => null));
+  return contentHashes.get(url);
+};
+const pictureHashes = new Map();
+const pictureHash = (url) => {
+  if (!pictureHashes.has(url)) pictureHashes.set(url, (async () => {
+    const grey = await sharp(distPath(url)).greyscale().resize(17, 16, { fit: 'fill' }).raw().toBuffer();
+    const bits = [];
+    for (let y = 0; y < 16; y += 1) for (let x = 0; x < 16; x += 1) bits.push(grey[y * 17 + x + 1] > grey[y * 17 + x] ? 1 : 0);
+    const { channels } = await sharp(distPath(url)).removeAlpha().stats();
+    return { bits, colour: channels.map((channel) => channel.mean) };
+  })().catch(() => null));
+  return pictureHashes.get(url);
+};
+const distance = (a, b) => a.bits.reduce((sum, bit, i) => sum + (bit === b.bits[i] ? 0 : 1), 0);
+const colourGap = (a, b) => Math.max(...a.colour.map((value, i) => Math.abs(value - b.colour[i])));
+
+// Who may show a picture besides its one page: card art on its own project page, tile art on the page its tile opens.
+const allowedFor = new Map();
+const allow = async (url, route) => {
+  const hash = await contentHash(url);
+  if (hash) allowedFor.set(hash, (allowedFor.get(hash) ?? new Set()).add(route));
+};
+for (const [, page] of html) {
+  for (const card of page.match(/<article class="pc" data-card="[^"]+"[\s\S]*?<\/article>/g) ?? []) {
+    const route = card.match(/data-card="([^"]+)"/)[1];
+    for (const element of elementsIn(card)) for (const url of urlsIn(element)) await allow(url, route);
+  }
+  for (const tile of page.match(/<a\b[^>]*data-tile="[^"]+"[\s\S]*?<\/a>/g) ?? []) {
+    const route = tile.match(/data-tile="([^"]+)"/)[1];
+    for (const element of elementsIn(tile)) for (const url of urlsIn(element)) await allow(url, route);
+  }
+}
+
+const placements = [];
+for (const [route, page] of html) {
+  const body = mainOf(page)
+    .replace(/<li\b[^>]*aria-hidden="true"[^>]*>[\s\S]*?<\/li>/g, '')
+    .replace(/<article class="pc"[\s\S]*?<\/article>/g, '')
+    .replace(/<a\b[^>]*data-tile="[^"]+"[\s\S]*?<\/a>/g, '')
+    .replace(/<img\b[^>]*src="\/images\/collaborators\/[^>]*>/g, '');
+  for (const element of elementsIn(body)) {
+    const urls = [...new Set(urlsIn(element))];
+    const hashes = new Set((await Promise.all(urls.map(contentHash))).filter(Boolean));
+    const films = urls.filter(isFilm);
+    const pictures = urls.filter(isPicture);
+    const look = pictures.length ? await pictureHash(pictures[pictures.length - 1]) : null;
+    placements.push({ route, label: (films[0] ?? pictures[pictures.length - 1] ?? urls[0] ?? '').split('/').pop(), hashes, films, look });
+  }
+}
+const allowedRoutes = (placement) => new Set([...placement.hashes].flatMap((hash) => [...(allowedFor.get(hash) ?? [])]));
+const byContent = new Map();
+for (const placement of placements) for (const hash of placement.hashes) byContent.set(hash, [...(byContent.get(hash) ?? []), placement]);
+const reported = new Set();
+for (const [hash, group] of byContent) {
+  const allowed = allowedFor.get(hash) ?? new Set();
+  const routes = [...new Set(group.map((placement) => placement.route))];
+  const outside = routes.filter((route) => !allowed.has(route));
+  const film = group.some((placement) => placement.films.length);
+  if (outside.length > (allowed.size ? 0 : 1)) {
+    if (group.every((placement) => reported.has(placement))) continue;
+    group.forEach((placement) => reported.add(placement));
+    fail(`${film ? 'film plays on more than one page' : 'same picture on more than one page'}: ${group[0].label} on ${routes.join(', ')}`);
+  }
+}
+const looks = placements.filter((placement) => placement.look);
+for (let i = 0; i < looks.length; i += 1) {
+  for (let j = i + 1; j < looks.length; j += 1) {
+    const [a, b] = [looks[i], looks[j]];
+    if (a.route === b.route || [...a.hashes].some((hash) => b.hashes.has(hash))) continue;
+    if (distance(a.look, b.look) > 6 || colourGap(a.look, b.look) > 12) continue;
+    if (allowedRoutes(a).has(b.route) || allowedRoutes(b).has(a.route)) continue;
+    fail(`near-identical pictures on two pages: ${a.label} on ${a.route} and ${b.label} on ${b.route}`);
+  }
 }
 
 // 4. Home: identity, sections in order, no location, the hero loop.
