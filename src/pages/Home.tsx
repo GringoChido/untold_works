@@ -50,9 +50,9 @@ export const Home = () => {
         <div className="pf-masthead-copy">
           <p className="pf-title">Director of Integrated Marketing | Creative Direction &amp; Applied AI</p>
           <p className="pf-lede">I lead creative and marketing teams from the first idea to the results. I use AI to make and build faster, and I teach my teams to do the same.</p>
-          <div className="pf-actions"><a className="pf-btn" href="#chain">See the work <span aria-hidden="true">↓</span></a><Link className="pf-btn pf-btn--line" to="/resume">Résumé <span aria-hidden="true">→</span></Link></div>
         </div>
         <HeroLoop />
+        <p id="hero-loop-note" className="pf-reel-note">Cuts from films I made with AI, a launch film I directed and music films I shot.</p>
       </div>
     </section>
 

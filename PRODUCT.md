@@ -25,7 +25,7 @@ The site is one chain of six stops, and the chain is the navigation:
 
 A slim chain rail sits under the header on every page. Primary nav: Work · Studio · About · Résumé · Contact. Every project has exactly one home stop and one page; `src/data/projects.json` is the single source of truth.
 
-Home has four sections, in order: the masthead (orange field; `Joshua Semolik` as the h1 at wordmark scale; title line, lede, "See the work" and "Résumé"; a silent film loop in a framed panel), the chain (six stops in a scroll-snap row with the Holiday Gift Guide through-line, then the logo scroller), how I lead, and the close (Blue Note Los Angeles photograph, "What's next?", "Let's talk about your team."). The first six months at Billiard Factory & C.L. Bailey have their own page, `/first-six-months`. Target height 4,600px or less at 1440 × 900.
+Home has four sections, in order: the masthead (orange field; `Joshua Semolik` as the h1 at wordmark scale; title line and lede in the left third, the silent film loop in a framed panel across the other two thirds, its caption at the foot of the left third; no buttons, the nav carries Work and Résumé), the chain (six stops in a scroll-snap row with the Holiday Gift Guide through-line, then the logo scroller), how I lead, and the close (Blue Note Los Angeles photograph, "What's next?", "Let's talk about your team."). The first six months at Billiard Factory & C.L. Bailey have their own page, `/first-six-months`. Target height 4,600px or less at 1440 × 900.
 
 ## The Studio
 

@@ -255,6 +255,7 @@ const six = await pageHtml('/first-six-months');
 if (!/<h1[^>]*>\s*The first six months\.\s*<\/h1>/.test(six)) fail('/first-six-months: the h1 must be "The first six months."');
 expectIn(await pageHtml('/work'), 'href="/first-six-months"', 'link to the six months from /work');
 if (!/<video\b[^>]*width="1920"[^>]*height="1080"/.test(home)) fail('home: the hero loop must be 16:9 (1920 by 1080)');
+if (!home.includes('/video/home-loop-mobile.mp4') || !/id="hero-loop-note"/.test(home) || !/aria-describedby="hero-loop-note"/.test(home)) fail('home: the hero loop needs its phone file and its caption beside it');
 const loop = home.match(/<video\b[^>]*>[\s\S]*?<\/video>/)?.[0] ?? '';
 if (!loop.includes('/video/home-loop.mp4') || !/\bmuted\b/.test(loop) || !/\bloop\b/.test(loop) || !/playsinline/i.test(loop)) fail('home: hero loop must be muted, looping and inline');
 if (/\bcontrols\b/.test(loop.match(/<video\b[^>]*>/)?.[0] ?? '')) fail('home: hero loop shows native controls');
