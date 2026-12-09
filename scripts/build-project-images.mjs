@@ -31,6 +31,7 @@ const images = [
   ['assets/music/blue-note-london-arrivals.jpg', 'blue-note-london-arrivals', 'blue-note-london-arrivals.jpg'],
   ['assets/music/blue-note-london-marquee.jpg', 'blue-note-london-marquee', 'blue-note-london-marquee.jpg'],
   ['assets/music/blue-note-london-opening.jpg', 'blue-note-london-opening', 'blue-note-london-opening.jpg'],
+  ['assets/music/blue-note-london-storefront.jpg', 'blue-note-london-storefront', 'blue-note-london-storefront.jpg'],
   ['assets/music/blue-note-la-band.jpg', 'blue-note-la-band', 'blue-note-la-band.jpg'],
   ['assets/music/blue-note-la-keys.jpg', 'blue-note-la-keys', 'blue-note-la-keys.jpg'],
   ['assets/music/blue-note-la-lounge.jpg', 'blue-note-la-lounge', 'blue-note-la-lounge.jpg'],

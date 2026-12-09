@@ -75,6 +75,9 @@ for (const stop of stops) {
 }
 // Lead cards appear on home (each stop's first lead) and only there besides stop pages, /work and next-case links.
 const home = html.get('/') ?? '';
+// December 2026: What's next? closes on the London grand opening marquee, credited to its photographer.
+expectIn(home, '/images/blue-note-london-storefront-1600.webp', 'home close');
+expectIn(decode(home), 'Photograph: Rob Jones', 'home close');
 for (const stop of stops) {
   const first = stop.projects.find((project) => project.tier === 'lead');
   if (first && !cardsOn(home).includes(first.projectPage)) fail('home: first lead card missing for ' + stop.name);

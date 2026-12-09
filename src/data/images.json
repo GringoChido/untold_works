@@ -205,6 +205,18 @@
    2400
   ]
  },
+ "blue-note-london-storefront.jpg": {
+  "base": "blue-note-london-storefront",
+  "width": 4943,
+  "height": 3295,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2400
+  ]
+ },
  "brand-hub-card.jpg": {
   "base": "brand-hub-card",
   "width": 360,
