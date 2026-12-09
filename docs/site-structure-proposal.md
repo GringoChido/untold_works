@@ -1,6 +1,6 @@
 # Site structure: the goal, the drift, what to park
 
-December 9, 2026. A proposal to spar on, not a finished plan. Nothing listed under "Park" has been touched yet. Casa Schuck and the card sizes are done (see the end).
+December 9, 2026. A proposal to spar on, not a finished plan. Joshua decided every item later the same day; see the end.
 
 ## The goal
 
@@ -93,4 +93,15 @@ Not parked: Game Room Furniture Partners, OMI, TekniPlex, Savor and Coca-Cola FE
 
 ## December 9: Black Radio Experience, built
 
-Joshua said "Yes, Black Radio". It is now `/work/black-radio-experience`, the fourth lead in 04 Campaign, so Campaign shows one row of four leads and one of four records. The credit uses his words: he built and managed the festival's digital, the site, the content and the socials, after four years as Content Director. The stage photograph and the recap film moved there from the Glasper page, whose chapter is now a pointer. Settled December 9: the live page's footer reads "site by Project 13", and Joshua confirmed the credit stands as written ("YES!"): he built and managed the site. the socials now show three of the 2025 reels Joshua asked for ("ADD 3 of them").
+Joshua said "Yes, Black Radio". It is now `/work/black-radio-experience`, the fourth lead in 04 Campaign, so Campaign shows one row of four leads and one of four records. The credit uses his words: he built and managed the festival's digital, the site, the content and the socials, after four years as Content Director. The stage photograph and the recap film moved there from the Glasper page, whose chapter is now a pointer. Settled December 9: the live page's footer reads "site by Project 13", and Joshua confirmed the credit stands as written ("YES!"): he built and managed the site. The socials now show three of the 2025 reels Joshua asked for ("ADD 3 of them").
+
+## December 9: the structure decisions, built
+
+Joshua took all four recommendations.
+
+- **/work** is a compact index: every project by stop, one line each, leads first. The picture cards live only on the stop pages.
+- **/first-six-months** folded into the Billiard Factory page. The wall calendar replaced the dated strip in its "The first six months" section, and the old address 301s there.
+- **The four artist sites** are one record, `/work/artist-sites`, with a section per site and the Color of Noize film. Each old address 301s to its section. The site now has 31 projects, and Experience shows six leads and two records.
+- **/data-studio** says how I work once: the short "What this shows about how I work" stays and "How I work, in full" is gone.
+- **The Studio's reader (A)** needed no change: Studio pages sell in "we" with their own brief, and every other page closes on hiring.
+- **"What's next?"** closes on the London Grand Opening marquee (Rob Jones, the straight-on frame), so the angled marquee stays on the Glasper page.
