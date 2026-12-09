@@ -5,12 +5,12 @@
 /portfolio/black-radio-experience         /work/black-radio-experience 301
 /portfolio/billiard-factory-retail-architecture /work/billiard-factory-and-c-l-bailey 301
 /portfolio/casa-schuck                   /experience     301
-/portfolio/qmillion                      /work/qmillion        301
-/portfolio/derrick-hodge                 /work/derrick-hodge   301
+/portfolio/qmillion                      /work/artist-sites#qmillion 301
+/portfolio/derrick-hodge                 /work/artist-sites#derrick-hodge 301
 /portfolio/regal-billiards               /experience 301
 /portfolio/cl-bailey                     /work/billiard-factory-and-c-l-bailey 301
 /portfolio/lexington-billiards           /experience 301
-/portfolio/second-son-productions        /work/second-son-productions 301
+/portfolio/second-son-productions        /work/artist-sites#second-son-productions 301
 /portfolio                                 /                    301
 /network-systems                           /systems           301
 /seo-aeo                                   / 301
@@ -69,6 +69,10 @@
 /work/color-of-noize                       /work/robert-glasper-blue-note#color-of-noize 301
 /work/savor-chef-series                    /work/savor#chef-series 301
 /first-six-months                          /work/billiard-factory-and-c-l-bailey#first-six-months 301
+/work/elena-pinderhughes                   /work/artist-sites#elena-pinderhughes 301
+/work/derrick-hodge                        /work/artist-sites#derrick-hodge 301
+/work/qmillion                             /work/artist-sites#qmillion 301
+/work/second-son-productions               /work/artist-sites#second-son-productions 301
 
 # December 2026: six smaller website projects removed from the site; each goes to Experience.
 /work/kibok-coffee                         /experience         301

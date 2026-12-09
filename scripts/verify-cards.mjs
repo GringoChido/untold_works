@@ -52,7 +52,7 @@ const cardsOn = (page) => [...page.matchAll(/data-card="([^"]+)"/g)].map((m) => 
 const work = html.get('/work') ?? '';
 // December 9, 2026: /work is a compact index (Joshua: "Compact index"). Picture cards live only on the stop pages.
 if (/<article class="pc"/.test(work) || /<img /.test(mainOf(work))) fail('/work: picture cards or images on the index');
-if (projects.length !== 34) fail('projects: expected 34, found ' + projects.length);
+if (projects.length !== 31) fail('projects: expected 31, found ' + projects.length);
 for (const project of projects) {
   const page = html.get(project.projectPage);
   if (!page) continue;
@@ -262,6 +262,15 @@ expectIn(bfCase, 'id="first-six-months"', 'Billiard Factory six months');
 expectIn(bfCase, 'class="six-cal"', 'Billiard Factory six months calendar');
 if ((bfCase.match(/class="six-cell /g) ?? []).length !== 20) fail('Billiard Factory six months: the calendar must keep 20 cells so every row fills');
 for (const [route, page] of html) if (page.includes('href="/first-six-months"')) fail(route + ': links to the retired /first-six-months');
+// December 9, 2026: the four artist sites are one record (Joshua: "One record"); each old address redirects to its section.
+const artistSites = html.get('/work/artist-sites') ?? '';
+const legacy = await readFile(join(ROOT, 'scripts/legacy-redirects.txt'), 'utf-8');
+for (const id of ['elena-pinderhughes', 'derrick-hodge', 'qmillion', 'second-son-productions']) {
+  expectIn(artistSites, 'id="' + id + '"', '/work/artist-sites');
+  if (!new RegExp('^/work/' + id + '\\s+/work/artist-sites#' + id + '\\s+301$', 'm').test(legacy)) fail('/work/' + id + ' must 301 to its section on /work/artist-sites');
+  for (const [route, page] of html) if (page.includes('href="/work/' + id + '"')) fail(route + ': links to the retired /work/' + id);
+}
+expectIn(artistSites, 'ba3KhYBhMys', '/work/artist-sites Color of Noize film');
 if (!/^\/first-six-months\s+\/work\/billiard-factory-and-c-l-bailey#first-six-months\s+301$/m.test(await readFile(join(ROOT, 'scripts/legacy-redirects.txt'), 'utf-8'))) fail('/first-six-months must 301 to the Billiard Factory six months');
 if (!/<video\b[^>]*width="1920"[^>]*height="1080"/.test(home)) fail('home: the hero loop must be 16:9 (1920 by 1080)');
 if (!home.includes('/video/home-loop-mobile.mp4') || !/id="hero-loop-note"/.test(home) || !/aria-describedby="hero-loop-note"/.test(home)) fail('home: the hero loop needs its phone file and its caption beside it');

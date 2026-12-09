@@ -11,7 +11,7 @@ const MarketingIntelligence = pageComponent('MarketingIntelligence');
 const Contact = pageComponent('Contact');
 const Resume = pageComponent('Resume');
 const NotFound = pageComponent('NotFound');
-const ElenaPinderhughes = pageComponent('ElenaPinderhughes');
+const ArtistSites = pageComponent('ArtistSites');
 const EngineRoom = pageComponent('EngineRoom');
 const GlasperBlueNote = pageComponent('GlasperBlueNote');
 const LalahHathaway = pageComponent('LalahHathaway');
@@ -42,6 +42,10 @@ const retired: [string, string][] = [
   ['/work/messes-happen', '/studio'],
   ['/story', '/studio'],
   ['/first-six-months', '/work/billiard-factory-and-c-l-bailey#first-six-months'],
+  ['/work/elena-pinderhughes', '/work/artist-sites#elena-pinderhughes'],
+  ['/work/derrick-hodge', '/work/artist-sites#derrick-hodge'],
+  ['/work/qmillion', '/work/artist-sites#qmillion'],
+  ['/work/second-son-productions', '/work/artist-sites#second-son-productions'],
   ['/marketing-intelligence', '/data-studio'],
   ['/work-together', '/contact'],
   ['/for-your-business', '/'],
@@ -150,7 +154,7 @@ export const App = () => (
         <Route path="/work/robert-glasper-blue-note" element={<GlasperBlueNote />} />
         <Route path="/work/savor" element={<Savor />} />
         <Route path="/work/lalah-hathaway" element={<LalahHathaway />} />
-        <Route path="/work/elena-pinderhughes" element={<ElenaPinderhughes />} />
+        <Route path="/work/artist-sites" element={<ArtistSites />} />
         <Route path="/work/holiday-gift-guide" element={<HolidayGiftGuide />} />
         <Route path="/work/succabone-supper-club" element={<Succabone />} />
         <Route path="/work/paperboy" element={<PaperBoy />} />

@@ -719,16 +719,16 @@
         ]
       },
       {
-        "name": "Elena Pinderhughes",
-        "projectPage": "/work/elena-pinderhughes",
+        "name": "Artist sites",
+        "projectPage": "/work/artist-sites",
         "tier": "record",
         "stops": [
           "experience"
         ],
         "ai": null,
-        "client": "Elena Pinderhughes",
+        "client": "Elena Pinderhughes, Derrick Hodge, Qmillion, Second Son Productions",
         "year": "2026",
-        "line": "A site for her debut album.",
+        "line": "Four music sites: an album, an artist, a producer and a roster.",
         "card": {
           "kind": "image",
           "src": "elena-pinderhughes-card.jpg",
@@ -747,152 +747,17 @@
         },
         "facts": [
           {
-            "label": "Debut album site",
-            "value": "2026"
+            "label": "Sites",
+            "value": "Four, 2026"
           },
           {
-            "label": "Album",
-            "value": "I Hope You Feel It Too"
-          },
-          {
-            "label": "Status",
-            "value": "Live ↗",
+            "label": "Live",
+            "value": "elenapinderhughes.com ↗",
             "href": "https://elenapinderhughes.com"
-          }
-        ]
-      },
-      {
-        "name": "Derrick Hodge",
-        "projectPage": "/work/derrick-hodge",
-        "tier": "record",
-        "stops": [
-          "experience"
-        ],
-        "ai": null,
-        "client": "Derrick Hodge",
-        "year": "2026",
-        "line": "An artist site preview and the Color of Noize film.",
-        "card": {
-          "kind": "image",
-          "src": "derrick-hodge-card.jpg",
-          "alt": "Derrick Hodge conducting an orchestra under purple stage light",
-          "plate": "ink",
-          "position": "45% 25%",
-          "credit": "The conducting photograph from his site’s home page."
-        },
-        "color": "burgundy",
-        "visual": {
-          "type": "image",
-          "src": "derrick-hodge-site.jpg",
-          "alt": "The Derrick Hodge artist site preview home page",
-          "tag": "Artist site preview",
-          "fit": "cover"
-        },
-        "facts": [
-          {
-            "label": "Artist site",
-            "value": "Feb–Mar 2026"
           },
           {
-            "label": "Artist",
-            "value": "Derrick Hodge, Blue Note composer and orchestrator"
-          },
-          {
-            "label": "Status",
-            "value": "Project preview"
-          },
-          {
-            "label": "Preview",
-            "value": "Explore the build ↗",
-            "href": "https://derrickhodge.netlify.app"
-          }
-        ]
-      },
-      {
-        "name": "Qmillion",
-        "projectPage": "/work/qmillion",
-        "tier": "record",
-        "stops": [
-          "experience"
-        ],
-        "ai": null,
-        "client": "Qmillion",
-        "year": "2026",
-        "line": "A portfolio site for a producer.",
-        "card": {
-          "kind": "image",
-          "src": "/images/cards/qmillion-card.webp",
-          "alt": "A hand resting on a large studio mixing console, rows of faders running into a wood-panelled room",
-          "plate": "ochre",
-          "position": "50% 60%"
-        },
-        "color": "ink",
-        "visual": {
-          "type": "image",
-          "src": "qmillion.jpg",
-          "alt": "The Qmillion producer and mixer site preview",
-          "tag": "Project preview",
-          "fit": "cover"
-        },
-        "facts": [
-          {
-            "label": "Producer and mixer site",
-            "value": "Mar 2026"
-          },
-          {
-            "label": "Status",
-            "value": "Project preview"
-          },
-          {
-            "label": "Preview",
-            "value": "Explore the build ↗",
-            "href": "https://qmillion.netlify.app"
-          }
-        ]
-      },
-      {
-        "name": "Second Son Productions",
-        "projectPage": "/work/second-son-productions",
-        "tier": "record",
-        "stops": [
-          "experience"
-        ],
-        "ai": null,
-        "client": "Second Son Productions",
-        "year": "2026",
-        "line": "A roster site for artists and tours.",
-        "card": {
-          "kind": "image",
-          "src": "chief-adjuah-live.jpg",
-          "alt": "Chief Adjuah singing on stage with a gold-toned stringed instrument",
-          "plate": "teal",
-          "position": "56% 40%"
-        },
-        "color": "ink",
-        "visual": {
-          "type": "image",
-          "src": "second-son-roster.jpg",
-          "alt": "The Second Son Productions roster page",
-          "tag": "Project preview",
-          "fit": "cover"
-        },
-        "facts": [
-          {
-            "label": "Roster site",
-            "value": "Feb–Mar 2026"
-          },
-          {
-            "label": "Inside",
-            "value": "Artist pages, Bandsintown tour dates"
-          },
-          {
-            "label": "Status",
-            "value": "Preview build"
-          },
-          {
-            "label": "Preview",
-            "value": "Explore the build ↗",
-            "href": "https://secondsonproductions.netlify.app/"
+            "label": "Previews",
+            "value": "Derrick Hodge, Qmillion, Second Son Productions"
           }
         ]
       },

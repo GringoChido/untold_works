@@ -162,7 +162,7 @@ const chapters: Chapter[] = [
       { label: 'Artist', value: 'Derrick Hodge.' },
       { label: 'Orchestra', value: 'Color of Noize.' },
       { label: 'Role', value: 'Shot and edited the Color of Noize film; tour content.' },
-      { label: 'Also', value: <Link to="/work/derrick-hodge">Derrick Hodge artist site</Link> },
+      { label: 'Also', value: <Link to="/work/artist-sites#derrick-hodge">Derrick Hodge artist site</Link> },
     ],
     notes: [
       { title: 'A project built to expand.', body: 'Blue Note released Color of Noize in 2020 as an album, band and concept by Hodge. Its cross-genre sound later expanded onto orchestral stages.' },
@@ -184,14 +184,14 @@ const contextPhotos = [
 ];
 
 const artistSites = [
-  { name: 'Second Son Productions', line: 'Company and roster site', status: 'Preview', to: '/work/second-son-productions' },
+  { name: 'Second Son Productions', line: 'Company and roster site', status: 'Preview', to: '/work/artist-sites#second-son-productions' },
   { name: 'Lalah Hathaway', line: 'Made in Chicago artist site', status: 'Live', to: '/work/lalah-hathaway' },
-  { name: 'Derrick Hodge', line: 'Artist site', status: 'Preview', to: '/work/derrick-hodge' },
+  { name: 'Derrick Hodge', line: 'Artist site', status: 'Preview', to: '/work/artist-sites#derrick-hodge' },
 ];
 
 const otherCollaborations = [
-  { name: 'Elena Pinderhughes', line: 'Debut album site', status: 'Live', to: '/work/elena-pinderhughes' },
-  { name: 'Qmillion', line: 'Producer and mixer portfolio', status: 'Preview', to: '/work/qmillion' },
+  { name: 'Elena Pinderhughes', line: 'Debut album site', status: 'Live', to: '/work/artist-sites#elena-pinderhughes' },
+  { name: 'Qmillion', line: 'Producer and mixer portfolio', status: 'Preview', to: '/work/artist-sites#qmillion' },
 ];
 
 const glance = [

@@ -143,18 +143,6 @@
    "type": "image/webp"
   }
  },
- "/work/elena-pinderhughes": {
-  "title": "Elena Pinderhughes Debut Album Website | Untold.works",
-  "description": "A website for Elena Pinderhughes’ debut album, I Hope You Feel It Too, connecting music, credits, story and contact. Built by Untold.works.",
-  "type": "WebPage",
-  "image": {
-   "src": "/images/elena-home-1200.webp",
-   "alt": "The home page of elenapinderhughes.com",
-   "width": 1200,
-   "height": 750,
-   "type": "image/webp"
-  }
- },
  "/work/savor": {
   "title": "Savor Website & Content Storytelling | Untold.works",
   "description": "Website and content storytelling for Savor through IDW Studio, including work alongside its Chef Series team.",
@@ -174,42 +162,6 @@
   "image": {
    "src": "/images/grfp-home-live-1200.webp",
    "alt": "Game Room Furniture Partners’ live website, identifying it as a Billiard Factory company and a trade-only showroom at Dallas Market Center",
-   "width": 1200,
-   "height": 750,
-   "type": "image/webp"
-  }
- },
- "/work/derrick-hodge": {
-  "title": "Derrick Hodge Artist Website Preview | Untold.works",
-  "description": "An artist site preview for Derrick Hodge, connecting his recordings to composition, orchestration, film work and Color of Noize.",
-  "type": "WebPage",
-  "image": {
-   "src": "/images/derrick-hodge-site-1200.webp",
-   "alt": "The Derrick Hodge artist site preview home page",
-   "width": 1200,
-   "height": 750,
-   "type": "image/webp"
-  }
- },
- "/work/qmillion": {
-  "title": "Qmillion Music Portfolio Preview | Untold.works",
-  "description": "A portfolio preview for Qmillion that brings mixing, production and composition into one place, with a listening-led discography.",
-  "type": "WebPage",
-  "image": {
-   "src": "/images/qmillion-1200.webp",
-   "alt": "The Qmillion producer and mixer site preview",
-   "width": 1200,
-   "height": 750,
-   "type": "image/webp"
-  }
- },
- "/work/second-son-productions": {
-  "title": "Second Son Productions Website Preview | Untold.works",
-  "description": "A February–March 2026 site preview for Second Son Productions with dedicated artist pages, production context and tour-date lookups through Bandsintown.",
-  "type": "WebPage",
-  "image": {
-   "src": "/images/second-son-roster-1200.webp",
-   "alt": "The Second Son Productions roster page",
    "width": 1200,
    "height": 750,
    "type": "image/webp"
@@ -572,6 +524,18 @@
    "alt": "Eye Level, the art buying guide",
    "width": 1440,
    "height": 900,
+   "type": "image/webp"
+  }
+ },
+ "/work/artist-sites": {
+  "title": "Artist Sites for Elena Pinderhughes, Derrick Hodge and More | Untold.works",
+  "description": "Four music sites: Elena Pinderhughes’ debut album site and previews for Derrick Hodge, Qmillion and Second Son Productions, plus the Color of Noize film.",
+  "type": "WebPage",
+  "image": {
+   "src": "/images/elena-home-1200.webp",
+   "alt": "The home page of elenapinderhughes.com",
+   "width": 1200,
+   "height": 750,
    "type": "image/webp"
   }
  }

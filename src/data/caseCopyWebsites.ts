@@ -42,58 +42,6 @@ export const caseCopyWebsites = {
       { label: 'Browse the collections and catalog', href: 'https://gameroomfurniturepartners.com/products/' },
     ],
   },
-  '/work/derrick-hodge': {
-    value: "The site shows Hodge’s composition, orchestration and live projects alongside his albums. That gives collaborators and audiences a fuller account of his practice and a path to the work relevant to them.",
-    headline: 'More than a discography.',
-    lead: 'An artist site preview for Derrick Hodge, and the Color of Noize film I shot and edited.',
-    storyTitle: 'Start from the work you came for.',
-    story: 'A presenter can go straight to his orchestral credits. A listener can start with the albums.',
-    focus: [
-      { label: 'Artist', text: 'Derrick Hodge, Blue Note recording artist.' },
-      { label: 'Inside', text: 'Work archive · albums · Color of Noize · about · contact.' },
-      { label: 'Related work', text: 'I shot and edited the Color of Noize film with Derrick Hodge, Angélique Kidjo and the orchestra, from rehearsal to Carnegie Hall, and made content for the tour.' },
-    ],
-    youtubeFilms: [{ id: 'ba3KhYBhMys', title: 'Color of Noize: Derrick Hodge, Angélique Kidjo and Carnegie Hall', poster: 'color-of-noize-violin.jpg', posterAlt: 'A young violinist in round glasses and a pink shirt plays in rehearsal, his bow crossing the frame', caption: 'I shot and edited the Color of Noize film.' }],
-    details: [
-      { eyebrow: 'Two visitors', title: 'Different doors into one practice.', body: 'A presenter looking for Derrick’s orchestral work can open Selected Work and go straight to the Academy Awards entry to see his orchestration and conducting credits. A listener can explore his three Blue Note solo albums or the Color of Noize chapter.' },
-      { eyebrow: 'Creative direction', title: 'Open with the artist at scale.', body: 'A full-screen conducting portrait establishes presence before the site turns to the work. The structure then moves beyond the hero into an archive of projects and recordings.' },
-      { eyebrow: 'Work architecture', title: 'Connect projects to their context.', body: 'Selected work has its own index and individual pages. Color of Noize is given a dedicated route, while album pages carry the recordings as part of the larger story.' },
-    ],
-  },
-  '/work/qmillion': {
-    value: "Credits organized by role and genre, with music visitors can hear, help potential collaborators evaluate the work rather than relying on a client list. Service and contact routes then turn that evaluation into an inquiry.",
-    headline: 'A producer’s credits you can hear.',
-    lead: 'A portfolio preview for Qmillion: mixing, production and composition, with a discography built for listening.',
-    storyTitle: 'Put the credit beside the record.',
-    story: 'See the credit, hear the record, then ask about a session.',
-    focus: [
-      { label: 'Format', text: 'Producer and mixer portfolio.' },
-      { label: 'Practice', text: 'Mixing · production · composition.' },
-      { label: 'Inside', text: 'Featured albums · genre-filtered credits · press · contact.' },
-    ],
-    details: [
-      { eyebrow: 'An example', title: 'From credit to listening.', body: 'A collaborator can open the discography, see Qmillion’s mixing credit on Robert Glasper Experiment’s Black Radio and hear the record. In the wider archive they browse by genre before asking about a session.' },
-      { eyebrow: 'Music', title: 'The work leads.', body: 'Featured albums combine artwork, role and release year with an embedded listening option. A broader credit archive can be filtered by genre, so the breadth of the work stays usable.' },
-      { eyebrow: 'Business', title: 'Turn recognition into an inquiry.', body: 'The site pairs the creative portfolio with an about page, press coverage and a contact form. Those routes give collaborators a way to understand the practice and reach out.' },
-    ],
-  },
-  '/work/second-son-productions': {
-    value: "Individual artist pages give the company a consistent publishing structure without flattening the artists into one roster card. Tour-date lookups keep supported live-show information useful, with a fallback when no date is returned.",
-    headline: 'A company site with room for each artist.',
-    lead: 'A site preview for Second Son Productions, with a page for each artist and live tour dates.',
-    storyTitle: 'Built around the artists.',
-    story: 'A fan can open an artist, explore the records and find the next show.',
-    focus: [
-      { label: 'Scope', text: 'Company site and seven artist pages.' },
-      { label: 'Inside', text: 'Roster · artist biographies · discographies · events.' },
-      { label: 'Live data', text: 'Bandsintown tour-date lookups.' },
-      { label: 'In the preview', text: 'February–March 2026. A fan can open Robert Glasper from the roster, explore his recordings and check his live dates.' },
-    ],
-    details: [
-      { eyebrow: 'Editorial structure', title: 'Give every artist more than a thumbnail.', body: 'The roster opens into pages with biographies, recordings, visuals and links. With that depth, the company speaks as one organization while each artist retains a distinct profile.' },
-      { eyebrow: 'Current information', title: 'Keep the touring story useful.', body: 'The site requests event data from Bandsintown for supported artists and offers a fallback link when dates are unavailable. Visitors can move from the artist profile toward the next live show.' },
-    ],
-  },
   '/work/coca-cola-femsa': {
     next: { label: 'TekniPlex digital business cards', to: '/work/tekniplex' },
     value: 'Journalists, shareholders and job seekers each have a clear starting point. The internal team can publish and update its own content.',
