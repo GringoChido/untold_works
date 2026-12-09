@@ -149,7 +149,7 @@ export const PhotoStudio = () => {
           <p>Years behind the camera taught us lenses, light, locations, wardrobe, the edit and the music. Now all of it goes into the direction.</p>
         </div>
         <StudioLoop className="ps-camera-reel" src="/video/studio-camera-reel.mp4" poster="/images/studio-camera-reel-poster-1280.webp" width={1280} height={720}
-          label="A silent reel from two films shot with a camera: a grower with a farm tool on his shoulder in a dry field, R+R=NOW players on sax and keys, the NorCal team against the San Francisco skyline, and four people walking into the low sun" />
+          label="A silent reel from two films shot with a camera: a grower with a farm tool on his shoulder in a dry field, R+R=NOW players on sax and keys, the NorCal team against the San Francisco skyline, and growers working among tall plants" />
         <Billing rows={[
           ['We Were Here', <>NorCal Cannabis Company. Directed by Joshua Semolik. <Link to="/work/we-were-here">See the film</Link></>],
           ['R+R=NOW', <>Robert Glasper, Blue Note. Directed, shot and edited by Joshua Semolik. <Link to="/work/robert-glasper-blue-note#release-films">See the film</Link></>],
