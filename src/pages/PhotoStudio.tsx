@@ -23,12 +23,27 @@ const stages = [
   { name: 'Deliver', people: 'We finish it for every place it runs.', ai: 'Nothing. People sign it off.' },
 ];
 
-const camera = [
-  { src: 'studio-camera-drums.jpg', alt: 'A drummer in a hood laughs mid-beat, sticks raised, in black and white' },
-  { src: 'studio-camera-keys.jpg', alt: 'A hand with a ring on a synthesizer keyboard, the rest of the stage soft behind it, in black and white' },
-  { src: 'studio-camera-sax.jpg', alt: 'A saxophonist in a dark sweater plays beside an amplifier, his face out of frame, in black and white' },
-  { src: 'studio-camera-bass.jpg', alt: 'Close on a bass player’s hand on the strings of a five-string bass, in black and white' },
-  { src: 'studio-camera-console.jpg', alt: 'A keyboardist in a camouflage jacket points across a bank of keyboards under round ceiling lights, in black and white' },
+type Film = { title: string; client: string; role?: string; length: string; to: string; where: string };
+
+/** Every film on the site that Joshua directed, and the one page where each plays. Roles as the case pages state them. */
+const films: { made: string; list: Film[] }[] = [
+  { made: 'Made with AI', list: [
+    { title: 'The Factory Event', client: 'C.L. Bailey', role: 'Concept, creative direction and AI production', length: '1:05', to: '/work/c-l-bailey-factory-event', where: 'Factory Event' },
+    { title: 'PaperBoy', client: 'Big Al’s', role: 'Concept, creative direction and AI-assisted film', length: '0:56', to: '/work/paperboy', where: 'PaperBoy' },
+    { title: 'Shoot Pool, Not People!', client: 'Billiard Factory', role: 'Creative direction', length: '0:43', to: '/work/home-field', where: 'Home Field' },
+    { title: 'Custom Built', client: 'Billiard Factory', role: 'Creative direction', length: '0:53', to: '/work/product-films', where: 'Product films' },
+    { title: 'Didn’t Cook. We Did.', client: 'Succabone Supper Club', role: 'Creative direction and AI production', length: '0:21', to: '/studio/commercial', where: 'Commercials' },
+    { title: 'Black Friday Gift Guide', client: 'Billiard Factory', role: 'Directed', length: '0:30', to: '/studio/every-month', where: 'Every launch' },
+    { title: 'Holiday Gift Guide', client: 'Billiard Factory', role: 'Directed', length: '0:30', to: '/studio/every-month', where: 'Every launch' },
+  ] },
+  { made: 'Shot with a camera, before AI', list: [
+    { title: 'We Were Here', client: 'NorCal Cannabis Company', role: 'Director, preproduction and edit', length: '1:39', to: '/work/we-were-here', where: 'We Were Here' },
+    { title: 'R+R=NOW', client: 'Robert Glasper, Blue Note', role: 'Directed, shot and edited', length: '0:51', to: '/work/robert-glasper-blue-note#release-films', where: 'Robert Glasper' },
+  ] },
+  { made: 'More films', list: [
+    { title: 'OMI brand video', client: 'OMI Growth', role: 'Director', length: '1:25', to: '/work/omi-lead-intake', where: 'OMI' },
+    { title: 'New Arrivals', client: 'Billiard Factory', length: '0:31', to: '/work/product-films', where: 'Product films' },
+  ] },
 ];
 
 /** Stop 02, the Studio: photo and film made with AI, for brands. The one part of the site that sells a service, and it speaks as "we". */
@@ -40,7 +55,7 @@ export const PhotoStudio = () => {
     <main id="main" className="ps-main">
       <section className="ps-hero" aria-labelledby="ps-title">
         <StudioLoop className="ps-hero-film" src="/video/studio-reel.mp4" poster="/images/studio-reel-poster-1280.webp" width={1280} height={720} eager
-          label="A silent reel of takes made with AI that did not make the final films: PaperBoy for Big Al’s and C.L. Bailey holiday scenes" />
+          label="A silent reel of shots from five films made with AI: PaperBoy for Big Al’s, the C.L. Bailey Factory Event, Custom Built, Shoot Pool, Not People! and Succabone Supper Club’s Didn’t Cook" />
         <div className="ps-hero-copy">
           <p className="ps-label">The Studio of Untold.works</p>
           <h1 id="ps-title">Six months of campaign photo and film, made with AI.</h1>
@@ -50,14 +65,14 @@ export const PhotoStudio = () => {
             <a className="ps-btn ps-btn--line" href={STUDIO_PILOT_HREF}>Send us one product photo <span aria-hidden="true">→</span></a>
           </div>
         </div>
-        <p className="ps-hero-credit">Reel: takes from PaperBoy for Big Al’s and C.L. Bailey’s holiday scenes that did not make the final films. Made with AI.</p>
+        <p className="ps-hero-credit">Reel: shots from the finished films PaperBoy for Big Al’s, C.L. Bailey’s Factory Event, Billiard Factory’s Custom Built and Shoot Pool, Not People!, and Succabone Supper Club’s Didn’t Cook. All made with AI. <a href="#films">Every film, and where it plays <span aria-hidden="true">↓</span></a></p>
       </section>
 
       <section id="problems" className="ps-problems" aria-labelledby="ps-problems-title">
         <h2 id="ps-problems-title" className="ps-h2">Find your problem.</h2>
         <div className="ps-tiles">
           <Link to="/studio/commercial" data-tile="/studio/commercial" className="ps-tile ps-tile--commercial plate-burgundy">
-            <span className="ps-tile-art"><StudioLoop src="/video/studio-paperboy-tile.mp4" poster="/images/studio-paperboy-tile-poster-800.webp" width={540} height={960} label="PaperBoy rides past Big Al’s on his red bike, a take made with AI" control={false} /></span>
+            <span className="ps-tile-art"><StudioLoop src="/video/studio-paperboy-tile.mp4" poster="/images/studio-paperboy-tile-poster-800.webp" width={540} height={960} label="PaperBoy rides his red bike past a yellow house, then Big Al and his crew watch, from the final film made with AI" control={false} /></span>
             <span className="ps-tile-text"><span className="ps-tile-n">01 · Commercials</span><strong>“We need a commercial and can’t afford a shoot.”</strong><span className="ps-tile-go" aria-hidden="true">→</span></span>
           </Link>
           <Link to="/studio/catalog" data-tile="/studio/catalog" className="ps-tile ps-tile--catalog plate-ochre">
@@ -91,6 +106,27 @@ export const PhotoStudio = () => {
         <StopCards stop={stop} />
       </section>
 
+      <section id="films" className="ps-films-index" aria-labelledby="ps-films-title">
+        <div className="ps-section-head">
+          <h2 id="ps-films-title" className="ps-h2">Every film, and where it plays.</h2>
+          <p>Each one plays in one place: the page that tells its story.</p>
+        </div>
+        {films.map((group) => <div key={group.made} className="ps-reel-group">
+          <h3 className="ps-label">{group.made}</h3>
+          <ol className="ps-reel-list">
+            {group.list.map((film) => <li key={film.title}>
+              <Link to={film.to}>
+                <strong>{film.title}</strong>
+                <span>{film.client}</span>
+                <span>{film.role}</span>
+                <span>{film.length}</span>
+                <span className="ps-reel-where">{film.where} <span aria-hidden="true">→</span></span>
+              </Link>
+            </li>)}
+          </ol>
+        </div>)}
+      </section>
+
       <section className="ps-how" aria-labelledby="ps-how-title">
         <div className="ps-section-head">
           <h2 id="ps-how-title" className="ps-h2">How a film gets made.</h2>
@@ -112,13 +148,12 @@ export const PhotoStudio = () => {
           <h2 id="ps-camera-title" className="ps-h2">When it has to be real, we bring a camera.</h2>
           <p>Years behind the camera taught us lenses, light, locations, wardrobe, the edit and the music. Now all of it goes into the direction.</p>
         </div>
-        <div className="ps-camera-frames">
-          {camera.map((frame) => <figure key={frame.src} className="ps-halftone"><Img src={frame.src} alt={frame.alt} sizes="(max-width: 767px) 100vw, 34vw" /></figure>)}
-        </div>
+        <StudioLoop className="ps-camera-reel" src="/video/studio-camera-reel.mp4" poster="/images/studio-camera-reel-poster-1280.webp" width={1280} height={720}
+          label="A silent reel from two films shot with a camera: a grower with a farm tool on his shoulder in a dry field, R+R=NOW players on sax and keys, the NorCal team against the San Francisco skyline, and four people walking into the low sun" />
         <Billing rows={[
-          ['Film', <>Robert Glasper, R+R=NOW release film. <Link to="/work/robert-glasper-blue-note#release-films">Watch it on the Glasper page</Link></>],
+          ['We Were Here', <>NorCal Cannabis Company. Directed by Joshua Semolik. <Link to="/work/we-were-here">See the film</Link></>],
+          ['R+R=NOW', <>Robert Glasper, Blue Note. Directed, shot and edited by Joshua Semolik. <Link to="/work/robert-glasper-blue-note#release-films">See the film</Link></>],
           ['Made', 'Shot with a camera, before AI'],
-          ['Directed, shot and edited', 'Joshua Semolik'],
         ]} />
       </section>
 

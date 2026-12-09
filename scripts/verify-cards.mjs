@@ -274,7 +274,13 @@ for (const [route, page] of html) if (/I build (?:and direct )?Data Studio/.test
 // The Studio, December 2026: stop 02 sells photo and film to brands, in its own voice and with its own close.
 const studioLanding = html.get('/studio') ?? '';
 expectIn(decode(studioLanding), 'Six months of campaign photo and film, made with AI.', '/studio');
-for (const id of ['problems', 'camera']) expectIn(studioLanding, 'id="' + id + '"', '/studio');
+for (const id of ['problems', 'films', 'camera']) expectIn(studioLanding, 'id="' + id + '"', '/studio');
+// The films list names every film Joshua made in films.json and links to the page where it plays.
+const filmList = JSON.parse(await readFile(join(ROOT, 'src/data/films.json'), 'utf8'));
+const filmsIndex = studioLanding.match(/<section id="films"[\s\S]*?<\/section>/)?.[0] ?? '';
+for (const film of filmList.filter((entry) => entry.creator)) for (const page of film.pages) {
+  if (!filmsIndex.includes('href="' + page + '"') && !filmsIndex.includes('href="' + page + '#')) fail('/studio films list: no link to ' + page + ' for ' + film.id);
+}
 const studioProblems = { '/studio/commercial': 'We need a commercial and can’t afford a shoot.', '/studio/catalog': 'Our photos look like a catalog.', '/studio/every-month': 'We launch something every month.' };
 for (const [route, problem] of Object.entries(studioProblems)) {
   expectIn(studioLanding, 'data-tile="' + route + '"', '/studio tiles');
@@ -289,7 +295,7 @@ for (const route of ['/studio', ...Object.keys(studioProblems)]) {
   const text = decode(html.get(route) ?? '');
   for (const phrase of ['Let’s talk about your team.', 'How I lead it', 'You don’t need it all figured out.', 'Here’s how we get there.', 'For agencies', 'What are you imagining?']) if (text.includes(phrase)) fail(route + ': hiring or old sales copy on a Studio page: ' + phrase);
 }
-for (const [route, film] of [['/studio/commercial', 'cl-bailey-factory-event'], ['/studio/every-month', 'bf-holiday-tv']]) {
+for (const [route, film] of [['/work/c-l-bailey-factory-event', 'cl-bailey-factory-event'], ['/studio/every-month', 'bf-holiday-tv'], ['/studio/every-month', 'bf-black-friday-tv']]) {
   const player = [...(html.get(route) ?? '').matchAll(/<video\b([^>]*)>([\s\S]*?)<\/video>/g)].find((match) => match[0].includes(`/video/${film}.mp4`));
   if (!player) { fail(route + ': missing film ' + film); continue; }
   if (/(?:^|\s)(?:autoplay|muted|loop)(?:\s|=|$)/.test(player[1])) fail(route + ': ' + film + ' must play on request with sound');
@@ -356,8 +362,9 @@ const walk = async (dir) => (await Promise.all((await readdir(dir)).map(async (e
   return (await stat(path)).isDirectory() ? walk(path) : [path];
 }))).flat();
 // Films selected from Joshua's supplied and verified sources, plus the 16:9 home loop cut from them and from his NorCal, OMI and Color of Noize films,
-// and the Studio's loops: takes from his Higgsfield account that are in no finished film (checked frame by frame).
-const approvedVideos = new Set(['home-loop.mp4', 'gift-guide-social.mp4', 'bf-holiday-tv.mp4', 'bf-gift-list.mp4', 'cl-bailey-factory-event.mp4', 'cl-bailey-factory-event-mobile.mp4', 'bf-storefront.mp4', 'bf-storefront-mobile.mp4', 'glasper-r-r-now.mp4', 'glasper-r-r-now-mobile.mp4', 'robert-glasper-birthday.mp4', 'robert-glasper-birthday-mobile.mp4', 'black-radio-experience-recap.mp4', 'black-radio-experience-recap-mobile.mp4', 'savor-food.mp4', 'savor-food-mobile.mp4', 'photo-video/paperboy-final.mp4', 'custom-built.mp4', 'custom-built-mobile.mp4', 'content-factory-reel.mp4', 'studio-reel.mp4', 'studio-paperboy-tile.mp4', 'studio-times-square.mp4', 'studio-corner.mp4'].map((name) => join(DIST, 'video', name)));
+// and the Studio's loops: the reels, the PaperBoy tile and the Succabone spot cut from finished films only (PaperBoy from its
+// final edit), and two Factory Event takes from his Higgsfield account that are in no finished film (checked frame by frame).
+const approvedVideos = new Set(['home-loop.mp4', 'gift-guide-social.mp4', 'bf-holiday-tv.mp4', 'bf-gift-list.mp4', 'cl-bailey-factory-event.mp4', 'cl-bailey-factory-event-mobile.mp4', 'bf-storefront.mp4', 'bf-storefront-mobile.mp4', 'glasper-r-r-now.mp4', 'glasper-r-r-now-mobile.mp4', 'robert-glasper-birthday.mp4', 'robert-glasper-birthday-mobile.mp4', 'black-radio-experience-recap.mp4', 'black-radio-experience-recap-mobile.mp4', 'savor-food.mp4', 'savor-food-mobile.mp4', 'photo-video/paperboy-final.mp4', 'custom-built.mp4', 'custom-built-mobile.mp4', 'content-factory-reel.mp4', 'studio-reel.mp4', 'studio-paperboy-tile.mp4', 'studio-times-square.mp4', 'studio-corner.mp4', 'studio-camera-reel.mp4', 'studio-succabone.mp4', 'bf-black-friday-tv.mp4'].map((name) => join(DIST, 'video', name)));
 const approvedMedia = new Set(['home-loop-poster.webp'].map((name) => join(DIST, 'video', name)));
 const approvedHtml = new Set([...routes.map((route) => pageFile(route)), join(DIST, '404.html')]);
 for (const file of await walk(DIST)) {

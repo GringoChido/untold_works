@@ -8,7 +8,19 @@
     "duration": "PT1M5S",
     "creator": true,
     "pages": [
-      "/studio/commercial"
+      "/work/c-l-bailey-factory-event"
+    ]
+  },
+  {
+    "id": "bf-black-friday-tv",
+    "name": "Black Friday Gift Guide, 30-second spot",
+    "description": "Billiard Factory's Black Friday Gift Guide as a 30-second spot, made with AI and directed by Joshua Semolik. A split-flap board counts up the savings, then the guide's gifts for grandparents, Dad, teenagers, the host and the whole family.",
+    "contentUrl": "/video/bf-black-friday-tv.mp4",
+    "thumbnailUrl": "/images/bf-black-friday-tv-title.webp",
+    "duration": "PT30S",
+    "creator": true,
+    "pages": [
+      "/studio/every-month"
     ]
   },
   {

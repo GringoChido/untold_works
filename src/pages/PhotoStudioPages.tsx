@@ -8,7 +8,6 @@ import { Layout } from '../components/Layout';
 import { Billing, StudioClose, StudioLoop, StudioMore } from '../components/PhotoStudioParts';
 import { CardGrid } from '../components/ProjectCard';
 import { PromptAnatomy } from '../components/PromptAnatomy';
-import { clBaileyFactoryFilm } from '../data/campaignMedia';
 import { entryFor } from '../data/categories';
 import metadata from '../data/seo.json';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -58,10 +57,28 @@ export const PhotoStudioCommercial = () => (
       <figcaption>A Times Square take for the C.L. Bailey Factory Event that did not make the final film. Made with AI. The billboard is a visualization, not a booked placement.</figcaption>
     </figure>}
     make="A spot with a story, a cast, real-looking places and music, without a crew on location. We direct it like a shoot and cut it like one."
-    deliver="A 30 to 60 second film with cast, locations, music and titles."
+    deliver="A 15 to 60 second film with cast, locations, music and titles, cut for TV, the web and social."
     replaces="A location shoot: crew, cast, permits and a closed street.">
+    <article className="ps-piece ps-piece--tall">
+      <StudioLoop src="/video/studio-succabone.mp4" poster="/images/studio-succabone-poster-1080.webp" width={720} height={1280}
+        label="Succabone Supper Club’s Didn’t Cook spot: guests dance and toast at old house parties under the words Didn’t cook, then a roast and a seafood spread under We did, made with AI" />
+      <div className="ps-piece-text">
+        <h3>Didn’t cook. We did.</h3>
+        <p>Home movies from house parties where the hosts never touched a pan. Then the spread, and the club’s line: send your invitations, we’ll take it from here.</p>
+        <Billing rows={[
+          ['Client', 'Succabone Supper Club'],
+          ['Film', '0:21, vertical, for social. Shown here without sound.'],
+          ['Made', 'With AI, December 2026'],
+          ['Creative direction and AI production', 'Joshua Semolik'],
+        ]} />
+        <Link className="ps-link" to="/work/succabone-supper-club">See the Succabone launch <span aria-hidden="true">→</span></Link>
+      </div>
+    </article>
     <article className="ps-piece">
-      <CaseFilm {...clBaileyFactoryFilm} id="studio-factory-event-film" title="C.L. Bailey, the Factory Event: a 1:05 film made with AI" caption={undefined} />
+      <Link to="/work/c-l-bailey-factory-event" className="ps-film-link">
+        <Img src="studio-fe-truck.jpg" alt="A box truck wrapped in the C.L. Bailey Factory Event ad crosses a New York street, a frame from the film made with AI" sizes="(max-width: 899px) 100vw, 62vw" />
+        <span className="ps-film-link-cta"><span aria-hidden="true">▶</span> Watch the film on the Factory Event page</span>
+      </Link>
       <div className="ps-piece-text">
         <h3>The table keeps finding you.</h3>
         <p>A man keeps putting off the table, so it starts showing up everywhere: the paper, the train, the street, and finally the game room.</p>
@@ -88,7 +105,7 @@ export const PhotoStudioCommercial = () => (
     </div>
     <div className="ps-also">
       <p className="ps-label">Also made with AI</p>
-      <CardGrid projects={cards('/work/paperboy')} heading="h3" />
+      <CardGrid projects={cards('/work/paperboy', '/work/home-field')} heading="h3" />
     </div>
   </Problem>
 );
@@ -158,19 +175,17 @@ export const PhotoStudioEveryMonth = () => (
       <p><strong>276</strong> clips</p>
       <p>Made in one Higgsfield account from June 25 to December 8, 2026, drafts included.</p>
     </div>
-    <article className="ps-piece">
-      <CaseFilm id="studio-holiday-tv-film" src="/video/bf-holiday-tv.mp4" poster="/images/bf-holiday-tv-gift-board.webp" width={1280} height={720} title="Billiard Factory Holiday Gift Guide: a 30-second streaming TV spot made with AI" />
-      <div className="ps-piece-text">
-        <h3>One gift list, cut for TV.</h3>
-        <p>The Holiday Gift Guide as a 30-second spot: family moments, then a gift for each person on the list.</p>
-        <Billing rows={[
-          ['Client', 'Billiard Factory'],
-          ['Film', '0:30, cut for streaming TV'],
-          ['Made', 'With AI'],
-          ['Directed by', 'Joshua Semolik'],
-        ]} />
-      </div>
-    </article>
+    <div className="ps-films">
+      <h3>One gift list, two launches.</h3>
+      <p>The same gifts, cut twice: first for Black Friday, then for the holidays and streaming TV. Family moments, then a gift for each person on the list.</p>
+      <CaseFilm id="studio-black-friday-film" src="/video/bf-black-friday-tv.mp4" poster="/images/bf-black-friday-tv-title.webp" width={1280} height={720} title="Black Friday Gift Guide" caption="0:30, with sound" />
+      <CaseFilm id="studio-holiday-tv-film" src="/video/bf-holiday-tv.mp4" poster="/images/bf-holiday-tv-gift-board.webp" width={1280} height={720} title="Holiday Gift Guide" caption="0:30, with sound, cut for streaming TV" />
+      <Billing rows={[
+        ['Client', 'Billiard Factory'],
+        ['Made', 'With AI'],
+        ['Directed by', 'Joshua Semolik'],
+      ]} />
+    </div>
     <div className="ps-rooms">
       <h3>Rooms that give each launch its look.</h3>
       {rooms.map((room) => <figure key={room.slug}>

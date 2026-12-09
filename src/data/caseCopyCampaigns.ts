@@ -1,3 +1,5 @@
+import { clBaileyFactoryFilm } from './campaignMedia';
+
 
 /** Copy for compact project pages rendered by ProjectDetail. Keys are project routes. */
 export const caseCopyCampaigns = {
@@ -36,7 +38,7 @@ export const caseCopyCampaigns = {
     lead: 'A campaign film, ad concepts and a landing page, prepared for the C.L. Bailey Factory Event.',
     storyTitle: 'From film to shopping.',
     story: 'You keep putting it off, so the table starts showing up everywhere. The idea carries into a landing page for 10% off.',
-    studioFilm: { to: '/studio/commercial', image: 'studio-fe-truck.jpg', alt: 'A box truck wrapped in the C.L. Bailey Factory Event ad crosses a New York street, a frame from the film made with AI', title: 'The table keeps finding you.', length: '1:05' },
+    heroFilm: clBaileyFactoryFilm,
     visualCredit: 'Film still, made with AI.',
     galleryNote: 'Campaign mockups / creative visualizations',
     gallery: [

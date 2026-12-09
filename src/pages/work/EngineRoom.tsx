@@ -128,7 +128,7 @@ export const EngineRoom = () => {
             </div>
             <p><CaseLink to="/work/c-l-bailey-factory-event">See the Factory Event campaign</CaseLink></p>
           </div>
-          <StudioFilmCard to="/studio/commercial" image="engine-room-street-dog.jpg" alt="A terrier on an orange leash trots past a C.L. Bailey Factory Event billboard, a frame from the film made with AI" title="The Factory Event film, made with AI." length="1:05" />
+          <StudioFilmCard to="/work/c-l-bailey-factory-event" image="engine-room-street-dog.jpg" alt="A terrier on an orange leash trots past a C.L. Bailey Factory Event billboard, a frame from the film made with AI" title="The Factory Event film, made with AI." kicker="The film · 1:05" cta="Watch it on the Factory Event page" />
         </section>
 
         <details className="mb-12 border-y border-current md:mb-16">

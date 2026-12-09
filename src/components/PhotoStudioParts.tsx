@@ -4,7 +4,7 @@ import { Img } from './Img';
 import { STUDIO_BRIEF_HREF, STUDIO_PILOT_HREF } from '../site';
 
 /** Browsers keep /video/ files for a week (netlify.toml), so bump this whenever a Studio loop changes. */
-const VERSION = '2026-12-08';
+const VERSION = '2026-12-08b';
 
 type LoopProps = { src: string; poster: string; width: number; height: number; label: string; eager?: boolean; className?: string; control?: boolean };
 
@@ -93,14 +93,16 @@ export const StudioMore = ({ current }: { current: string }) => (
   </nav>
 );
 
-/** On a case page whose film now plays in the Studio: one frame from the film, its length, and the way to watch it. */
-export const StudioFilmCard = ({ to, image, alt, title, length }: { to: string; image: string; alt: string; title: string; length: string }) => (
+type FilmCardProps = { to: string; image: string; alt: string; title: string; kicker: string; cta: string };
+
+/** A film that plays on another page: one frame from it, what it is, and the way to watch it. */
+export const StudioFilmCard = ({ to, image, alt, title, kicker, cta }: FilmCardProps) => (
   <Link to={to} className="ps-film-card">
     <span className="ps-film-card-art"><Img src={image} alt={alt} sizes="(max-width: 899px) 100vw, 60vw" /></span>
     <span className="ps-film-card-text">
-      <span className="ps-film-card-kicker">The film · {length}</span>
+      <span className="ps-film-card-kicker">{kicker}</span>
       <strong>{title}</strong>
-      <span className="ps-film-card-link">Watch it in the Studio <span aria-hidden="true">→</span></span>
+      <span className="ps-film-card-link">{cta} <span aria-hidden="true">→</span></span>
     </span>
   </Link>
 );

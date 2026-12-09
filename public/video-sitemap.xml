@@ -27,6 +27,15 @@
       <video:duration>53</video:duration>
     </video:video>
   </url>
+  <url><loc>https://untold.works/work/c-l-bailey-factory-event</loc>
+    <video:video>
+      <video:thumbnail_loc>https://untold.works/images/cl-bailey-storefront-poster.jpg</video:thumbnail_loc>
+      <video:title>The Factory Event, C.L. Bailey campaign film</video:title>
+      <video:description>A 1:05 campaign film Joshua Semolik created with AI for C.L. Bailey&apos;s Factory Event: a city, a newspaper, a train and finally the game room. The outdoor and transit advertising scenes are creative visualizations, not booked placements.</video:description>
+      <video:content_loc>https://untold.works/video/cl-bailey-factory-event.mp4</video:content_loc>
+      <video:duration>65</video:duration>
+    </video:video>
+  </url>
   <url><loc>https://untold.works/work/content-factory</loc>
     <video:video>
       <video:thumbnail_loc>https://untold.works/images/content-factory-reel-poster-1080.webp</video:thumbnail_loc>
@@ -36,16 +45,14 @@
       <video:duration>16</video:duration>
     </video:video>
   </url>
-  <url><loc>https://untold.works/studio/commercial</loc>
-    <video:video>
-      <video:thumbnail_loc>https://untold.works/images/cl-bailey-storefront-poster.jpg</video:thumbnail_loc>
-      <video:title>The Factory Event, C.L. Bailey campaign film</video:title>
-      <video:description>A 1:05 campaign film Joshua Semolik created with AI for C.L. Bailey&apos;s Factory Event: a city, a newspaper, a train and finally the game room. The outdoor and transit advertising scenes are creative visualizations, not booked placements.</video:description>
-      <video:content_loc>https://untold.works/video/cl-bailey-factory-event.mp4</video:content_loc>
-      <video:duration>65</video:duration>
-    </video:video>
-  </url>
   <url><loc>https://untold.works/studio/every-month</loc>
+    <video:video>
+      <video:thumbnail_loc>https://untold.works/images/bf-black-friday-tv-title.webp</video:thumbnail_loc>
+      <video:title>Black Friday Gift Guide, 30-second spot</video:title>
+      <video:description>Billiard Factory&apos;s Black Friday Gift Guide as a 30-second spot, made with AI and directed by Joshua Semolik. A split-flap board counts up the savings, then the guide&apos;s gifts for grandparents, Dad, teenagers, the host and the whole family.</video:description>
+      <video:content_loc>https://untold.works/video/bf-black-friday-tv.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+    </video:video>
     <video:video>
       <video:thumbnail_loc>https://untold.works/images/bf-holiday-tv-title.webp</video:thumbnail_loc>
       <video:title>Holiday Gift Guide, 30-second streaming TV spot</video:title>
