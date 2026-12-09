@@ -1715,50 +1715,6 @@
    2048
   ]
  },
- "studio-camera-bass.jpg": {
-  "base": "studio-camera-bass",
-  "width": 1280,
-  "height": 720,
-  "widths": [
-   480,
-   800,
-   1200,
-   1280
-  ]
- },
- "studio-camera-console.jpg": {
-  "base": "studio-camera-console",
-  "width": 1280,
-  "height": 720,
-  "widths": [
-   480,
-   800,
-   1200,
-   1280
-  ]
- },
- "studio-camera-drums.jpg": {
-  "base": "studio-camera-drums",
-  "width": 1280,
-  "height": 720,
-  "widths": [
-   480,
-   800,
-   1200,
-   1280
-  ]
- },
- "studio-camera-keys.jpg": {
-  "base": "studio-camera-keys",
-  "width": 1280,
-  "height": 720,
-  "widths": [
-   480,
-   800,
-   1200,
-   1280
-  ]
- },
  "studio-camera-reach.jpg": {
   "base": "studio-camera-reach",
   "width": 1280,
@@ -1770,8 +1726,8 @@
    1280
   ]
  },
- "studio-camera-sax.jpg": {
-  "base": "studio-camera-sax",
+ "studio-camera-reel-poster.jpg": {
+  "base": "studio-camera-reel-poster",
   "width": 1280,
   "height": 720,
   "widths": [
@@ -1929,6 +1885,16 @@
    800,
    1200,
    1280
+  ]
+ },
+ "studio-succabone-poster.jpg": {
+  "base": "studio-succabone-poster",
+  "width": 1080,
+  "height": 1920,
+  "widths": [
+   480,
+   800,
+   1080
   ]
  },
  "studio-times-square-poster.jpg": {
