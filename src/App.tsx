@@ -22,7 +22,10 @@ const BilliardFactoryEngagement = pageComponent('BilliardFactoryEngagement');
 const Savor = pageComponent('Savor');
 const HolidayGiftGuide = pageComponent('HolidayGiftGuide');
 const Succabone = pageComponent('Succabone');
-const PhotoVideo = pageComponent('PhotoVideo');
+const PhotoStudio = pageComponent('PhotoStudio');
+const PhotoStudioCommercial = pageComponent('PhotoStudioCommercial');
+const PhotoStudioCatalog = pageComponent('PhotoStudioCatalog');
+const PhotoStudioEveryMonth = pageComponent('PhotoStudioEveryMonth');
 const PaperBoy = pageComponent('PaperBoy');
 const BuyingGuides = pageComponent('BuyingGuides');
 const FirstSixMonths = pageComponent('FirstSixMonths');
@@ -35,7 +38,8 @@ const retired: [string, string][] = [
   ['/work/lexington-billiards-and-spas', '/experience'],
   ['/work/voztre', '/experience'],
   ['/work/village-tenders', '/experience'],
-  ['/work/messes-happen', '/story'],
+  ['/work/messes-happen', '/studio'],
+  ['/story', '/studio'],
   ['/marketing-intelligence', '/data-studio'],
   ['/work-together', '/contact'],
   ['/for-your-business', '/'],
@@ -44,8 +48,8 @@ const retired: [string, string][] = [
   ['/platforms', '/systems'],
   ['/websites', '/experience'],
   ['/campaigns', '/campaign'],
-  ['/photography-and-video', '/story'],
-  ['/art-of-prompting', '/story#how-its-made'],
+  ['/photography-and-video', '/studio'],
+  ['/art-of-prompting', '/studio/catalog#anatomy'],
   ['/how-we-help', '/contact'],
   ['/website-design-rebuilds', '/contact'],
   ['/site-map', '/work'],
@@ -130,7 +134,10 @@ export const App = () => (
         <Route path="/work" element={<Work />} />
         <Route path="/first-six-months" element={<FirstSixMonths />} />
         <Route path="/concept" element={<Category slug="concept" />} />
-        <Route path="/story" element={<PhotoVideo />} />
+        <Route path="/studio" element={<PhotoStudio />} />
+        <Route path="/studio/commercial" element={<PhotoStudioCommercial />} />
+        <Route path="/studio/catalog" element={<PhotoStudioCatalog />} />
+        <Route path="/studio/every-month" element={<PhotoStudioEveryMonth />} />
         <Route path="/experience" element={<Category slug="experience" />} />
         <Route path="/campaign" element={<Category slug="campaign" />} />
         <Route path="/systems" element={<Category slug="systems" />} />

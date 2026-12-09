@@ -32,7 +32,7 @@ const expectIn = (text, needle, where) => {
 };
 
 // 1. The six stops, in order, with the rail on every page.
-const STOP_ORDER = ['/concept', '/story', '/experience', '/campaign', '/systems', '/data-studio'];
+const STOP_ORDER = ['/concept', '/studio', '/experience', '/campaign', '/systems', '/data-studio'];
 if (JSON.stringify(stopRoutes) !== JSON.stringify(STOP_ORDER)) fail('stops: expected ' + STOP_ORDER.join(' ') + ', got ' + stopRoutes.join(' '));
 const html = new Map();
 for (const route of routes) {
@@ -120,16 +120,28 @@ for (const [route, page] of html) {
 }
 // December 2026: no repeats across the site. Outside project cards, a card's art appears only on its own project
 // page, and every other image appears on one page. Collaborator logos are the one shared set.
+// A Studio tile's art follows the same rule: besides the tile, it may appear only on the one page the tile opens.
+const tileOwner = new Map();
+for (const [route, page] of html) {
+  for (const tile of mainOf(page).match(/<a\b[^>]*data-tile="[^"]+"[\s\S]*?<\/a>/g) ?? []) {
+    const target = tile.match(/data-tile="([^"]+)"/)[1];
+    for (const names of imagesIn(tile)) for (const name of names) {
+      if (owner.has(name) || (tileOwner.has(name) && tileOwner.get(name) !== target)) fail(`tile art: ${name} on ${route} belongs to ${owner.get(name) ?? tileOwner.get(name)}`);
+      tileOwner.set(name, target);
+    }
+  }
+}
 const bodyPages = new Map();
 for (const [route, page] of html) {
   const body = mainOf(page)
     .replace(/<li\b[^>]*aria-hidden="true"[^>]*>[\s\S]*?<\/li>/g, '')
     .replace(/<article class="pc"[\s\S]*?<\/article>/g, '')
+    .replace(/<a\b[^>]*data-tile="[^"]+"[\s\S]*?<\/a>/g, '')
     .replace(/<img\b[^>]*src="\/images\/collaborators\/[^>]*>/g, '');
   for (const names of imagesIn(body)) for (const name of names) bodyPages.set(name, (bodyPages.get(name) ?? new Set()).add(route));
 }
 for (const [name, pages] of bodyPages) {
-  const own = owner.get(name);
+  const own = owner.get(name) ?? tileOwner.get(name);
   const elsewhere = own ? [...pages].filter((route) => route !== own) : pages.size > 1 ? [...pages] : [];
   if (elsewhere.length) fail(own ? `repeat: ${own}'s card art ${name} also appears on ${elsewhere.join(', ')}` : `repeat: image ${name} appears on ${elsewhere.join(', ')}`);
 }
@@ -259,15 +271,28 @@ expectIn(studio, 'class="dsc-loop', 'data studio system map');
 for (const needle of ['dsc-route', 'Interchange', 'the whole line']) if (studio.includes(needle)) fail('data studio: transit-line graphic or wording: ' + needle);
 for (const [route, page] of html) if (/I build (?:and direct )?Data Studio/.test(decode(page))) fail(route + ': old Data Studio credit');
 
-const story = html.get('/story') ?? '';
-expectIn(decode(story), 'Make them feel something.', '/story');
-expectIn(story, 'id="how-its-made"', '/story');
-for (const phrase of ['You don’t need it all figured out.', 'Here’s how we get there.', 'For agencies', 'What are you imagining?']) if (decode(story).includes(phrase)) fail('/story: client-sales section remains: ' + phrase);
-const players = [...story.matchAll(/<video\b([^>]*)>([\s\S]*?)<\/video>/g)];
-for (const film of ['cl-bailey-factory-event', 'bf-holiday-tv', 'velocity-ball-launch']) {
-  const player = players.find((match) => match[0].includes(`/video/${film}.mp4`));
-  if (!player) { fail('/story: missing film ' + film); continue; }
-  if (/(?:^|\s)(?:autoplay|muted|loop)(?:\s|=|$)/.test(player[1])) fail('/story: ' + film + ' must play on request with sound');
+// The Studio, December 2026: stop 02 sells photo and film to brands, in its own voice and with its own close.
+const studioLanding = html.get('/studio') ?? '';
+expectIn(decode(studioLanding), 'Six months of campaign photo and film, made with AI.', '/studio');
+for (const id of ['problems', 'camera']) expectIn(studioLanding, 'id="' + id + '"', '/studio');
+const studioProblems = { '/studio/commercial': 'We need a commercial and can’t afford a shoot.', '/studio/catalog': 'Our photos look like a catalog.', '/studio/every-month': 'We launch something every month.' };
+for (const [route, problem] of Object.entries(studioProblems)) {
+  expectIn(studioLanding, 'data-tile="' + route + '"', '/studio tiles');
+  const page = html.get(route) ?? '';
+  const h1 = decode(page.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '').trim();
+  if (h1 !== problem) fail(route + ': the h1 must be "' + problem + '"');
+  for (const beat of ['What we make for it.', 'The work.', 'What it replaces.', 'Send us one product photo']) expectIn(decode(page), beat, route);
+}
+expectIn(html.get('/studio/catalog') ?? '', 'id="correction"', '/studio/catalog');
+expectIn(html.get('/studio/catalog') ?? '', 'id="anatomy"', '/studio/catalog');
+for (const route of ['/studio', ...Object.keys(studioProblems)]) {
+  const text = decode(html.get(route) ?? '');
+  for (const phrase of ['Let’s talk about your team.', 'How I lead it', 'You don’t need it all figured out.', 'Here’s how we get there.', 'For agencies', 'What are you imagining?']) if (text.includes(phrase)) fail(route + ': hiring or old sales copy on a Studio page: ' + phrase);
+}
+for (const [route, film] of [['/studio/commercial', 'cl-bailey-factory-event'], ['/studio/every-month', 'bf-holiday-tv']]) {
+  const player = [...(html.get(route) ?? '').matchAll(/<video\b([^>]*)>([\s\S]*?)<\/video>/g)].find((match) => match[0].includes(`/video/${film}.mp4`));
+  if (!player) { fail(route + ': missing film ' + film); continue; }
+  if (/(?:^|\s)(?:autoplay|muted|loop)(?:\s|=|$)/.test(player[1])) fail(route + ': ' + film + ' must play on request with sound');
 }
 const paperboy = await pageText('/work/paperboy');
 expectIn(paperboy, 'Concept, creative direction & AI-assisted film: Joshua Semolik.', '/work/paperboy');
@@ -314,7 +339,7 @@ expectIn(home, '"addressLocality":"Austin"', 'structured data location');
 
 // 7. The sitemap and published media.
 const sitemap = await readFile(join(DIST, 'sitemap.xml'), 'utf-8');
-if (/\/(blog|portfolio|solutions|network-systems|brand-and-product|platforms|websites|campaigns|photography-and-video|art-of-prompting)\b/.test(sitemap)) fail('retired routes in sitemap');
+if (/\/(blog|portfolio|solutions|network-systems|brand-and-product|platforms|websites|campaigns|photography-and-video|art-of-prompting|story)\b/.test(sitemap)) fail('retired routes in sitemap');
 for (const route of routes) if (!sitemap.includes('https://untold.works' + (route === '/' ? '/' : route) + '<')) fail(route + ': missing from sitemap');
 
 // 8. Claims that stay out, approved media only, no WebGL.
@@ -330,8 +355,9 @@ const walk = async (dir) => (await Promise.all((await readdir(dir)).map(async (e
   const path = join(dir, entry);
   return (await stat(path)).isDirectory() ? walk(path) : [path];
 }))).flat();
-// Films selected from Joshua's supplied and verified sources, plus the 16:9 home loop cut from them and from his NorCal, OMI and Color of Noize films.
-const approvedVideos = new Set(['home-loop.mp4', 'gift-guide-social.mp4', 'bf-holiday-tv.mp4', 'bf-gift-list.mp4', 'cl-bailey-factory-event.mp4', 'cl-bailey-factory-event-mobile.mp4', 'bf-storefront.mp4', 'bf-storefront-mobile.mp4', 'glasper-r-r-now.mp4', 'glasper-r-r-now-mobile.mp4', 'robert-glasper-birthday.mp4', 'robert-glasper-birthday-mobile.mp4', 'black-radio-experience-recap.mp4', 'black-radio-experience-recap-mobile.mp4', 'savor-food.mp4', 'savor-food-mobile.mp4', 'velocity-ball-launch.mp4', 'velocity-ball-launch-mobile.mp4', 'photo-video/paperboy-final.mp4', 'custom-built.mp4', 'custom-built-mobile.mp4', 'content-factory-reel.mp4'].map((name) => join(DIST, 'video', name)));
+// Films selected from Joshua's supplied and verified sources, plus the 16:9 home loop cut from them and from his NorCal, OMI and Color of Noize films,
+// and the Studio's loops: takes from his Higgsfield account that are in no finished film (checked frame by frame).
+const approvedVideos = new Set(['home-loop.mp4', 'gift-guide-social.mp4', 'bf-holiday-tv.mp4', 'bf-gift-list.mp4', 'cl-bailey-factory-event.mp4', 'cl-bailey-factory-event-mobile.mp4', 'bf-storefront.mp4', 'bf-storefront-mobile.mp4', 'glasper-r-r-now.mp4', 'glasper-r-r-now-mobile.mp4', 'robert-glasper-birthday.mp4', 'robert-glasper-birthday-mobile.mp4', 'black-radio-experience-recap.mp4', 'black-radio-experience-recap-mobile.mp4', 'savor-food.mp4', 'savor-food-mobile.mp4', 'photo-video/paperboy-final.mp4', 'custom-built.mp4', 'custom-built-mobile.mp4', 'content-factory-reel.mp4', 'studio-reel.mp4', 'studio-paperboy-tile.mp4', 'studio-times-square.mp4', 'studio-corner.mp4'].map((name) => join(DIST, 'video', name)));
 const approvedMedia = new Set(['home-loop-poster.webp'].map((name) => join(DIST, 'video', name)));
 const approvedHtml = new Set([...routes.map((route) => pageFile(route)), join(DIST, '404.html')]);
 for (const file of await walk(DIST)) {
@@ -357,4 +383,4 @@ if (failures.length) {
   console.error('\n' + failures.length + ' problem(s):\n' + failures.map((failure) => '  ✗ ' + failure).join('\n'));
   process.exit(1);
 }
-console.log(`✓ Six stops in order with the chain rail on ${html.size} pages; ${projects.length} projects each filed once and listed on /work; card art unique and mockup-free; no image twice on a page or on two pages; home, Data Studio, Story and case facts verified; no banned claims, no unapproved media, no WebGL`);
+console.log(`✓ Six stops in order with the chain rail on ${html.size} pages; ${projects.length} projects each filed once and listed on /work; card art unique and mockup-free; no image twice on a page or on two pages; home, Data Studio, Studio and case facts verified; no banned claims, no unapproved media, no WebGL`);

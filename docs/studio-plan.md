@@ -46,6 +46,7 @@ You said "GO" and "Build straight through", so each open item below was decided 
 | Problem tiles | Five boxes: three problems, the orange pilot box and the ink camera box. Each tile's words sit on their own colour band, never over a picture, so no face is ever under text. | Nothing. |
 | Films moved | Factory Event plays only on `/studio/commercial`, Holiday TV only on `/studio/every-month`. The Factory Event, Engine Room and Holiday case pages each get a film card with a frame used nowhere else. Velocity's files are removed from the repo. | Nothing. |
 | Old links | `/story`, `/photography-and-video` and `/work/messes-happen` go to `/studio`; `/art-of-prompting` and the old blog post go to `/studio/catalog#anatomy`. | Nothing. |
+| Correction pass | The corrected air hockey frame is the Holiday Gift Guide card (it went live as the gift guide's air hockey hero on billiardfactory.com), so `/studio/catalog` shows the catalog photo and the first pass, and the third panel links to the campaign instead of repeating the picture. The automatic check missed this one because the card is a different crop; it was caught by eye. | Nothing. |
 | Duplicate check | The older name-based repeat check now applies the tile rule the content check already had: tile art may also appear on the one page its tile opens, nowhere else. | Nothing. |
 
 ---

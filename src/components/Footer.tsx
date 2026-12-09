@@ -15,6 +15,7 @@ export const Footer = () => {
       </div>
       <div className="flex flex-wrap items-baseline gap-x-7 gap-y-3 text-[14px] font-medium">
         <Link to="/work" className="underline underline-offset-4">Work</Link>
+        <Link to="/studio" className="underline underline-offset-4">Studio</Link>
         <Link to="/about" className="underline underline-offset-4">About</Link>
         <Link to="/resume" className="underline underline-offset-4">Résumé</Link>
         <Link to="/contact" className="underline underline-offset-4">Contact</Link>

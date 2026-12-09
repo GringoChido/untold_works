@@ -10,7 +10,7 @@ export type Visual =
   | { type: 'skyline'; images: string[]; tag: string | null }
   | { type: 'vinyl'; discs: string[]; tag: string | null };
 
-export type StopSlug = 'concept' | 'story' | 'experience' | 'campaign' | 'systems' | 'data-studio';
+export type StopSlug = 'concept' | 'studio' | 'experience' | 'campaign' | 'systems' | 'data-studio';
 
 export type Plate = 'orange' | 'ember' | 'burgundy' | 'ochre' | 'sage' | 'teal' | 'ink';
 

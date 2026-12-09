@@ -479,15 +479,51 @@
    "type": "image/webp"
   }
  },
- "/story": {
-  "title": "Story: Photography and Film | Joshua Semolik",
-  "description": "A photographer’s eye and a filmmaker’s instinct: campaign films made with AI, music films made with a camera, and how the images and films are made.",
+ "/studio": {
+  "title": "The Studio: Photo and Film Made with AI | Untold.works",
+  "description": "Campaign photo and film made with AI and directed like a shoot: commercials, lifestyle images from catalog photos, and a new look for every launch.",
   "type": "CollectionPage",
   "image": {
-   "src": "/images/photo-video/skylar-evening-1600.webp",
-   "alt": "Three people playing pool in a dramatically lit C.L. Bailey room, AI-created imagery directed by Joshua Semolik",
+   "src": "/images/studio-reel-poster-1280.webp",
+   "alt": "PaperBoy and C.L. Bailey holiday takes from the Studio reel, made with AI",
+   "width": 1280,
+   "height": 720,
+   "type": "image/webp"
+  }
+ },
+ "/studio/commercial": {
+  "title": "A Commercial Without a Shoot | The Studio | Untold.works",
+  "description": "A spot with a story, a cast, real-looking places and music, made with AI and directed like a shoot. The C.L. Bailey Factory Event film, 1:05.",
+  "type": "WebPage",
+  "image": {
+   "src": "/images/studio-times-square-poster-1600.webp",
+   "alt": "Times Square at dusk with a C.L. Bailey Factory Event billboard, a take made with AI",
    "width": 1600,
-   "height": 1194,
+   "height": 686,
+   "type": "image/webp"
+  }
+ },
+ "/studio/catalog": {
+  "title": "From Catalog Photo to Lifestyle Image | The Studio | Untold.works",
+  "description": "Your catalog photo, placed in a room your customer would live in, checked against the product and corrected before anything moves.",
+  "type": "WebPage",
+  "image": {
+   "src": "/images/studio-cards-table-1600.webp",
+   "alt": "A leather card case on a wooden table between three friends laughing over a hand of cards, made with AI",
+   "width": 1600,
+   "height": 1063,
+   "type": "image/webp"
+  }
+ },
+ "/studio/every-month": {
+  "title": "A New Look for Every Launch | The Studio | Untold.works",
+  "description": "Stills and film for a launch every month, made with AI for Billiard Factory and C.L. Bailey, with the Holiday Gift Guide TV spot.",
+  "type": "WebPage",
+  "image": {
+   "src": "/images/bf-holiday-tv-gift-board.webp",
+   "alt": "The Holiday Gift Guide TV spot's gift board, one gift for each person on the list",
+   "width": 1280,
+   "height": 720,
    "type": "image/webp"
   }
  },

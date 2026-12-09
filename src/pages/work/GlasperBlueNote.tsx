@@ -296,7 +296,7 @@ export const GlasperBlueNote = () => {
 
   return (
     <Layout>
-      <Header crumbs={[{ label: 'Work', to: '/work' }, { label: 'Story', to: '/story' }, { label: 'Robert Glasper & Blue Note' }]} />
+      <Header crumbs={[{ label: 'Work', to: '/work' }, { label: 'Studio', to: '/studio' }, { label: 'Robert Glasper & Blue Note' }]} />
       <main id="main" ref={reveal} className="cs-page flex flex-col">
         <section className="cs-hero" aria-labelledby="music-work-title">
           <p className="pf-meta">Releases, films and festivals <span>With Second Son Productions</span></p>

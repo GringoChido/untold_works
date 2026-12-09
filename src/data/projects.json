@@ -108,7 +108,6 @@
         "tier": "lead",
         "stops": [
           "concept",
-          "story",
           "experience"
         ],
         "ai": null,
@@ -247,20 +246,55 @@
     ]
   },
   {
-    "slug": "story",
+    "slug": "studio",
     "index": "02",
-    "name": "Story",
-    "line": "Photography and film.",
+    "name": "Studio",
+    "line": "Photo and film, made with AI.",
     "aiLine": "PaperBoy, the Factory Event and the Holiday spot were made with AI.",
     "lead": "Home, food, music and culture, cut for each platform.",
     "thread": "Room and lifestyle imagery, made with AI.",
     "projects": [
       {
+        "name": "PaperBoy for Big Al’s",
+        "projectPage": "/work/paperboy",
+        "tier": "lead",
+        "stops": [
+          "concept",
+          "studio"
+        ],
+        "ai": "AI-assisted film",
+        "client": "Big Al’s",
+        "year": "2026",
+        "line": "An arcade classic, reimagined as a launch film.",
+        "card": {
+          "kind": "image",
+          "src": "paperboy-throw.jpg",
+          "alt": "PaperBoy in a yellow cap flings a pack toward a mint-green house while a woman waters the lawn",
+          "plate": "ochre",
+          "position": "50% 0%",
+          "credit": "Big Al’s · AI-assisted film"
+        },
+        "facts": [
+          {
+            "label": "Client",
+            "value": "Big Al’s"
+          },
+          {
+            "label": "Film",
+            "value": "0:56 launch film"
+          },
+          {
+            "label": "Credit",
+            "value": "Concept, creative direction & AI-assisted film"
+          }
+        ]
+      },
+      {
         "name": "Robert Glasper & Blue Note",
         "projectPage": "/work/robert-glasper-blue-note",
         "tier": "lead",
         "stops": [
-          "story"
+          "studio"
         ],
         "ai": "Release films made before AI",
         "client": "Robert Glasper · Blue Note",
@@ -268,11 +302,10 @@
         "line": "Records, films and the rooms where the music lives.",
         "card": {
           "kind": "image",
-          "src": "glasper-at-sea-neon.jpg",
-          "alt": "Robert Glasper at the piano under pink and blue stage light, his name in neon letters on the screen behind him",
+          "src": "glasper-r-r-now-still.jpg",
+          "alt": "A musician in a black hood and cap, lit warm against a dark stage, in a frame from the R+R=NOW release film",
           "plate": "burgundy",
-          "position": "38% 45%",
-          "credit": "Robert Glasper · Photograph: John Abbott / Jazz Cruises"
+          "credit": "Film frame, R+R=NOW release film. Made with a camera."
         },
         "facts": [
           {
@@ -316,46 +349,11 @@
         ]
       },
       {
-        "name": "PaperBoy for Big Al’s",
-        "projectPage": "/work/paperboy",
-        "tier": "lead",
-        "stops": [
-          "concept",
-          "story"
-        ],
-        "ai": "AI-assisted film",
-        "client": "Big Al’s",
-        "year": "2026",
-        "line": "An arcade classic, reimagined as a launch film.",
-        "card": {
-          "kind": "image",
-          "src": "paperboy-throw.jpg",
-          "alt": "PaperBoy in a yellow cap flings a pack toward a mint-green house while a woman waters the lawn",
-          "plate": "ochre",
-          "position": "50% 0%",
-          "credit": "Big Al’s · AI-assisted film"
-        },
-        "facts": [
-          {
-            "label": "Client",
-            "value": "Big Al’s"
-          },
-          {
-            "label": "Film",
-            "value": "0:56 launch film"
-          },
-          {
-            "label": "Credit",
-            "value": "Concept, creative direction & AI-assisted film"
-          }
-        ]
-      },
-      {
         "name": "We Were Here",
         "projectPage": "/work/we-were-here",
         "tier": "lead",
         "stops": [
-          "story",
+          "studio",
           "campaign"
         ],
         "ai": null,
@@ -402,7 +400,7 @@
         "projectPage": "/work/product-films",
         "tier": "record",
         "stops": [
-          "story"
+          "studio"
         ],
         "ai": null,
         "client": "Billiard Factory",
@@ -583,7 +581,7 @@
         "tier": "lead",
         "stops": [
           "concept",
-          "story",
+          "studio",
           "experience"
         ],
         "ai": "AI-assisted image work and launch content",
@@ -631,7 +629,6 @@
         "projectPage": "/work/savor",
         "tier": "lead",
         "stops": [
-          "story",
           "experience"
         ],
         "ai": null,
@@ -966,7 +963,7 @@
         "projectPage": "/work/c-l-bailey-factory-event",
         "tier": "lead",
         "stops": [
-          "story",
+          "studio",
           "experience",
           "campaign",
           "systems"
@@ -1015,7 +1012,7 @@
         "tier": "lead",
         "stops": [
           "concept",
-          "story",
+          "studio",
           "experience",
           "campaign",
           "systems",
@@ -1054,7 +1051,7 @@
         "projectPage": "/work/home-field",
         "tier": "lead",
         "stops": [
-          "story",
+          "studio",
           "experience",
           "campaign",
           "systems"

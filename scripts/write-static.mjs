@@ -101,7 +101,7 @@ await writeFile(join(ROOT, 'public/llms.txt'), llms);
 // Generate exact URL aliases from the same route inventory used to build pages.
 const legacyRedirects = await readFile(join(ROOT, 'scripts/legacy-redirects.txt'), 'utf-8');
 const aliases = routes.flatMap((route) => route === '/' ? ['/index.html / 301!', '/index / 301!'] : [`${route}.html ${route} 301!`, `${route}/ ${route} 301`]);
-const copies = ['index', 'concept', 'story', 'experience', 'campaign', 'systems'].flatMap((name) => [
+const copies = ['index', 'concept', 'studio', 'experience', 'campaign', 'systems'].flatMap((name) => [
   `/${name}%202 ${name === 'index' ? '/' : '/' + name} 301!`,
   `/${name}%202.html ${name === 'index' ? '/' : '/' + name} 301!`,
 ]);

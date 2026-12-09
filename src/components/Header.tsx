@@ -6,9 +6,9 @@ import { ChainRail } from './ChainRail';
 
 type Crumb = { label: string; to?: string };
 
-const pages = [['/work', 'Work'], ['/about', 'About'], ['/resume', 'Résumé'], ['/contact', 'Contact']];
-const workPaths = ['/concept', '/story', '/experience', '/campaign', '/systems', '/data-studio'];
-const isCurrent = (pathname: string, to: string) => pathname === to || (to === '/work' && (pathname.startsWith('/work/') || workPaths.includes(pathname)));
+const pages = [['/work', 'Work'], ['/studio', 'Studio'], ['/about', 'About'], ['/resume', 'Résumé'], ['/contact', 'Contact']];
+const workPaths = ['/concept', '/experience', '/campaign', '/systems', '/data-studio'];
+const isCurrent = (pathname: string, to: string) => pathname === to || (to === '/studio' && pathname.startsWith('/studio/')) || (to === '/work' && (pathname.startsWith('/work/') || workPaths.includes(pathname)));
 
 export const Header = ({ crumbs }: { crumbs?: Crumb[] }) => {
   const { pathname } = useLocation();

@@ -3,7 +3,7 @@ import { Header } from '../../components/Header';
 import { Footer } from '../../components/Footer';
 import { Layout } from '../../components/Layout';
 import { CaseNext } from '../../components/CaseNext';
-import { PortfolioFilm } from '../../components/PortfolioFilm';
+import { StudioFilmCard } from '../../components/PhotoStudioParts';
 import { usePageMeta } from '../../hooks/usePageMeta';
 import '../ConnectedOffer.css';
 import './BilliardFactoryEngagement.css';
@@ -59,8 +59,8 @@ export function HolidayGiftGuide() {
       </div>
     </section>
     <section id="film" className="bf-chapter">
-      <div className="bf-head"><h2>The gift guide, cut for TV.</h2><p>I directed and built the 30-second spot: family moments, then a gift for each person.</p></div>
-      <PortfolioFilm id="holiday-case-film" src="/video/bf-holiday-tv.mp4" poster="/images/bf-holiday-tv-gift-board.webp" width={1280} height={720} label="Holiday Gift Guide streaming TV spot" controlLabel="Holiday Gift Guide TV film" caption="Holiday Gift Guide · 30-second AI film, directed by Joshua Semolik" nativeControls autoPlayWhenVisible={false} />
+      <div className="bf-head"><h2>The gift guide, cut for TV.</h2><p>I directed and built the 30-second spot: family moments, then a gift for each person. It plays in the Studio.</p></div>
+      <StudioFilmCard to="/studio/every-month" image="studio-holiday-rug.jpg" alt="A frame from the Holiday Gift Guide TV spot: a pool table on a pale rug, with the line Finish the room she started" title="The Holiday Gift Guide, cut for TV." length="0:30" />
     </section>
     <section id="response" className="bf-chapter">
       <div className="bf-head"><h2>Bring the response back into the next brief.</h2><div><p>Data Studio reads email, social, TV, page and sales response together.</p><Link className="pf-link" to="/data-studio#working-system">Inside the working Data Studio <span aria-hidden="true">→</span></Link></div></div>

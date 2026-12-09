@@ -258,7 +258,7 @@ export const About = () => {
           <div className="ab-make-head">
             <h2 id="make-title">Imagine it. <em>Then make it.</em></h2>
             <p className="ab-make-lede">AI is a major tool across my practice. It gets the team to a first version sooner.</p>
-            <Link className="pf-link" to="/story#how-its-made">How the images and films are made <span aria-hidden="true">→</span></Link>
+            <Link className="pf-link" to="/studio">How the images and films are made <span aria-hidden="true">→</span></Link>
           </div>
           <ol className="ab-make-parts">
             {makeParts.map((part) => <li key={part.title}><h3>{part.title}</h3><p>{part.body}</p></li>)}

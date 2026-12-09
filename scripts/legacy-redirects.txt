@@ -45,7 +45,7 @@
 
 # Relevant former editorial pages discovered in Search Console.
 /blog/run-your-business-from-your-phone-the-real-guide / 301
-/blog/your-creative-eye-became-the-prompt /story#how-its-made    301
+/blog/your-creative-eye-became-the-prompt /studio/catalog#anatomy 301
 
 # The creative practice page now leads with the art of prompting.
 /for-your-business                         /                    301
@@ -55,8 +55,9 @@
 /platforms                                 /systems             301
 /websites                                  /experience          301
 /campaigns                                 /campaign            301
-/photography-and-video                     /story               301
-/art-of-prompting                          /story#how-its-made  301
+/photography-and-video                     /studio              301
+/art-of-prompting                          /studio/catalog#anatomy 301
+/story                                     /studio              301
 /how-we-help                               /contact             301
 /website-design-rebuilds                   /contact             301
 /site-map                                  /work                301
@@ -78,4 +79,4 @@
 /work/village-tenders                      /experience         301
 
 # December 2026: Messes Happen removed from the site; its card lived on Story.
-/work/messes-happen                        /story              301
+/work/messes-happen                        /studio             301

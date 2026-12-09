@@ -3,7 +3,10 @@ import { useEffect, useState, type ComponentType } from 'react';
 // Load the first route before hydration, so its saved HTML stays intact. Later
 // navigation loads only the requested page without downloading the whole portfolio.
 const loaders = {
-  PhotoVideo: () => import('./pages/PhotoVideo').then((m) => m.PhotoVideo),
+  PhotoStudio: () => import('./pages/PhotoStudio').then((m) => m.PhotoStudio),
+  PhotoStudioCommercial: () => import('./pages/PhotoStudioPages').then((m) => m.PhotoStudioCommercial),
+  PhotoStudioCatalog: () => import('./pages/PhotoStudioPages').then((m) => m.PhotoStudioCatalog),
+  PhotoStudioEveryMonth: () => import('./pages/PhotoStudioPages').then((m) => m.PhotoStudioEveryMonth),
   HolidayGiftGuide: () => import('./pages/work/HolidayGiftGuide').then((m) => m.HolidayGiftGuide),
   Work: () => import('./pages/Work').then((m) => m.Work),
   MarketingIntelligence: () => import('./pages/MarketingIntelligence').then((m) => m.MarketingIntelligence),
@@ -41,7 +44,8 @@ export const loadPage = (name: PageName) => {
 
 const routePages: Record<string, PageName> = {
   '/': 'Home', '/work': 'Work', '/about': 'About', '/contact': 'Contact', '/resume': 'Resume', '/first-six-months': 'FirstSixMonths',
-  '/concept': 'Category', '/story': 'PhotoVideo', '/experience': 'Category', '/campaign': 'Category', '/systems': 'Category', '/data-studio': 'MarketingIntelligence',
+  '/concept': 'Category', '/studio': 'PhotoStudio', '/experience': 'Category', '/campaign': 'Category', '/systems': 'Category', '/data-studio': 'MarketingIntelligence',
+  '/studio/commercial': 'PhotoStudioCommercial', '/studio/catalog': 'PhotoStudioCatalog', '/studio/every-month': 'PhotoStudioEveryMonth',
   '/work/holiday-gift-guide': 'HolidayGiftGuide', '/work/elena-pinderhughes': 'ElenaPinderhughes', '/work/engine-room': 'EngineRoom',
   '/work/robert-glasper-blue-note': 'GlasperBlueNote', '/work/lalah-hathaway': 'LalahHathaway',
   '/work/landing-pages': 'LandingPages', '/work/noxguard': 'Noxguard',

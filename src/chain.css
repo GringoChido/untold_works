@@ -167,3 +167,15 @@
 .stop-lead > span { display: block; margin-bottom: 2px; font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--orange-text); }
 .wk-stop-head .stop-lead { margin-top: 10px; font-size: 15px; max-width: none; }
 .dsc-open .stop-lead { font-size: 17px; }
+
+/* The film card on a case page whose film now plays in the Studio. Sits on paper, so it brings its own ink. */
+.ps-film-card { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: stretch; background: #1f1f1b; color: #f2ebdd; text-decoration: none; }
+.ps-film-card-art { display: block; overflow: hidden; }
+.ps-film-card-art img { display: block; width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .9s var(--ease-out-expo); }
+.ps-film-card:hover .ps-film-card-art img { transform: scale(1.03); }
+.ps-film-card-text { display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; padding: clamp(20px, 3vw, 40px); }
+.ps-film-card-kicker { font-size: 12px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; color: #efa178; }
+.ps-film-card-text strong { font-size: clamp(28px, 3vw, 46px); font-weight: 900; font-stretch: 62%; line-height: .95; }
+.ps-film-card-link { font-size: 16px; font-weight: 700; text-decoration: underline; text-underline-offset: 6px; }
+.ps-film-card:focus-visible { outline: 3px solid var(--orange-text); outline-offset: 4px; }
+@media (max-width: 767px) { .ps-film-card { grid-template-columns: minmax(0, 1fr); } }

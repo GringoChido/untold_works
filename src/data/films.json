@@ -8,9 +8,7 @@
     "duration": "PT1M5S",
     "creator": true,
     "pages": [
-      "/story",
-      "/work/c-l-bailey-factory-event",
-      "/work/engine-room"
+      "/studio/commercial"
     ]
   },
   {
@@ -22,20 +20,7 @@
     "duration": "PT30S",
     "creator": true,
     "pages": [
-      "/work/holiday-gift-guide",
-      "/story"
-    ]
-  },
-  {
-    "id": "velocity-ball-launch",
-    "name": "Velocity ball set, product concept film",
-    "description": "An AI-created product concept film for Billiard Factory's Velocity Premium Billiard Ball Set: a branded shipping container opens and oversized billiard balls roll out one by one.",
-    "contentUrl": "/video/velocity-ball-launch.mp4",
-    "thumbnailUrl": "/images/velocity-ball-launch-poster-six-seven.webp",
-    "duration": "PT28S",
-    "creator": false,
-    "pages": [
-      "/story"
+      "/studio/every-month"
     ]
   },
   {

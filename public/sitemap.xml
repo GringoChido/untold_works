@@ -9,8 +9,8 @@
     <image:image><image:loc>https://untold.works/images/spring-gallery-skylar-live-1200.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://untold.works/story</loc>
-    <image:image><image:loc>https://untold.works/images/photo-video/skylar-evening-1600.webp</image:loc></image:image>
+    <loc>https://untold.works/studio</loc>
+    <image:image><image:loc>https://untold.works/images/studio-reel-poster-1280.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://untold.works/experience</loc>
@@ -49,12 +49,12 @@
     <image:image><image:loc>https://untold.works/images/brand-hub-1200.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://untold.works/work/robert-glasper-blue-note</loc>
-    <image:image><image:loc>https://untold.works/images/glasper-london-portrait-1200.webp</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://untold.works/work/paperboy</loc>
     <image:image><image:loc>https://untold.works/images/photo-video/paperboy-ride-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://untold.works/work/robert-glasper-blue-note</loc>
+    <image:image><image:loc>https://untold.works/images/glasper-london-portrait-1200.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://untold.works/work/we-were-here</loc>
@@ -171,6 +171,18 @@
   <url>
     <loc>https://untold.works/first-six-months</loc>
     <image:image><image:loc>https://untold.works/images/joshua-semolik-portfolio-og.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://untold.works/studio/commercial</loc>
+    <image:image><image:loc>https://untold.works/images/studio-times-square-poster-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://untold.works/studio/catalog</loc>
+    <image:image><image:loc>https://untold.works/images/studio-cards-table-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://untold.works/studio/every-month</loc>
+    <image:image><image:loc>https://untold.works/images/bf-holiday-tv-gift-board.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://untold.works/about</loc>

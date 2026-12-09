@@ -21,6 +21,8 @@ export type CaseCopy = {
   focus: ReadonlyArray<{ label: string; text: string }>;
   pitch?: { href: string; label: string };
   films?: ReadonlyArray<CaseFilmProps>;
+  /** A film that now plays in the Studio: one frame of it here, linking there. */
+  studioFilm?: { to: string; image: string; alt: string; title: string; length: string };
   youtube?: { id: string; title: string; poster: string; posterAlt: string };
   heroFilm?: CaseFilmProps;
   youtubeFilms?: ReadonlyArray<{ id: string; title: string; poster: string; posterAlt: string; caption?: string }>;

@@ -1,11 +1,10 @@
 import { Link } from 'react-router-dom';
-import { CaseFilm } from '../../components/CaseFilm';
 import { CaseNext } from '../../components/CaseNext';
 import { Footer } from '../../components/Footer';
 import { Header } from '../../components/Header';
 import { Img } from '../../components/Img';
 import { Layout } from '../../components/Layout';
-import { clBaileyFactoryFilm } from '../../data/campaignMedia';
+import { StudioFilmCard } from '../../components/PhotoStudioParts';
 import { usePageMeta } from '../../hooks/usePageMeta';
 import { useReveal } from '../../hooks/useReveal';
 import './CasePages.css';
@@ -129,7 +128,7 @@ export const EngineRoom = () => {
             </div>
             <p><CaseLink to="/work/c-l-bailey-factory-event">See the Factory Event campaign</CaseLink></p>
           </div>
-          <CaseFilm {...clBaileyFactoryFilm} id="engine-room-factory-event-film" poster="/images/engine-room-street-dog-1280.webp" />
+          <StudioFilmCard to="/studio/commercial" image="engine-room-street-dog.jpg" alt="A terrier on an orange leash trots past a C.L. Bailey Factory Event billboard, a frame from the film made with AI" title="The Factory Event film, made with AI." length="1:05" />
         </section>
 
         <details className="mb-12 border-y border-current md:mb-16">

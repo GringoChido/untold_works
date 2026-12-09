@@ -163,7 +163,6 @@ const images = [
   ['assets/studio/studio-cards-table.jpg', 'studio-cards-table', 'studio-cards-table.jpg'],
   ['assets/studio/studio-airhockey-catalog.jpg', 'studio-airhockey-catalog', 'studio-airhockey-catalog.jpg'],
   ['assets/studio/studio-airhockey-first.jpg', 'studio-airhockey-first', 'studio-airhockey-first.jpg'],
-  ['assets/studio/studio-airhockey-corrected.jpg', 'studio-airhockey-corrected', 'studio-airhockey-corrected.jpg'],
   ['assets/studio/studio-month-06.jpg', 'studio-month-06', 'studio-month-06.jpg'],
   ['assets/studio/studio-month-07.jpg', 'studio-month-07', 'studio-month-07.jpg'],
   ['assets/studio/studio-month-08.jpg', 'studio-month-08', 'studio-month-08.jpg'],
