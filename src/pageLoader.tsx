@@ -13,6 +13,7 @@ const loaders = {
   Home: () => import('./pages/Home').then((m) => m.Home),
   About: () => import('./pages/About').then((m) => m.About),
   Category: () => import('./pages/Category').then((m) => m.Category),
+  Concept: () => import('./pages/Concept').then((m) => m.Concept),
   Contact: () => import('./pages/Contact').then((m) => m.Contact),
   Resume: () => import('./pages/Resume').then((m) => m.Resume),
   NotFound: () => import('./pages/NotFound').then((m) => m.NotFound),
@@ -44,7 +45,7 @@ export const loadPage = (name: PageName) => {
 
 const routePages: Record<string, PageName> = {
   '/': 'Home', '/work': 'Work', '/about': 'About', '/contact': 'Contact', '/resume': 'Resume',
-  '/concept': 'Category', '/studio': 'PhotoStudio', '/experience': 'Category', '/campaign': 'Category', '/systems': 'Category', '/data-studio': 'MarketingIntelligence',
+  '/concept': 'Concept', '/studio': 'PhotoStudio', '/experience': 'Category', '/campaign': 'Category', '/systems': 'Category', '/data-studio': 'MarketingIntelligence',
   '/studio/commercial': 'PhotoStudioCommercial', '/studio/catalog': 'PhotoStudioCatalog', '/studio/every-month': 'PhotoStudioEveryMonth',
   '/work/holiday-gift-guide': 'HolidayGiftGuide', '/work/artist-sites': 'ArtistSites', '/work/engine-room': 'EngineRoom',
   '/work/robert-glasper-blue-note': 'GlasperBlueNote', '/work/lalah-hathaway': 'LalahHathaway',

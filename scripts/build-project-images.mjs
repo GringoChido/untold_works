@@ -57,6 +57,7 @@ const images = [
   ['assets/tierra/cascabel-hero.png', 'tierra-cascabel'],
   ['assets/tierra/brasa-hero.png', 'tierra-brasa'],
   ['assets/tierra/cauce-hero.png', 'tierra-cauce'],
+  ['assets/tierra/pitch-in-the-room.png', 'tierra-pitch-in-the-room', 'tierra-pitch-in-the-room.png'],
   ['assets/campaigns/preferred-customer-event.png', 'preferred-customer-event'],
   ['assets/platforms/engine-room-studio.png', 'engine-room-studio'],
   ['assets/platforms/engine-room-studio-artwork.png', 'engine-room-studio-artwork'],

@@ -75,6 +75,15 @@ for (const stop of stops) {
   expectIn(text, stop.aiLine, '/' + stop.slug);
   expectIn(text, stop.thread, '/' + stop.slug);
 }
+// December 2026: Concept tells the first stop as four moves, each with real work beside it, before its cards.
+{
+  const concept = html.get('/concept') ?? '';
+  let last = -1;
+  for (const id of ['collect', 'connect', 'choose', 'carry']) { const at = concept.indexOf('id="' + id + '"'); if (at <= last) fail('/concept: move missing or out of order: ' + id); last = at; }
+  if (concept.indexOf('id="carry"') > concept.indexOf('data-card')) fail('/concept: the four moves must come before the cards');
+  for (const src of ['/images/untold-idea-form-', '/images/spring-gallery-collections-live-', '/images/tierra-pitch-in-the-room-']) expectIn(concept, src, '/concept');
+  for (const phrase of ['Loose threads in.', 'One idea out.', 'logging game footage off Beta tapes', 'The tools changed twice. The habit never did.']) expectIn(decode(concept), phrase, '/concept');
+}
 // Lead cards appear on home (each stop's first lead) and only there besides stop pages, /work and next-case links.
 const home = html.get('/') ?? '';
 // December 2026: What's next? closes on the London grand opening marquee, credited to its photographer.

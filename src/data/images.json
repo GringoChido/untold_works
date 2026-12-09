@@ -2194,6 +2194,18 @@
    1671
   ]
  },
+ "tierra-pitch-in-the-room.png": {
+  "base": "tierra-pitch-in-the-room",
+  "width": 2667,
+  "height": 1500,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2400
+  ]
+ },
  "untold-city-crossing.png": {
   "base": "untold-city-crossing",
   "width": 1922,

@@ -5,6 +5,7 @@ import { ProjectInquiries } from './components/ProjectInquiries';
 import { pageComponent } from './pageLoader';
 const About = pageComponent('About');
 const Category = pageComponent('Category');
+const Concept = pageComponent('Concept');
 const Home = pageComponent('Home');
 const Work = pageComponent('Work');
 const MarketingIntelligence = pageComponent('MarketingIntelligence');
@@ -137,7 +138,7 @@ export const App = () => (
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/work" element={<Work />} />
-        <Route path="/concept" element={<Category slug="concept" />} />
+        <Route path="/concept" element={<Concept />} />
         <Route path="/studio" element={<PhotoStudio />} />
         <Route path="/studio/commercial" element={<PhotoStudioCommercial />} />
         <Route path="/studio/catalog" element={<PhotoStudioCatalog />} />
