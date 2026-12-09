@@ -76,6 +76,7 @@ https://untoldworks1.netlify.app/* https://untold.works/:splat 301!
 # December 2026: six smaller website projects removed from the site; each goes to Experience.
 /work/kibok-coffee                         /experience         301
 /work/casa-schuck                          /experience         301
+/work/casa-schuck-ops-dashboard            /systems            301
 /work/regal-billiards                      /experience         301
 /work/lexington-billiards-and-spas         /experience         301
 /work/voztre                               /experience         301
@@ -163,8 +164,6 @@ https://untoldworks1.netlify.app/* https://untold.works/:splat 301!
 /work/tekniplex/ /work/tekniplex 301
 /work/omi-lead-intake.html /work/omi-lead-intake 301!
 /work/omi-lead-intake/ /work/omi-lead-intake 301
-/work/casa-schuck-ops-dashboard.html /work/casa-schuck-ops-dashboard 301!
-/work/casa-schuck-ops-dashboard/ /work/casa-schuck-ops-dashboard 301
 /work/billiard-factory-and-c-l-bailey.html /work/billiard-factory-and-c-l-bailey 301!
 /work/billiard-factory-and-c-l-bailey/ /work/billiard-factory-and-c-l-bailey 301
 /work.html /work 301!
