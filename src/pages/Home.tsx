@@ -15,13 +15,19 @@ import './CreativeDirection.css';
 import './HomePortfolio.css';
 
 const howILead = [
-  { title: 'Make with AI.', line: 'Images and films made with AI, finished by hand.' },
-  { title: 'Build with AI.', line: 'Sites and working tools I design and build myself.' },
-  { title: 'Bring the team onto it.', line: 'I teach my teams the same tools, so the standard stays with them.' },
-  { title: 'Sit with Sales.', line: 'Campaigns built on the sales CRM, every inquiry routed to a person.' },
-  { title: 'Build systems, not one-off posts.', line: 'Creator programs and daily publishing that run as a system.' },
-  { title: 'Approve, challenge, improve.', line: 'I’ve sat on both sides of agency work, so I know what a clear brief does.' },
+  { half: 'The strategy', items: [
+    { title: 'Sit with Sales.', line: 'Campaigns built on the sales CRM, every inquiry routed to a person.' },
+    { title: 'Build systems, not one-off posts.', line: 'Creator programs and daily publishing that run as a system.' },
+    { title: 'Approve, challenge, improve.', line: 'I’ve sat on both sides of agency work, so I know what a clear brief does.' },
+  ] },
+  { half: 'The build', items: [
+    { title: 'Make with AI.', line: 'Images and films made with AI, finished by hand.' },
+    { title: 'Build with AI.', line: 'Sites and working tools I design and build myself.' },
+    { title: 'Bring the team onto it.', line: 'I teach my teams the same tools, so the standard stays with them.' },
+  ] },
 ] as const;
+
+const leadPath = ['Campaign', 'Landing page', 'The form', 'Sales CRM', 'Sales follow-up', 'Data Studio'] as const;
 
 /** The six stops on one grid: three across, two across on tablets, one on phones. Every row lines up on a subgrid. */
 const ChainGrid = () => (
@@ -69,9 +75,25 @@ export const Home = () => {
     <section className="home-lead" id="how-i-lead" aria-labelledby="lead-title">
       <h2 id="lead-title">I lead the strategy.<br /><em>I stay to build.</em></h2>
       <p className="home-lead-intro">I lead with clarity and curiosity. I build marketing teams that experiment boldly, learn fast and keep their focus on one thing: creating pipeline that drives growth.</p>
-      <ul className="home-lead-list">
-        {howILead.map((item) => <li key={item.title}><strong>{item.title}</strong><span>{item.line}</span></li>)}
-      </ul>
+      <div className="home-lead-halves">
+        {howILead.map((half, h) => <div key={half.half} className="home-lead-half">
+          <p className="home-lead-label">{half.half}</p>
+          <ol className="home-lead-list" start={h * 3 + 1}>
+            {half.items.map((item, i) => <li key={item.title}><span className="home-lead-n" aria-hidden="true">{String(h * 3 + i + 1).padStart(2, '0')}</span><strong>{item.title}</strong><span>{item.line}</span></li>)}
+          </ol>
+        </div>)}
+      </div>
+      <div className="home-pages">
+        <div className="home-pages-say">
+          <p className="home-lead-label">Why landing pages matter</p>
+          <p className="home-pages-big">The ad gets the click. The page gets the lead.</p>
+          <p className="home-pages-line">At Billiard Factory, sales was on the CRM before the first campaign page went up. So every page was built around what happens after the click, every inquiry reaches a person, and Data Studio reads what comes back.</p>
+          <Link className="pf-btn home-pages-go" to="/work/landing-pages">See the landing pages <span aria-hidden="true">→</span></Link>
+        </div>
+        <ol className="home-pages-path" aria-label="Where a campaign lead goes">
+          {leadPath.map((step) => <li key={step} className={step === 'Sales CRM' ? 'is-hinge' : undefined}>{step}</li>)}
+        </ol>
+      </div>
       <p className="home-lead-links"><Link className="pf-link" to="/about">More about me <span aria-hidden="true">→</span></Link><Link className="pf-link" to="/work/billiard-factory-and-c-l-bailey">Now: Billiard Factory &amp; C.L. Bailey <span aria-hidden="true">→</span></Link></p>
     </section>
 

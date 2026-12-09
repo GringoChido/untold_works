@@ -73,22 +73,48 @@
 @media (max-width: 1000px) { .home-logos .collaborator-logos li { flex-basis: 25%; } }
 @media (max-width: 600px) { .home-logos .collaborator-logos li { flex-basis: 45%; } }
 
-/* 4. How I lead: the heading and the lead line across the top, six habits on a 3 by 2 grid. */
+/* 4. How I lead: the heading and the lead line, the two halves side by side, then why landing pages matter. */
 .home-lead { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px clamp(24px, 3vw, 48px); align-items: end; padding-block: clamp(36px, 4.5vw, 64px) clamp(8px, 1vw, 16px); }
 .home-lead h2 { margin: 0; font-size: clamp(44px, 5.8vw, 88px); font-weight: 850; font-stretch: 78%; line-height: .92; letter-spacing: -.03em; }
 .home-lead h2 em { font-style: normal; color: var(--orange-text); text-shadow: none; }
 .home-lead-intro { margin: 0; max-width: 40ch; font-size: clamp(20px, 1.8vw, 26px); font-weight: 600; line-height: 1.35; letter-spacing: -.01em; }
-.home-lead-list { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: clamp(24px, 3vw, 48px); margin: 8px 0 0; padding: 0; list-style: none; }
-.home-lead-list li { display: flex; flex-direction: column; gap: 6px; padding: 14px 0 18px; border-top: 2px solid var(--ink); font-size: 16px; line-height: 1.5; }
-.home-lead-list strong { font-size: clamp(21px, 1.7vw, 25px); font-weight: 800; font-stretch: 85%; line-height: 1.05; letter-spacing: -.02em; }
+.home-lead-halves { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 12px; }
+.home-lead-half { display: flex; flex-direction: column; padding: clamp(22px, 2.6vw, 36px); border: 2px solid var(--ink); }
+.home-lead-half:first-child { background: var(--ink); color: var(--paper); }
+.home-lead-half:first-child .home-lead-n { color: var(--orange); }
+.home-lead-label { margin: 0; padding-bottom: 12px; border-bottom: 2px solid currentColor; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.home-lead-list { display: grid; flex: 1; margin: 0; padding: 0; list-style: none; }
+.home-lead-list li { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 18px; align-content: start; padding: 20px 0; font-size: 16px; line-height: 1.5; }
+.home-lead-list li + li { border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
+.home-lead-n { grid-row: span 2; font-size: clamp(40px, 3.6vw, 56px); font-weight: 850; font-stretch: 78%; line-height: .82; letter-spacing: -.03em; color: var(--orange-text); font-variant-numeric: tabular-nums; }
+.home-lead-list strong { font-size: clamp(24px, 2.1vw, 32px); font-weight: 800; font-stretch: 85%; line-height: 1.02; letter-spacing: -.02em; }
+.home-lead-list li > span:last-child { margin-top: 6px; max-width: 44ch; }
+
+.home-pages { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px clamp(28px, 4vw, 64px); margin-top: 12px; padding: clamp(24px, 3vw, 44px); background: var(--orange); color: var(--ink); }
+.home-pages-say { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.home-pages-say .home-lead-label { align-self: stretch; }
+.home-pages-big { margin: 0; font-size: clamp(38px, 4.6vw, 72px); font-weight: 850; font-stretch: 78%; line-height: .92; letter-spacing: -.03em; text-wrap: balance; }
+.home-pages-line { margin: 0; max-width: 52ch; font-size: clamp(17px, 1.3vw, 19px); font-weight: 500; line-height: 1.45; }
+.pf-site .home-pages-go, .home-pages-go { margin-top: 6px; background: var(--ink); color: var(--paper); }
+.home-pages-path { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.home-pages-path li { position: relative; display: flex; align-items: center; gap: 14px; padding: 10px 0 10px 40px; font-size: clamp(19px, 1.6vw, 24px); font-weight: 800; font-stretch: 85%; letter-spacing: -.01em; counter-increment: step; }
+.home-pages-path li::before { content: counter(step, decimal-leading-zero); position: absolute; left: 0; font-size: 12px; font-weight: 700; letter-spacing: .08em; }
+.home-pages-path li + li { border-top: 1px solid rgb(31 31 27 / 35%); }
+.home-pages-path li.is-hinge { margin-inline: -14px; padding-inline: 54px 14px; border-top-color: transparent; background: var(--ink); color: var(--paper); }
+.home-pages-path li.is-hinge::before { left: 14px; color: var(--orange); }
+.home-pages-path li.is-hinge + li { border-top-color: transparent; }
+.home-pages-path li.is-hinge::after { content: 'The hinge'; margin-left: auto; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--orange); }
 .home-lead-links { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 0; }
-@media (min-width: 700px) { .home-lead-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 900px) {
+  .home-lead-halves { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-lead-list { grid-auto-rows: 1fr; }
+  .home-pages { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; }
+}
 @media (min-width: 1000px) {
   .home-lead { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .home-lead h2 { grid-column: 1 / span 2; }
   .home-lead-intro { grid-column: 3; font-size: clamp(19px, 1.5vw, 22px); }
-  .home-lead-list, .home-lead-links { grid-column: 1 / -1; }
-  .home-lead-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .home-lead-halves, .home-pages, .home-lead-links { grid-column: 1 / -1; }
 }
 
 /* 5. Close */
