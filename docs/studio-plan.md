@@ -39,6 +39,14 @@ You said "GO" and "Build straight through", so each open item below was decided 
 | Velocity film | Off the site's players (accuracy faults after 0:09). | Nothing. |
 | Succabone photos on `/story` | Retired: they are supplied photographs, not Studio work. | Nothing. |
 | Balance | Without the Succabone reels, the only AI work outside BF and CLB is PaperBoy. The reel and the landing alternate PaperBoy with BF/CLB and never put two BF/CLB pieces side by side, but BF/CLB is more than the quarter planned in 7.7. | The Succabone OK, or new work. |
+| Selected work (7.6) | The landing's row is the stop's own four cards: PaperBoy, Glasper (shot), We Were Here (shot), Product films. Factory Event and Holiday are filed on Campaign, so their cards sit on `/studio/every-month` instead, next to the films. | Nothing. |
+| Glasper card art | Now `glasper-r-r-now-still`, a frame of the release film you shot. It shows a band member in a hood, not Glasper, so the alt text does not name him. John Abbott's photograph stays on the Glasper page with its credit. | A frame of Glasper himself from your film, if you prefer. |
+| The camera section | Five black and white frames, all from the R+R=NOW film (plus one on the tile). No bullring, parade or We Were Here frames: Drive was unreachable and every We Were Here frame in the repo is already in use. | The Drive selects. |
+| Month strip and counts | One frame a month, June to November, each labelled with the Higgsfield folder it was filed under. Counts are everything your account made that month, "drafts and other projects included" (method in `docs/studio-numbers.md`). | A team-wide recount, if you want the team's numbers. |
+| Problem tiles | Five boxes: three problems, the orange pilot box and the ink camera box. Each tile's words sit on their own colour band, never over a picture, so no face is ever under text. | Nothing. |
+| Films moved | Factory Event plays only on `/studio/commercial`, Holiday TV only on `/studio/every-month`. The Factory Event, Engine Room and Holiday case pages each get a film card with a frame used nowhere else. Velocity's files are removed from the repo. | Nothing. |
+| Old links | `/story`, `/photography-and-video` and `/work/messes-happen` go to `/studio`; `/art-of-prompting` and the old blog post go to `/studio/catalog#anatomy`. | Nothing. |
+| Duplicate check | The older name-based repeat check now applies the tile rule the content check already had: tile art may also appear on the one page its tile opens, nowhere else. | Nothing. |
 
 ---
 

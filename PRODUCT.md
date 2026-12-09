@@ -17,15 +17,26 @@ The site is one chain of six stops, and the chain is the navigation:
 | # | Stop | Route |
 |---|---|---|
 | 01 | Concept | `/concept` |
-| 02 | Story | `/story` |
+| 02 | Studio | `/studio` |
 | 03 | Experience | `/experience` |
 | 04 | Campaign | `/campaign` |
 | 05 | Systems | `/systems` |
 | 06 | Data Studio | `/data-studio` |
 
-A slim chain rail sits under the header on every page. Primary nav: Work · About · Résumé · Contact. Every project has exactly one home stop and one page; `src/data/projects.json` is the single source of truth.
+A slim chain rail sits under the header on every page. Primary nav: Work · Studio · About · Résumé · Contact. Every project has exactly one home stop and one page; `src/data/projects.json` is the single source of truth.
 
-Home has five sections, in order: the masthead (orange field; `Joshua Semolik` as the h1 at wordmark scale; title line, lede, "See the work" and "Résumé"; a silent film loop in a framed panel), the chain (six stops in a scroll-snap row with the Holiday Gift Guide through-line), the first six months at Billiard Factory & C.L. Bailey, how I lead (three lines and the logo scroller, one row), and the close (Blue Note Los Angeles photograph, "What's next?", "Let's talk about your team."). Target height 4,600px or less at 1440 × 900.
+Home has four sections, in order: the masthead (orange field; `Joshua Semolik` as the h1 at wordmark scale; title line, lede, "See the work" and "Résumé"; a silent film loop in a framed panel), the chain (six stops in a scroll-snap row with the Holiday Gift Guide through-line, then the logo scroller), how I lead, and the close (Blue Note Los Angeles photograph, "What's next?", "Let's talk about your team."). The first six months at Billiard Factory & C.L. Bailey have their own page, `/first-six-months`. Target height 4,600px or less at 1440 × 900.
+
+## The Studio
+
+Stop 02 is the one part of the site that sells a service. The rest stays a hiring site.
+
+- **Audience:** marketing leads at product brands (home goods, food and drink, consumer products) with more products and channels than shoot budget. Hiring teams read it as proof.
+- **Voice:** "we" (Untold.works). "I" everywhere else on the site. The only "I" in the Studio is a credit ("Directed by Joshua Semolik").
+- **Pages:** `/studio` (first screen with the reel, problem tiles, selected work, how a film gets made, the camera, two questions, the close, the stop band) and three problem pages, `/studio/commercial`, `/studio/catalog` and `/studio/every-month`, each with four beats: the problem over moving work, what we make for it, the work, what it replaces.
+- **Close:** one big orange circle with "Send us one product photo" (email, subject "Studio pilot") and "Start a brief" (email, subject "Studio brief"). It replaces "Let's talk about your team." on Studio pages. No price on the page.
+- **Look:** the site's plates and Archivo on an ink ground. Poster-scale condensed titles, full-bleed film, flat colour tiles set edge to edge, credits set like a billing block ("Made with AI" or "Shot" lives there, never over a face). Black and white halftone only on camera frames. Muted loops play in view and pause out of it; films with sound play on request; reduced motion gets posters.
+- **Rules:** every film plays on one page; tile art may also appear on the page its tile opens; every number traces to a file (`docs/studio-numbers.md`).
 
 ## Cards
 
