@@ -50,6 +50,8 @@ for (const [route, page] of html) {
 // 2. Every project is filed once: a card on its home stop page only, and listed on /work.
 const cardsOn = (page) => [...page.matchAll(/data-card="([^"]+)"/g)].map((m) => m[1]);
 const work = html.get('/work') ?? '';
+// December 9, 2026: /work is a compact index (Joshua: "Compact index"). Picture cards live only on the stop pages.
+if (/<article class="pc"/.test(work) || /<img /.test(mainOf(work))) fail('/work: picture cards or images on the index');
 if (projects.length !== 34) fail('projects: expected 34, found ' + projects.length);
 for (const project of projects) {
   const page = html.get(project.projectPage);
