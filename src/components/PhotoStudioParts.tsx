@@ -4,7 +4,7 @@ import { Img } from './Img';
 import { STUDIO_BRIEF_HREF, STUDIO_PILOT_HREF } from '../site';
 
 /** Browsers keep /video/ files for a week (netlify.toml), so bump this whenever a Studio loop changes. */
-const VERSION = '2026-12-09';
+const VERSION = '2026-12-09b';
 
 type LoopProps = { src: string; poster: string; width: number; height: number; label: string; eager?: boolean; className?: string; control?: boolean };
 

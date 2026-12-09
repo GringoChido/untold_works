@@ -55,7 +55,7 @@ export const PhotoStudio = () => {
     <main id="main" className="ps-main">
       <section className="ps-hero" aria-labelledby="ps-title">
         <StudioLoop className="ps-hero-film" src="/video/studio-reel.mp4" poster="/images/studio-reel-poster-1280.webp" width={1280} height={720} eager
-          label="A silent reel of shots from five films made with AI: PaperBoy for Big Al’s, the C.L. Bailey Factory Event, Custom Built, Shoot Pool, Not People! and Succabone Supper Club’s Didn’t Cook" />
+          label="A silent reel of shots from four films made with AI: PaperBoy for Big Al’s, the C.L. Bailey Factory Event, Custom Built and Shoot Pool, Not People!" />
         <div className="ps-hero-copy">
           <p className="ps-label">The Studio of Untold.works</p>
           <h1 id="ps-title">Six months of campaign photo and film, made with AI.</h1>
@@ -65,7 +65,7 @@ export const PhotoStudio = () => {
             <a className="ps-btn ps-btn--line" href={STUDIO_PILOT_HREF}>Send us one product photo <span aria-hidden="true">→</span></a>
           </div>
         </div>
-        <p className="ps-hero-credit">Reel: shots from the finished films PaperBoy for Big Al’s, C.L. Bailey’s Factory Event, Billiard Factory’s Custom Built and Shoot Pool, Not People!, and Succabone Supper Club’s Didn’t Cook. All made with AI. <a href="#films">Every film, and where it plays <span aria-hidden="true">↓</span></a></p>
+        <p className="ps-hero-credit">Reel: shots from the finished films PaperBoy for Big Al’s, C.L. Bailey’s Factory Event, and Billiard Factory’s Custom Built and Shoot Pool, Not People! All made with AI. <a href="#films">Every film, and where it plays <span aria-hidden="true">↓</span></a></p>
       </section>
 
       <section id="problems" className="ps-problems" aria-labelledby="ps-problems-title">
