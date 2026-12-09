@@ -72,7 +72,7 @@ export const PhotoStudio = () => {
         <h2 id="ps-problems-title" className="ps-h2">Find your problem.</h2>
         <div className="ps-tiles">
           <Link to="/studio/commercial" data-tile="/studio/commercial" className="ps-tile ps-tile--commercial plate-burgundy">
-            <span className="ps-tile-art"><StudioLoop src="/video/studio-paperboy-tile.mp4" poster="/images/studio-paperboy-tile-poster-800.webp" width={540} height={960} label="PaperBoy rides his red bike past a yellow house, then Big Al and his crew watch, from the final film made with AI" control={false} /></span>
+            <span className="ps-tile-art"><StudioLoop src="/video/studio-paperboy-tile.mp4" poster="/images/studio-paperboy-tile-poster-800.webp" width={540} height={960} label="PaperBoy rides his red bike with a basket full of PaperBoy packs, then a woman on her porch holds one up, from the final film made with AI" control={false} /></span>
             <span className="ps-tile-text"><span className="ps-tile-n">01 · Commercials</span><strong>“We need a commercial and can’t afford a shoot.”</strong><span className="ps-tile-go" aria-hidden="true">→</span></span>
           </Link>
           <Link to="/studio/catalog" data-tile="/studio/catalog" className="ps-tile ps-tile--catalog plate-ochre">
