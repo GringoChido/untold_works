@@ -254,7 +254,7 @@ for (const [route, page] of html) if (decode(page).includes('exploring full-time
 const six = await pageHtml('/first-six-months');
 if (!/<h1[^>]*>\s*The first six months\.\s*<\/h1>/.test(six)) fail('/first-six-months: the h1 must be "The first six months."');
 expectIn(await pageHtml('/work'), 'href="/first-six-months"', 'link to the six months from /work');
-if (!/<video\b[^>]*width="1280"[^>]*height="720"/.test(home)) fail('home: the hero loop must be 16:9 (1280 by 720)');
+if (!/<video\b[^>]*width="1920"[^>]*height="1080"/.test(home)) fail('home: the hero loop must be 16:9 (1920 by 1080)');
 const loop = home.match(/<video\b[^>]*>[\s\S]*?<\/video>/)?.[0] ?? '';
 if (!loop.includes('/video/home-loop.mp4') || !/\bmuted\b/.test(loop) || !/\bloop\b/.test(loop) || !/playsinline/i.test(loop)) fail('home: hero loop must be muted, looping and inline');
 if (/\bcontrols\b/.test(loop.match(/<video\b[^>]*>/)?.[0] ?? '')) fail('home: hero loop shows native controls');
@@ -364,7 +364,7 @@ const walk = async (dir) => (await Promise.all((await readdir(dir)).map(async (e
 // Films selected from Joshua's supplied and verified sources, plus the 16:9 home loop cut from them and from his NorCal, OMI and Color of Noize films,
 // and the Studio's loops: the reels, the PaperBoy tile and the Succabone spot cut from finished films only (PaperBoy from its
 // final edit), and two Factory Event takes from his Higgsfield account that are in no finished film (checked frame by frame).
-const approvedVideos = new Set(['home-loop.mp4', 'gift-guide-social.mp4', 'bf-holiday-tv.mp4', 'bf-gift-list.mp4', 'cl-bailey-factory-event.mp4', 'cl-bailey-factory-event-mobile.mp4', 'bf-storefront.mp4', 'bf-storefront-mobile.mp4', 'glasper-r-r-now.mp4', 'glasper-r-r-now-mobile.mp4', 'robert-glasper-birthday.mp4', 'robert-glasper-birthday-mobile.mp4', 'black-radio-experience-recap.mp4', 'black-radio-experience-recap-mobile.mp4', 'savor-food.mp4', 'savor-food-mobile.mp4', 'photo-video/paperboy-final.mp4', 'custom-built.mp4', 'custom-built-mobile.mp4', 'content-factory-reel.mp4', 'studio-reel.mp4', 'studio-paperboy-tile.mp4', 'studio-times-square.mp4', 'studio-corner.mp4', 'studio-camera-reel.mp4', 'studio-succabone.mp4', 'bf-black-friday-tv.mp4'].map((name) => join(DIST, 'video', name)));
+const approvedVideos = new Set(['home-loop.mp4', 'home-loop-mobile.mp4', 'gift-guide-social.mp4', 'bf-holiday-tv.mp4', 'bf-gift-list.mp4', 'cl-bailey-factory-event.mp4', 'cl-bailey-factory-event-mobile.mp4', 'bf-storefront.mp4', 'bf-storefront-mobile.mp4', 'glasper-r-r-now.mp4', 'glasper-r-r-now-mobile.mp4', 'robert-glasper-birthday.mp4', 'robert-glasper-birthday-mobile.mp4', 'black-radio-experience-recap.mp4', 'black-radio-experience-recap-mobile.mp4', 'savor-food.mp4', 'savor-food-mobile.mp4', 'photo-video/paperboy-final.mp4', 'custom-built.mp4', 'custom-built-mobile.mp4', 'content-factory-reel.mp4', 'studio-reel.mp4', 'studio-paperboy-tile.mp4', 'studio-times-square.mp4', 'studio-corner.mp4', 'studio-camera-reel.mp4', 'studio-succabone.mp4', 'bf-black-friday-tv.mp4'].map((name) => join(DIST, 'video', name)));
 const approvedMedia = new Set(['home-loop-poster.webp'].map((name) => join(DIST, 'video', name)));
 const approvedHtml = new Set([...routes.map((route) => pageFile(route)), join(DIST, '404.html')]);
 for (const file of await walk(DIST)) {

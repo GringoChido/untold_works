@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 /** Browsers keep /video/ files for a week (netlify.toml), so bump this whenever the loop or its poster changes. */
-const VERSION = '2026-12-08-finished-films';
+const VERSION = '2026-12-09-1080';
 
 /** A silent loop of cuts from films I made. Muted, inline, with a visible pause control; poster only under reduced motion. */
 export const HeroLoop = () => {
@@ -33,9 +33,10 @@ export const HeroLoop = () => {
   return (
     <figure className="hero-loop">
       <div className="hero-loop-frame">
-        <video ref={(element) => { video.current = element; if (element) { element.muted = true; element.setAttribute('muted', ''); } }} muted loop playsInline preload="none" poster={`/video/home-loop-poster.webp?v=${VERSION}`} width={1280} height={720}
+        <video ref={(element) => { video.current = element; if (element) { element.muted = true; element.setAttribute('muted', ''); } }} muted loop playsInline preload="none" poster={`/video/home-loop-poster.webp?v=${VERSION}`} width={1920} height={1080}
           aria-label="A silent loop of 14 cuts from films Joshua Semolik made with AI, directed or shot"
           onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}>
+          <source src={`/video/home-loop-mobile.mp4?v=${VERSION}`} type="video/mp4" media="(max-width: 767px)" />
           <source src={`/video/home-loop.mp4?v=${VERSION}`} type="video/mp4" />
         </video>
         {!still && <button type="button" className="hero-loop-toggle" onClick={toggle} aria-label={playing ? 'Pause the film loop' : 'Play the film loop'}>
