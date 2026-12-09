@@ -227,6 +227,18 @@
    "type": "image/webp"
   }
  },
+ "/work/black-radio-experience": {
+  "title": "Black Radio Experience, Blue Note Jazz Festival | Untold.works",
+  "description": "Robert Glasper’s festival weekend in Napa, and its digital, which I built and managed: the site, the content and the socials.",
+  "type": "WebPage",
+  "image": {
+   "src": "/images/black-radio-experience-stage-clean-1200.webp",
+   "alt": "The Black Radio Experience stage at night with a full lawn of people in front",
+   "width": 1200,
+   "height": 750,
+   "type": "image/webp"
+  }
+ },
  "/work/c-l-bailey-factory-event": {
   "title": "C.L. Bailey Factory Event AI Campaign Film | Untold.works",
   "description": "An AI-created campaign film, a library of advertising concepts and an interactive landing page for the October 2026 C.L. Bailey Factory Event.",

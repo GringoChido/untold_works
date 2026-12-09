@@ -232,6 +232,27 @@
    1600
   ]
  },
+ "bre-site-desktop.jpg": {
+  "base": "bre-site-desktop",
+  "width": 1440,
+  "height": 1836,
+  "widths": [
+   480,
+   800,
+   1200,
+   1440
+  ]
+ },
+ "bre-site-phone.jpg": {
+  "base": "bre-site-phone",
+  "width": 1170,
+  "height": 2610,
+  "widths": [
+   480,
+   800,
+   1170
+  ]
+ },
  "buying-guides-card.jpg": {
   "base": "buying-guides-card",
   "width": 360,

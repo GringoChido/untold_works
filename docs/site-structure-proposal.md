@@ -90,3 +90,7 @@ Not parked: Game Room Furniture Partners, OMI, TekniPlex, Savor and Coca-Cola FE
   - The London photos carry Rob Jones's credit in their file names.
   - Nothing in the London video files names who shot them.
 - **Downloads.** Each needs a yes, by file name and size. The Black Radio Experience reels are 63 to 119 MB each; I'd ask for three of them.
+
+## December 9: Black Radio Experience, built
+
+Joshua said "Yes, Black Radio". It is now `/work/black-radio-experience`, the fourth lead in 04 Campaign, so Campaign shows one row of four leads and one of four records. The credit uses his words: he built and managed the festival's digital, the site, the content and the socials, after four years as Content Director. The stage photograph and the recap film moved there from the Glasper page, whose chapter is now a pointer. Open: the live page's footer reads "site by Project 13", so the site credit wording still needs his yes; the socials have no pictures yet (the Drive reels need a download yes).

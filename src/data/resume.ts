@@ -77,7 +77,7 @@ export const experience: readonly Role[] = [
     work: [
       { to: '/work/robert-glasper-blue-note', label: 'Robert Glasper & Blue Note' },
       { to: '/work/robert-glasper-blue-note#blue-note-los-angeles', label: 'Blue Note Los Angeles' },
-      { to: '/work/robert-glasper-blue-note#black-radio-experience', label: 'Black Radio Experience' },
+      { to: '/work/black-radio-experience', label: 'Black Radio Experience' },
       { to: '/work/lalah-hathaway', label: 'Lalah Hathaway' },
       { to: '/work/derrick-hodge', label: 'Derrick Hodge' },
       { to: '/work/robert-glasper-blue-note#color-of-noize', label: 'Color of Noize' },

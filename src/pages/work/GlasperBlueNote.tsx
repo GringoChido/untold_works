@@ -7,7 +7,7 @@ import { Footer } from '../../components/Footer';
 import { Header } from '../../components/Header';
 import { Img } from '../../components/Img';
 import { Layout } from '../../components/Layout';
-import { blackRadioRecap, rRNowFilm } from '../../data/musicMedia';
+import { rRNowFilm } from '../../data/musicMedia';
 import { usePageMeta } from '../../hooks/usePageMeta';
 import { useReveal } from '../../hooks/useReveal';
 import './CasePages.css';
@@ -32,6 +32,8 @@ type Chapter = {
   film?: ReactNode;
   grid?: string;
   facts: { label: string; value: ReactNode }[];
+  /** A chapter that has its own case page shows only a pointer to it here. */
+  to?: { label: string; to: string };
   notes: { title: string; body: string }[];
   boundary: string;
   links: ExternalLink[];
@@ -136,28 +138,18 @@ const chapters: Chapter[] = [
   {
     id: 'black-radio-experience',
     name: 'Black Radio Experience',
-    kicker: 'Content Director · Napa Valley',
+    kicker: 'Site, content and socials · Napa Valley',
     title: 'Four years with the festival.',
-    line: 'Four years as Content Director for Blue Note’s Napa festival, now the Black Radio Experience.',
-    grid: 'grid gap-6 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1.78fr)]',
-    figures: [{ src: 'black-radio-experience-stage-clean.png', alt: 'The Black Radio Experience festival stage at night with signage above the performers and a large audience', caption: 'Napa Valley. Supplied photograph, upscaled with AI.', frame: 'native' }],
-    film: <CaseFilm {...blackRadioRecap} />,
+    line: 'Four years as Content Director for Blue Note’s Napa festival, and the site, content and socials of the Black Radio Experience it became.',
+    to: { label: 'See the Black Radio Experience', to: '/work/black-radio-experience' },
+    figures: [],
     facts: [
-      { label: 'Festival', value: 'Blue Note Jazz Festival, Napa Valley / Black Radio Experience.' },
-      { label: 'Role', value: 'Content Director for four years.' },
-      { label: 'Curated by', value: 'Robert Glasper.' },
-      { label: 'Recap film', value: 'Performances, conversations and community in Napa Valley. My role across the festival was Content Director; no filming or editing credit is claimed here.' },
+      { label: 'Role', value: 'Content Director for four years; the festival’s site, content and socials.' },
+      { label: 'Case', value: <Link to="/work/black-radio-experience">Black Radio Experience</Link> },
     ],
-    notes: [
-      { title: 'A name with a wider frame.', body: 'In 2024 the Napa festival became the Black Radio Experience. Blue Note’s event now brings jazz, hip-hop, R&B and soul together with food and wine experiences at the Meritage Resort & Spa.' },
-      { title: 'Content direction across four years.', body: 'I served as Content Director across multiple festival editions, including the chapter in which the Napa event took on the Black Radio Experience name.' },
-    ],
-    boundary: 'The recap film shows the scale and setting of the event; this chapter does not claim ticket or audience-growth metrics.',
-    links: [
-      { label: 'Watch the 2024 recap', href: 'https://www.youtube.com/watch?v=P9wOi_TjPWs&t=7s' },
-      { label: 'Watch the 2025 recap', href: 'https://www.youtube.com/watch?v=000xjrlHSnQ' },
-      { label: 'See the Black Radio Experience', href: 'https://www.bluenotejazz.com/black-radio-experience/' },
-    ],
+    notes: [],
+    boundary: 'The festival’s own page carries the site, the recap film and the credits.',
+    links: [],
   },
   {
     id: 'color-of-noize',
@@ -253,6 +245,20 @@ const ChapterSection = ({ chapter, index }: { chapter: Chapter; index: number })
   const title = <h2 id={`${chapter.id}-title`} className="cs-h2">{chapter.title}</h2>;
   const line = <p className="m-0 max-w-[52ch] text-[18px] leading-[1.55]">{chapter.line}</p>;
   const [single] = chapter.figures;
+
+  if (chapter.to) {
+    return (
+      <section id={chapter.id} className="cs-section gl-chapter" aria-labelledby={`${chapter.id}-title`}>
+        <div className="cs-head !mb-0">
+          <div>{kicker}{title}</div>
+          <div className="flex flex-col gap-3">
+            {line}
+            <Link className="pf-link self-start" to={chapter.to.to}>{chapter.to.label} <span aria-hidden="true">→</span></Link>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   if (chapter.figures.length === 1 && !chapter.film) {
     return (

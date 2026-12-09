@@ -23,6 +23,8 @@ const images = [
   ['assets/campaigns/clb-ooh-train-pair.png', 'clb-ooh-train-pair', 'clb-ooh-train-pair.png'],
   ['assets/campaigns/clb-ooh-newspaper.png', 'clb-ooh-newspaper', 'clb-ooh-newspaper.png'],
   ['assets/music/black-radio-experience-stage-clean.png', 'black-radio-experience-stage-clean', 'black-radio-experience-stage-clean.png'],
+  ['assets/music/bre-site-desktop.jpg', 'bre-site-desktop', 'bre-site-desktop.jpg'],
+  ['assets/music/bre-site-phone.jpg', 'bre-site-phone', 'bre-site-phone.jpg'],
   ['assets/music/robtober-2026-poster-clean.png', 'robtober-2026-poster-clean', 'robtober-2026-poster-clean.png'],
   ['assets/music/chief-adjuah-live.jpg', 'chief-adjuah-live', 'chief-adjuah-live.jpg'],
   ['assets/music/glasper-london-portrait.jpg', 'glasper-london-portrait', 'glasper-london-portrait.jpg'],

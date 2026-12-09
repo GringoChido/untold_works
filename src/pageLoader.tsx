@@ -21,6 +21,7 @@ const loaders = {
   GlasperBlueNote: () => import('./pages/work/GlasperBlueNote').then((m) => m.GlasperBlueNote),
   LalahHathaway: () => import('./pages/work/LalahHathaway').then((m) => m.LalahHathaway),
   LandingPages: () => import('./pages/work/LandingPages').then((m) => m.LandingPages),
+  BlackRadioExperience: () => import('./pages/work/BlackRadioExperience').then((m) => m.BlackRadioExperience),
   Noxguard: () => import('./pages/work/Noxguard').then((m) => m.Noxguard),
   ProjectDetail: () => import('./pages/work/ProjectDetail').then((m) => m.ProjectDetail),
   BilliardFactoryEngagement: () => import('./pages/work/BilliardFactoryEngagement').then((m) => m.BilliardFactoryEngagement),
@@ -48,7 +49,7 @@ const routePages: Record<string, PageName> = {
   '/studio/commercial': 'PhotoStudioCommercial', '/studio/catalog': 'PhotoStudioCatalog', '/studio/every-month': 'PhotoStudioEveryMonth',
   '/work/holiday-gift-guide': 'HolidayGiftGuide', '/work/elena-pinderhughes': 'ElenaPinderhughes', '/work/engine-room': 'EngineRoom',
   '/work/robert-glasper-blue-note': 'GlasperBlueNote', '/work/lalah-hathaway': 'LalahHathaway',
-  '/work/landing-pages': 'LandingPages', '/work/noxguard': 'Noxguard',
+  '/work/landing-pages': 'LandingPages', '/work/black-radio-experience': 'BlackRadioExperience', '/work/noxguard': 'Noxguard',
   '/work/billiard-factory-and-c-l-bailey': 'BilliardFactoryEngagement', '/work/savor': 'Savor',
   '/work/succabone-supper-club': 'Succabone', '/work/paperboy': 'PaperBoy', '/work/buying-guides': 'BuyingGuides',
 };

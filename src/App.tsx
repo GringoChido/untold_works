@@ -16,6 +16,7 @@ const EngineRoom = pageComponent('EngineRoom');
 const GlasperBlueNote = pageComponent('GlasperBlueNote');
 const LalahHathaway = pageComponent('LalahHathaway');
 const LandingPages = pageComponent('LandingPages');
+const BlackRadioExperience = pageComponent('BlackRadioExperience');
 const Noxguard = pageComponent('Noxguard');
 const ProjectDetail = pageComponent('ProjectDetail');
 const BilliardFactoryEngagement = pageComponent('BilliardFactoryEngagement');
@@ -59,7 +60,6 @@ const retired: [string, string][] = [
   ['/work/art-science-and-r-r-now-release-films', '/work/robert-glasper-blue-note#release-films'],
   ['/work/robtober', '/work/robert-glasper-blue-note#robtober'],
   ['/work/blue-note-los-angeles', '/work/robert-glasper-blue-note#blue-note-los-angeles'],
-  ['/work/black-radio-experience', '/work/robert-glasper-blue-note#black-radio-experience'],
   ['/work/color-of-noize', '/work/robert-glasper-blue-note#color-of-noize'],
   ['/work/savor-chef-series', '/work/savor#chef-series'],
 ];
@@ -144,6 +144,7 @@ export const App = () => (
         <Route path="/systems" element={<Category slug="systems" />} />
         <Route path="/data-studio" element={<MarketingIntelligence />} />
         <Route path="/work/landing-pages" element={<LandingPages />} />
+        <Route path="/work/black-radio-experience" element={<BlackRadioExperience />} />
         <Route path="/work/engine-room" element={<EngineRoom />} />
         <Route path="/work/noxguard" element={<Noxguard />} />
         <Route path="/work/billiard-factory-and-c-l-bailey" element={<BilliardFactoryEngagement />} />

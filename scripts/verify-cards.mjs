@@ -50,7 +50,7 @@ for (const [route, page] of html) {
 // 2. Every project is filed once: a card on its home stop page only, and listed on /work.
 const cardsOn = (page) => [...page.matchAll(/data-card="([^"]+)"/g)].map((m) => m[1]);
 const work = html.get('/work') ?? '';
-if (projects.length !== 33) fail('projects: expected 33, found ' + projects.length);
+if (projects.length !== 34) fail('projects: expected 34, found ' + projects.length);
 for (const project of projects) {
   const page = html.get(project.projectPage);
   if (!page) continue;
@@ -309,6 +309,11 @@ const guides = await pageText('/work/buying-guides');
 const glasper = await pageHtml('/work/robert-glasper-blue-note');
 for (const id of ['releases', 'release-films', 'robtober', 'blue-note-los-angeles', 'black-radio-experience', 'color-of-noize']) expectIn(glasper, 'id="' + id + '"', 'Glasper chapters');
 ['Second Son Productions', 'Blue Note London', 'Rob Jones', 'Todd Cooper', 'Code Derivation', 'Black Radio Experience'].forEach((phrase) => expectIn(decode(glasper), phrase, 'music engagement'));
+// December 2026: the Black Radio Experience has its own case; the Glasper chapter points to it and claims no filming credit.
+expectIn(glasper, 'href="/work/black-radio-experience"', 'Glasper chapter pointer');
+const bre = await pageHtml('/work/black-radio-experience');
+['I built and managed the festival’s digital', 'Content Director', 'no filming or editing credit', 'Robert Glasper'].forEach((phrase) => expectIn(decode(bre), phrase, '/work/black-radio-experience'));
+expectIn(bre, '/video/black-radio-experience-recap.mp4', '/work/black-radio-experience');
 const savor = await pageHtml('/work/savor');
 expectIn(savor, 'id="chef-series"', 'Savor');
 ['IDW Studio', 'Chef Series'].forEach((phrase) => expectIn(decode(savor), phrase, 'Savor case'));
