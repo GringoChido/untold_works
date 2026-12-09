@@ -33,9 +33,9 @@ Stop 02 is the one part of the site that sells a service. The rest stays a hirin
 
 - **Audience:** marketing leads at product brands (home goods, food and drink, consumer products) with more products and channels than shoot budget. Hiring teams read it as proof.
 - **Voice:** "we" (Untold.works). "I" everywhere else on the site. The only "I" in the Studio is a credit ("Directed by Joshua Semolik").
-- **Pages:** `/studio` (first screen with the reel, problem tiles, selected work, how a film gets made, the camera, two questions, the close, the stop band) and three problem pages, `/studio/commercial`, `/studio/catalog` and `/studio/every-month`, each with four beats: the problem over moving work, what we make for it, the work, what it replaces.
+- **Pages:** `/studio` (first screen with the reel, problem tiles, selected work, every film and where it plays, how a film gets made, the camera, two questions, the close, the stop band) and three problem pages, `/studio/commercial`, `/studio/catalog` and `/studio/every-month`, each with four beats: the problem over moving work, what we make for it, the work, what it replaces.
 - **Close:** one big orange circle with "Send us one product photo" (email, subject "Studio pilot") and "Start a brief" (email, subject "Studio brief"). It replaces "Let's talk about your team." on Studio pages. No price on the page.
-- **Look:** the site's plates and Archivo on an ink ground. Poster-scale condensed titles, full-bleed film, flat colour tiles set edge to edge, credits set like a billing block ("Made with AI" or "Shot" lives there, never over a face). Black and white halftone only on camera frames. Muted loops play in view and pause out of it; films with sound play on request; reduced motion gets posters.
+- **Look:** the site's plates and Archivo on an ink ground. Poster-scale condensed titles, full-bleed film, flat colour tiles set edge to edge, credits set like a billing block ("Made with AI" or "Shot" lives there, never over a face). Black and white only on the camera tile. Muted loops play in view and pause out of it; films with sound play on request; reduced motion gets posters.
 - **Rules:** every film plays on one page; tile art may also appear on the page its tile opens; every number traces to a file (`docs/studio-numbers.md`).
 
 ## Cards
