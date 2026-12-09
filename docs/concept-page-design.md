@@ -16,8 +16,8 @@ Joshua: Concept felt flat. It is where the collaboration starts: research, ideas
 
 - Every image is new to the site: no image appears twice. The NBA Entertainment logo is the NBA's trademark, shown as his first employer.
 - Every fact comes from the case pages, the résumé or Joshua's own words.
-- Motion only enhances visible defaults. Typing and the timecode hold still in the saved HTML and for reduced motion. On phones the prompt wraps instead of typing.
-- `scripts/verify-cards.mjs` checks the four moves' order, that they come before the cards, the three images and the key lines.
+- Motion only enhances visible defaults. The typing holds still in the saved HTML and for reduced motion. On phones the prompt wraps instead of typing.
+- `scripts/verify-cards.mjs` checks the four moves' order, that they come before the cards, the four images and the key lines.
 
 ## Waiting on Joshua
 
