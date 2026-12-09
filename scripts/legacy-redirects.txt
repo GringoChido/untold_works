@@ -73,6 +73,7 @@
 # December 2026: six smaller website projects removed from the site; each goes to Experience.
 /work/kibok-coffee                         /experience         301
 /work/casa-schuck                          /experience         301
+/work/casa-schuck-ops-dashboard            /systems            301
 /work/regal-billiards                      /experience         301
 /work/lexington-billiards-and-spas         /experience         301
 /work/voztre                               /experience         301

@@ -1523,48 +1523,6 @@
             "value": "2024–2025"
           }
         ]
-      },
-      {
-        "name": "Casa Schuck ops dashboard",
-        "projectPage": "/work/casa-schuck-ops-dashboard",
-        "tier": "record",
-        "stops": [
-          "systems"
-        ],
-        "ai": null,
-        "client": "Casa Schuck",
-        "year": null,
-        "line": "A hotel operations dashboard demo.",
-        "card": {
-          "kind": "image",
-          "src": "casa-schuck-courtyard-arch.jpg",
-          "alt": "The blue-and-white tiled front hall of the Casa Schuck hotel, an arch opening onto a garden courtyard",
-          "plate": "sage",
-          "position": "50% 50%",
-          "credit": "Hotel photograph"
-        },
-        "color": "sage",
-        "visual": {
-          "type": "image",
-          "src": "casa-schuck-dashboard-demo.png",
-          "alt": "Casa Schuck Command Center demo showing sample occupancy, room status and activity data",
-          "tag": "Demo · sample data",
-          "fit": "cover"
-        },
-        "facts": [
-          {
-            "label": "Client",
-            "value": "Casa Schuck"
-          },
-          {
-            "label": "What it is",
-            "value": "Hotel operations dashboard"
-          },
-          {
-            "label": "Status",
-            "value": "Full demo, no live data yet"
-          }
-        ]
       }
     ]
   },

@@ -131,18 +131,6 @@
    "type": "image/webp"
   }
  },
- "/work/casa-schuck-ops-dashboard": {
-  "title": "Casa Schuck Hotel Dashboard Demo | Untold.works",
-  "description": "A working dashboard demo for Casa Schuck, bringing the hotel’s rooms, arrivals, reservations and daily signals into one interface.",
-  "type": "WebPage",
-  "image": {
-   "src": "/images/casa-schuck-dashboard-demo-1200.webp",
-   "alt": "Casa Schuck Command Center demo showing sample occupancy, room status and activity data",
-   "width": 1200,
-   "height": 750,
-   "type": "image/webp"
-  }
- },
  "/work/lalah-hathaway": {
   "title": "Lalah Hathaway: Artist Experience & Commerce | Untold.works",
   "description": "Made in Chicago: an immersive artist website, newsletter migration and merchandise operations. The artist site is live; public merchandise checkout awaits launch.",

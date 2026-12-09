@@ -34,6 +34,7 @@ const FirstSixMonths = pageComponent('FirstSixMonths');
 const retired: [string, string][] = [
   ['/work/kibok-coffee', '/experience'],
   ['/work/casa-schuck', '/experience'],
+  ['/work/casa-schuck-ops-dashboard', '/systems'],
   ['/work/regal-billiards', '/experience'],
   ['/work/lexington-billiards-and-spas', '/experience'],
   ['/work/voztre', '/experience'],

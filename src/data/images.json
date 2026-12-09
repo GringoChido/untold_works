@@ -278,55 +278,6 @@
    624
   ]
  },
- "casa-schuck-card.jpg": {
-  "base": "casa-schuck-card",
-  "width": 480,
-  "height": 320,
-  "widths": [
-   480
-  ]
- },
- "casa-schuck-courtyard-arch.jpg": {
-  "base": "casa-schuck-courtyard-arch",
-  "width": 1200,
-  "height": 900,
-  "widths": [
-   480,
-   800,
-   1200
-  ]
- },
- "casa-schuck-dashboard-demo.png": {
-  "base": "casa-schuck-dashboard-demo",
-  "width": 1440,
-  "height": 900,
-  "widths": [
-   480,
-   800,
-   1200,
-   1440
-  ]
- },
- "casa-schuck-ops-dashboard-card.png": {
-  "base": "casa-schuck-ops-dashboard-card",
-  "width": 760,
-  "height": 260,
-  "widths": [
-   480,
-   760
-  ]
- },
- "casa-schuck.jpg": {
-  "base": "casa-schuck",
-  "width": 1440,
-  "height": 900,
-  "widths": [
-   480,
-   800,
-   1200,
-   1440
-  ]
- },
  "chief-adjuah-live.jpg": {
   "base": "chief-adjuah-live",
   "width": 5472,

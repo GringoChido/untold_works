@@ -11,7 +11,7 @@ This file is a supplementary content index. The linked pages are the primary sou
 ## Pages
 
 - [Home](https://untold.works/): Joshua Semolik, the six-stop chain, one campaign followed from start to finish, the first six months at Billiard Factory and C.L. Bailey, how he leads, and contact.
-- [Work](https://untold.works/work): All 34 projects on the chain, stop by stop.
+- [Work](https://untold.works/work): All 33 projects on the chain, stop by stop.
 - [Billiard Factory & C.L. Bailey](https://untold.works/work/billiard-factory-and-c-l-bailey): An overview of Joshua's current role, since June 2026: the first six months, the projects at each stop, and the decisions, tradeoffs and open work. He directed the storefront rebuild and Shopify transition, which Brady Stick and the Billiard Factory web team built. Shopify checkout launched October 16, 2026; the XoroERP migration continues.
 - [About](https://untold.works/about): Joshua's path from NBA Entertainment and broadcast production (two regional Emmy nominations) through global product launches, brand and growth roles and agency strategy to integrated marketing and applied AI. MIT Sloan Executive Education.
 - [Résumé](https://untold.works/resume): Roles, dates and responsibilities.
@@ -75,7 +75,6 @@ The tools that run the work. Engine Room was designed and built with AI.
 - [Content Factory](https://untold.works/work/content-factory): A post and a story, every day. Billiard Factory, 2026. Client: Billiard Factory; Target cadence: A post and a story every day; Credit: Designed and directed; Built by: The team. AI: AI-assisted posts, approved by people. Reached: Systems.
 - [TekniPlex digital business cards](https://untold.works/work/tekniplex): Digital business cards for sales teams. TekniPlex. Client: TekniPlex; Role: Project lead for the agency Ingenia; Platform: Digital business cards with QR and wallet passes; Reach: Multiple TekniPlex divisions. AI: Before AI. Reached: Systems.
 - [OMI](https://untold.works/work/omi-lead-intake): A brand film and lead intake, routed to the CRM. OMI Growth, 2024–2025. Client: OMI Growth; What it is: Lead intake and routing; Connected to: The CRM; Years: 2024–2025. Reached: Systems.
-- [Casa Schuck ops dashboard](https://untold.works/work/casa-schuck-ops-dashboard): A hotel operations dashboard demo. Casa Schuck. Client: Casa Schuck; What it is: Hotel operations dashboard; Status: Full demo, no live data yet. Reached: Systems.
 
 ### 06. Results (https://untold.works/data-studio)
 
