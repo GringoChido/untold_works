@@ -1,6 +1,6 @@
 import './ConnectedOffer.css';
 import './Concept.css';
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { CaseNext } from '../components/CaseNext';
 import { Footer } from '../components/Footer';
@@ -15,29 +15,6 @@ import { useLive, useReveal } from '../hooks/useReveal';
 import { usePageMeta } from '../hooks/usePageMeta';
 
 const pages = metadata as Record<string, { title: string; description: string }>;
-
-const FPS = 30;
-const START = ((1 * 60 + 2) * 60 + 14) * FPS + 8;
-const timecode = (frame: number) =>
-  [frame / FPS / 3600, (frame / FPS / 60) % 60, (frame / FPS) % 60, frame % FPS].map((n) => String(Math.floor(n)).padStart(2, '0')).join(':');
-
-/** A tape timecode that runs while it is on screen; it holds still for reduced motion and in the saved HTML. */
-const Timecode = () => {
-  const ref = useRef<HTMLSpanElement>(null);
-  const [frame, setFrame] = useState(START);
-  useEffect(() => {
-    const element = ref.current;
-    if (!element || '__UNTOLD_PRERENDER__' in window || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let timer = 0;
-    const observer = new IntersectionObserver(([entry]) => {
-      window.clearInterval(timer);
-      if (entry.isIntersecting) timer = window.setInterval(() => setFrame((value) => value + 1), 1000 / FPS);
-    });
-    observer.observe(element);
-    return () => { observer.disconnect(); window.clearInterval(timer); };
-  }, []);
-  return <span ref={ref} className="cx-tc" aria-hidden="true">{timecode(frame)}</span>;
-};
 
 const Move = ({ n, id, verb, title, body, link, children }: { n: string; id: string; verb: string; title: string; body: ReactNode; link?: { to: string; label: string }; children: ReactNode }) => (
   <section className="cx-move" id={id} aria-labelledby={`${id}-title`}>
@@ -58,7 +35,7 @@ const CollectLog = () => {
       <div className="cx-log-row">
         <p className="cx-era"><span>1999</span>Logged</p>
         <div>
-          <p className="cx-screen"><span className="cx-rec">Tape</span><Timecode /><span className="sr-only">A tape timecode</span></p>
+          <Img src="nba-entertainment-logo.png" alt="The NBA Entertainment, Inc. logo: the NBA logo beside the company name, repeated five times over an outlined star" className="cx-logo" sizes="(min-width: 900px) 420px, 80vw" />
           <p className="cx-log-note">Game footage off Beta tapes, every play by timecode.</p>
         </div>
       </div>

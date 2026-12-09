@@ -35,9 +35,8 @@
 .cx-log-row:first-child { padding-top: 0; border-top: 0; }
 .cx-era { font-size: clamp(28px, 2.6vw, 40px); font-weight: 900; font-stretch: 62%; line-height: .95; }
 .cx-era span { display: block; margin-bottom: 6px; font-size: 12px; font-weight: 800; font-stretch: 100%; letter-spacing: .12em; text-transform: uppercase; color: #efa178; }
+.cx-logo { display: block; width: 100%; max-width: 420px; height: auto; mix-blend-mode: screen; }
 .cx-screen { display: flex; align-items: center; gap: 12px; min-height: 52px; font-family: var(--mono); font-size: clamp(15px, 1.35vw, 19px); white-space: nowrap; }
-.cx-rec { padding: 3px 7px; border: 1px solid #efa178; color: #efa178; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
-.cx-tc { font-size: clamp(30px, 3.1vw, 46px); font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
 .cx-field { padding: 0 14px; border: 1px solid rgb(242 235 221 / 40%); background: rgb(242 235 221 / 6%); }
 .cx-field--ask { border-color: #efa178; }
 .cx-field--ask > span:first-child { color: #efa178; font-weight: 700; }

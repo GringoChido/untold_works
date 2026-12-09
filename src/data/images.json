@@ -1192,6 +1192,18 @@
    1564
   ]
  },
+ "nba-entertainment-logo.png": {
+  "base": "nba-entertainment-logo",
+  "width": 1904,
+  "height": 1432,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   1904
+  ]
+ },
  "new-arrivals-film.png": {
   "base": "new-arrivals-film",
   "width": 1280,
