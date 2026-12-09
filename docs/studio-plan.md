@@ -90,7 +90,7 @@ Every stop uses the same frame: stop header with index, name and line, "How I le
 
 ### The case pages
 
-Most of the 34 projects use the shared `ProjectDetail` template: label, title, lead, credits, hero or film, a two-column story block, "Watch the work", "The visual record", the "Project details & credits" accordion, links, the next-case card, the dark band. It reads cleanly but every case feels the same. The template is not the Studio's problem to fix; the Studio should simply not reuse it for problem pages.
+Most of the 33 projects use the shared `ProjectDetail` template: label, title, lead, credits, hero or film, a two-column story block, "Watch the work", "The visual record", the "Project details & credits" accordion, links, the next-case card, the dark band. It reads cleanly but every case feels the same. The template is not the Studio's problem to fix; the Studio should simply not reuse it for problem pages.
 
 ### Where a visitor gets lost
 
