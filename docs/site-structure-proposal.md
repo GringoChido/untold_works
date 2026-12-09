@@ -84,7 +84,7 @@ Not parked: Game Room Furniture Partners, OMI, TekniPlex, Savor and Coca-Cola FE
 
 ## Facts to confirm before building
 
-- **Black Radio Experience, the site.** The live page sits on bluenotejazz.com, whose footer says "site by Project 13". What should the credit say? That Joshua built the BRE site itself, or that he built its content inside Blue Note's site?
+- **Black Radio Experience, the site.** The live page sits on bluenotejazz.com, whose footer says "site by Project 13". What should the credit say? That Joshua built the BRE site itself, or that he built its content inside Blue Note's site? **Answered December 9: the credit stands. Joshua built and managed the site.**
 - **The Drive folders, by shooter:**
   - The "Rob images" are the Blue Note Los Angeles set (`RGBNLA-…`), the same series already credited to Todd Cooper, so they would carry his credit.
   - The London photos carry Rob Jones's credit in their file names.
@@ -93,4 +93,4 @@ Not parked: Game Room Furniture Partners, OMI, TekniPlex, Savor and Coca-Cola FE
 
 ## December 9: Black Radio Experience, built
 
-Joshua said "Yes, Black Radio". It is now `/work/black-radio-experience`, the fourth lead in 04 Campaign, so Campaign shows one row of four leads and one of four records. The credit uses his words: he built and managed the festival's digital, the site, the content and the socials, after four years as Content Director. The stage photograph and the recap film moved there from the Glasper page, whose chapter is now a pointer. Open: the live page's footer reads "site by Project 13", so the site credit wording still needs his yes; the socials now show three of the 2025 reels Joshua asked for ("ADD 3 of them").
+Joshua said "Yes, Black Radio". It is now `/work/black-radio-experience`, the fourth lead in 04 Campaign, so Campaign shows one row of four leads and one of four records. The credit uses his words: he built and managed the festival's digital, the site, the content and the socials, after four years as Content Director. The stage photograph and the recap film moved there from the Glasper page, whose chapter is now a pointer. Settled December 9: the live page's footer reads "site by Project 13", and Joshua confirmed the credit stands as written ("YES!"): he built and managed the site. the socials now show three of the 2025 reels Joshua asked for ("ADD 3 of them").
