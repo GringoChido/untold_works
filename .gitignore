@@ -16,6 +16,8 @@ node_modules/
 !public/video/**/*.mp4
 *.pdf
 !assets/resume/*.pdf
+!public/Joshua-Semolik-Resume.pdf
+!public/Tierra-Cue-Line-Pitch.pdf
 *.xlsx
 CLAUDE-CODE-PROMPT-*.md
 

@@ -3,10 +3,24 @@
     "slug": "concept",
     "index": "01",
     "name": "Concept",
-    "line": "Brands, products and places.",
+    "line": "Lots of ideas. No clear picture of where you stand.",
     "aiLine": "Tierra was designed with AI, and room concepts are visualized with it.",
-    "lead": "One voice and one set of rules for every brand.",
+    "lead": "I learn what your brand already has and where it wants to go, then set the goal every piece of work answers to.",
     "thread": "“Who’s on your list?” Gift stories picked by the Stick family.",
+    "help": [
+      {
+        "label": "Research with AI",
+        "to": "/concept#collect"
+      },
+      {
+        "label": "Concepts designed with AI",
+        "to": "/work/tierra-cue-line"
+      },
+      {
+        "label": "Brand and rebrand",
+        "to": "/work/noxguard"
+      }
+    ],
     "projects": [
       {
         "name": "Tierra cue line",
@@ -61,7 +75,7 @@
         "tier": "lead",
         "stops": [
           "concept",
-          "experience"
+          "websites"
         ],
         "ai": "Room concepts visualized with AI",
         "client": "Billiard Factory",
@@ -108,8 +122,7 @@
         "tier": "lead",
         "stops": [
           "concept",
-          "story",
-          "experience"
+          "websites"
         ],
         "ai": null,
         "client": "Noxguard",
@@ -247,20 +260,68 @@
     ]
   },
   {
-    "slug": "story",
+    "slug": "studio",
     "index": "02",
-    "name": "Story",
-    "line": "Photography and film.",
-    "aiLine": "PaperBoy, the Factory Event and the Holiday spot were made with AI.",
-    "lead": "Home, food, music and culture, cut for each platform.",
+    "name": "Studio",
+    "line": "More launches than shoot budget.",
+    "lead": "Commercials, product photos and a steady stream of launch content.",
     "thread": "Room and lifestyle imagery, made with AI.",
+    "help": [
+      {
+        "label": "Commercials made with AI",
+        "to": "/studio/commercial"
+      },
+      {
+        "label": "Product photos made with AI",
+        "to": "/studio/catalog"
+      },
+      {
+        "label": "AI content every month",
+        "to": "/studio/every-month"
+      }
+    ],
     "projects": [
+      {
+        "name": "PaperBoy for Big Al’s",
+        "projectPage": "/work/paperboy",
+        "tier": "lead",
+        "stops": [
+          "concept",
+          "studio"
+        ],
+        "ai": "AI-assisted film",
+        "client": "Big Al’s",
+        "year": "2026",
+        "line": "An arcade classic, reimagined as a launch film.",
+        "card": {
+          "kind": "image",
+          "src": "paperboy-throw.jpg",
+          "alt": "PaperBoy in a yellow cap flings a pack toward a mint-green house while a woman waters the lawn",
+          "plate": "ochre",
+          "position": "50% 0%",
+          "credit": "Big Al’s · AI-assisted film"
+        },
+        "facts": [
+          {
+            "label": "Client",
+            "value": "Big Al’s"
+          },
+          {
+            "label": "Film",
+            "value": "0:56 launch film"
+          },
+          {
+            "label": "Credit",
+            "value": "Concept, creative direction & AI-assisted film"
+          }
+        ]
+      },
       {
         "name": "Robert Glasper & Blue Note",
         "projectPage": "/work/robert-glasper-blue-note",
         "tier": "lead",
         "stops": [
-          "story"
+          "studio"
         ],
         "ai": "Release films made before AI",
         "client": "Robert Glasper · Blue Note",
@@ -268,11 +329,11 @@
         "line": "Records, films and the rooms where the music lives.",
         "card": {
           "kind": "image",
-          "src": "glasper-at-sea-neon.jpg",
-          "alt": "Robert Glasper at the piano under pink and blue stage light, his name in neon letters on the screen behind him",
+          "src": "glasper-r-r-now-selfie.jpg",
+          "alt": "Three musicians gathered at a keyboard rig on stage, one holding up a phone for a selfie, in a frame from the R+R=NOW release film",
+          "position": "4% 50%",
           "plate": "burgundy",
-          "position": "38% 45%",
-          "credit": "Robert Glasper · Photograph: John Abbott / Jazz Cruises"
+          "credit": "Film frame, R+R=NOW release film. Made with a camera."
         },
         "facts": [
           {
@@ -316,46 +377,11 @@
         ]
       },
       {
-        "name": "PaperBoy for Big Al’s",
-        "projectPage": "/work/paperboy",
-        "tier": "lead",
-        "stops": [
-          "concept",
-          "story"
-        ],
-        "ai": "AI-assisted film",
-        "client": "Big Al’s",
-        "year": "2026",
-        "line": "An arcade classic, reimagined as a launch film.",
-        "card": {
-          "kind": "image",
-          "src": "paperboy-throw.jpg",
-          "alt": "PaperBoy in a yellow cap flings a pack toward a mint-green house while a woman waters the lawn",
-          "plate": "ochre",
-          "position": "50% 0%",
-          "credit": "Big Al’s · AI-assisted film"
-        },
-        "facts": [
-          {
-            "label": "Client",
-            "value": "Big Al’s"
-          },
-          {
-            "label": "Film",
-            "value": "0:56 launch film"
-          },
-          {
-            "label": "Credit",
-            "value": "Concept, creative direction & AI-assisted film"
-          }
-        ]
-      },
-      {
         "name": "We Were Here",
         "projectPage": "/work/we-were-here",
         "tier": "lead",
         "stops": [
-          "story",
+          "studio",
           "campaign"
         ],
         "ai": null,
@@ -364,10 +390,10 @@
         "line": "A launch film for a California cannabis company.",
         "card": {
           "kind": "image",
-          "src": "we-were-here-street.jpg",
-          "alt": "A woman in a yellow jacket and blue scarf looks up on a sunlit street of red awnings, palms and a rainbow-striped signal pole",
+          "src": "we-were-here-planting.jpg",
+          "alt": "Hands pressing soil around a young cannabis plant in a field at golden hour",
           "plate": "ochre",
-          "position": "55% 50%",
+          "position": "50% 60%",
           "credit": "Film frame, 2019. Made with a camera."
         },
         "color": "ink",
@@ -400,9 +426,9 @@
       {
         "name": "Product films",
         "projectPage": "/work/product-films",
-        "tier": "record",
+        "tier": "lead",
         "stops": [
-          "story"
+          "studio"
         ],
         "ai": null,
         "client": "Billiard Factory",
@@ -442,21 +468,84 @@
     ]
   },
   {
-    "slug": "experience",
+    "slug": "websites",
     "index": "03",
-    "name": "Experience",
-    "line": "Websites, stores and rooms people can shop.",
+    "name": "Websites",
+    "line": "Your site was built for a different internet.",
     "aiLine": "Lalah Hathaway’s site and three buying guides were built with AI.",
-    "lead": "Pages that move a shopper to a conversation with Sales.",
+    "lead": "A current site built with AI: quick to launch, easy to change, ready for AI search, in English, Spanish or both, and every inquiry reaches a person.",
     "thread": "Shoppable guides for Black Friday, Cyber Week and Holiday.",
+    "help": [
+      {
+        "label": "Site rebuilds with AI",
+        "to": "/work/off-storis"
+      },
+      {
+        "label": "Launch site and AI content",
+        "to": "/work/succabone-supper-club"
+      },
+      {
+        "label": "Artist sites built with AI",
+        "to": "/websites/musicians"
+      }
+    ],
     "projects": [
+      {
+        "name": "Succabone Supper Club",
+        "projectPage": "/work/succabone-supper-club",
+        "tier": "lead",
+        "stops": [
+          "concept",
+          "studio",
+          "websites"
+        ],
+        "ai": "AI-assisted image work and launch content",
+        "client": "Succabone Supper Club",
+        "year": "2026",
+        "line": "A private-chef site and launch kit.",
+        "card": {
+          "kind": "image",
+          "src": "succabone-home-live.jpg",
+          "alt": "Succabone Supper Club’s homepage: the name in tall cream and gold type beside a black-and-white chef tying an apron",
+          "plate": "burgundy",
+          "position": "22% 50%",
+          "credit": "Succabone Supper Club · Website"
+        },
+        "color": "burgundy",
+        "visual": {
+          "type": "image",
+          "src": "succabone-homepage.jpg",
+          "alt": "Succabone Supper Club’s live homepage with a black-and-white chef image and private-dining invitation",
+          "tag": "Website live · Social kit prepared",
+          "fit": "cover"
+        },
+        "facts": [
+          {
+            "label": "Client",
+            "value": "Succabone Supper Club"
+          },
+          {
+            "label": "Scope",
+            "value": "Creative direction, website and launch content"
+          },
+          {
+            "label": "Delivered",
+            "value": "14 public pages · 8 articles · 28 prepared social pieces"
+          },
+          {
+            "label": "Website",
+            "value": "Live private-chef website",
+            "href": "https://succabonesupperclub.com/"
+          }
+        ]
+      },
       {
         "name": "Lalah Hathaway",
         "projectPage": "/work/lalah-hathaway",
         "tier": "lead",
         "stops": [
           "concept",
-          "experience"
+          "websites"
         ],
         "ai": "Designed and built with AI",
         "client": "Lalah Hathaway",
@@ -503,7 +592,7 @@
         "projectPage": "/work/off-storis",
         "tier": "lead",
         "stops": [
-          "experience",
+          "websites",
           "systems"
         ],
         "ai": "AI-assisted catalog and search development",
@@ -548,7 +637,7 @@
         "projectPage": "/work/buying-guides",
         "tier": "lead",
         "stops": [
-          "experience"
+          "websites"
         ],
         "ai": "Three of four built with Claude Code",
         "client": "Billiard Factory",
@@ -578,61 +667,11 @@
         ]
       },
       {
-        "name": "Succabone Supper Club",
-        "projectPage": "/work/succabone-supper-club",
-        "tier": "lead",
-        "stops": [
-          "concept",
-          "story",
-          "experience"
-        ],
-        "ai": "AI-assisted image work and launch content",
-        "client": "Succabone Supper Club",
-        "year": "2026",
-        "line": "A private-chef site and launch kit.",
-        "card": {
-          "kind": "image",
-          "src": "succabone-cocktails.jpg",
-          "alt": "A guest garnishes a martini with an olive beside an amber spritz on a marble side table",
-          "plate": "burgundy",
-          "position": "50% 45%",
-          "credit": "Succabone Supper Club · Image direction"
-        },
-        "color": "burgundy",
-        "visual": {
-          "type": "image",
-          "src": "succabone-homepage.jpg",
-          "alt": "Succabone Supper Club’s live homepage with a black-and-white chef image and private-dining invitation",
-          "tag": "Website live · Social kit prepared",
-          "fit": "cover"
-        },
-        "facts": [
-          {
-            "label": "Client",
-            "value": "Succabone Supper Club"
-          },
-          {
-            "label": "Scope",
-            "value": "Creative direction, website and launch content"
-          },
-          {
-            "label": "Delivered",
-            "value": "14 public pages · 8 articles · 28 prepared social pieces"
-          },
-          {
-            "label": "Website",
-            "value": "Live private-chef website",
-            "href": "https://succabonesupperclub.com/"
-          }
-        ]
-      },
-      {
         "name": "Savor",
         "projectPage": "/work/savor",
         "tier": "lead",
         "stops": [
-          "story",
-          "experience"
+          "websites"
         ],
         "ai": null,
         "client": "Savor, with IDW Studio",
@@ -679,7 +718,7 @@
         "projectPage": "/work/coca-cola-femsa",
         "tier": "lead",
         "stops": [
-          "experience"
+          "websites"
         ],
         "ai": "Before AI",
         "client": "Coca-Cola FEMSA",
@@ -722,16 +761,16 @@
         ]
       },
       {
-        "name": "Elena Pinderhughes",
-        "projectPage": "/work/elena-pinderhughes",
+        "name": "Artist sites",
+        "projectPage": "/work/artist-sites",
         "tier": "record",
         "stops": [
-          "experience"
+          "websites"
         ],
         "ai": null,
-        "client": "Elena Pinderhughes",
+        "client": "Elena Pinderhughes, Derrick Hodge, Qmillion, Second Son Productions",
         "year": "2026",
-        "line": "A site for her debut album.",
+        "line": "Four music sites: an album, an artist, a producer and a roster.",
         "card": {
           "kind": "image",
           "src": "elena-pinderhughes-card.jpg",
@@ -750,152 +789,17 @@
         },
         "facts": [
           {
-            "label": "Debut album site",
-            "value": "2026"
+            "label": "Sites",
+            "value": "Four, 2026"
           },
           {
-            "label": "Album",
-            "value": "I Hope You Feel It Too"
-          },
-          {
-            "label": "Status",
-            "value": "Live ↗",
+            "label": "Live",
+            "value": "elenapinderhughes.com ↗",
             "href": "https://elenapinderhughes.com"
-          }
-        ]
-      },
-      {
-        "name": "Derrick Hodge",
-        "projectPage": "/work/derrick-hodge",
-        "tier": "record",
-        "stops": [
-          "experience"
-        ],
-        "ai": null,
-        "client": "Derrick Hodge",
-        "year": "2026",
-        "line": "An artist site preview and the Color of Noize film.",
-        "card": {
-          "kind": "image",
-          "src": "derrick-hodge-card.jpg",
-          "alt": "Derrick Hodge conducting an orchestra under purple stage light",
-          "plate": "ink",
-          "position": "45% 25%",
-          "credit": "The conducting photograph from his site’s home page."
-        },
-        "color": "burgundy",
-        "visual": {
-          "type": "image",
-          "src": "derrick-hodge-site.jpg",
-          "alt": "The Derrick Hodge artist site preview home page",
-          "tag": "Artist site preview",
-          "fit": "cover"
-        },
-        "facts": [
-          {
-            "label": "Artist site",
-            "value": "Feb–Mar 2026"
           },
           {
-            "label": "Artist",
-            "value": "Derrick Hodge, Blue Note composer and orchestrator"
-          },
-          {
-            "label": "Status",
-            "value": "Project preview"
-          },
-          {
-            "label": "Preview",
-            "value": "Explore the build ↗",
-            "href": "https://derrickhodge.netlify.app"
-          }
-        ]
-      },
-      {
-        "name": "Qmillion",
-        "projectPage": "/work/qmillion",
-        "tier": "record",
-        "stops": [
-          "experience"
-        ],
-        "ai": null,
-        "client": "Qmillion",
-        "year": "2026",
-        "line": "A portfolio site for a producer.",
-        "card": {
-          "kind": "image",
-          "src": "/images/cards/qmillion-card.webp",
-          "alt": "A hand resting on a large studio mixing console, rows of faders running into a wood-panelled room",
-          "plate": "ochre",
-          "position": "50% 60%"
-        },
-        "color": "ink",
-        "visual": {
-          "type": "image",
-          "src": "qmillion.jpg",
-          "alt": "The Qmillion producer and mixer site preview",
-          "tag": "Project preview",
-          "fit": "cover"
-        },
-        "facts": [
-          {
-            "label": "Producer and mixer site",
-            "value": "Mar 2026"
-          },
-          {
-            "label": "Status",
-            "value": "Project preview"
-          },
-          {
-            "label": "Preview",
-            "value": "Explore the build ↗",
-            "href": "https://qmillion.netlify.app"
-          }
-        ]
-      },
-      {
-        "name": "Second Son Productions",
-        "projectPage": "/work/second-son-productions",
-        "tier": "record",
-        "stops": [
-          "experience"
-        ],
-        "ai": null,
-        "client": "Second Son Productions",
-        "year": "2026",
-        "line": "A roster site for artists and tours.",
-        "card": {
-          "kind": "image",
-          "src": "chief-adjuah-live.jpg",
-          "alt": "Chief Adjuah singing on stage with a gold-toned stringed instrument",
-          "plate": "teal",
-          "position": "56% 40%"
-        },
-        "color": "ink",
-        "visual": {
-          "type": "image",
-          "src": "second-son-roster.jpg",
-          "alt": "The Second Son Productions roster page",
-          "tag": "Project preview",
-          "fit": "cover"
-        },
-        "facts": [
-          {
-            "label": "Roster site",
-            "value": "Feb–Mar 2026"
-          },
-          {
-            "label": "Inside",
-            "value": "Artist pages, Bandsintown tour dates"
-          },
-          {
-            "label": "Status",
-            "value": "Preview build"
-          },
-          {
-            "label": "Preview",
-            "value": "Explore the build ↗",
-            "href": "https://secondsonproductions.netlify.app/"
+            "label": "Previews",
+            "value": "Derrick Hodge, Qmillion, Second Son Productions"
           }
         ]
       },
@@ -904,7 +808,7 @@
         "projectPage": "/work/game-room-furniture-partners",
         "tier": "record",
         "stops": [
-          "experience"
+          "websites"
         ],
         "ai": null,
         "client": "Billiard Factory",
@@ -956,18 +860,32 @@
     "slug": "campaign",
     "index": "04",
     "name": "Campaign",
-    "line": "Social, TV, paid media and the showroom floor.",
+    "line": "Your ads get clicks, not customers.",
     "aiLine": "Campaign images and films are made with AI and finished by hand.",
-    "lead": "Social, creators, paid and streaming TV, run as one plan.",
+    "lead": "Social, creators, paid and streaming TV run as one plan, and every inquiry reaches a person.",
     "thread": "Social, email, showroom screens and a streaming TV spot.",
+    "help": [
+      {
+        "label": "Campaigns made with AI",
+        "to": "/work/home-field"
+      },
+      {
+        "label": "AI imagery for social and TV",
+        "to": "/work/holiday-gift-guide"
+      },
+      {
+        "label": "Landing pages built with AI",
+        "to": "/work/landing-pages"
+      }
+    ],
     "projects": [
       {
         "name": "C.L. Bailey Factory Event",
         "projectPage": "/work/c-l-bailey-factory-event",
         "tier": "lead",
         "stops": [
-          "story",
-          "experience",
+          "studio",
+          "websites",
           "campaign",
           "systems"
         ],
@@ -993,7 +911,7 @@
         "facts": [
           {
             "label": "Planned",
-            "value": "Oct 16–31, 2026"
+            "value": "Oct 16 to 31, 2026"
           },
           {
             "label": "Offer",
@@ -1015,8 +933,8 @@
         "tier": "lead",
         "stops": [
           "concept",
-          "story",
-          "experience",
+          "studio",
+          "websites",
           "campaign",
           "systems",
           "data-studio"
@@ -1054,8 +972,8 @@
         "projectPage": "/work/home-field",
         "tier": "lead",
         "stops": [
-          "story",
-          "experience",
+          "studio",
+          "websites",
           "campaign",
           "systems"
         ],
@@ -1083,7 +1001,7 @@
         "facts": [
           {
             "label": "Runs",
-            "value": "Sep 14–Oct 11, 2026"
+            "value": "Sep 14 to Oct 11, 2026"
           },
           {
             "label": "Line",
@@ -1100,11 +1018,46 @@
         ]
       },
       {
+        "name": "Black Radio Experience",
+        "projectPage": "/work/black-radio-experience",
+        "tier": "lead",
+        "stops": [
+          "websites",
+          "campaign"
+        ],
+        "ai": null,
+        "client": "Blue Note Jazz Festival",
+        "year": null,
+        "line": "A festival’s site, content and socials.",
+        "card": {
+          "kind": "image",
+          "src": "black-radio-experience-stage-clean.png",
+          "alt": "The Black Radio Experience stage at night, the festival’s name lit above the performers and a full lawn of people in front",
+          "plate": "burgundy",
+          "position": "55% 50%",
+          "credit": "Napa Valley · Supplied photograph"
+        },
+        "facts": [
+          {
+            "label": "Festival",
+            "value": "Blue Note Jazz Festival, Napa Valley"
+          },
+          {
+            "label": "Artist in residence",
+            "value": "Robert Glasper"
+          },
+          {
+            "label": "Role",
+            "value": "Site, content and socials"
+          }
+        ]
+      },
+      {
         "name": "Preferred Customer Event",
         "projectPage": "/work/preferred-customer-event",
         "tier": "record",
         "stops": [
-          "experience",
+          "websites",
           "campaign"
         ],
         "ai": null,
@@ -1171,7 +1124,7 @@
         "facts": [
           {
             "label": "Runs",
-            "value": "Aug 5–15, 2026"
+            "value": "Aug 5 to 15, 2026"
           },
           {
             "label": "Role",
@@ -1188,7 +1141,7 @@
         "projectPage": "/work/labor-day-sale",
         "tier": "record",
         "stops": [
-          "experience",
+          "websites",
           "campaign"
         ],
         "ai": null,
@@ -1235,7 +1188,7 @@
         "projectPage": "/work/landing-pages",
         "tier": "record",
         "stops": [
-          "experience",
+          "websites",
           "campaign"
         ],
         "ai": "Built with Claude Code and Higgsfield",
@@ -1291,17 +1244,31 @@
     "slug": "systems",
     "index": "05",
     "name": "Systems",
-    "line": "The tools that run the work.",
+    "line": "Every launch starts from scratch.",
     "aiLine": "Engine Room was designed and built with AI.",
-    "lead": "Systems for creators and Sales, not one-off posts.",
+    "lead": "Systems that turn a campaign into something the team can run again.",
     "thread": "Each guide edition runs as an Engine Room campaign.",
+    "help": [
+      {
+        "label": "Approval tools built with AI",
+        "to": "/work/engine-room"
+      },
+      {
+        "label": "Daily posts made with AI",
+        "to": "/work/content-factory"
+      },
+      {
+        "label": "Lead intake and routing",
+        "to": "/work/omi-lead-intake"
+      }
+    ],
     "projects": [
       {
         "name": "C.L. Bailey portal and concierge",
         "projectPage": "/work/c-l-bailey-portal-and-concierge",
         "tier": "lead",
         "stops": [
-          "experience",
+          "websites",
           "systems"
         ],
         "ai": "AI showroom concierge",
@@ -1490,7 +1457,7 @@
         ],
         "ai": null,
         "client": "OMI Growth",
-        "year": "2024–2025",
+        "year": "2024 to 2025",
         "line": "A brand film and lead intake, routed to the CRM.",
         "card": {
           "kind": "image",
@@ -1523,49 +1490,7 @@
           },
           {
             "label": "Years",
-            "value": "2024–2025"
-          }
-        ]
-      },
-      {
-        "name": "Casa Schuck ops dashboard",
-        "projectPage": "/work/casa-schuck-ops-dashboard",
-        "tier": "record",
-        "stops": [
-          "systems"
-        ],
-        "ai": null,
-        "client": "Casa Schuck",
-        "year": null,
-        "line": "A hotel operations dashboard demo.",
-        "card": {
-          "kind": "image",
-          "src": "casa-schuck-courtyard-arch.jpg",
-          "alt": "The blue-and-white tiled front hall of the Casa Schuck hotel, an arch opening onto a garden courtyard",
-          "plate": "sage",
-          "position": "50% 50%",
-          "credit": "Hotel photograph"
-        },
-        "color": "sage",
-        "visual": {
-          "type": "image",
-          "src": "casa-schuck-dashboard-demo.png",
-          "alt": "Casa Schuck Command Center demo showing sample occupancy, room status and activity data",
-          "tag": "Demo · sample data",
-          "fit": "cover"
-        },
-        "facts": [
-          {
-            "label": "Client",
-            "value": "Casa Schuck"
-          },
-          {
-            "label": "What it is",
-            "value": "Hotel operations dashboard"
-          },
-          {
-            "label": "Status",
-            "value": "Full demo, no live data yet"
+            "value": "2024 to 2025"
           }
         ]
       }
@@ -1575,10 +1500,24 @@
     "slug": "data-studio",
     "index": "06",
     "name": "Results",
-    "line": "What customers did, so the next brief starts from evidence.",
+    "line": "You’re spending. What’s working?",
     "aiLine": "AI drafts the analysis and the proposals. People decide.",
     "lead": "Engagement, reach, conversion and follow-up read together, so every test shapes the next brief.",
     "thread": "Email, social, TV, page behavior, follow-up and recorded sales, read together.",
+    "help": [
+      {
+        "label": "Campaigns tied to sales",
+        "to": "/data-studio#change-shipped"
+      },
+      {
+        "label": "Where people drop off",
+        "to": "/data-studio#trace"
+      },
+      {
+        "label": "A next step for each team",
+        "to": "/data-studio#compare"
+      }
+    ],
     "projects": [
       {
         "name": "Data Studio",
@@ -1606,7 +1545,7 @@
           },
           {
             "label": "Views",
-            "value": "Fourteen, in four areas"
+            "value": "Fifteen, in four areas"
           },
           {
             "label": "Credit",

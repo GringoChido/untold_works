@@ -10,7 +10,7 @@ export type Visual =
   | { type: 'skyline'; images: string[]; tag: string | null }
   | { type: 'vinyl'; discs: string[]; tag: string | null };
 
-export type StopSlug = 'concept' | 'story' | 'experience' | 'campaign' | 'systems' | 'data-studio';
+export type StopSlug = 'concept' | 'studio' | 'websites' | 'campaign' | 'systems' | 'data-studio';
 
 export type Plate = 'orange' | 'ember' | 'burgundy' | 'ochre' | 'sage' | 'teal' | 'ink';
 
@@ -18,7 +18,7 @@ export type Plate = 'orange' | 'ember' | 'burgundy' | 'ochre' | 'sage' | 'teal' 
 export type CardGraphicName =
   | 'brand-bible' | 'brand-hub' | 'buying-guides' | 'game-room-furniture-partners' | 'preferred-customer-event'
   | 'season-opener' | 'labor-day-sale' | 'landing-pages' | 'engine-room' | 'content-factory' | 'omi-lead-intake'
-  | 'casa-schuck-ops-dashboard' | 'data-studio';
+  | 'data-studio';
 
 /** A card is a small poster: a crop of the work itself, a drawing of the project's structure, the name set on a colour plate, or a platform logo on a plate. */
 export type CardArt = {
@@ -55,10 +55,12 @@ export type Stop = {
   index: string;
   name: string;
   line: string;
-  aiLine: string;
+  aiLine?: string;
   /** How I lead the work at this stop, in one line. */
   lead: string;
   /** The Holiday Gift Guide caption for this stop, on the orange through-line. */
   thread: string;
+  /** What a visitor comes for at this stop, each linked to the work that proves it. */
+  help: { label: string; to: string }[];
   projects: Project[];
 };

@@ -20,7 +20,7 @@ try {
   await page.waitForSelector('#resume-title');
   await page.evaluate(async () => {
     await document.fonts.ready;
-    document.title = 'Joshua Semolik – Résumé';
+    document.title = 'Joshua Semolik | Résumé';
   });
   await page.emulateMediaType('print');
   const width = await page.evaluate(() => document.documentElement.scrollWidth);

@@ -3,22 +3,26 @@
 .pf-site .pf-contact-hero .pf-meta span { color: var(--ink); }
 .pf-site .pf-contact-hero h1 { max-width: 12ch; margin-top: 22px; font-size: clamp(56px, 9vw, 136px); font-weight: 850; font-stretch: 72%; line-height: .9; letter-spacing: -.03em; }
 .pf-site .pf-contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px clamp(32px, 5vw, 88px); margin-top: clamp(32px, 4vw, 56px); padding-top: 22px; border-top: 2px solid var(--ink); }
+.pf-site .pf-contact-say { display: flex; flex-direction: column; gap: clamp(24px, 2.6vw, 36px); }
 .pf-site .pf-contact-lede { max-width: 44ch; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.45; letter-spacing: -.01em; }
-.pf-site .pf-contact-channels { margin: 0; padding: 0; list-style: none; }
-.pf-site .pf-contact-channels li { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: baseline; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgb(31 31 27 / 35%); }
+.pf-site .pf-contact-channels { display: grid; grid-auto-rows: 1fr; margin: 0; padding: 0; list-style: none; }
+.pf-site .pf-contact-channels li { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: baseline; align-content: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgb(31 31 27 / 35%); }
 .pf-site .pf-contact-channels li:first-child { padding-top: 0; }
 .pf-site .pf-contact-channels li > span { font-size: 13px; font-weight: 750; }
 .pf-site .pf-contact-channels li > p { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.4; }
 .pf-site .pf-contact-channels a { font-size: clamp(18px, 1.6vw, 24px); font-weight: 700; letter-spacing: -.015em; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; overflow-wrap: anywhere; }
-.pf-site .pf-contact-help { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.4fr); gap: 28px clamp(32px, 5vw, 88px); border-bottom: 1px solid var(--pf-rule); }
-.pf-site .pf-contact-help h2 { font-size: clamp(36px, 4.4vw, 64px); font-weight: 800; font-stretch: 80%; line-height: .96; letter-spacing: -.03em; }
-.pf-site .pf-contact-help dl { margin: 0; border-top: 2px solid var(--ink); }
-.pf-site .pf-contact-help dl div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--pf-rule); }
-.pf-site .pf-contact-help dt { font-weight: 750; }
-.pf-site .pf-contact-help dd { margin: 0; font-size: 17px; line-height: 1.5; }
+.pf-site .pf-contact-ask h2 { margin: 0 0 10px; font-size: 13px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+.pf-site .pf-contact-ask dl { margin: 0; border-top: 2px solid var(--ink); }
+.pf-site .pf-contact-ask dl div { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 16px; padding: 11px 0; border-bottom: 1px solid rgb(31 31 27 / 35%); }
+.pf-site .pf-contact-ask dt { font-weight: 750; }
+.pf-site .pf-contact-ask dd { margin: 0; font-size: 16px; line-height: 1.5; }
 @media (max-width: 900px) {
-  .pf-site .pf-contact-grid, .pf-site .pf-contact-help { grid-template-columns: 1fr; }
+  .pf-site .pf-contact-grid { grid-template-columns: 1fr; }
+  .pf-site .pf-contact-channels { grid-auto-rows: auto; }
+  .pf-site .pf-contact-say { display: contents; }
+  .pf-site .pf-contact-channels { order: 1; }
+  .pf-site .pf-contact-ask { order: 2; }
 }
 @media (max-width: 520px) {
-  .pf-site .pf-contact-channels li, .pf-site .pf-contact-help dl div { grid-template-columns: 1fr; gap: 4px; }
+  .pf-site .pf-contact-channels li, .pf-site .pf-contact-ask dl div { grid-template-columns: 1fr; gap: 4px; }
 }

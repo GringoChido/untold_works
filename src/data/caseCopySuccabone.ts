@@ -51,7 +51,6 @@ export const succaboneCase = {
   headline: 'A place to plan a night at home.',
   lead: 'Succabone brings private chefs into people’s homes. I led the creative direction, designed and built the website and wrote the copy.',
   opener: {
-    challenge: 'A new private-chef business needed people to understand what it offers, who will cook and how to start planning a dinner at home.',
     role: 'Creative lead through Untold.works. I directed the creative, designed and built the website, wrote the copy and editorial, directed the imagery, and prepared the launch content and measurement setup.',
     collaborators: ['Succabone supplied the business and chef expertise', 'Marrow logo master supplied in the owner’s Launch Kit', 'Imagery combines supplied media, AI-assisted work and owner-finished edits'],
     scope: ['Creative direction', '14-page website with four chef profiles', 'At the Table journal, eight articles', '28-piece launch social kit', 'Inquiry path and measurement setup'],
@@ -107,7 +106,6 @@ export const succaboneSections = {
   launch: { title: 'Two of 28 pieces, ready to publish.', text: 'Posts, carousels, Stories and motion pieces, with their copy. Prepared, not yet results.', note: 'Imagery combines supplied media, AI-assisted work and owner-finished edits.' },
   credits: { title: 'Credits and status' },
   opener: {
-    challenge: 'Show what a new private-chef business offers and how to start.',
     role: 'Creative lead: direction, website, copy, imagery and launch content.',
     collaborators: ['Succabone: business and chef expertise', 'The owner: the Marrow mark'],
     scope: ['Website and journal', 'Launch social kit', 'Inquiry path'],

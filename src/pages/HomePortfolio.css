@@ -6,19 +6,23 @@
   margin: clamp(14px, 2cqi, 30px) -.04em 0; font-size: 19.6cqi; font-weight: 900; font-stretch: 62%; line-height: .8;
   letter-spacing: -.045em; white-space: nowrap; text-shadow: .03em .022em 0 var(--paper);
 }
-.pf-home .pf-masthead-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: clamp(20px, 2.6cqi, 40px); padding-top: 22px; border-top: 1px solid var(--print-rule); }
+/* Phones and tablets: copy, reel, caption. Desktop: the reel takes two thirds and the full height; the copy holds the top of the left third and the caption its foot, level with the reel's lower edge. */
+.pf-home .pf-masthead-grid {
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "reel"; gap: 24px;
+  margin-top: clamp(20px, 2.6cqi, 40px); padding-top: 22px; border-top: 1px solid var(--print-rule);
+}
+.pf-home .pf-masthead-copy { grid-area: copy; }
+.pf-home .hero-loop { grid-area: reel; }
 @media (min-width: 1100px) {
-  .pf-home .pf-masthead-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 3.4vw, 56px); align-items: stretch; }
-  .pf-home .pf-masthead-copy { display: flex; flex-direction: column; }
-  .pf-home .pf-masthead-copy .pf-actions { margin-top: auto; padding-top: 28px; flex-direction: column; }
-  .pf-home .pf-actions .pf-btn { width: 100%; }
-  .pf-home .pf-title { font-size: clamp(24px, 2.1vw, 32px); }
-  .pf-home .pf-lede { font-size: clamp(19px, 1.5vw, 22px); }
+  .pf-home .pf-masthead-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); grid-template-areas: "copy reel"; gap: 0 clamp(32px, 3.4vw, 56px); margin-top: clamp(16px, 1.4cqi, 20px); }
 }
 .pf-home .pf-title { margin: 0; font-size: clamp(19px, 1.9vw, 27px); font-weight: 750; line-height: 1.2; letter-spacing: -.015em; }
 .pf-home .pf-lede { margin: 18px 0 0; max-width: 54ch; font-size: clamp(17px, 1.35vw, 20px); line-height: 1.5; }
-.pf-home .pf-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
-.pf-home .pf-actions .pf-btn { min-width: 210px; }
+/* Sized to the masthead so the title and lede fill the left third down to the caption at every desktop width. */
+@media (min-width: 1100px) {
+  .pf-home .pf-title { font-size: 3cqi; }
+  .pf-home .pf-lede { max-width: none; margin-top: .9em; font-size: 2.2cqi; line-height: 1.42; }
+}
 
 .hero-loop { margin: 0; }
 .hero-loop-frame { position: relative; aspect-ratio: 16 / 9; background: var(--ink); box-shadow: 12px 12px 0 var(--orange-text); margin: 0 12px 12px 0; border: 3px solid var(--ink); }
@@ -29,9 +33,7 @@
 }
 .hero-loop-toggle:hover { background: var(--ink); color: var(--paper); }
 .hero-loop-toggle:focus-visible { outline: 3px solid var(--paper); outline-offset: 3px; }
-.hero-loop figcaption { margin-top: 2px; font-size: 13px; line-height: 1.4; }
 @media (prefers-reduced-motion: reduce) { .hero-loop-toggle { display: none; } }
-@media (max-width: 1099px) { .pf-home .pf-actions .pf-btn { flex: 1 1 200px; } }
 @media (prefers-reduced-motion: no-preference) {
   .pf-home .pf-giant { animation: pf-rise .8s .1s var(--ease-out-expo) both; }
   .pf-home .pf-masthead-grid > * { animation: pf-rise .8s .3s var(--ease-out-expo) both; }
@@ -44,14 +46,22 @@
 .home-chain-head h2 { margin: 0; max-width: none; font-size: clamp(44px, 6.4vw, 96px); font-weight: 800; font-stretch: 78%; line-height: .92; letter-spacing: -.03em; }
 .home-chain-head h2 span { display: block; color: var(--orange-text); text-shadow: none; }
 .home-chain-row { --gap: clamp(20px, 2.2vw, 32px); display: grid; grid-template-columns: minmax(0, 1fr); column-gap: var(--gap); margin: clamp(24px, 3vw, 36px) 0 0; padding: 0; list-style: none; }
-.home-stop { display: grid; grid-row: span 8; grid-template-rows: subgrid; row-gap: 0; min-width: 0; }
-.home-stop > .pc { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
+.home-stop { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; min-width: 0; }
+.home-stop-art { display: block; color: inherit; }
+.home-stop-art:hover .pc-art { --px: 3px; --py: 3px; }
+.home-stop-art:hover .pc-art--image img { transform: scale(1.03); }
+.home-stop-art:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 .home-stop-n { margin: 0; font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--orange-text); }
 .home-stop-name { margin: 2px 0 0; font-size: clamp(44px, 4.4vw, 64px); font-weight: 900; font-stretch: 62%; line-height: .9; letter-spacing: -.02em; }
 .home-stop-name a { text-decoration: none; }
 .home-stop-name a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
 .home-stop-line { margin: 8px 0 18px; font-size: 15px; line-height: 1.45; }
-.home-stop-more { align-self: end; justify-self: start; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin: 8px 0 32px; font-size: 15px; font-weight: 700; text-underline-offset: 5px; }
+.home-stop > .home-stop-label { margin: 22px 0 0; padding-bottom: 8px; border-bottom: 2px solid var(--ink); font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--orange-text); }
+.home-stop-help { margin: 0 0 36px; padding: 0; list-style: none; }
+.home-stop-help a { display: flex; align-items: center; min-height: 44px; padding: 6px 0; border-bottom: 1px solid var(--pf-rule); font-size: clamp(17px, 1.35vw, 20px); font-weight: 750; font-stretch: 90%; line-height: 1.2; letter-spacing: -.01em; text-decoration: none; }
+.home-stop-help a span { margin-left: auto; padding-left: 12px; color: var(--orange-text); transition: transform .2s ease; }
+.home-stop-help a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.home-stop-help a:hover span { transform: translateX(3px); }
 .home-thread-label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: -12px; font-size: 15px; font-weight: 750; text-underline-offset: 5px; }
 .home-thread-label::before { content: ''; width: 28px; height: 5px; background: var(--orange); }
 @media (min-width: 640px) { .home-chain-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -69,22 +79,33 @@
 @media (max-width: 1000px) { .home-logos .collaborator-logos li { flex-basis: 25%; } }
 @media (max-width: 600px) { .home-logos .collaborator-logos li { flex-basis: 45%; } }
 
-/* 4. How I lead: the heading and the lead line across the top, six habits on a 3 by 2 grid. */
+/* 4. How I lead: the heading and the lead line, the two halves side by side, then why landing pages matter. */
 .home-lead { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px clamp(24px, 3vw, 48px); align-items: end; padding-block: clamp(36px, 4.5vw, 64px) clamp(8px, 1vw, 16px); }
 .home-lead h2 { margin: 0; font-size: clamp(44px, 5.8vw, 88px); font-weight: 850; font-stretch: 78%; line-height: .92; letter-spacing: -.03em; }
 .home-lead h2 em { font-style: normal; color: var(--orange-text); text-shadow: none; }
 .home-lead-intro { margin: 0; max-width: 40ch; font-size: clamp(20px, 1.8vw, 26px); font-weight: 600; line-height: 1.35; letter-spacing: -.01em; }
-.home-lead-list { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: clamp(24px, 3vw, 48px); margin: 8px 0 0; padding: 0; list-style: none; }
-.home-lead-list li { display: flex; flex-direction: column; gap: 6px; padding: 14px 0 18px; border-top: 2px solid var(--ink); font-size: 16px; line-height: 1.5; }
-.home-lead-list strong { font-size: clamp(21px, 1.7vw, 25px); font-weight: 800; font-stretch: 85%; line-height: 1.05; letter-spacing: -.02em; }
+.home-lead-halves { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 12px; }
+.home-lead-half { display: flex; flex-direction: column; padding: clamp(22px, 2.6vw, 36px); border: 2px solid var(--ink); }
+.home-lead-half:first-child { background: var(--ink); color: var(--paper); }
+.home-lead-half:first-child .home-lead-n { color: var(--orange); }
+.home-lead-label { margin: 0; padding-bottom: 12px; border-bottom: 2px solid currentColor; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.home-lead-list { display: grid; flex: 1; margin: 0; padding: 0; list-style: none; }
+.home-lead-list li { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 18px; align-content: start; padding: 20px 0; font-size: 16px; line-height: 1.5; }
+.home-lead-list li + li { border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
+.home-lead-n { grid-row: span 2; font-size: clamp(40px, 3.6vw, 56px); font-weight: 850; font-stretch: 78%; line-height: .82; letter-spacing: -.03em; color: var(--orange-text); font-variant-numeric: tabular-nums; }
+.home-lead-list strong { font-size: clamp(24px, 2.1vw, 32px); font-weight: 800; font-stretch: 85%; line-height: 1.02; letter-spacing: -.02em; }
+.home-lead-list li > span:last-child { margin-top: 6px; max-width: 44ch; }
+
 .home-lead-links { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 0; }
-@media (min-width: 700px) { .home-lead-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 900px) {
+  .home-lead-halves { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-lead-list { grid-auto-rows: 1fr; }
+}
 @media (min-width: 1000px) {
   .home-lead { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .home-lead h2 { grid-column: 1 / span 2; }
   .home-lead-intro { grid-column: 3; font-size: clamp(19px, 1.5vw, 22px); }
-  .home-lead-list, .home-lead-links { grid-column: 1 / -1; }
-  .home-lead-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .home-lead-halves, .home-lead-links { grid-column: 1 / -1; }
 }
 
 /* 5. Close */
@@ -93,5 +114,9 @@
 .pf-site .pf-close-actions .pf-btn--line { background: var(--paper); color: var(--ink); }
 
 /* The rail stays on the orange field on Home. */
-.pf-home .chain-rail { background: var(--orange); box-shadow: 0 0 0 100vmax var(--orange); clip-path: inset(0 -100vmax); border-bottom-color: var(--print-rule); }
-.pf-home .chain-rail a[aria-current='page'] .chain-rail-n { color: #efa178; }
+.pf-home .site-nav-n { color: var(--ink); }
+
+/* Compact paths for clients and hiring teams; keep the existing masthead. */
+.home-intro-actions { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 22px 0 0; }
+.home-intro-actions a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 16px; font-weight: 750; text-underline-offset: 4px; }
+.hero-loop figcaption { margin-top: 12px; font-size: 14px; line-height: 1.45; max-width: 65ch; }

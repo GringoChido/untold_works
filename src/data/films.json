@@ -6,11 +6,23 @@
     "contentUrl": "/video/cl-bailey-factory-event.mp4",
     "thumbnailUrl": "/images/cl-bailey-storefront-poster.jpg",
     "duration": "PT1M5S",
+    "uploadDate": "2026-10-04",
     "creator": true,
     "pages": [
-      "/story",
-      "/work/c-l-bailey-factory-event",
-      "/work/engine-room"
+      "/work/c-l-bailey-factory-event"
+    ]
+  },
+  {
+    "id": "bf-black-friday-tv",
+    "name": "Black Friday Gift Guide, 30-second spot",
+    "description": "Billiard Factory's Black Friday Gift Guide as a 30-second spot, made with AI and directed by Joshua Semolik. A split-flap board counts up the savings, then the guide's gifts for grandparents, Dad, teenagers, the host and the whole family.",
+    "contentUrl": "/video/bf-black-friday-tv.mp4",
+    "thumbnailUrl": "/images/bf-black-friday-tv-title.webp",
+    "duration": "PT30S",
+    "uploadDate": "2026-12-08",
+    "creator": true,
+    "pages": [
+      "/studio/every-month"
     ]
   },
   {
@@ -20,22 +32,10 @@
     "contentUrl": "/video/bf-holiday-tv.mp4",
     "thumbnailUrl": "/images/bf-holiday-tv-title.webp",
     "duration": "PT30S",
+    "uploadDate": "2026-11-10",
     "creator": true,
     "pages": [
-      "/work/holiday-gift-guide",
-      "/story"
-    ]
-  },
-  {
-    "id": "velocity-ball-launch",
-    "name": "Velocity ball set, product concept film",
-    "description": "An AI-created product concept film for Billiard Factory's Velocity Premium Billiard Ball Set: a branded shipping container opens and oversized billiard balls roll out one by one.",
-    "contentUrl": "/video/velocity-ball-launch.mp4",
-    "thumbnailUrl": "/images/velocity-ball-launch-poster-six-seven.webp",
-    "duration": "PT28S",
-    "creator": false,
-    "pages": [
-      "/story"
+      "/studio/every-month"
     ]
   },
   {
@@ -45,6 +45,7 @@
     "contentUrl": "/video/glasper-r-r-now.mp4",
     "thumbnailUrl": "/images/glasper-film-poster.jpg",
     "duration": "PT27S",
+    "uploadDate": "2026-10-04",
     "creator": true,
     "pages": [
       "/work/robert-glasper-blue-note"
@@ -52,11 +53,12 @@
   },
   {
     "id": "paperboy-final",
-    "name": "PaperBoy — final launch film",
+    "name": "PaperBoy, final launch film",
     "description": "A 56-second AI-assisted launch film directed by Joshua Semolik: an arcade opening leads into a neighborhood delivery adventure.",
     "contentUrl": "/video/photo-video/paperboy-final.mp4",
     "thumbnailUrl": "/images/photo-video/paperboy-character.webp",
     "duration": "PT56S",
+    "uploadDate": "2026-12-01",
     "creator": true,
     "pages": [
       "/work/paperboy"
@@ -69,6 +71,7 @@
     "contentUrl": "/video/custom-built.mp4",
     "thumbnailUrl": "/images/custom-built-workshop-1280.webp",
     "duration": "PT53S",
+    "uploadDate": "2026-12-02",
     "creator": true,
     "pages": [
       "/work/product-films"
@@ -81,6 +84,7 @@
     "contentUrl": "/video/content-factory-reel.mp4",
     "thumbnailUrl": "/images/content-factory-reel-poster-1080.webp",
     "duration": "PT16S",
+    "uploadDate": "2026-12-02",
     "creator": false,
     "pages": [
       "/work/content-factory"

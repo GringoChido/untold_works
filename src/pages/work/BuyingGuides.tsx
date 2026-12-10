@@ -1,4 +1,5 @@
 import { CaseNext } from '../../components/CaseNext';
+import { CaseProblem } from '../../components/CaseProblem';
 import { Footer } from '../../components/Footer';
 import { Header } from '../../components/Header';
 import { Layout } from '../../components/Layout';
@@ -32,12 +33,13 @@ export const BuyingGuides = () => {
 
   return (
     <Layout className="offer-site">
-      <Header crumbs={[{ label: 'Work', to: '/work' }, { label: 'Experience', to: '/experience' }, { label: 'Buying guides' }]} />
+      <Header crumbs={[{ label: 'Work', to: '/work' }, { label: 'Websites', to: '/websites' }, { label: 'Buying guides' }]} />
       <main id="main" className="bf-story" ref={reveal}>
         <section className="bf-chapter bf-guides-page" aria-labelledby="guides-title">
           <div className="bf-head">
             <div>
               <p className="pf-meta">Buying guides <span>I designed the series and built three of the four with AI</span></p>
+              <CaseProblem />
               <h1 id="guides-title">Answer the question before the sale.</h1>
             </div>
             <p>Most people choose a pool table once. Each guide teaches the decision, then shows the pieces.</p>

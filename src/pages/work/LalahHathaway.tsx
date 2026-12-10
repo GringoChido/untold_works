@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { CaseNext } from '../../components/CaseNext';
+import { CaseProblem } from '../../components/CaseProblem';
 import { CaseOpener } from '../../components/CaseOpener';
 import { Footer } from '../../components/Footer';
 import { Header } from '../../components/Header';
@@ -66,10 +67,11 @@ export const LalahHathaway = () => {
 
   return (
     <Layout>
-      <Header crumbs={[{ label: 'Work', to: '/work' }, { label: 'Experience', to: '/experience' }, { label: 'Lalah Hathaway' }]} />
+      <Header crumbs={[{ label: 'Work', to: '/work' }, { label: 'Websites', to: '/websites' }, { label: 'Lalah Hathaway' }]} />
       <main id="main" ref={reveal} className="cs-page flex flex-col">
         <section className="cs-hero" aria-labelledby="lalah-title">
           <p className="pf-meta">Lalah Hathaway <span>Made in Chicago · 2026</span></p>
+          <CaseProblem />
           <div className="cs-hero-grid">
             <h1 id="lalah-title" className="cs-h1">One room.<br />A whole world.</h1>
             <p className="cs-lead">Objects hidden in a portrait lead fans into Lalah Hathaway’s new album.</p>
@@ -87,7 +89,6 @@ export const LalahHathaway = () => {
         </figure>
 
         <CaseOpener
-          challenge="Make a new album feel like the artist’s own room."
           role="I designed and built the site with AI."
           collaborators={['Lalah Hathaway’s team supplied the original media, room concept and creative feedback']}
           scope={['Artist site', 'Newsletter move', 'Merch and order tools']}

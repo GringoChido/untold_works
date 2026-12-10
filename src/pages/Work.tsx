@@ -3,14 +3,13 @@ import { CaseNext } from '../components/CaseNext';
 import { Footer } from '../components/Footer';
 import { Header } from '../components/Header';
 import { Layout } from '../components/Layout';
-import { CardGrid } from '../components/ProjectCard';
 import { leads, projectEntries, records, stopPath, stops } from '../data/categories';
 import metadata from '../data/seo.json';
 import { usePageMeta } from '../hooks/usePageMeta';
 import './ConnectedOffer.css';
 import './WorkIndex.css';
 
-/** The chain, top to bottom: each stop, its lead cards, then every record as a linked name with one line. */
+/** The chain as an index: each stop, then every project as a linked name with one line, leads first. The picture cards live on the stop pages. */
 export const Work = () => {
   usePageMeta({ ...metadata['/work'], path: '/work' });
   return <Layout className="offer-site wk-page"><Header crumbs={[{ label: 'Work' }]} /><main id="main">
@@ -22,25 +21,24 @@ export const Work = () => {
       </div>
     </header>
 
-    <Link className="wk-six" to="/first-six-months">
+    <Link className="wk-six" to="/work/billiard-factory-and-c-l-bailey#first-six-months">
       <span className="wk-six-kicker">Billiard Factory, June 2026 to now</span>
       <strong>The first six months, on one calendar</strong>
       <span className="wk-six-arrow" aria-hidden="true">→</span>
     </Link>
 
     {stops.map((stop) => {
-      const rest = records(stop);
+      const all = [...leads(stop), ...records(stop)];
       return <section key={stop.slug} id={stop.slug} className="wk-stop" aria-labelledby={`wk-${stop.slug}-title`}>
         <header className="wk-stop-head">
           <div><p className="wk-stop-n">{stop.index}</p><h2 id={`wk-${stop.slug}-title`}><Link to={stopPath(stop.slug)}>{stop.name}</Link></h2></div>
           <p className="wk-stop-line">{stop.line}</p>
         </header>
-        <CardGrid projects={leads(stop)} />
-        {rest.length > 0 && <ul className="wk-stop-records" aria-label={`More from ${stop.name}`}>
-          {rest.map((project) => <li key={project.projectPage} data-card={project.projectPage}>
+        <ul className="wk-stop-records" aria-label={`Projects in ${stop.name}`}>
+          {all.map((project) => <li key={project.projectPage} data-card={project.projectPage}>
             <Link to={project.projectPage}><strong>{project.name}</strong><span>{project.line}</span><span className="wk-stop-arrow" aria-hidden="true">→</span></Link>
           </li>)}
-        </ul>}
+        </ul>
       </section>;
     })}
 

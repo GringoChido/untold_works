@@ -1,7 +1,7 @@
 {
  "/": {
   "title": "Joshua Semolik | Creative Direction, Integrated Marketing & AI",
-  "description": "Joshua Semolik, Director of Integrated Marketing: from the first concept to the results. Brand, film, websites, campaigns and systems, with AI throughout.",
+  "description": "Stuck between the idea and the sale? Joshua Semolik and Untold.works get you there: concept, photo and film, websites, campaigns and systems, made with AI.",
   "type": "WebPage",
   "image": {
    "src": "/images/joshua-semolik-portfolio-og.png",
@@ -109,7 +109,7 @@
  },
  "/work/off-storis": {
   "title": "Billiard Factory Ecommerce & Shopify Transition | Untold.works",
-  "description": "Led Billiard Factory’s website rebuild and the move to Shopify, from product discovery through checkout.",
+  "description": "Joshua directed Billiard Factory’s move to a new storefront and headless Shopify Plus. Brady Stick and the Billiard Factory web team built it; checkout went live October 16, 2026.",
   "type": "WebPage",
   "image": {
    "src": "/images/joshua-semolik-portfolio-og.png",
@@ -131,18 +131,6 @@
    "type": "image/webp"
   }
  },
- "/work/casa-schuck-ops-dashboard": {
-  "title": "Casa Schuck Hotel Dashboard Demo | Untold.works",
-  "description": "A working dashboard demo for Casa Schuck, bringing the hotel’s rooms, arrivals, reservations and daily signals into one interface.",
-  "type": "WebPage",
-  "image": {
-   "src": "/images/casa-schuck-dashboard-demo-1200.webp",
-   "alt": "Casa Schuck Command Center demo showing sample occupancy, room status and activity data",
-   "width": 1200,
-   "height": 750,
-   "type": "image/webp"
-  }
- },
  "/work/lalah-hathaway": {
   "title": "Lalah Hathaway: Artist Experience & Commerce | Untold.works",
   "description": "Made in Chicago: an immersive artist website, newsletter migration and merchandise operations. The artist site is live; public merchandise checkout awaits launch.",
@@ -152,18 +140,6 @@
    "alt": "The Made in Chicago website: Lalah Hathaway in a room lined with records, with the album title and interactive room navigation",
    "width": 1200,
    "height": 800,
-   "type": "image/webp"
-  }
- },
- "/work/elena-pinderhughes": {
-  "title": "Elena Pinderhughes Debut Album Website | Untold.works",
-  "description": "A website for Elena Pinderhughes’ debut album, I Hope You Feel It Too, connecting music, credits, story and contact. Built by Untold.works.",
-  "type": "WebPage",
-  "image": {
-   "src": "/images/elena-home-1200.webp",
-   "alt": "The home page of elenapinderhughes.com",
-   "width": 1200,
-   "height": 750,
    "type": "image/webp"
   }
  },
@@ -191,42 +167,6 @@
    "type": "image/webp"
   }
  },
- "/work/derrick-hodge": {
-  "title": "Derrick Hodge Artist Website Preview | Untold.works",
-  "description": "An artist site preview for Derrick Hodge, connecting his recordings to composition, orchestration, film work and Color of Noize.",
-  "type": "WebPage",
-  "image": {
-   "src": "/images/derrick-hodge-site-1200.webp",
-   "alt": "The Derrick Hodge artist site preview home page",
-   "width": 1200,
-   "height": 750,
-   "type": "image/webp"
-  }
- },
- "/work/qmillion": {
-  "title": "Qmillion Music Portfolio Preview | Untold.works",
-  "description": "A portfolio preview for Qmillion that brings mixing, production and composition into one place, with a listening-led discography.",
-  "type": "WebPage",
-  "image": {
-   "src": "/images/qmillion-1200.webp",
-   "alt": "The Qmillion producer and mixer site preview",
-   "width": 1200,
-   "height": 750,
-   "type": "image/webp"
-  }
- },
- "/work/second-son-productions": {
-  "title": "Second Son Productions Website Preview | Untold.works",
-  "description": "A February–March 2026 site preview for Second Son Productions with dedicated artist pages, production context and tour-date lookups through Bandsintown.",
-  "type": "WebPage",
-  "image": {
-   "src": "/images/second-son-roster-1200.webp",
-   "alt": "The Second Son Productions roster page",
-   "width": 1200,
-   "height": 750,
-   "type": "image/webp"
-  }
- },
  "/work/home-field": {
   "title": "Billiard Factory Home Field AI Campaign | Untold.works",
   "description": "A fall campaign with one invitation, “This year, everyone comes to you,” carried from AI-made rooms and film into a working lead page.",
@@ -236,6 +176,18 @@
    "alt": "Two friends playing shuffleboard in a loft, an AI-made Home Field image",
    "width": 1000,
    "height": 1241,
+   "type": "image/webp"
+  }
+ },
+ "/work/black-radio-experience": {
+  "title": "Black Radio Experience, Blue Note Jazz Festival | Untold.works",
+  "description": "Robert Glasper’s festival weekend in Napa, and its digital, which I built and managed: the site, the content and the socials.",
+  "type": "WebPage",
+  "image": {
+   "src": "/images/black-radio-experience-stage-clean-1200.webp",
+   "alt": "The Black Radio Experience stage at night with a full lawn of people in front",
+   "width": 1200,
+   "height": 750,
    "type": "image/webp"
   }
  },
@@ -312,7 +264,7 @@
   }
  },
  "/work/billiard-factory-and-c-l-bailey": {
-  "title": "Billiard Factory + C.L. Bailey | Untold.works",
+  "title": "Billiard Factory & C.L. Bailey: Head of Brand & Concept | Untold.works",
   "description": "One creative direction across Billiard Factory and C.L. Bailey: product design, campaigns, film, storefront, buying guides and Data Studio. Head of Brand & Concept.",
   "type": "WebPage",
   "image": {
@@ -324,7 +276,7 @@
   }
  },
  "/work/robert-glasper-blue-note": {
-  "title": "Robert Glasper & Blue Note | Untold.works",
+  "title": "Robert Glasper & Blue Note: Release Films and Content | Untold.works",
   "description": "Four Robert Glasper records, release films Joshua directed, shot and edited, five years of Robtober content, Blue Note LA launch content and festival direction.",
   "type": "WebPage",
   "image": {
@@ -333,18 +285,6 @@
    "width": 1200,
    "height": 1800,
    "type": "image/webp"
-  }
- },
- "/first-six-months": {
-  "title": "The First Six Months at Billiard Factory | Joshua Semolik",
-  "description": "June 2026 to now, on one calendar: the storefront rebuild, the Shopify checkout, the buying guides, the campaigns and the Holiday Gift Guide, each on the date it shipped.",
-  "type": "WebPage",
-  "image": {
-   "src": "/images/joshua-semolik-portfolio-og.png",
-   "alt": "Untold.works portfolio of Joshua Semolik, Director of Integrated Marketing, Creative Direction and Applied AI",
-   "width": 1200,
-   "height": 630,
-   "type": "image/png"
   }
  },
  "/work/we-were-here": {
@@ -361,7 +301,7 @@
  },
  "/about": {
   "title": "About Joshua Semolik | Creative Direction & Integrated Marketing",
-  "description": "Creative and marketing leader Joshua Semolik connects AI storytelling, websites, Shopify and Data Studio, from strategy through ongoing improvement.",
+  "description": "Joshua Semolik helps brands, businesses and artists turn ideas into sites, films and campaigns built with AI, backed by almost three decades of storytelling.",
   "type": "ProfilePage",
   "image": {
    "src": "/images/about/joshua-thinking-1200.webp",
@@ -373,7 +313,7 @@
  },
  "/contact": {
   "title": "Contact Joshua Semolik | Projects & Leadership Roles",
-  "description": "Talk to Joshua Semolik about creative direction, integrated marketing and applied AI. Austin-based. The conversation starts with a few lines.",
+  "description": "Tell Joshua Semolik where you’re stuck. Sites, launches, campaigns and films built with AI, and a team trained to keep them going. Based in Austin, Texas.",
   "type": "ContactPage",
   "image": {
    "src": "/images/joshua-semolik-portfolio-og.png",
@@ -420,8 +360,8 @@
   }
  },
  "/data-studio": {
-  "title": "Data Studio | The Story Keeps Moving After Launch | Joshua Semolik",
-  "description": "Data Studio reads what customers actually did, from campaign response to recorded sales, so the next brief starts from evidence. Directed by Joshua Semolik.",
+  "title": "Results: Marketing Analytics and Sales in One View | Joshua Semolik",
+  "description": "Spending, but can’t see what’s working? Data Studio puts ads, email, social, the site, the CRM and sales side by side, so your team sees who acts next.",
   "type": "WebPage",
   "image": {
    "src": "/images/joshua-semolik-portfolio-og.png",
@@ -433,7 +373,7 @@
  },
  "/work": {
   "title": "Work | Joshua Semolik, Creative Direction & Integrated Marketing",
-  "description": "Every project on one chain: concept, story, experience, campaign, systems and results. Thirty-four projects, each filed once, with Joshua’s role in each.",
+  "description": "Every project, filed by where it started: Concept, Studio, Websites, Campaign, Systems and Results, with Joshua’s role in each and who built what.",
   "type": "WebPage",
   "image": {
    "src": "/images/joshua-semolik-portfolio-og.png",
@@ -444,7 +384,7 @@
   }
  },
  "/work/succabone-supper-club": {
-  "title": "Succabone Supper Club | Untold.works",
+  "title": "Succabone Supper Club: Private-Chef Website and Launch | Untold.works",
   "description": "A private-chef brand and website launch by Untold.works: eight journal articles, a 28-piece social kit prepared for launch, an inquiry path and measurement setup.",
   "type": "WebPage",
   "image": {
@@ -468,8 +408,8 @@
   "type": "WebPage"
  },
  "/concept": {
-  "title": "Concept: Brands, Products and Places | Joshua Semolik",
-  "description": "What it is, what it stands for and what it looks like: the Tierra cue line, the Spring Gallery showroom plan, Noxguard and the brand standards behind them.",
+  "title": "Concept: Brand Strategy, Rebrands and Concepts | Joshua Semolik",
+  "description": "Lots of ideas, no clear picture of where you stand? Brand strategy, rebrands and concepts that start from your goal and your numbers, explored with AI.",
   "type": "CollectionPage",
   "image": {
    "src": "/images/spring-gallery-skylar-live-1200.webp",
@@ -479,21 +419,69 @@
    "type": "image/webp"
   }
  },
- "/story": {
-  "title": "Story: Photography and Film | Joshua Semolik",
-  "description": "A photographer’s eye and a filmmaker’s instinct: campaign films made with AI, music films made with a camera, and how the images and films are made.",
+ "/studio": {
+  "title": "The Studio: AI Product Photos, Commercials and Film | Untold.works",
+  "description": "Campaign photo and film made with AI and directed like a shoot: commercials, lifestyle images from catalog photos, and a new look for every launch.",
   "type": "CollectionPage",
   "image": {
-   "src": "/images/photo-video/skylar-evening-1600.webp",
-   "alt": "Three people playing pool in a dramatically lit C.L. Bailey room, AI-created imagery directed by Joshua Semolik",
-   "width": 1600,
-   "height": 1194,
+   "src": "/images/studio-reel-poster-1280.webp",
+   "alt": "PaperBoy and C.L. Bailey holiday takes from the Studio reel, made with AI",
+   "width": 1280,
+   "height": 720,
    "type": "image/webp"
   }
  },
- "/experience": {
-  "title": "Experience: Websites, Stores and Rooms | Joshua Semolik",
-  "description": "Somewhere to act: artist sites, the Billiard Factory storefront and buying guides, hospitality sites and corporate redesigns, seventeen projects in all.",
+ "/studio/commercial": {
+  "title": "A Commercial Without a Shoot | The Studio | Untold.works",
+  "description": "A spot with a story, a cast, real-looking places and music, made with AI and directed like a shoot. The C.L. Bailey Factory Event film, 1:05.",
+  "type": "WebPage",
+  "image": {
+   "src": "/images/studio-times-square-poster-1600.webp",
+   "alt": "Times Square at dusk with a C.L. Bailey Factory Event billboard, a take made with AI",
+   "width": 1600,
+   "height": 686,
+   "type": "image/webp"
+  }
+ },
+ "/studio/catalog": {
+  "title": "From Catalog Photo to Lifestyle Image | The Studio | Untold.works",
+  "description": "Your catalog photo, placed in a room your customer would live in, checked against the product and corrected before anything moves.",
+  "type": "WebPage",
+  "image": {
+   "src": "/images/studio-cards-table-1600.webp",
+   "alt": "A leather card case on a wooden table between three friends laughing over a hand of cards, made with AI",
+   "width": 1600,
+   "height": 1063,
+   "type": "image/webp"
+  }
+ },
+ "/studio/every-month": {
+  "title": "A New Look for Every Launch | The Studio | Untold.works",
+  "description": "Stills and film for a launch every month, made with AI for Billiard Factory and C.L. Bailey, with the Holiday Gift Guide TV spot.",
+  "type": "WebPage",
+  "image": {
+   "src": "/images/bf-holiday-tv-gift-board.webp",
+   "alt": "The Holiday Gift Guide TV spot's gift board, one gift for each person on the list",
+   "width": 1280,
+   "height": 720,
+   "type": "image/webp"
+  }
+ },
+ "/websites/musicians": {
+  "title": "Websites for Musicians and Artists | Joshua Semolik",
+  "description": "Artist sites that feel like the record, with release films, festival content and a fan list you own. Lalah Hathaway, Robert Glasper and Blue Note, and more.",
+  "type": "WebPage",
+  "image": {
+   "src": "/images/lalah-made-in-chicago-live-1200.webp",
+   "alt": "Lalah Hathaway’s Made in Chicago site",
+   "width": 1200,
+   "height": 800,
+   "type": "image/webp"
+  }
+ },
+ "/websites": {
+  "title": "Websites Built with AI: New Sites and Rebuilds | Joshua Semolik",
+  "description": "Websites built with AI: new sites and rebuilds, ready for AI search, in English, Spanish or both, with hosting and checkout handled. Succabone, Lalah Hathaway and more.",
   "type": "CollectionPage",
   "image": {
    "src": "/images/lalah-made-in-chicago-live-1200.webp",
@@ -504,8 +492,8 @@
   }
  },
  "/campaign": {
-  "title": "Campaign: Social, Email, TV and Retail | Joshua Semolik",
-  "description": "The story out in the world: the Holiday Gift Guide, Home Field, the C.L. Bailey Factory Event and the campaign pages and events around them.",
+  "title": "Integrated Campaigns: Social, Email, Paid and TV | Joshua Semolik",
+  "description": "Ads getting clicks, not customers? Social, creators, email, paid and streaming TV run as one plan, with AI imagery and film, and every inquiry reaches a person.",
   "type": "CollectionPage",
   "image": {
    "src": "/images/bf-holiday-tv-title.webp",
@@ -517,7 +505,7 @@
  },
  "/systems": {
   "title": "Systems: Planning, Publishing and Sales Tools | Joshua Semolik",
-  "description": "The tools that run the work: Engine Room, Content Factory, the C.L. Bailey dealer portal and concierge, and the lead and operations tools behind them.",
+  "description": "Every launch starting from scratch? Systems your team can run again: campaign planning, AI-drafted posts a person approves, an AI concierge and CRM lead routing.",
   "type": "CollectionPage",
   "image": {
    "src": "/images/clbailey-concierge-1200.webp",
@@ -549,6 +537,30 @@
    "width": 1440,
    "height": 900,
    "type": "image/webp"
+  }
+ },
+ "/work/artist-sites": {
+  "title": "Artist Sites for Elena Pinderhughes, Derrick Hodge and More | Untold.works",
+  "description": "Four music sites: Elena Pinderhughes’ debut album site and previews for Derrick Hodge, Qmillion and Second Son Productions, plus the Color of Noize film.",
+  "type": "WebPage",
+  "image": {
+   "src": "/images/elena-home-1200.webp",
+   "alt": "The home page of elenapinderhughes.com",
+   "width": 1200,
+   "height": 750,
+   "type": "image/webp"
+  }
+ },
+ "/privacy": {
+  "title": "Site Privacy | Untold.works",
+  "description": "How Untold.works handles website visits, email inquiries, basic activity records and embedded films, plus how to contact Joshua Semolik about your information.",
+  "type": "WebPage",
+  "image": {
+   "src": "/images/joshua-semolik-portfolio-og.png",
+   "alt": "Untold.works portfolio of Joshua Semolik, Director of Integrated Marketing, Creative Direction and Applied AI",
+   "width": 1200,
+   "height": 630,
+   "type": "image/png"
   }
  }
 }

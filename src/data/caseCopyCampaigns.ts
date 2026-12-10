@@ -1,5 +1,6 @@
 import { clBaileyFactoryFilm } from './campaignMedia';
 
+
 /** Copy for compact project pages rendered by ProjectDetail. Keys are project routes. */
 export const caseCopyCampaigns = {
   '/work/home-field': {
@@ -12,7 +13,7 @@ export const caseCopyCampaigns = {
     story: 'AI-made rooms, stills and film carry the line into the page and social. A lead form gives the sales team a path to follow up.',
     focus: [
       { label: 'Role', text: 'I directed the creative.' },
-      { label: 'Campaign window', text: 'September 14–October 11, 2026.' },
+      { label: 'Campaign window', text: 'September 14 to October 11, 2026.' },
       { label: 'Creative', text: 'Lived-in game rooms, stills and film made with AI in Higgsfield; page and social content.' },
       { label: 'Campaign system', text: 'One brief, supporting campaigns, linked assets and channel schedules in Engine Room.' },
     ],
@@ -37,7 +38,7 @@ export const caseCopyCampaigns = {
     lead: 'A campaign film, ad concepts and a landing page, prepared for the C.L. Bailey Factory Event.',
     storyTitle: 'From film to shopping.',
     story: 'You keep putting it off, so the table starts showing up everywhere. The idea carries into a landing page for 10% off.',
-    films: [{ ...clBaileyFactoryFilm, title: 'C.L. Bailey Factory Event / Campaign film', caption: 'A 1:05 film I created with AI. Ad scenes are visualizations.' }],
+    heroFilm: clBaileyFactoryFilm,
     visualCredit: 'Film still, made with AI.',
     galleryNote: 'Campaign mockups / creative visualizations',
     gallery: [
@@ -46,7 +47,7 @@ export const caseCopyCampaigns = {
       { src: 'clb-ooh-newspaper.png', alt: 'A reader holding a newspaper with C.L. Bailey Factory Event advertising in a campaign mockup', caption: 'Campaign mockup / newspaper', layout: 'landscape' as const, fit: 'contain' as const },
     ],
     focus: [
-      { label: 'Status', text: 'Film and page prepared for Oct 16–31, 2026.' },
+      { label: 'Status', text: 'Film and page prepared for Oct 16 to 31, 2026.' },
       { label: 'Offer', text: '10% off C.L. Bailey and Velocity, in showrooms and online.' },
       { label: 'Creative', text: 'A 1:05 film I created with AI, a library of advertising concepts, campaign artwork and an interactive landing page.' },
     ],
@@ -90,13 +91,13 @@ export const caseCopyCampaigns = {
     storyTitle: 'A clear brief before kickoff.',
     story: 'I built the brief around the game room as the place people gather to watch. The Billiard Factory team delivered it through Engine Room.',
     focus: [
-      { label: 'Campaign window', text: 'August 5–15, 2026.' },
+      { label: 'Campaign window', text: 'August 5 to 15, 2026.' },
       { label: 'Role', text: 'Brief and creative direction.' },
       { label: 'Delivery', text: 'Shipped through Engine Room.' },
     ],
     details: [
       { eyebrow: 'The brief', title: 'Start with the season.', body: 'The line “The season starts at home” locates the campaign in the weeks before football returns, using the game room as the place to gather. I set that creative premise in the brief and direction.' },
-      { eyebrow: 'The delivery', title: 'From direction into the calendar.', body: 'Engine Room carried the campaign through its August 5–15 window. My contribution was the brief and creative direction; the team used the system to coordinate delivery.' },
+      { eyebrow: 'The delivery', title: 'From direction into the calendar.', body: 'Engine Room carried the campaign through its August 5 to 15 window. My contribution was the brief and creative direction; the team used the system to coordinate delivery.' },
     ],
   },
   '/work/labor-day-sale': {

@@ -2,15 +2,15 @@
 # Old routes from the site before October 2026, each to the nearest new route.
 /portfolio/noxguard-brand-rebrand          /work/noxguard        301
 /portfolio/omi-lead-intake-qualification   /work/omi-lead-intake 301
-/portfolio/black-radio-experience         /work/robert-glasper-blue-note#black-radio-experience 301
+/portfolio/black-radio-experience         /work/black-radio-experience 301
 /portfolio/billiard-factory-retail-architecture /work/billiard-factory-and-c-l-bailey 301
-/portfolio/casa-schuck                   /experience     301
-/portfolio/qmillion                      /work/qmillion        301
-/portfolio/derrick-hodge                 /work/derrick-hodge   301
-/portfolio/regal-billiards               /experience 301
+/portfolio/casa-schuck                   /websites     301
+/portfolio/qmillion                      /work/artist-sites#qmillion 301
+/portfolio/derrick-hodge                 /work/artist-sites#derrick-hodge 301
+/portfolio/regal-billiards               /websites 301
 /portfolio/cl-bailey                     /work/billiard-factory-and-c-l-bailey 301
-/portfolio/lexington-billiards           /experience 301
-/portfolio/second-son-productions        /work/second-son-productions 301
+/portfolio/lexington-billiards           /websites 301
+/portfolio/second-son-productions        /work/artist-sites#second-son-productions 301
 /portfolio                                 /                    301
 /network-systems                           /systems           301
 /seo-aeo                                   / 301
@@ -45,7 +45,7 @@
 
 # Relevant former editorial pages discovered in Search Console.
 /blog/run-your-business-from-your-phone-the-real-guide / 301
-/blog/your-creative-eye-became-the-prompt /story#how-its-made    301
+/blog/your-creative-eye-became-the-prompt /studio/catalog#anatomy 301
 
 # The creative practice page now leads with the art of prompting.
 /for-your-business                         /                    301
@@ -53,10 +53,10 @@
 # December 2026: the chain rebuild. Retired pages, each to the stop or section that now holds its content.
 /brand-and-product                         /concept             301
 /platforms                                 /systems             301
-/websites                                  /experience          301
 /campaigns                                 /campaign            301
-/photography-and-video                     /story               301
-/art-of-prompting                          /story#how-its-made  301
+/photography-and-video                     /studio              301
+/art-of-prompting                          /studio/catalog#anatomy 301
+/story                                     /studio              301
 /how-we-help                               /contact             301
 /website-design-rebuilds                   /contact             301
 /site-map                                  /work                301
@@ -65,17 +65,26 @@
 /work/art-science-and-r-r-now-release-films /work/robert-glasper-blue-note#release-films 301
 /work/robtober                             /work/robert-glasper-blue-note#robtober 301
 /work/blue-note-los-angeles                /work/robert-glasper-blue-note#blue-note-los-angeles 301
-/work/black-radio-experience               /work/robert-glasper-blue-note#black-radio-experience 301
 /work/color-of-noize                       /work/robert-glasper-blue-note#color-of-noize 301
 /work/savor-chef-series                    /work/savor#chef-series 301
+/first-six-months                          /work/billiard-factory-and-c-l-bailey#first-six-months 301
+/work/elena-pinderhughes                   /work/artist-sites#elena-pinderhughes 301
+/work/derrick-hodge                        /work/artist-sites#derrick-hodge 301
+/work/qmillion                             /work/artist-sites#qmillion 301
+/work/second-son-productions               /work/artist-sites#second-son-productions 301
 
 # December 2026: six smaller website projects removed from the site; each goes to Experience.
-/work/kibok-coffee                         /experience         301
-/work/casa-schuck                          /experience         301
-/work/regal-billiards                      /experience         301
-/work/lexington-billiards-and-spas         /experience         301
-/work/voztre                               /experience         301
-/work/village-tenders                      /experience         301
+/work/kibok-coffee                         /websites         301
+/work/casa-schuck                          /websites         301
+/work/casa-schuck-ops-dashboard            /systems            301
+/work/regal-billiards                      /websites         301
+/work/lexington-billiards-and-spas         /websites         301
+/work/voztre                               /websites         301
+/work/village-tenders                      /websites         301
 
 # December 2026: Messes Happen removed from the site; its card lived on Story.
-/work/messes-happen                        /story              301
+/work/messes-happen                        /studio             301
+# December 9, 2026: stop 03 Experience became Websites.
+/experience                                /websites            301
+/experience/                               /websites            301
+/experience.html                           /websites            301

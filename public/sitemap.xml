@@ -9,11 +9,11 @@
     <image:image><image:loc>https://untold.works/images/spring-gallery-skylar-live-1200.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://untold.works/story</loc>
-    <image:image><image:loc>https://untold.works/images/photo-video/skylar-evening-1600.webp</image:loc></image:image>
+    <loc>https://untold.works/studio</loc>
+    <image:image><image:loc>https://untold.works/images/studio-reel-poster-1280.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://untold.works/experience</loc>
+    <loc>https://untold.works/websites</loc>
     <image:image><image:loc>https://untold.works/images/lalah-made-in-chicago-live-1200.webp</image:loc></image:image>
   </url>
   <url>
@@ -49,12 +49,12 @@
     <image:image><image:loc>https://untold.works/images/brand-hub-1200.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://untold.works/work/robert-glasper-blue-note</loc>
-    <image:image><image:loc>https://untold.works/images/glasper-london-portrait-1200.webp</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://untold.works/work/paperboy</loc>
     <image:image><image:loc>https://untold.works/images/photo-video/paperboy-ride-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://untold.works/work/robert-glasper-blue-note</loc>
+    <image:image><image:loc>https://untold.works/images/glasper-london-portrait-1200.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://untold.works/work/we-were-here</loc>
@@ -63,6 +63,10 @@
   <url>
     <loc>https://untold.works/work/product-films</loc>
     <image:image><image:loc>https://untold.works/images/custom-built-workshop-1200.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://untold.works/work/succabone-supper-club</loc>
+    <image:image><image:loc>https://untold.works/images/succabone-homepage-1200.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://untold.works/work/lalah-hathaway</loc>
@@ -77,10 +81,6 @@
     <image:image><image:loc>https://untold.works/images/bf-guide-eye-level-1440.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://untold.works/work/succabone-supper-club</loc>
-    <image:image><image:loc>https://untold.works/images/succabone-homepage-1200.webp</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://untold.works/work/savor</loc>
     <image:image><image:loc>https://untold.works/images/savor-site-1200.webp</image:loc></image:image>
   </url>
@@ -89,20 +89,8 @@
     <image:image><image:loc>https://untold.works/images/coca-cola-femsa-laptop-1200.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://untold.works/work/elena-pinderhughes</loc>
+    <loc>https://untold.works/work/artist-sites</loc>
     <image:image><image:loc>https://untold.works/images/elena-home-1200.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://untold.works/work/derrick-hodge</loc>
-    <image:image><image:loc>https://untold.works/images/derrick-hodge-site-1200.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://untold.works/work/qmillion</loc>
-    <image:image><image:loc>https://untold.works/images/qmillion-1200.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://untold.works/work/second-son-productions</loc>
-    <image:image><image:loc>https://untold.works/images/second-son-roster-1200.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://untold.works/work/game-room-furniture-partners</loc>
@@ -119,6 +107,10 @@
   <url>
     <loc>https://untold.works/work/home-field</loc>
     <image:image><image:loc>https://untold.works/images/hf-shuffleboard-1000.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://untold.works/work/black-radio-experience</loc>
+    <image:image><image:loc>https://untold.works/images/black-radio-experience-stage-clean-1200.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://untold.works/work/preferred-customer-event</loc>
@@ -157,10 +149,6 @@
     <image:image><image:loc>https://untold.works/images/omi-1200.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://untold.works/work/casa-schuck-ops-dashboard</loc>
-    <image:image><image:loc>https://untold.works/images/casa-schuck-dashboard-demo-1200.webp</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://untold.works/work/billiard-factory-and-c-l-bailey</loc>
     <image:image><image:loc>https://untold.works/images/bf-storefront-poster.jpg</image:loc></image:image>
   </url>
@@ -169,8 +157,20 @@
     <image:image><image:loc>https://untold.works/images/joshua-semolik-portfolio-og.png</image:loc></image:image>
   </url>
   <url>
-    <loc>https://untold.works/first-six-months</loc>
-    <image:image><image:loc>https://untold.works/images/joshua-semolik-portfolio-og.png</image:loc></image:image>
+    <loc>https://untold.works/studio/commercial</loc>
+    <image:image><image:loc>https://untold.works/images/studio-times-square-poster-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://untold.works/studio/catalog</loc>
+    <image:image><image:loc>https://untold.works/images/studio-cards-table-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://untold.works/studio/every-month</loc>
+    <image:image><image:loc>https://untold.works/images/bf-holiday-tv-gift-board.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://untold.works/websites/musicians</loc>
+    <image:image><image:loc>https://untold.works/images/lalah-made-in-chicago-live-1200.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://untold.works/about</loc>
@@ -182,6 +182,10 @@
   </url>
   <url>
     <loc>https://untold.works/contact</loc>
+    <image:image><image:loc>https://untold.works/images/joshua-semolik-portfolio-og.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://untold.works/privacy</loc>
     <image:image><image:loc>https://untold.works/images/joshua-semolik-portfolio-og.png</image:loc></image:image>
   </url>
 </urlset>

@@ -1,4 +1,5 @@
 import { CaseNext } from '../../components/CaseNext';
+import { CaseProblem } from '../../components/CaseProblem';
 import { CaseOpener } from '../../components/CaseOpener';
 import { Footer } from '../../components/Footer';
 import { Header } from '../../components/Header';
@@ -14,7 +15,7 @@ const [liveSite, journal] = succaboneCase.links;
 const { opener } = succaboneCase;
 const statusKinds = { live: 'Live', prepared: 'Prepared', 'in-progress': 'In progress' } as const;
 const glance = [
-  { label: 'The challenge', text: opener.challenge },
+  { label: 'The challenge', text: 'A new private-chef business needed people to understand what it offers, who will cook and how to start planning a dinner at home.' },
   { label: 'With', text: opener.collaborators.join('. ') + '.' },
   { label: 'Scope', text: opener.scope.join(' · ') },
   { label: 'AI in the work', text: opener.ai },
@@ -42,10 +43,11 @@ export const Succabone = () => {
 
   return (
     <Layout className="offer-site">
-      <Header crumbs={[{ label: 'Work', to: '/work' }, { label: 'Experience', to: '/experience' }, { label: 'Succabone Supper Club' }]} />
+      <Header crumbs={[{ label: 'Work', to: '/work' }, { label: 'Websites', to: '/websites' }, { label: 'Succabone Supper Club' }]} />
       <main id="main" ref={reveal} className="cs-page flex flex-col">
         <section className="cs-hero" aria-labelledby="succabone-title">
           <p className="pf-meta">Succabone Supper Club <span>{succaboneSections.meta} · {opener.period}</span></p>
+          <CaseProblem />
           <div className="cs-hero-grid">
             <h1 id="succabone-title" className="cs-h1">{succaboneCase.headline}</h1>
             <p className="cs-lead">{succaboneCase.lead}</p>

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { CaseNext } from '../../components/CaseNext';
+import { CaseProblem } from '../../components/CaseProblem';
 import { CaseOpener, type CaseOpenerProps } from '../../components/CaseOpener';
 import { Footer } from '../../components/Footer';
 import { Header } from '../../components/Header';
@@ -13,8 +14,7 @@ import '../ConnectedOffer.css';
 import './BilliardFactoryEngagement.css';
 
 const opener = {
-  challenge: 'One creative direction for two brands, from showroom to storefront to sales.',
-  period: 'June 2026 – present',
+  period: 'June 2026 to present',
   role: 'Head of Brand & Concept (contract). I direct brand, concept, the website rebuild, paid media and search.',
   collaborators: [
     'Billiard Factory marketing, sales and logistics',
@@ -76,7 +76,8 @@ export const BilliardFactoryEngagement = () => {
       <main id="main" className="bf-story bf-engagement" ref={reveal}>
         <section className="bf-opening" aria-labelledby="engagement-title">
           <div className="bf-opening-copy">
-            <p className="pf-meta">Billiard Factory &amp; C.L. Bailey <span>June 2026 – present</span></p>
+            <p className="pf-meta">Billiard Factory &amp; C.L. Bailey <span>June 2026 to present</span></p>
+            <CaseProblem />
             <h1 id="engagement-title">One direction. From product to customer.</h1>
             <p>I direct brand, product, campaigns, commerce and the systems behind them for two brands.</p>
             <CaseLink to="/resume">Résumé</CaseLink>
@@ -87,7 +88,7 @@ export const BilliardFactoryEngagement = () => {
         <CaseOpener {...opener} />
 
         <SixMonths>
-          <p>What the teams shipped and prepared since June 2026.</p>
+          <p>What the teams shipped and prepared since June 2026, dated as each project records it, on one calendar.</p>
         </SixMonths>
 
         <section id="by-stop" className="bf-chapter" aria-labelledby="by-stop-title">

@@ -6,6 +6,7 @@
 .pf-site .pb-story::before { content: ''; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); background: #25231f; }
 .pf-site .pb-story .pf-meta { color: #d5a582; }
 .pf-site .pb-story .pf-meta span { color: #c8c0b3; }
+.pf-site .pb-story .case-problem > span { color: #d5a582; }
 .pf-site .pb-story .cs-h1 { margin-top: 18px; color: #f2ebdd; }
 .pf-site .pb-story .cs-lead { color: #e2d9cc; }
 .pf-site .pb-direction { margin: 22px 0 0; font-size: 17px; line-height: 1.5; color: #c8c0b3; }

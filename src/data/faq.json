@@ -1,0 +1,46 @@
+{
+ "/concept": [
+  ["Why not start with the creative?", "Because the creative has a job. First we agree what it has to move, and how we’ll know. Then we make it."],
+  ["What if we already have a brand?", "Then we start from it. What’s working stays. What isn’t gets fixed."],
+  ["Do we need to know AI already?", "No. We use it on your real work together, and your team picks it up as we go."],
+  ["What do we bring?", "Your goal, what you’ve tried, the people who’ll carry it and access to the tools you use today. A few lines in an email is enough to start."],
+  ["Do we need all those tools?", "No. We start with what you have. The map shows what’s worth adding, and in what order."],
+  ["What happens after?", "The idea goes to work: the site, the films, the campaign, each built so its results can be read. It ends in Results, where your team sees what’s working."]
+ ],
+ "/studio": [
+  ["Will it look fake?", "Not when every frame is directed. Each one starts from the real product and a written call on lens, light and place."],
+  ["Will my product be accurate?", "We check every frame against your catalog photo and fix what drifts before anything moves."]
+ ],
+ "/websites": [
+  ["What does “built with AI” mean for a website?", "The site is designed and coded with AI tools, so it launches faster and stays easy to change. The first working version of Lalah Hathaway’s site took about five days."],
+  ["Can you rebuild an old WordPress site?", "Yes. An old WordPress build, or a template nobody touches, gets rebuilt on today’s tools, keeping what still works."],
+  ["Can my site be in English and Spanish?", "Yes. I work in English and Spanish, so your site can speak to both audiences, from the first page to the inquiry. C.L. Bailey’s public site runs in both."],
+  ["Will my site show up in AI search?", "I build readable pages with clear content, structured data and crawlable links, then check indexing in search tools. That helps search engines and AI answer engines understand the site. Rankings, citations and inclusion are decided by each platform and cannot be guaranteed."],
+  ["Do you handle hosting, domains and checkout?", "Yes. Hosting, your domain, DNS and inboxes, security, payments and monthly upkeep. Or I train your team to run them."],
+  ["Can our team update the site after launch?", "Yes. I teach your team the same AI tools, so new pages and offers go up without waiting on a developer."]
+ ],
+ "/websites/musicians": [
+  ["What should a musician’s website have?", "A site that feels like the record, the films around each release and a fan list you own."],
+  ["How fast can an artist site launch?", "Lalah Hathaway’s first working version was built with AI in about five days."],
+  ["Can my site sell vinyl and merch?", "Yes. Lalah Hathaway’s vinyl and T-shirt checkout was built with staff order tools behind it."],
+  ["What happens to my mailing list?", "It comes with you. Lalah Hathaway’s newsletter runs alongside her site, after a review of more than 5,000 audience records."]
+ ],
+ "/campaign": [
+  ["What is an integrated campaign?", "One plan across social, creators, email, paid and streaming TV, so every channel tells the same story and every inquiry reaches a person."],
+  ["Can AI make our campaign images and TV spot?", "Yes. Campaign images and films are made with AI and finished by hand. The Holiday Gift Guide’s streaming TV spot was made with AI."],
+  ["How do clicks become customers?", "Each campaign sends people to a landing page wired to the sales CRM, so every inquiry reaches a person who follows up."],
+  ["How do we know a campaign worked?", "Results reads campaign response next to recorded sales, so the next brief starts from evidence, not a hunch."]
+ ],
+ "/systems": [
+  ["What does a marketing system do?", "It turns a campaign into something your team can run again: one brief with owners and dates, posts a person approves, and every inquiry routed to Sales."],
+  ["Can AI run our social posts?", "AI drafts a post and a story from your product references. A person checks each one against the real product, then it publishes on schedule."],
+  ["Can an AI concierge answer buyers without inventing prices?", "Yes. On C.L. Bailey’s bilingual site, the AI concierge answers product and room-fit questions without inventing prices or lead times, then finds the buyer a dealer."],
+  ["Can you connect our website forms to our CRM?", "Yes. For OMI Growth, each form submission becomes a CRM record Sales can assign, with its source attached."]
+ ],
+ "/data-studio": [
+  ["How do I know which marketing is working?", "Put the ads, email, social, site, CRM and store side by side, with a target on every number. Data Studio does that for Billiard Factory, so the team sees what’s working and who acts next."],
+  ["Does AI make the decisions?", "No. AI drafts the analysis and the proposals. People decide, and every decision has an owner."],
+  ["Is a platform’s reported conversion the same as a sale?", "No. A sale and an attributed conversion are different, so what a platform reports stays apart from what was recorded as a sale."],
+  ["Do we need every source connected first?", "No. Missing connections are listed, not hidden, so your team knows what it can’t see yet. A gap is not a zero."]
+ ]
+}

@@ -30,9 +30,10 @@ export const Resume = () => {
   const { name, headline, status, location, contact } = resumeHeader;
   return <Layout className="offer-site pf-resume"><Header crumbs={[{ label: 'Résumé' }]} /><main id="main">
     <section className="pf-resume-head" aria-labelledby="resume-title">
-      <p className="pf-meta pf-resume-kicker">Résumé<span>Updated November 2026</span></p>
+      <p className="pf-meta pf-resume-kicker">Résumé<span>Updated December 2026</span></p>
       <h1 id="resume-title">{name}</h1>
       <p className="pf-resume-headline">{headline.replace(' | ', '\u00a0| ')}</p>
+      <p className="resume-download"><a className="pf-link" href="/Joshua-Semolik-Resume.pdf" download>Download résumé (PDF) <span aria-hidden="true">↓</span></a></p>
       <div className="pf-resume-band">
         <div><p className="pf-status-line pf-resume-status">{status}</p><p className="pf-resume-location">{location}</p></div>
         <ul className="pf-resume-contact">
@@ -88,6 +89,6 @@ export const Resume = () => {
       </div>
     </div>
 
-    <CaseNext />
+    <CaseNext next={null} heading="Let’s talk about your team." />
   </main><Footer /></Layout>;
 };

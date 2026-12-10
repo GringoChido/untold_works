@@ -3,21 +3,30 @@ import { useEffect, useState, type ComponentType } from 'react';
 // Load the first route before hydration, so its saved HTML stays intact. Later
 // navigation loads only the requested page without downloading the whole portfolio.
 const loaders = {
-  PhotoVideo: () => import('./pages/PhotoVideo').then((m) => m.PhotoVideo),
+  PhotoStudio: () => import('./pages/PhotoStudio').then((m) => m.PhotoStudio),
+  PhotoStudioCommercial: () => import('./pages/PhotoStudioPages').then((m) => m.PhotoStudioCommercial),
+  PhotoStudioCatalog: () => import('./pages/PhotoStudioPages').then((m) => m.PhotoStudioCatalog),
+  PhotoStudioEveryMonth: () => import('./pages/PhotoStudioPages').then((m) => m.PhotoStudioEveryMonth),
   HolidayGiftGuide: () => import('./pages/work/HolidayGiftGuide').then((m) => m.HolidayGiftGuide),
   Work: () => import('./pages/Work').then((m) => m.Work),
   MarketingIntelligence: () => import('./pages/MarketingIntelligence').then((m) => m.MarketingIntelligence),
   Home: () => import('./pages/Home').then((m) => m.Home),
   About: () => import('./pages/About').then((m) => m.About),
   Category: () => import('./pages/Category').then((m) => m.Category),
+  Websites: () => import('./pages/Websites').then((m) => m.Websites),
+  Systems: () => import('./pages/Systems').then((m) => m.Systems),
+  Musicians: () => import('./pages/Musicians').then((m) => m.Musicians),
+  Concept: () => import('./pages/Concept').then((m) => m.Concept),
   Contact: () => import('./pages/Contact').then((m) => m.Contact),
+  Privacy: () => import('./pages/Privacy').then((m) => m.Privacy),
   Resume: () => import('./pages/Resume').then((m) => m.Resume),
   NotFound: () => import('./pages/NotFound').then((m) => m.NotFound),
-  ElenaPinderhughes: () => import('./pages/work/ElenaPinderhughes').then((m) => m.ElenaPinderhughes),
+  ArtistSites: () => import('./pages/work/ArtistSites').then((m) => m.ArtistSites),
   EngineRoom: () => import('./pages/work/EngineRoom').then((m) => m.EngineRoom),
   GlasperBlueNote: () => import('./pages/work/GlasperBlueNote').then((m) => m.GlasperBlueNote),
   LalahHathaway: () => import('./pages/work/LalahHathaway').then((m) => m.LalahHathaway),
   LandingPages: () => import('./pages/work/LandingPages').then((m) => m.LandingPages),
+  BlackRadioExperience: () => import('./pages/work/BlackRadioExperience').then((m) => m.BlackRadioExperience),
   Noxguard: () => import('./pages/work/Noxguard').then((m) => m.Noxguard),
   ProjectDetail: () => import('./pages/work/ProjectDetail').then((m) => m.ProjectDetail),
   BilliardFactoryEngagement: () => import('./pages/work/BilliardFactoryEngagement').then((m) => m.BilliardFactoryEngagement),
@@ -25,7 +34,6 @@ const loaders = {
   Succabone: () => import('./pages/work/Succabone').then((m) => m.Succabone),
   PaperBoy: () => import('./pages/work/PaperBoy').then((m) => m.PaperBoy),
   BuyingGuides: () => import('./pages/work/BuyingGuides').then((m) => m.BuyingGuides),
-  FirstSixMonths: () => import('./pages/FirstSixMonths').then((m) => m.FirstSixMonths),
 };
 type PageName = keyof typeof loaders;
 type PageProps = { slug?: string };
@@ -40,11 +48,12 @@ export const loadPage = (name: PageName) => {
 };
 
 const routePages: Record<string, PageName> = {
-  '/': 'Home', '/work': 'Work', '/about': 'About', '/contact': 'Contact', '/resume': 'Resume', '/first-six-months': 'FirstSixMonths',
-  '/concept': 'Category', '/story': 'PhotoVideo', '/experience': 'Category', '/campaign': 'Category', '/systems': 'Category', '/data-studio': 'MarketingIntelligence',
-  '/work/holiday-gift-guide': 'HolidayGiftGuide', '/work/elena-pinderhughes': 'ElenaPinderhughes', '/work/engine-room': 'EngineRoom',
+  '/': 'Home', '/work': 'Work', '/about': 'About', '/contact': 'Contact', '/resume': 'Resume', '/privacy': 'Privacy',
+  '/concept': 'Concept', '/studio': 'PhotoStudio', '/websites': 'Websites', '/websites/musicians': 'Musicians', '/campaign': 'Category', '/systems': 'Systems', '/data-studio': 'MarketingIntelligence',
+  '/studio/commercial': 'PhotoStudioCommercial', '/studio/catalog': 'PhotoStudioCatalog', '/studio/every-month': 'PhotoStudioEveryMonth',
+  '/work/holiday-gift-guide': 'HolidayGiftGuide', '/work/artist-sites': 'ArtistSites', '/work/engine-room': 'EngineRoom',
   '/work/robert-glasper-blue-note': 'GlasperBlueNote', '/work/lalah-hathaway': 'LalahHathaway',
-  '/work/landing-pages': 'LandingPages', '/work/noxguard': 'Noxguard',
+  '/work/landing-pages': 'LandingPages', '/work/black-radio-experience': 'BlackRadioExperience', '/work/noxguard': 'Noxguard',
   '/work/billiard-factory-and-c-l-bailey': 'BilliardFactoryEngagement', '/work/savor': 'Savor',
   '/work/succabone-supper-club': 'Succabone', '/work/paperboy': 'PaperBoy', '/work/buying-guides': 'BuyingGuides',
 };

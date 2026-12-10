@@ -37,13 +37,13 @@ export const experience: readonly Role[] = [
   {
     company: 'Billiard Factory',
     title: 'Head of Brand & Concept (Contract)',
-    period: 'Jun 2026 – Present',
+    period: 'Jun 2026 to Present',
     bullets: [
       'Direct brand, concept and AI-enabled creative work across Billiard Factory and C.L. Bailey, connecting retail experiences, campaigns, commerce and team workflows.',
       'Directed the website rebuild and Shopify transition, connecting brand, customer experience and configurable products. Project records document the October 2026 checkout launch; the broader ERP transition continues.',
       'Lead paid media and SEO/AEO (search engine and answer engine optimization); manage the contractor team, create ad assets and direct their placement. Direct the Vibe connected TV (CTV) campaign, build its ads and manage the account.',
       'Work alongside Sales across 12 showrooms and C.L. Bailey dealer territories: campaign pages built on the sales CRM, every inquiry routed for follow-up, and creative tested and read against recorded sales.',
-      'Direct Data Studio: fourteen working views connecting live activity, 99 KPIs, campaign and TV response, lead scoring, sales follow-up, customer journeys, forecasts and an executive decision ledger.',
+      'Direct Data Studio: fifteen working views connecting live activity, 99 KPIs, campaign and TV response, lead scoring, sales follow-up, website chat, customer journeys, forecasts and an executive decision ledger.',
       'Designed the Tierra cue collection with AI, from three distinct patterns and the pitch to factory artwork. All three designs approved; launching in February.',
       'Directed the Holiday Gift Guide program across eight recipient stories, three seasonal editions, shoppable editorial, organic and paid social, email and streaming TV.',
       'Designed and built Engine Room with Claude Code for campaign planning, asset organization and delivery. Designed and directed Content Factory, built by the team.',
@@ -64,7 +64,7 @@ export const experience: readonly Role[] = [
   {
     company: 'Untold.works',
     title: 'Founder & Principal',
-    period: 'Jan 2017 – Present',
+    period: 'Jan 2017 to Present',
     note: 'Independent practice; concurrent with other roles',
     bullets: [
       'Founded a creative practice for brands and artists in the U.S. and Mexico; expanded into applied AI work in 2024.',
@@ -77,9 +77,9 @@ export const experience: readonly Role[] = [
     work: [
       { to: '/work/robert-glasper-blue-note', label: 'Robert Glasper & Blue Note' },
       { to: '/work/robert-glasper-blue-note#blue-note-los-angeles', label: 'Blue Note Los Angeles' },
-      { to: '/work/robert-glasper-blue-note#black-radio-experience', label: 'Black Radio Experience' },
+      { to: '/work/black-radio-experience', label: 'Black Radio Experience' },
       { to: '/work/lalah-hathaway', label: 'Lalah Hathaway' },
-      { to: '/work/derrick-hodge', label: 'Derrick Hodge' },
+      { to: '/work/artist-sites#derrick-hodge', label: 'Derrick Hodge' },
       { to: '/work/robert-glasper-blue-note#color-of-noize', label: 'Color of Noize' },
       { to: '/work/noxguard', label: 'Noxguard' },
     ],
@@ -90,7 +90,7 @@ export const earlierExperience: readonly Role[] = [
   {
     company: 'Ingenia Agency',
     title: 'Global Marketing & Growth Strategy Lead',
-    period: 'Mar 2020 – Nov 2023',
+    period: 'Mar 2020 to Nov 2023',
     bullets: [
       'Led brand and go-to-market strategy for clients entering the U.S. market, aligning positioning, campaigns and teams across markets.',
       'Developed KPI frameworks and executive reporting to guide marketing decisions and improve visibility into campaign performance.',
@@ -104,7 +104,7 @@ export const earlierExperience: readonly Role[] = [
   {
     company: 'NorCal Cannabis Company',
     title: 'Senior Brand & Growth Manager',
-    period: 'Jun 2016 – Dec 2019',
+    period: 'Jun 2016 to Dec 2019',
     bullets: [
       'Led brand and go-to-market work in a regulated category, coordinating product positioning, creative, channel plans and compliance review.',
       'Directed the company’s 2019 brand launch film, We Were Here: led preproduction, edited with the agency and cut it for social, TV, out-of-home and presentations.',
@@ -113,7 +113,7 @@ export const earlierExperience: readonly Role[] = [
   },
   {
     company: 'Lowepro / DayMen',
-    period: 'Oct 2010 – May 2016',
+    period: 'Oct 2010 to May 2016',
     bullets: [
       'Led global product launch and go-to-market work across creative, product and regional teams.',
       'Supported the JOBY and Acme Made acquisitions on the creative and marketing side, then worked across both brands. Joined Lowepro before DayMen ownership.',
@@ -122,7 +122,7 @@ export const earlierExperience: readonly Role[] = [
   {
     company: 'Sacramento Kings / Maloof Sports & Entertainment',
     title: 'Broadcast Producer',
-    period: '2004 – 2010',
+    period: '2004 to 2010',
     bullets: [
       'Produced broadcast campaigns and team storytelling. Received two regional Emmy nominations: Peja in Greece (2006, Production Supervisor) and The College Years: Kevin Martin (2007, Producer/Field Producer).',
     ],
@@ -130,7 +130,7 @@ export const earlierExperience: readonly Role[] = [
   {
     company: 'NBA Entertainment / National Basketball Association',
     title: 'Senior Producer & Editor',
-    period: '1999 – 2004',
+    period: '1999 to 2004',
     bullets: ['Produced and edited sports media and campaign work for the NBA.'],
   },
 ];
@@ -149,7 +149,7 @@ export const tools = [
 ] as const;
 
 export const education: readonly Credential[] = [
-  { school: 'MIT Sloan School of Management', program: 'Executive Education', detail: 'Artificial Intelligence: Implications for Business Strategy', year: 'Oct 2025 – Jan 2026' },
+  { school: 'MIT Sloan School of Management', program: 'Executive Education', detail: 'Artificial Intelligence: Implications for Business Strategy', year: 'Oct 2025 to Jan 2026' },
   { school: 'Arizona State University', program: 'Broadcasting and Music' },
 ];
 

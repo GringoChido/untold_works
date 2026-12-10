@@ -136,11 +136,11 @@
 
 /* Robert Glasper & Blue Note: six records as compact chapters on one page */
 .pf-site .gl-jump ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; margin: 20px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--pf-rule); }
+.pf-site .gl-jump li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .pf-site .gl-jump a { display: flex; align-items: baseline; gap: 10px; min-height: 44px; padding: 10px 0; border-bottom: 1px solid var(--pf-rule); font-size: 16px; font-weight: 650; line-height: 1.3; text-decoration: none; }
 .pf-site .gl-jump a span, .pf-site .gl-chapter-n { font-variant-numeric: tabular-nums; font-weight: 800; color: var(--orange-text); }
 .pf-site .gl-jump a:hover { text-decoration: underline; text-underline-offset: 5px; }
 .pf-site .gl-chapter { scroll-margin-top: 16px; }
-.pf-site .gl-chapter + .gl-chapter { padding-top: 0; }
 .pf-site .gl-chapter-body { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); column-gap: clamp(32px, 5.4vw, 96px); row-gap: 32px; align-items: start; }
 .pf-site .gl-chapter-body--text { grid-template-columns: minmax(0, 1fr); }
 .pf-site .gl-chapter-body--text .gl-text { max-width: 900px; margin-left: auto; width: 100%; }
@@ -155,6 +155,55 @@
 .pf-site .gl-notes p { margin-top: 6px; font-size: 15px; line-height: 1.55; }
 .pf-site .gl-boundary { margin: 0; padding: 12px 14px; background: rgb(201 110 72 / 12%); font-size: 14px; line-height: 1.5; }
 .pf-site .gl-film { margin-top: clamp(32px, 4vw, 56px); }
+
+/* Robert Glasper & Blue Note, December 2026: the page's own pieces. The riso bands themselves live in portfolio.css. */
+/* The four records, each pressed in its edition's colour. */
+.pf-site .gl-vinyl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px clamp(18px, 2vw, 32px); margin: 0; padding: clamp(22px, 2.4vw, 32px) 0 0; border-top: 2px solid currentColor; list-style: none; }
+.pf-site .gl-vinyl li { --disc-size: clamp(84px, 7.4vw, 116px); display: grid; grid-template-columns: var(--disc-size) minmax(0, 1fr); grid-auto-rows: auto; column-gap: 16px; row-gap: 3px; align-content: start; font-size: 14px; line-height: 1.4; }
+.pf-site .gl-vinyl li > :not(.gl-disc) { grid-column: 2; }
+.pf-site .gl-vinyl-date { font-size: 13px; font-weight: 750; font-variant-numeric: tabular-nums; }
+.pf-site .gl-vinyl strong { font-size: 18px; font-weight: 800; font-stretch: 90%; line-height: 1.15; letter-spacing: -.01em; }
+.pf-site .gl-vinyl-note { margin-top: 4px; font-size: 13px; color: var(--pf-muted); }
+.pf-site .gl-vinyl--colored { --disc: var(--riso-oxblood); --label: var(--riso-orange); }
+.pf-site .gl-vinyl--silver { --disc: #b7b4ad; --label: var(--riso-ink); }
+.pf-site .gl-vinyl--gold { --disc: #c79a3c; --label: var(--riso-ink); }
+.pf-site .gl-vinyl--blue { --disc: rgb(62 112 176 / 80%); --label: var(--riso-paper); }
+.pf-site .gl-disc {
+  grid-row: 1 / span 4; width: var(--disc-size); aspect-ratio: 1; border-radius: 50%; box-shadow: 6px 6px 0 var(--band-plate);
+  background:
+    radial-gradient(circle, var(--riso-paper) 0 3%, transparent 3.6%),
+    radial-gradient(circle, var(--label) 0 31%, transparent 31.6%),
+    conic-gradient(from 25deg, transparent 0 6%, rgb(255 255 255 / 26%) 12%, transparent 20% 54%, rgb(255 255 255 / 18%) 62%, transparent 70%),
+    repeating-radial-gradient(circle, transparent 0 2px, rgb(0 0 0 / 12%) 2px 3px),
+    var(--disc);
+}
+/* Pictures that sit beside a taller one fill its height instead of leaving a gap. */
+/* The Robtober poster keeps its own proportions once loaded and holds the same space before, so the photo beside it never jumps. */
+.pf-site .gl-stretch .cs-frame--native img { aspect-ratio: auto 4 / 5; }
+.pf-site .gl-club { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: clamp(24px, 2.4vw, 36px) clamp(18px, 2vw, 30px); }
+.pf-site .gl-club > .cs-figure:first-child { grid-row: span 2; }
+.pf-site :is(.gl-club > .cs-figure:first-child, .gl-stretch > .cs-figure:last-child) { display: flex; flex-direction: column; }
+.pf-site :is(.gl-club > .cs-figure:first-child, .gl-stretch > .cs-figure:last-child) .cs-frame { position: relative; flex: 1 1 auto; min-height: 220px; }
+.pf-site :is(.gl-club > .cs-figure:first-child, .gl-stretch > .cs-figure:last-child) .cs-frame img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+/* The chapter colours, as swatches in the hero's chapter list. */
+.pf-site .gl-swatch { flex: none; align-self: center; width: 12px; height: 12px; background: var(--band); box-shadow: 2px 2px 0 var(--band-plate); }
+/* Artist sites: two groups, each under its own ink. */
+.pf-site .gl-circle { display: grid; gap: clamp(40px, 4vw, 56px); }
+.pf-site .gl-circle-group { padding-top: 14px; border-top: 10px solid var(--band); }
+.pf-site .gl-status { justify-self: start; padding: 2px 10px 3px; border: 1.5px solid var(--ink); border-radius: 999px; font-size: 13px; font-weight: 750; color: var(--ink); }
+.pf-site .gl-status--live { border-color: var(--riso-orange); background: var(--riso-orange); }
+@media (max-width: 1100px) {
+  .pf-site .gl-vinyl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  .pf-site .gl-club { grid-template-columns: minmax(0, 1fr); }
+  .pf-site .gl-club > .cs-figure:first-child { grid-row: auto; }
+  .pf-site .gl-club > .cs-figure:first-child .cs-frame { flex: none; min-height: 0; aspect-ratio: 4 / 3; }
+  .pf-site .gl-stretch > .cs-figure:last-child .cs-frame { flex: none; min-height: 0; aspect-ratio: 3 / 2; }
+}
+@media (max-width: 560px) {
+  .pf-site .gl-vinyl { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 860px) {
   .pf-site .gl-chapter-body { grid-template-columns: minmax(0, 1fr); }
 }
@@ -164,3 +213,44 @@
 .pf-site .sv-chef-notes { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(36px, 4vw, 56px); padding-top: 16px; border-top: 1px solid var(--pf-rule); }
 .pf-site .sv-chef-boundary { max-width: 900px; margin-top: 24px; }
 @media (max-width: 860px) { .pf-site .sv-chef-notes { grid-template-columns: minmax(0, 1fr); } }
+
+/* Engine Room, December 2026: its chapters print on riso bands (ink, orange, sage, oxblood); the five steps read across as stations. */
+.pf-site .er-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 clamp(16px, 2vw, 28px); margin: 0; padding: 0; list-style: none; }
+.pf-site .er-steps li { display: flex; flex-direction: column; gap: 8px; padding-top: 18px; border-top: 2px solid var(--pf-rule); }
+.pf-site .er-steps li:first-child { border-top-color: var(--riso-orange); }
+.pf-site .er-step-n { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 6px; border-radius: 50%; background: var(--riso-orange); color: var(--riso-ink); font-size: 14px; font-weight: 850; font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) {
+  .pf-site .er-steps { grid-template-columns: minmax(0, 1fr); }
+  .pf-site .er-steps li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 4px 18px; align-items: center; padding-block: 14px; }
+  .pf-site .er-step-n { grid-row: span 2; margin: 0; }
+}
+/* Engine Room, December 9, 2026 (Joshua: "this page needs some Lifestyle Images to make these blocks Look Alive"): a Home Field film frame
+   under the five steps' head, the Home Field room beside its brief, and each handoff showing the work it hands to, the picture opening that case. */
+.pf-site .er-still { margin-bottom: clamp(36px, 4vw, 56px); }
+.pf-site .er-still .cs-frame img { aspect-ratio: 21 / 9; object-position: 50% 62%; }
+.pf-site .er-handoffs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(32px, 4vw, 64px); }
+.pf-site .er-handoff { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 24px clamp(20px, 2.4vw, 36px); align-items: center; }
+.pf-site .er-tile { position: relative; display: block; margin: 0 10px 10px 0; box-shadow: 10px 10px 0 var(--band-plate); background: var(--ink); overflow: hidden; }
+.pf-site .er-tile img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: transform .9s var(--ease-out-expo); }
+.pf-site .er-tile:hover img { transform: scale(1.04); }
+.pf-site .er-tile-tag { position: absolute; left: 10px; bottom: 10px; padding: 4px 9px 5px; background: var(--band-tag); color: var(--band-tag-ink); font-size: 12px; font-weight: 750; }
+@media (max-width: 1100px) {
+  .pf-site .er-handoffs { grid-template-columns: minmax(0, 1fr); }
+  .pf-site .er-handoff { grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); }
+}
+@media (max-width: 560px) {
+  .pf-site .er-handoff { grid-template-columns: minmax(0, 1fr); }
+  .pf-site .er-still .cs-frame img { aspect-ratio: 16 / 9; }
+}
+
+/* Blue Note London, December 9, 2026 (Joshua: "add some video Clips to this block"): the launch team's opening night as a silent loop, full width above the photographs. */
+.pf-site .gl-loop { margin: 0 10px clamp(36px, 4vw, 56px) 0; }
+.pf-site .gl-loop .ps-loop { position: relative; aspect-ratio: 2 / 1; background: #11110f; box-shadow: 10px 10px 0 var(--band-plate); }
+.pf-site .gl-loop .ps-loop video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pf-site .gl-loop .ps-loop-toggle {
+  position: absolute; right: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px;
+  border: 1px solid rgb(242 235 221 / 60%); background: rgb(31 31 27 / 70%); color: #f2ebdd; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.pf-site .gl-loop .ps-loop-toggle:hover { background: #1f1f1b; }
+.pf-site .gl-loop .cs-cap { margin-top: 18px; }
+@media (max-width: 560px) { .pf-site .gl-loop .ps-loop { aspect-ratio: 16 / 9; } }

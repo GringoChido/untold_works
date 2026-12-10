@@ -4,13 +4,13 @@ import { CardGrid } from './ProjectCard';
 
 const count = (stop: Stop) => `${stop.projects.length} ${stop.projects.length === 1 ? 'project' : 'projects'}`;
 
-/** How I lead the work at a stop, in one labelled line. */
-export const StopLead = ({ stop, className = 'stop-lead' }: { stop: Stop; className?: string }) => (
-  <p className={className}><span>How I lead it</span> {stop.lead}</p>
+/** How I help at a stop, in one labelled line. */
+export const StopLead = ({ stop, className = 'stop-lead', label = 'How I help' }: { stop: Stop; className?: string; label?: string }) => (
+  <p className={className}><span>{label}</span> {stop.lead}</p>
 );
 
-/** Number, name, line, AI line and how I lead it: how every stop opens. */
-export const StopHeader = ({ stop, level = 'h1', title }: { stop: Stop; level?: 'h1' | 'h2'; title?: string }) => {
+/** Number, name, the visitor's problem, how I help and the AI line: how every stop opens. */
+export const StopHeader = ({ stop, level = 'h1', title, label }: { stop: Stop; level?: 'h1' | 'h2'; title?: string; label?: string }) => {
   const Heading = level;
   return (
     <header className="stop-head">
@@ -20,8 +20,8 @@ export const StopHeader = ({ stop, level = 'h1', title }: { stop: Stop; level?: 
       </div>
       <div>
         <p className="stop-head-line">{stop.line}</p>
-        <p className="stop-head-ai">{stop.aiLine}</p>
-        <StopLead stop={stop} />
+        <StopLead stop={stop} label={label} />
+        {stop.aiLine && <p className="stop-head-ai">{stop.aiLine}</p>}
         <p className="stop-head-count">{count(stop)}</p>
       </div>
     </header>

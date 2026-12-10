@@ -7,11 +7,11 @@ Imported October 3, 2026 from Joshua's folder:
 
 ## London
 
-Four selected photographs from the September 23, 2026 Blue Note London grand opening: portrait, arrivals, marquee and opening remarks. EXIF records the date; the filenames identify the photographer as Rob Jones / @hirobjones / @khromacollective. Credits are visible in the music overview. Their inclusion does not establish a new London production role for Joshua.
+Five selected photographs from the September 23, 2026 Blue Note London grand opening: portrait, arrivals, marquee and opening remarks, plus `blue-note-london-storefront.jpg`, the straight-on marquee that closes the home page (What's next?) since December 9, 2026. EXIF records the date; the filenames identify the photographer as Rob Jones / @hirobjones / @khromacollective. Credits are visible in the music overview. Their inclusion does not establish a new London production role for Joshua.
 
 ## Los Angeles
 
-Four selected photographs from opening night on August 14, 2025: full band, keyboard performance, monochrome stage moment and lounge. IPTC records “Photo by Todd Cooper / @toddcoop” and © Todd Cooper. Credits appear in the overview and the Los Angeles case. These replace the previous illustrative club image.
+Four selected photographs from opening night on August 14, 2025: full band, keyboard performance, monochrome stage moment and lounge. The full band photograph closed the home page until December 9, 2026; its web sizes stay built so it can return. IPTC records “Photo by Todd Cooper / @toddcoop” and © Todd Cooper. Credits appear in the overview and the Los Angeles case. These replace the previous illustrative club image.
 
 ## Black Radio Experience
 

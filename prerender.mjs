@@ -18,6 +18,9 @@ try {
   mkdirSync(fallbackCache, { recursive: true });
   process.env.PUPPETEER_CACHE_DIR = fallbackCache;
 }
+// Local builds can reuse installed Chrome; hosted builds keep Puppeteer's managed browser.
+const localChrome = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+if (!process.env.PUPPETEER_EXECUTABLE_PATH && process.platform === 'darwin' && existsSync(localChrome)) process.env.PUPPETEER_EXECUTABLE_PATH = localChrome;
 const puppeteer = (await import('puppeteer')).default;
 if (!existsSync(await puppeteer.executablePath())) {
   execSync('npx puppeteer browsers install chrome', { stdio: 'inherit', env: process.env });

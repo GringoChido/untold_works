@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { CaseProblem } from '../../components/CaseProblem';
 import './BilliardFactoryEngagement.css';
 import './ShopifyShowcase.css';
 
@@ -23,6 +24,7 @@ export function ShopifyShowcase() {
       <header className="shopify-case-head">
         <div>
           <p className="lbl">Billiard Factory · 2026</p>
+          <CaseProblem />
           <h1 id="project-title" className="display">From showroom<br /><em>to checkout.</em></h1>
         </div>
         <p>I directed the move to a new storefront and Shopify checkout. Brady Stick and the Billiard Factory web team built it.</p>

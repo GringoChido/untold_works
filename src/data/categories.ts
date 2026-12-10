@@ -51,7 +51,7 @@ export const cardClasses: Record<CardColor, string> = {
 const projectPages: Record<string, string> = {
   'LandingPages.dc.html': '/work/landing-pages',
   'GlasperBlueNote.dc.html': '/work/robert-glasper-blue-note',
-  'Project.dc.html': '/work/elena-pinderhughes',
+  'Project.dc.html': '/work/artist-sites',
   'LalahHathaway.dc.html': '/work/lalah-hathaway',
   'Noxguard.dc.html': '/work/noxguard',
 };

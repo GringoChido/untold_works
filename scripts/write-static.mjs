@@ -28,6 +28,8 @@ ${routes
 // date does not mean that every page's content changed.
 
 const films = JSON.parse(await readFile(join(ROOT, 'src/data/films.json'), 'utf-8'));
+const faq = JSON.parse(await readFile(join(ROOT, 'src/data/faq.json'), 'utf-8'));
+if (Object.keys(faq).some((route) => !routes.includes(route))) throw new Error('faq.json lists a page that is not a public route.');
 const filmPages = routes.filter((route) => films.some((film) => film.pages.includes(route)));
 if (films.some((film) => film.pages.some((page) => !routes.includes(page)))) throw new Error('A film lists a page that is not a public route.');
 const videoSitemap = `<?xml version="1.0" encoding="UTF-8"?>
@@ -38,6 +40,7 @@ ${films.filter((film) => film.pages.includes(route)).map((film) => `    <video:v
       <video:title>${escapeXml(film.name)}</video:title>
       <video:description>${escapeXml(film.description)}</video:description>
       <video:content_loc>${SITE}${film.contentUrl}</video:content_loc>
+      <video:publication_date>${film.uploadDate}</video:publication_date>
       <video:duration>${Number(film.duration.match(/(\d+)M/)?.[1] ?? 0) * 60 + Number(film.duration.match(/(\d+)S/)?.[1] ?? 0)}</video:duration>
     </video:video>`).join('\n')}
   </url>`).join('\n')}
@@ -52,9 +55,9 @@ const describe = (project) => {
 
 const llms = `# Untold.works
 
-> Untold.works is the portfolio of Joshua Semolik, Director of Integrated Marketing | Creative Direction & Applied AI. Joshua takes a project from the first concept to Data Studio and works in everything in between, with AI throughout. He is Head of Brand & Concept (contract) at Billiard Factory, since June 2026, and is open to full-time leadership roles.
+> Untold.works is the studio of Joshua Semolik, Director of Integrated Marketing | Creative Direction & Applied AI, founded in 2017 and based in Austin, Texas. It helps brands, businesses and artists get from the idea to the sale: brand strategy and concepts, photo and film made with AI, websites built with AI, integrated campaigns, marketing systems and results, in English and Spanish, then teaches their teams to keep it going. Joshua is also Head of Brand & Concept (contract) at Billiard Factory and C.L. Bailey, since June 2026, and is open to full-time leadership roles.
 
-The site is organized as one chain of six stops: Concept, Story, Experience, Campaign, Systems and Data Studio. Every project is filed once, under its home stop, and marks every stop it reached. AI is a major tool across the work; creative direction, judgment and accountability stay human. Project pages credit what Joshua led, personally made, built with AI or directed others to implement.
+The site is organized as one chain of six stops: ${stops.slice(0, -1).map((stop) => stop.name).join(', ')} and ${stops.at(-1).name}. Every project is filed once, under its home stop, and marks every stop it reached. AI is a major tool across the work; creative direction, judgment and accountability stay human. Project pages credit what Joshua led, personally made, built with AI or directed others to implement.
 
 Email: joshua@untold.works. LinkedIn: https://www.linkedin.com/in/semolik/. Résumé: https://untold.works/resume.
 
@@ -62,20 +65,28 @@ This file is a supplementary content index. The linked pages are the primary sou
 
 ## Pages
 
-- [Home](${SITE}/): Joshua Semolik, the six-stop chain, one campaign followed from start to finish, the first six months at Billiard Factory and C.L. Bailey, how he leads, and contact.
+- [Home](${SITE}/): Joshua Semolik and Untold.works: where a visitor is stuck and how he helps at each of the six stops, from Concept to Results, how he leads, and contact.
 - [Work](${SITE}/work): All ${stops.reduce((total, stop) => total + stop.projects.length, 0)} projects on the chain, stop by stop.
 - [Billiard Factory & C.L. Bailey](${SITE}/work/billiard-factory-and-c-l-bailey): An overview of Joshua's current role, since June 2026: the first six months, the projects at each stop, and the decisions, tradeoffs and open work. He directed the storefront rebuild and Shopify transition, which Brady Stick and the Billiard Factory web team built. Shopify checkout launched October 16, 2026; the XoroERP migration continues.
 - [About](${SITE}/about): Joshua's path from NBA Entertainment and broadcast production (two regional Emmy nominations) through global product launches, brand and growth roles and agency strategy to integrated marketing and applied AI. MIT Sloan Executive Education.
 - [Résumé](${SITE}/resume): Roles, dates and responsibilities.
-- [Contact](${SITE}/contact): Talk with Joshua about a full-time leadership role. Email, LinkedIn and résumé.
+- [Contact](${SITE}/contact): Tell Joshua what you are working on, a project or a full-time leadership role. Email, phone, LinkedIn and résumé.
 
 ## The chain
 ${stops.map((stop) => `
 ### ${stop.index}. ${stop.name} (${SITE}/${stop.slug})
 
-${stop.line} ${stop.aiLine}
-
+${stop.line} How I help: ${stop.lead}${stop.aiLine ? ' ' + stop.aiLine : ''}
+${routes.filter((route) => route.startsWith(`/${stop.slug}/`)).map((route) => `\n- [${metadata[route].title.split(' | ')[0]}](${SITE}${route}): ${metadata[route].description}`).join('')}
 ${stop.projects.map(describe).join('\n')}`).join('\n')}
+
+## Questions people ask
+
+Answer-first questions, as each page shows them.
+${Object.entries(faq).map(([route, questions]) => `
+### ${metadata[route].title.split(' | ')[0]} (${SITE}${route})
+
+${questions.map(([question, answer]) => `- ${question} ${answer}`).join('\n')}`).join('\n')}
 
 ## Credits
 
@@ -101,12 +112,16 @@ await writeFile(join(ROOT, 'public/llms.txt'), llms);
 // Generate exact URL aliases from the same route inventory used to build pages.
 const legacyRedirects = await readFile(join(ROOT, 'scripts/legacy-redirects.txt'), 'utf-8');
 const aliases = routes.flatMap((route) => route === '/' ? ['/index.html / 301!', '/index / 301!'] : [`${route}.html ${route} 301!`, `${route}/ ${route} 301`]);
-const copies = ['index', 'concept', 'story', 'experience', 'campaign', 'systems'].flatMap((name) => [
+const copies = ['index', 'concept', 'studio', 'websites', 'campaign', 'systems'].flatMap((name) => [
   `/${name}%202 ${name === 'index' ? '/' : '/' + name} 301!`,
   `/${name}%202.html ${name === 'index' ? '/' : '/' + name} 301!`,
 ]);
 // Host consolidation must precede path rules: Netlify reads _redirects before
 // netlify.toml, and an earlier matching path can shadow a later domain rule.
-const hostRedirect = '# Keep the public Netlify alias on the primary domain.\nhttps://untoldworks1.netlify.app/* https://untold.works/:splat 301!\n\n';
+const hostRedirect = '# Keep every public page on the primary domain, including clean-URL HTML routes.\n' +
+  ['https', 'http'].flatMap((protocol) => [
+    ...routes.map((route) => `${protocol}://untoldworks1.netlify.app${route} ${SITE}${route} 301!`),
+    `${protocol}://untoldworks1.netlify.app/* ${SITE}/:splat 301!`,
+  ]).join('\n') + '\n\n';
 await writeFile(join(ROOT, 'public/_redirects'), hostRedirect + legacyRedirects + '\n# Generated canonical aliases. Edit scripts/write-static.mjs.\n' + [...aliases, ...copies].join('\n') + '\n');
 console.log(`Wrote sitemap (${routes.length} URLs), video sitemap, llms.txt, canonical redirects and ${cards} new social cards`);

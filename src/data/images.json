@@ -193,10 +193,33 @@
    2400
   ]
  },
+ "blue-note-london-opening-night-poster.jpg": {
+  "base": "blue-note-london-opening-night-poster",
+  "width": 1280,
+  "height": 640,
+  "widths": [
+   480,
+   800,
+   1200,
+   1280
+  ]
+ },
  "blue-note-london-opening.jpg": {
   "base": "blue-note-london-opening",
   "width": 5360,
   "height": 3574,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2400
+  ]
+ },
+ "blue-note-london-storefront.jpg": {
+  "base": "blue-note-london-storefront",
+  "width": 4943,
+  "height": 3295,
   "widths": [
    480,
    800,
@@ -230,6 +253,27 @@
    800,
    1200,
    1600
+  ]
+ },
+ "bre-site-desktop.jpg": {
+  "base": "bre-site-desktop",
+  "width": 1440,
+  "height": 1836,
+  "widths": [
+   480,
+   800,
+   1200,
+   1440
+  ]
+ },
+ "bre-site-phone.jpg": {
+  "base": "bre-site-phone",
+  "width": 1170,
+  "height": 2610,
+  "widths": [
+   480,
+   800,
+   1170
   ]
  },
  "buying-guides-card.jpg": {
@@ -276,55 +320,6 @@
   "widths": [
    480,
    624
-  ]
- },
- "casa-schuck-card.jpg": {
-  "base": "casa-schuck-card",
-  "width": 480,
-  "height": 320,
-  "widths": [
-   480
-  ]
- },
- "casa-schuck-courtyard-arch.jpg": {
-  "base": "casa-schuck-courtyard-arch",
-  "width": 1200,
-  "height": 900,
-  "widths": [
-   480,
-   800,
-   1200
-  ]
- },
- "casa-schuck-dashboard-demo.png": {
-  "base": "casa-schuck-dashboard-demo",
-  "width": 1440,
-  "height": 900,
-  "widths": [
-   480,
-   800,
-   1200,
-   1440
-  ]
- },
- "casa-schuck-ops-dashboard-card.png": {
-  "base": "casa-schuck-ops-dashboard-card",
-  "width": 760,
-  "height": 260,
-  "widths": [
-   480,
-   760
-  ]
- },
- "casa-schuck.jpg": {
-  "base": "casa-schuck",
-  "width": 1440,
-  "height": 900,
-  "widths": [
-   480,
-   800,
-   1200,
-   1440
   ]
  },
  "chief-adjuah-live.jpg": {
@@ -858,6 +853,17 @@
    2400
   ]
  },
+ "glasper-r-r-now-selfie.jpg": {
+  "base": "glasper-r-r-now-selfie",
+  "width": 1280,
+  "height": 720,
+  "widths": [
+   480,
+   800,
+   1200,
+   1280
+  ]
+ },
  "glasper-r-r-now-still.jpg": {
   "base": "glasper-r-r-now-still",
   "width": 1280,
@@ -1206,6 +1212,18 @@
    800,
    1200,
    1564
+  ]
+ },
+ "nba-entertainment-logo.png": {
+  "base": "nba-entertainment-logo",
+  "width": 1904,
+  "height": 1432,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   1904
   ]
  },
  "new-arrivals-film.png": {
@@ -1691,6 +1709,330 @@
    320
   ]
  },
+ "studio-airhockey-catalog.jpg": {
+  "base": "studio-airhockey-catalog",
+  "width": 2048,
+  "height": 1360,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2048
+  ]
+ },
+ "studio-airhockey-first.jpg": {
+  "base": "studio-airhockey-first",
+  "width": 2048,
+  "height": 1360,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2048
+  ]
+ },
+ "studio-camera-reach.jpg": {
+  "base": "studio-camera-reach",
+  "width": 1280,
+  "height": 720,
+  "widths": [
+   480,
+   800,
+   1200,
+   1280
+  ]
+ },
+ "studio-camera-reel-poster.jpg": {
+  "base": "studio-camera-reel-poster",
+  "width": 1280,
+  "height": 720,
+  "widths": [
+   480,
+   800,
+   1200,
+   1280
+  ]
+ },
+ "studio-cards-catalog.jpg": {
+  "base": "studio-cards-catalog",
+  "width": 2048,
+  "height": 1360,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2048
+  ]
+ },
+ "studio-cards-table.jpg": {
+  "base": "studio-cards-table",
+  "width": 2048,
+  "height": 1360,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2048
+  ]
+ },
+ "studio-fe-corner-poster.jpg": {
+  "base": "studio-fe-corner-poster",
+  "width": 2206,
+  "height": 946,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2206
+  ]
+ },
+ "studio-fe-corner-still.jpg": {
+  "base": "studio-fe-corner-still",
+  "width": 3168,
+  "height": 1344,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2400
+  ]
+ },
+ "studio-fe-truck.jpg": {
+  "base": "studio-fe-truck",
+  "width": 1280,
+  "height": 720,
+  "widths": [
+   480,
+   800,
+   1200,
+   1280
+  ]
+ },
+ "studio-film-black-friday.jpg": {
+  "base": "studio-film-black-friday",
+  "width": 512,
+  "height": 640,
+  "widths": [
+   480,
+   512
+  ]
+ },
+ "studio-film-custom-built.jpg": {
+  "base": "studio-film-custom-built",
+  "width": 864,
+  "height": 1080,
+  "widths": [
+   480,
+   800,
+   864
+  ]
+ },
+ "studio-film-factory-event.jpg": {
+  "base": "studio-film-factory-event",
+  "width": 576,
+  "height": 720,
+  "widths": [
+   480,
+   576
+  ]
+ },
+ "studio-film-holiday.jpg": {
+  "base": "studio-film-holiday",
+  "width": 576,
+  "height": 720,
+  "widths": [
+   480,
+   576
+  ]
+ },
+ "studio-film-new-arrivals.jpg": {
+  "base": "studio-film-new-arrivals",
+  "width": 576,
+  "height": 720,
+  "widths": [
+   480,
+   576
+  ]
+ },
+ "studio-film-omi.jpg": {
+  "base": "studio-film-omi",
+  "width": 864,
+  "height": 1080,
+  "widths": [
+   480,
+   800,
+   864
+  ]
+ },
+ "studio-film-paperboy.jpg": {
+  "base": "studio-film-paperboy",
+  "width": 1080,
+  "height": 1350,
+  "widths": [
+   480,
+   800,
+   1080
+  ]
+ },
+ "studio-film-r-r-now.jpg": {
+  "base": "studio-film-r-r-now",
+  "width": 864,
+  "height": 1080,
+  "widths": [
+   480,
+   800,
+   864
+  ]
+ },
+ "studio-film-shoot-pool.jpg": {
+  "base": "studio-film-shoot-pool",
+  "width": 864,
+  "height": 1080,
+  "widths": [
+   480,
+   800,
+   864
+  ]
+ },
+ "studio-film-succabone.jpg": {
+  "base": "studio-film-succabone",
+  "width": 1080,
+  "height": 1350,
+  "widths": [
+   480,
+   800,
+   1080
+  ]
+ },
+ "studio-film-we-were-here.jpg": {
+  "base": "studio-film-we-were-here",
+  "width": 864,
+  "height": 1080,
+  "widths": [
+   480,
+   800,
+   864
+  ]
+ },
+ "studio-holiday-rug.jpg": {
+  "base": "studio-holiday-rug",
+  "width": 1280,
+  "height": 720,
+  "widths": [
+   480,
+   800,
+   1200,
+   1280
+  ]
+ },
+ "studio-month-06.jpg": {
+  "base": "studio-month-06",
+  "width": 614,
+  "height": 768,
+  "widths": [
+   480,
+   614
+  ]
+ },
+ "studio-month-07.jpg": {
+  "base": "studio-month-07",
+  "width": 614,
+  "height": 768,
+  "widths": [
+   480,
+   614
+  ]
+ },
+ "studio-month-08.jpg": {
+  "base": "studio-month-08",
+  "width": 1152,
+  "height": 1440,
+  "widths": [
+   480,
+   800,
+   1152
+  ]
+ },
+ "studio-month-09.jpg": {
+  "base": "studio-month-09",
+  "width": 1433,
+  "height": 1792,
+  "widths": [
+   480,
+   800,
+   1200,
+   1433
+  ]
+ },
+ "studio-month-10.jpg": {
+  "base": "studio-month-10",
+  "width": 1216,
+  "height": 1520,
+  "widths": [
+   480,
+   800,
+   1200,
+   1216
+  ]
+ },
+ "studio-month-11.jpg": {
+  "base": "studio-month-11",
+  "width": 704,
+  "height": 880,
+  "widths": [
+   480,
+   704
+  ]
+ },
+ "studio-paperboy-tile-poster.jpg": {
+  "base": "studio-paperboy-tile-poster",
+  "width": 1080,
+  "height": 1920,
+  "widths": [
+   480,
+   800,
+   1080
+  ]
+ },
+ "studio-reel-poster.jpg": {
+  "base": "studio-reel-poster",
+  "width": 1280,
+  "height": 720,
+  "widths": [
+   480,
+   800,
+   1200,
+   1280
+  ]
+ },
+ "studio-succabone-poster.jpg": {
+  "base": "studio-succabone-poster",
+  "width": 1080,
+  "height": 1920,
+  "widths": [
+   480,
+   800,
+   1080
+  ]
+ },
+ "studio-times-square-poster.jpg": {
+  "base": "studio-times-square-poster",
+  "width": 2206,
+  "height": 946,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2206
+  ]
+ },
  "succabone-cocktails.jpg": {
   "base": "succabone-cocktails",
   "width": 1080,
@@ -1699,6 +2041,18 @@
    480,
    800,
    1080
+  ]
+ },
+ "succabone-home-live.jpg": {
+  "base": "succabone-home-live",
+  "width": 2000,
+  "height": 1180,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
   ]
  },
  "succabone-homepage.jpg": {
@@ -1884,6 +2238,18 @@
    1200,
    1600,
    1671
+  ]
+ },
+ "tierra-pitch-in-the-room.png": {
+  "base": "tierra-pitch-in-the-room",
+  "width": 2667,
+  "height": 1500,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2400
   ]
  },
  "untold-city-crossing.png": {

@@ -1,28 +1,3 @@
-.pf-site .studio-tour { margin: 36px 0 80px; scroll-margin-top: 24px; }
-.pf-site .studio-tour header { border-top: 2px solid var(--ink); padding-top: 28px; }
-.pf-site .studio-tour header h2 { font-size: clamp(40px,5vw,72px); line-height: 1; margin: 16px 0; letter-spacing: -.03em; }
-.pf-site .studio-tour header > p:last-child { max-width: 78ch; font-size: 18px; line-height: 1.55; }
-.pf-site .studio-tour-buttons { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin-top: 30px; border: 1px solid var(--ink); }
-.pf-site .studio-tour-buttons button { display:flex; align-items:center; gap: 10px; min-height: 54px; padding: 14px; border: 1px solid var(--ink); background: transparent; color: var(--ink); font: inherit; font-size: 15px; font-weight: 650; text-align: left; cursor: pointer; }
-.pf-site .studio-tour-buttons button span { font-size: 12px; }
-.pf-site .studio-tour-buttons button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
-.pf-site .studio-tour-buttons button:hover { background: #e5bea6; color: var(--ink); }
-.pf-site .studio-tour-detail { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 28px 42px; padding: clamp(22px,3vw,44px); border: 2px solid var(--ink); border-top: 0; }
-.pf-site .studio-tour-views { font-size: 13px; font-weight: 650; color: #823b2e; }
-.pf-site .studio-tour-detail h3 { font-size: clamp(30px,3vw,44px); line-height: 1.05; margin: 15px 0; letter-spacing: -.02em; }
-.pf-site .studio-tour-detail p { font-size: 17px; line-height: 1.55; }
-.pf-site .studio-tour-detail .pf-link { margin-top: 18px; }
-.pf-site .studio-tour-map { background: #252420; padding: 24px; color: #f2ebdd; }
-.pf-site .studio-tour-map-label { margin: 0 0 20px; font-weight: 650; }
-.pf-site .studio-tour-map ol { list-style: none; padding: 0; margin: 0; }
-.pf-site .studio-tour-map ol li { display: flex; gap: 14px; align-items: center; padding: 12px 0; border-top: 1px solid #6d655c; }
-.pf-site .studio-tour-map ol span { color: #efa178; font-size: 13px; }
-.pf-site .studio-tour-map strong { font-weight: 550; font-size: 18px; }
-.pf-site .studio-tour-map ul { padding-left: 18px; margin-top: 22px; font-size: 14px; line-height: 1.6; }
-.pf-site .studio-tour-decision { grid-column: 1 / -1; border-top: 2px solid var(--ink); margin: 0; padding-top: 18px; display: grid; grid-template-columns: 180px minmax(0,1fr); gap: 18px; }
-.pf-site .studio-tour footer { display:flex; justify-content:space-between; gap: 16px; flex-wrap:wrap; padding: 14px 0; font-size: 13px; }
-.pf-site .studio-tour footer p { margin: 0; }
-.pf-site .studio-tour footer a { min-height:44px; display:flex; align-items:center; flex-wrap:wrap; gap:5px; text-underline-offset: 4px; }
 .pf-site .studio-shipped { padding: clamp(22px,2.4vw,34px); margin-top: 28px; background: #e9d9c3; border-top: 3px solid #823b2e; }
 .pf-site .studio-shipped h2 { font-size: clamp(30px,3.3vw,46px); line-height: 1.06; margin: 12px 0; }
 .pf-site .studio-shipped > p { max-width: 76ch; text-wrap: pretty; }
@@ -31,8 +6,4 @@
 .pf-site .studio-shipped li p { margin-top: 10px; font-size: 16px; line-height: 1.55; text-wrap: pretty; }
 @media(max-width:700px) {
  .pf-site .studio-shipped ol { grid-template-columns: 1fr; gap: 20px; }
- .pf-site .studio-tour-buttons { grid-template-columns: repeat(2,minmax(0,1fr)); }
- .pf-site .studio-tour-buttons button { font-size: 14px; padding: 12px 9px; }
- .pf-site .studio-tour-detail { grid-template-columns: 1fr; gap: 24px; }
- .pf-site .studio-tour-decision { grid-template-columns: 1fr; gap: 6px; }
 }

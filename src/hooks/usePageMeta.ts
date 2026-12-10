@@ -9,6 +9,32 @@ type ServiceEntity = { name: string; description: string; url: string };
 const personId = `${SITE_URL}/#joshua-semolik`;
 const studioId = `${SITE_URL}/#studio`;
 const websiteId = `${SITE_URL}/#website`;
+
+/** What each service page offers, in the pages' own words, so search and AI answer engines can name the service and its page. */
+const pageServices: Record<string, { name: string; serviceType: string; description: string }> = {
+  '/concept': { name: 'Brand strategy and concepts', serviceType: 'Brand strategy',
+    description: 'Untold.works learns what a brand already has and where it wants to go, then sets the goal every piece of work answers to: discovery, analysis, brand, rebrand and team onboarding, explored with AI.' },
+  '/studio': { name: 'Photo and film made with AI', serviceType: 'Photo and video production',
+    description: 'Commercials, product photos and a steady stream of launch content, made with AI and directed like a shoot, with every frame checked against the real product.' },
+  '/studio/catalog': { name: 'Lifestyle images from catalog photos', serviceType: 'Product photography',
+    description: 'A catalog photo placed in a room the customer would live in, checked against the product and corrected before anything moves.' },
+  '/studio/commercial': { name: 'Commercials made with AI', serviceType: 'Video production',
+    description: 'A spot with a story, a cast, real-looking places and music, made with AI and directed like a shoot.' },
+  '/studio/every-month': { name: 'Launch content every month', serviceType: 'Content production',
+    description: 'Stills and film for a launch every month, made with AI and checked against the real product.' },
+  '/websites': { name: 'Websites built with AI', serviceType: 'Web design and development',
+    description: 'New sites and rebuilds built with AI: quick to launch, easy to change, ready for AI search, in English, Spanish or both, with hosting, domains, security, checkout and upkeep handled.' },
+  '/websites/musicians': { name: 'Websites for musicians', serviceType: 'Web design and development',
+    description: 'Artist sites that feel like the record, with release films, festival content and a fan list the artist owns.' },
+  '/campaign': { name: 'Integrated campaigns', serviceType: 'Marketing campaigns',
+    description: 'Social, creators, email, paid and streaming TV run as one plan, with images and films made with AI and finished by hand, and every inquiry reaching a person.' },
+  '/systems': { name: 'Marketing systems built with AI', serviceType: 'Marketing operations',
+    description: 'Systems that turn a campaign into something a team can run again: campaign planning and approvals, AI-drafted posts a person approves, an AI concierge for buyers and lead routing to the CRM.' },
+  '/data-studio': { name: 'Marketing and sales results', serviceType: 'Marketing analytics',
+    description: 'Ads, email, social, the site, the CRM and the store read side by side, with a target on every number and an owner on every decision, so every test shapes the next brief.' },
+};
+const serviceNode = (path: string) => ({ '@type': 'Service', '@id': `${SITE_URL}${path}#service`, ...pageServices[path],
+  url: SITE_URL + path, provider: { '@id': studioId }, availableLanguage: ['en', 'es'] });
 /** The 1200 × 630 JPEG social card that scripts/write-static.mjs renders for each route. */
 export const ogCard = (path: string) => `/og/${path === '/' ? 'home' : path.slice(1).replace(/\//g, '--')}.jpg`;
 
@@ -18,12 +44,18 @@ const identity = [
     jobTitle: ['Head of Brand & Concept', 'Founder & Principal'], disambiguatingDescription: HEADLINE, email: EMAIL, telephone: '+1-917-665-1221',
     address: { '@type': 'PostalAddress', addressLocality: 'Austin', addressRegion: 'TX', addressCountry: 'US' }, knowsLanguage: ['en', 'es'],
     sameAs: [LINKEDIN_URL], worksFor: [{ '@id': studioId }, { '@type': 'Organization', name: 'Billiard Factory', url: 'https://www.billiardfactory.com/' }],
-    knowsAbout: ['Integrated marketing', 'Creative direction', 'Brand strategy', 'Brand storytelling', 'Photography and film', 'Digital experiences', 'Campaign planning', 'Commerce', 'Sales enablement', 'Marketing analytics', 'Applied artificial intelligence', 'Creative operations'],
+    knowsAbout: ['Integrated marketing', 'Creative direction', 'Brand strategy', 'Brand storytelling', 'Photography and film', 'AI image and video production', 'Website design and development', 'Bilingual marketing in English and Spanish', 'Search and answer engine optimization', 'Digital experiences', 'Campaign planning', 'Commerce', 'Sales enablement', 'Marketing analytics', 'Applied artificial intelligence', 'Creative operations'],
+    alumniOf: { '@type': 'EducationalOrganization', name: 'MIT Sloan Executive Education' },
     description: 'Creative and integrated marketing leader whose practice runs from photography, film, design and brand into interactive experiences, campaigns and AI-assisted business systems.' },
-  { '@type': 'Organization', '@id': studioId, name: 'Untold.works', url: `${SITE_URL}/`,
+  { '@type': 'Organization', '@id': studioId, name: 'Untold.works', alternateName: 'Untold works', url: `${SITE_URL}/`,
+    logo: { '@type': 'ImageObject', url: `${SITE_URL}/images/favicon-512.png`, width: 512, height: 512 },
     foundingDate: '2017-01', founder: { '@id': personId }, email: EMAIL, telephone: '+1-917-665-1221',
-    description: 'The creative practice of Joshua Semolik: brand, photography and film, interactive experiences, integrated marketing and AI-assisted systems.' },
-  { '@type': 'WebSite', '@id': websiteId, name: 'Untold.works', url: `${SITE_URL}/`,
+    address: { '@type': 'PostalAddress', addressLocality: 'Austin', addressRegion: 'TX', addressCountry: 'US' }, knowsLanguage: ['en', 'es'],
+    description: 'Untold.works, founded by Joshua Semolik in 2017, makes sites, films and working tools with AI for brands, businesses and artists: brand strategy, photo and film, websites, campaigns, marketing systems and results, in English and Spanish.',
+    hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Untold.works services',
+      itemListElement: ['/concept', '/studio', '/websites', '/campaign', '/systems', '/data-studio'].map((path) => ({ '@type': 'Offer',
+        itemOffered: { '@type': 'Service', '@id': `${SITE_URL}${path}#service`, name: pageServices[path].name, url: SITE_URL + path } })) } },
+  { '@type': 'WebSite', '@id': websiteId, name: 'Untold.works', alternateName: 'Untold works', url: `${SITE_URL}/`,
     inLanguage: 'en', publisher: { '@id': studioId }, about: { '@id': studioId } },
 ];
 
@@ -88,6 +120,7 @@ export const usePageMeta = ({ title, description, path, noindex = false, service
         '@type': 'Service', name: service.name, description: service.description,
         url: SITE_URL + service.url, provider: { '@id': studioId },
       })) } : {}),
+      ...(!services && pageServices[path] ? { mainEntity: serviceNode(path) } : {}),
       ...(path === '/' ? { mainEntity: { '@id': personId } } : {}),
       ...(path === '/about' || path === '/resume' ? { mainEntity: { '@id': personId } } : {}),
       ...(isCase ? { mainEntity: { '@type': 'CreativeWork', '@id': `${url}#case-study`, name: pageTitle.split(' | ')[0],
@@ -95,7 +128,7 @@ export const usePageMeta = ({ title, description, path, noindex = false, service
     };
     const videos = films.filter((film) => film.pages.includes(path)).map((film) => ({
       '@type': 'VideoObject', '@id': `${SITE_URL}${film.contentUrl}#video`, name: film.name, description: film.description,
-      contentUrl: SITE_URL + film.contentUrl, thumbnailUrl: SITE_URL + film.thumbnailUrl, duration: film.duration, encodingFormat: 'video/mp4',
+      contentUrl: SITE_URL + film.contentUrl, thumbnailUrl: SITE_URL + film.thumbnailUrl, uploadDate: film.uploadDate, duration: film.duration, encodingFormat: 'video/mp4',
       ...(film.creator ? { creator: { '@id': personId } } : {}),
     }));
     schema.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': [...identity, page, ...videos] }).replace(/</g, '\\u003c');

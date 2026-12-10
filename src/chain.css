@@ -7,22 +7,26 @@
 .plate-teal { --plate: #2a5c5f; --plate-ink: #f2ebdd; --plate-offset: #c96e48; }
 .plate-ink { --plate: #1f1f1b; --plate-ink: #f2ebdd; --plate-offset: #c96e48; }
 
-/* Rail under the header */
-.chain-rail { padding-inline: 0; border-bottom: 1px solid var(--print-rule); overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-.chain-rail::-webkit-scrollbar { display: none; }
-.chain-rail ol { display: flex; align-items: center; margin: 0; padding: 0; list-style: none; white-space: nowrap; }
-.chain-rail li { display: flex; align-items: center; }
-.chain-rail li + li::before { content: '·'; padding-inline: 2px; opacity: .55; }
-.chain-rail a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 8px; font-size: 13px; font-weight: 650; line-height: 1; text-decoration: none; }
-.chain-rail-n { font-variant-numeric: tabular-nums; font-weight: 800; color: var(--orange-text); }
-.chain-rail a:hover { text-decoration: underline; text-underline-offset: 5px; }
-.chain-rail a[aria-current='page'] { background: var(--ink); color: var(--paper); }
-.chain-rail a[aria-current='page'] .chain-rail-n { color: #efa178; }
-.chain-rail a.is-filed { text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 3px; text-underline-offset: 7px; }
-.pf-home .chain-rail-n { color: var(--ink); }
-.site-shell .chain-rail { margin-inline: -20px; padding-inline: 14px; }
-@media (min-width: 768px) { .site-shell .chain-rail { margin-inline: -40px; padding-inline: 32px; } }
-@media (min-width: 1280px) { .site-shell .chain-rail { margin-inline: -64px; padding-inline: 56px; } }
+/* One menu, December 2026: the six stops in order, then About and Contact. */
+.site-header .site-nav { display: flex; flex-wrap: nowrap; align-items: center; gap: 0 clamp(12px, 1.3vw, 22px); font-size: 14px; font-weight: 600; white-space: nowrap; }
+.site-header .site-nav a { gap: 5px; padding-inline: 2px; }
+.site-nav-n { font-size: 11px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--orange-text); }
+.site-header .site-nav-stop + .site-nav-page { margin-left: clamp(4px, 1vw, 16px); }
+.site-header .site-nav-page:last-child { padding-inline: 14px; border: 1.5px solid currentColor; }
+header.site-header .site-nav a[aria-current='page'] { padding-inline: 10px; background: var(--ink); color: var(--paper); text-decoration: none; }
+header.site-header .site-nav a[aria-current='page'] .site-nav-n { color: inherit; opacity: .7; }
+header.site-header .site-nav a.is-filed::after { width: 100%; height: 3px; background: var(--orange); }
+.site-menu-links a { justify-content: flex-start; }
+.site-menu-links a > span[aria-hidden='true'] { margin-left: auto; }
+.site-menu-links a .site-menu-n { flex: none; min-width: 1.6em; font-weight: 700; font-variant-numeric: tabular-nums; }
+/* A breadcrumb trail on a project page takes its own line under the menu. */
+.site-header--trail { flex-wrap: wrap; }
+.site-header--trail > div { display: contents; }
+.site-header--trail nav[aria-label='Breadcrumb'] { order: 1; flex-basis: 100%; margin-block: -8px -2px; }
+@media (max-width: 999px) {
+  .site-header .site-nav { display: none; }
+  .site-header .site-menu-button { display: inline-flex; }
+}
 
 /* Cards: small posters, one size and one 4:3 frame everywhere: art, name, one line, client and year. */
 .pc { position: relative; display: flex; flex-direction: column; min-width: 0; }
@@ -55,58 +59,24 @@
 .pc-client span { font-weight: 500; color: var(--pf-muted); }
 .pc:has(.pf-stretch:focus-visible) { outline: 3px solid var(--focus-ring, var(--orange-text)); outline-offset: 8px; }
 
-/* The grid: columns follow the card count, rows line up on a subgrid, an odd last card widens to close its row. */
+/* The grid: columns follow the card count, rows line up on a subgrid, every card in a grid is the same size. */
 .cg { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 clamp(20px, 2.2vw, 32px); }
 .cg > .pc { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; align-content: start; margin-bottom: 40px; }
-@media (min-width: 560px) {
-  .cg { grid-template-columns: repeat(var(--c2), minmax(0, 1fr)); }
-  .cg > .pc[data-w2] { grid-column: span var(--s2); }
-}
+@media (min-width: 560px) { .cg { grid-template-columns: repeat(var(--c2), minmax(0, 1fr)); } }
 @media (min-width: 900px) {
   .cg { grid-template-columns: repeat(var(--c3), minmax(0, 1fr)); }
   .cg > .pc { margin-bottom: 48px; }
-  .cg > .pc[data-w2] { grid-column: auto; }
-  .cg > .pc[data-w3] { grid-column: span var(--s3); }
 }
-@media (min-width: 1100px) {
-  .cg { grid-template-columns: repeat(var(--c4), minmax(0, 1fr)); }
-  .cg > .pc[data-w3] { grid-column: auto; }
-  .cg > .pc[data-w4] { grid-column: span var(--s4); }
+@media (min-width: 1100px) { .cg { grid-template-columns: repeat(var(--c4), minmax(0, 1fr)); } }
+/* Two cards fill their row as a pair: from 900px each sets its art beside its words, so the row is full and neither card outgrows the lead cards above it. */
+@media (min-width: 900px) {
+  .cg[data-n="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cg[data-n="2"] > .pc { grid-row: auto; grid-template-rows: auto auto 1fr; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(18px, 2vw, 28px); }
+  .cg[data-n="2"] > .pc > .pc-art { grid-column: 1; grid-row: 1 / -1; align-self: start; }
+  .cg[data-n="2"] > .pc > :not(.pc-art) { grid-column: 2; }
+  .cg[data-n="2"] .pc-title { margin-top: 0; }
 }
-/* A card that spans two or more columns, or stands alone, turns sideways: art left, words right. Sharing a row, its art fills the row height. */
-@media (min-width: 560px) and (max-width: 899px) {
-  .cg > .pc[data-w2] { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-rows: repeat(3, min-content) 1fr; column-gap: clamp(20px, 2.4vw, 36px); }
-  .cg > .pc[data-w2] > .pc-art { grid-column: 1; grid-row: 1 / span 4; align-self: stretch; justify-self: stretch; aspect-ratio: 16 / 9; }
-  .cg > .pc[data-w2] > :not(.pc-art) { grid-column: 2; }
-  .cg > .pc[data-w2] .pc-inset { width: 32cqi; }
-  .cg > .pc[data-w2] .pc-title { font-size: clamp(28px, 2.6vw, 40px); }
-  .cg > .pc[data-w2] .pc-line { font-size: 17px; }
-  .cg[data-n="1"] > .pc[data-w2] { grid-template-rows: none; align-content: center; }
-  .cg[data-n="1"] > .pc[data-w2] .pc-title { font-size: clamp(36px, 4vw, 64px); }
-  .cg[data-n="1"] > .pc[data-w2] .pc-line { font-size: clamp(17px, 1.5vw, 21px); }
-}
-@media (min-width: 900px) and (max-width: 1099px) {
-  .cg > .pc[data-w3] { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-rows: repeat(3, min-content) 1fr; column-gap: clamp(20px, 2.4vw, 36px); }
-  .cg > .pc[data-w3] > .pc-art { grid-column: 1; grid-row: 1 / span 4; align-self: stretch; justify-self: stretch; aspect-ratio: 16 / 9; }
-  .cg > .pc[data-w3] > :not(.pc-art) { grid-column: 2; }
-  .cg > .pc[data-w3] .pc-inset { width: 32cqi; }
-  .cg > .pc[data-w3] .pc-title { font-size: clamp(28px, 2.6vw, 40px); }
-  .cg > .pc[data-w3] .pc-line { font-size: 17px; }
-  .cg[data-n="1"] > .pc[data-w3] { grid-template-rows: none; align-content: center; }
-  .cg[data-n="1"] > .pc[data-w3] .pc-title { font-size: clamp(36px, 4vw, 64px); }
-  .cg[data-n="1"] > .pc[data-w3] .pc-line { font-size: clamp(17px, 1.5vw, 21px); }
-}
-@media (min-width: 1100px) {
-  .cg > .pc[data-w4] { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-rows: repeat(3, min-content) 1fr; column-gap: clamp(20px, 2.4vw, 36px); }
-  .cg > .pc[data-w4] > .pc-art { grid-column: 1; grid-row: 1 / span 4; align-self: stretch; justify-self: stretch; aspect-ratio: 16 / 9; }
-  .cg > .pc[data-w4] > :not(.pc-art) { grid-column: 2; }
-  .cg > .pc[data-w4] .pc-inset { width: 32cqi; }
-  .cg > .pc[data-w4] .pc-title { font-size: clamp(28px, 2.6vw, 40px); }
-  .cg > .pc[data-w4] .pc-line { font-size: 17px; }
-  .cg[data-n="1"] > .pc[data-w4] { grid-template-rows: none; align-content: center; }
-  .cg[data-n="1"] > .pc[data-w4] .pc-title { font-size: clamp(36px, 4vw, 64px); }
-  .cg[data-n="1"] > .pc[data-w4] .pc-line { font-size: clamp(17px, 1.5vw, 21px); }
-}
+
 
 /* Stop header */
 .stop-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px clamp(24px, 4vw, 64px); align-items: end; padding: clamp(28px, 4vw, 56px) 0 clamp(24px, 2.6vw, 36px); border-bottom: 2px solid var(--ink); }
@@ -148,22 +118,24 @@
 .six-months-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px clamp(24px, 4vw, 64px); align-items: end; padding-top: 18px; border-top: 2px solid var(--ink); }
 .pf-site .six-months .six-months-head h2 { margin: 0; font-size: clamp(44px, 6vw, 88px); font-weight: 800; font-stretch: 78%; line-height: .92; letter-spacing: -.03em; }
 .six-months-head p { margin: 0; max-width: 48ch; font-size: 17px; line-height: 1.55; }
-.six-months-strip { display: flex; flex-wrap: wrap; margin: clamp(28px, 3vw, 44px) 0 0; padding: 0; list-style: none; border-top: 5px solid var(--ink); }
-.six-months-strip li { flex: 1 1 150px; display: flex; flex-direction: column; gap: 4px; padding: 12px 14px 16px 0; border-bottom: 1px solid var(--pf-rule); }
-.six-months-when { font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--orange-text); }
-.six-months-strip a, .six-months-what { font-size: 15px; font-weight: 600; line-height: 1.35; }
-.six-months-strip a { text-underline-offset: 4px; text-decoration-thickness: 1px; }
-.six-months-strip a:hover { text-decoration-thickness: 2px; }
 @media (max-width: 760px) { .six-months-head { grid-template-columns: minmax(0, 1fr); } }
 
-@media print { .chain-rail { display: none; } }
 
-/* Focus inside scroll containers: draw the ring inside so overflow cannot clip it. */
-.chain-rail a:focus-visible { outline-offset: -4px; }
-.pf-home .chain-rail { --focus-ring: var(--ink); }
 
-/* How I lead it: one labelled line under each stop's description. */
+/* How I help: one labelled line under each stop's problem. */
 .stop-lead { margin: 12px 0 0; max-width: 60ch; font-size: 16px; font-weight: 600; line-height: 1.45; }
 .stop-lead > span { display: block; margin-bottom: 2px; font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--orange-text); }
 .wk-stop-head .stop-lead { margin-top: 10px; font-size: 15px; max-width: none; }
 .dsc-open .stop-lead { font-size: 17px; }
+
+/* The film card on a case page whose film now plays in the Studio. Sits on paper, so it brings its own ink. */
+.ps-film-card { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: stretch; background: #1f1f1b; color: #f2ebdd; text-decoration: none; }
+.ps-film-card-art { display: block; overflow: hidden; }
+.ps-film-card-art img { display: block; width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .9s var(--ease-out-expo); }
+.ps-film-card:hover .ps-film-card-art img { transform: scale(1.03); }
+.ps-film-card-text { display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; padding: clamp(20px, 3vw, 40px); }
+.ps-film-card-kicker { font-size: 12px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; color: #efa178; }
+.ps-film-card-text strong { font-size: clamp(28px, 3vw, 46px); font-weight: 900; font-stretch: 62%; line-height: .95; }
+.ps-film-card-link { font-size: 16px; font-weight: 700; text-decoration: underline; text-underline-offset: 6px; }
+.ps-film-card:focus-visible { outline: 3px solid var(--orange-text); outline-offset: 4px; }
+@media (max-width: 767px) { .ps-film-card { grid-template-columns: minmax(0, 1fr); } }

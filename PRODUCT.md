@@ -6,26 +6,48 @@ brand
 
 ## Users
 
-One audience: hiring teams (ECDs, CMOs, agency and brand leaders, recruiters) considering Joshua Semolik for a full-time leadership role. They need a fast, honest read of what he does, how far his work runs and what he personally made. Contact keeps one line that separates a project conversation from a leadership role; one inbox. "Austin, Texas" appears on Contact and the Résumé only, plus the existing structured data. English only.
+Two readers, one site. First, the people who need the work: businesses, brands and artists who need a site built or rebuilt, a concept, films and photos, a campaign, a system their team can run, or results they can read. They should see what they need and click straight to the proof. Second, hiring teams (ECDs, CMOs, agency and brand leaders, recruiters) considering Joshua Semolik for a full-time leadership role; they read the same pages as proof of what he does, how far his work runs and what he personally made. Contact keeps one line that separates a project conversation from a leadership role; one inbox. "Austin, Texas" appears on Contact and the Résumé only, plus the existing structured data. The site is in English; Websites sells sites in English, Spanish or both.
 
 ## Product Purpose
 
-The site exists to get Joshua a full-time job. Who he is on the site: **Joshua Semolik, Director of Integrated Marketing | Creative Direction & Applied AI**. The claim it proves: he takes a project from the first concept to Data Studio and works in everything in between. AI runs through all of it.
+The site sells Joshua's help and proves it (December 9, 2026: "WE ARE SELLING"). Every stop opens on the visitor's problem, then how he helps, then the proof. Who he is on the site: **Joshua Semolik, Director of Integrated Marketing | Creative Direction & Applied AI**. The claim it proves: he takes a project from the first concept to Data Studio and works in everything in between. AI runs through all of it.
 
 The site is one chain of six stops, and the chain is the navigation:
 
 | # | Stop | Route |
 |---|---|---|
 | 01 | Concept | `/concept` |
-| 02 | Story | `/story` |
-| 03 | Experience | `/experience` |
+| 02 | Studio | `/studio` |
+| 03 | Websites | `/websites` (and `/websites/musicians`; `/experience` 301s here) |
 | 04 | Campaign | `/campaign` |
 | 05 | Systems | `/systems` |
-| 06 | Data Studio | `/data-studio` |
+| 06 | Results | `/data-studio` (Data Studio is its case) |
 
-A slim chain rail sits under the header on every page. Primary nav: Work · About · Résumé · Contact. Every project has exactly one home stop and one page; `src/data/projects.json` is the single source of truth.
+One menu, the same on every page: the six stops in order with their numbers, then About and Contact (Contact boxed). The current page is a filled chip; a case marks its stop with an orange bar; below 1000px the same list opens from Menu. A case page shows its breadcrumb under the menu; menu pages show none. Work, Résumé and LinkedIn live in the footer. All six stop pages open the same way on paper: number and name on the left; the problem, How I help (How we help on Studio) and the AI line on the right; then the page. Every project has exactly one home stop and one page; `src/data/projects.json` is the single source of truth.
 
-Home has five sections, in order: the masthead (orange field; `Joshua Semolik` as the h1 at wordmark scale; title line, lede, "See the work" and "Résumé"; a silent film loop in a framed panel), the chain (six stops in a scroll-snap row with the Holiday Gift Guide through-line), the first six months at Billiard Factory & C.L. Bailey, how I lead (three lines and the logo scroller, one row), and the close (Blue Note Los Angeles photograph, "What's next?", "Let's talk about your team."). Target height 4,600px or less at 1440 × 900.
+Home has four sections, in order: the masthead (orange field; `Joshua Semolik` as the h1 at wordmark scale; title line and lede in the left third, the silent film loop in a framed panel across the other two thirds, no caption; no buttons, the nav carries Work and Résumé), the chain (six stop cards, each with its number, name, the visitor's problem, the lead case's art linked to that case, and a five-item "How I help" list where every item links to its proof and names AI wherever that case used it; the lists live in `projects.json` as `help`; then the Holiday Gift Guide through-line and the logo scroller), how I lead ("Clear strategy. Built with AI."), and the close (Blue Note Los Angeles photograph, "What's next?", "Let's talk about your team."). The first six months at Billiard Factory & C.L. Bailey have their own page, `/first-six-months`. Target height 4,600px or less at 1440 × 900.
+
+## The Studio
+
+Stops 02 (Studio) and 03 (Websites) sell a service outright. Every other stop opens on the visitor's problem and sells through its proof.
+
+- **Audience:** marketing leads at product brands (home goods, food and drink, consumer products) with more products and channels than shoot budget. Hiring teams read it as proof.
+- **Voice:** "we" (Untold.works). "I" everywhere else on the site. The only "I" in the Studio is a credit ("Directed by Joshua Semolik").
+- **Pages:** `/studio` (first screen with the reel, problem tiles, selected work, every film and where it plays, how a film gets made, the camera, two questions, the close, the stop band) and three problem pages, `/studio/commercial`, `/studio/catalog` and `/studio/every-month`, each with four beats: the problem over moving work, what we make for it, the work, what it replaces.
+- **Close:** one big orange circle with "Send us one product photo" (email, subject "Studio pilot") and "Start a brief" (email, subject "Studio brief"). It replaces "Let's talk about your team." on Studio pages. No price on the page.
+- **Look:** the site's plates and Archivo on an ink ground. Poster-scale condensed titles, full-bleed film, flat colour tiles set edge to edge, credits set like a billing block ("Made with AI" or "Shot" lives there, never over a face). Black and white only on the camera tile. Muted loops play in view and pause out of it; films with sound play on request; reduced motion gets posters.
+- **Rules:** every film plays on one page; tile art may also appear on the page its tile opens; every number traces to a file (`docs/studio-numbers.md`).
+
+## Websites
+
+Stop 03 is where anyone who needs a site starts, and every visitor needs one.
+
+- **Audience:** businesses with a site built years ago (often an old WordPress build), new businesses launching, musicians and artists, and teams that want to run their own site. Hiring teams read it as proof.
+- **Voice:** "I", like the rest of the site. "WordPress" appears only in the visitor's own words, never as a client claim.
+- **Pages:** `/websites` (the stop head with the problem "Your site was built for a different internet." and how I help; "Where are you starting from?", four doors with proof links: "Our site is years old.", "We're just getting started." with Succabone Supper Club first, "I make music.", "We want our team to run it."; "In English, Spanish or both."; "What makes it an AI site.": built with AI, answers with AI, found by AI search; then the stop's cards) and `/websites/musicians` (the fan's problem, four offers with proof, the music cases).
+- **Sells:** current sites built with AI, in English, Spanish or both. No start-small offer, no price on the page, no separate page for teaching AI. AI search is offered, never promised as rankings.
+- **Close:** "Tell me what you're working on."
+- **Data:** doors, bilingual proof and AI proof live in `src/data/websites.ts`.
 
 ## Cards
 
@@ -33,7 +55,7 @@ Every project card is a small poster: artwork, stop number and name, title, one 
 
 - Artwork is `image` (a full-bleed crop of the work itself) or `poster` (the name on a solid colour plate with at most one inset crop). No browser chrome and no device mockups, except Joshua's supplied laptop photographs for Coca-Cola FEMSA and TekniPlex.
 - One image belongs to one project; no image appears twice on one page. `scripts/verify-cards.mjs` enforces this.
-- A card looks the same wherever it appears, and appears only on its stop page, `/work`, and for lead projects the home page and "next case" links.
+- A card looks the same wherever it appears, and appears only on its stop page, `/work`, `/websites/musicians` (the three lead music cases) and "next case" links. On Home a stop shows only its lead case's art, linked to that case.
 - Plates: orange `#C96E48`, ember `#954126`, burgundy `#6B1E2F`, ochre `#D8B47F`, sage `#8B9E82`, teal `#2A5C5F`, ink `#1F1F1B`. Cream text on burgundy, teal, ink and ember; ink text on ochre, sage and orange. Never two cards with the same plate side by side.
 - Billiards accuracy: any pool table shown has one cue ball, a correct ball count, a real cue and bridge, and real pockets. Same standard for every game.
 - Never place a label, badge, plate or dot marker over a face. No image generation.

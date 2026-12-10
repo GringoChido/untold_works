@@ -7,9 +7,9 @@ export const projects = stops.flatMap((stop) => stop.projects.map((project) => (
 export const stopRoutes = stops.map((stop) => '/' + stop.slug);
 
 const projectRoutes = projects.map((project) => project.projectPage);
-if (projects.length !== 34 || new Set(projectRoutes).size !== projectRoutes.length ||
+if (projects.length !== 31 || new Set(projectRoutes).size !== projectRoutes.length ||
     projectRoutes.some((route) => typeof route !== 'string' || !(route.startsWith('/work/') || stopRoutes.includes(route)))) {
-  throw new Error('The chain needs 34 projects, each with one unique route.');
+  throw new Error('The chain needs 31 projects, each with one unique route.');
 }
 
 export const routes = [...new Set([
@@ -18,9 +18,13 @@ export const routes = [...new Set([
   ...projectRoutes,
   '/work/billiard-factory-and-c-l-bailey',
   '/work',
-  '/first-six-months',
+  '/studio/commercial',
+  '/studio/catalog',
+  '/studio/every-month',
+  '/websites/musicians',
   '/about',
   '/resume',
   '/contact',
+  '/privacy',
 ])];
 

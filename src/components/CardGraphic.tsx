@@ -203,26 +203,6 @@ const BuyingGuides = () => <>
   <path {...rule} d="M40 262 H264 M34 268 L46 256 M258 268 L270 256" />
 </>;
 
-/** The Casa Schuck demo's room board for the day: occupied rooms filled, rooms without guests outlined, today's arrival in orange. */
-const CasaSchuckOpsDashboard = () => {
-  const rooms = [
-    ['El Royal Suite', 'in'], ['La Biblioteca', 'in'], ['The Artisan|Loft', 'arriving'],
-    ['Garden Suite', 'open'], ['La Terraza', 'in'], ['Colonial Room', 'in'],
-    ['Courtyard|Room', 'open'], ['Rooftop Suite', 'in'], ['La Casita', 'open'],
-  ];
-  return <>
-    {rooms.map(([name, state], index) => {
-      const x = 28 + (index % 3) * 117.33;
-      const y = 28 + Math.floor(index / 3) * 84;
-      const text = state === 'in' ? 'var(--plate)' : INK;
-      return <g key={name}>
-        {state === 'open' ? <rect {...rule} x={x + 1} y={y + 1} width={107.33} height={74} /> : <rect x={x} y={y} width={109.33} height={76} fill={state === 'in' ? 'currentColor' : ORANGE} />}
-        {name.split('|').map((line, row) => <Label key={line} x={x + 10} y={y + 26 + row * 18} size={17} fill={state === 'open' ? 'currentColor' : text}>{line}</Label>)}
-      </g>;
-    })}
-  </>;
-};
-
 const drawings: Record<CardGraphicName, () => ReactNode> = {
   'brand-bible': BrandBible,
   'brand-hub': BrandHub,
@@ -235,7 +215,6 @@ const drawings: Record<CardGraphicName, () => ReactNode> = {
   'engine-room': EngineRoom,
   'content-factory': ContentFactory,
   'omi-lead-intake': OmiLeadIntake,
-  'casa-schuck-ops-dashboard': CasaSchuckOpsDashboard,
   'data-studio': DataStudio,
 };
 

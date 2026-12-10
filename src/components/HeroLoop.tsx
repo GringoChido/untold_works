@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 
 /** Browsers keep /video/ files for a week (netlify.toml), so bump this whenever the loop or its poster changes. */
-const VERSION = '2026-12-01-14cuts-clean';
+const VERSION = '2026-12-09c';
 
-/** A silent loop of cuts from films I made. Muted, inline, with a visible pause control; poster only under reduced motion. */
+/** A silent loop of cuts from films I made. Muted, inline, with a visible pause control; poster only under reduced motion. Its caption sits beside it on Home (#hero-loop-note). */
 export const HeroLoop = () => {
   const video = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
@@ -33,9 +33,10 @@ export const HeroLoop = () => {
   return (
     <figure className="hero-loop">
       <div className="hero-loop-frame">
-        <video ref={(element) => { video.current = element; if (element) { element.muted = true; element.setAttribute('muted', ''); } }} muted loop playsInline preload="none" poster={`/video/home-loop-poster.webp?v=${VERSION}`} width={1280} height={720}
-          aria-label="A silent loop of 14 cuts from films Joshua Semolik made, directed or worked on"
+        <video ref={(element) => { video.current = element; if (element) { element.muted = true; element.setAttribute('muted', ''); } }} muted loop playsInline preload="none" poster={`/video/home-loop-poster.webp?v=${VERSION}`} width={1920} height={1080}
+          aria-label="A silent loop of 14 cuts from films Joshua Semolik made with AI, directed or shot"
           onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}>
+          <source src={`/video/home-loop-mobile.mp4?v=${VERSION}`} type="video/mp4" media="(max-width: 767px)" />
           <source src={`/video/home-loop.mp4?v=${VERSION}`} type="video/mp4" />
         </video>
         {!still && <button type="button" className="hero-loop-toggle" onClick={toggle} aria-label={playing ? 'Pause the film loop' : 'Play the film loop'}>
@@ -43,7 +44,7 @@ export const HeroLoop = () => {
           <span>{playing ? 'Pause' : 'Play'}</span>
         </button>}
       </div>
-      <figcaption>Cuts from films I made with AI, launch and brand films I directed, and music films I shot or worked on.</figcaption>
+      <figcaption>AI-made films alongside camera work I directed, shot or contributed to.</figcaption>
     </figure>
   );
 };

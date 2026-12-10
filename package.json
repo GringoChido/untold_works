@@ -13,7 +13,8 @@
     "images:projects": "node scripts/build-project-images.mjs",
     "verify": "node scripts/verify-cards.mjs",
     "verify:seo": "node scripts/verify-seo.mjs",
-    "resume:pdf": "node scripts/build-resume-pdf.mjs"
+    "resume:pdf": "node scripts/build-resume-pdf.mjs",
+    "search:notify": "node scripts/notify-search.mjs --submit"
   },
   "dependencies": {
     "react": "^19.0.0",

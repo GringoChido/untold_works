@@ -94,22 +94,6 @@ export const caseCopySystems = {
     ],
     youtubeFilms: [{ id: 'k7Mh38JEXDM', title: 'OMI brand video', poster: 'omi-brand-film-ride.jpg', posterAlt: 'A blue touring trike emerging from darkness under a single overhead light', caption: 'I directed the OMI brand video.' }],
   },
-  '/work/casa-schuck-ops-dashboard': {
-    value: "In a single daily view, the hotel team assesses room, arrival and alert workflows together before funding integrations. The demo makes the operating design reviewable without presenting sample records as live data.",
-    headline: 'The day in one view.',
-    lead: 'A dashboard demo for the Casa Schuck hotel: rooms, arrivals and reservations on one screen.',
-    storyTitle: 'What does the front desk need this morning?',
-    story: 'Check arrivals against room status, then open a reservation. The screens use sample data.',
-    focus: [
-      { label: 'Command center', text: 'Rooms, arrivals, occupancy and alerts at a glance.' },
-      { label: 'Work areas', text: 'Reservations, guests, reviews, leads, analytics and marketing.' },
-      { label: 'Status', text: 'Full demo; no live data yet.' },
-    ],
-    details: [
-      { eyebrow: 'Daily view', title: 'Start with the hotel, not a chart.', body: 'The opening screen puts room status and arriving guests next to occupancy and operational alerts. That gives staff a place to scan the day before moving into a reservation or guest record.' },
-      { eyebrow: 'Prototype boundary', title: 'The whole shape is visible.', body: 'Reservation tables, an occupancy heatmap, channel mix, guest segments and review views are implemented as interface screens. They use local mock records, making the scope of the tool reviewable without implying a live booking or property-management integration.' },
-    ],
-  },
   '/work/spring-stuebner-store': {
     galleryColumns: 2,
     value: "The 34-station plan gives the physical redesign a shared reference. The 27 published room stories and four new décor categories give shoppers a complete setting to consider, then a path to its products or a showroom visit.",
@@ -211,7 +195,6 @@ export const caseCopySystems = {
     headline: 'A business card for the trade-show floor.',
     lead: 'As project lead for the agency Ingenia, I led the project that gave TekniPlex reps a digital card they share with a scan.',
     opener: {
-      challenge: 'Reps traded contact details by hand, and marketing needed the brand kept consistent.',
       role: 'Project lead for the agency Ingenia.',
       collaborators: ['The Ingenia agency team', 'TekniPlex sales, event and marketing teams'],
       scope: ['Request form for reps', 'Branded digital cards', 'QR sharing', 'Phone wallet passes'],

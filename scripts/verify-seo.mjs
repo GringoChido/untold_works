@@ -9,6 +9,11 @@ const root = join(import.meta.dirname, '..');
 const dist = process.env.UNTOLD_DIST ? resolve(process.env.UNTOLD_DIST) : join(root, 'dist');
 const origin = 'https://untold.works';
 const seo = JSON.parse(await readFile(join(root, 'src/data/seo.json'), 'utf8'));
+const faq = JSON.parse(await readFile(join(root, 'src/data/faq.json'), 'utf8'));
+// Pages that sell a service name it as their main entity, so search and AI answer engines can tie the service to its page.
+const servicePages = ['/concept', '/studio', '/studio/catalog', '/studio/commercial', '/studio/every-month', '/websites', '/websites/musicians', '/campaign', '/systems', '/data-studio'];
+const visibleText = (html) => decode((html.match(/<main[\s\S]*?<\/main>/)?.[0] ?? '').replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ');
+const squash = (s) => s.replace(/\s+/g, ' ').trim();
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&#x27;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 const attrs = (tag) => Object.fromEntries([...tag.matchAll(/([\w:-]+)="([^"]*)"/g)].map((m) => [m[1], decode(m[2])]));
 const pages = new Map();
@@ -48,7 +53,27 @@ for (const route of routes) {
   const nodes = scripts.flatMap((s) => s['@graph'] ?? [s]);
   assert(['WebPage', 'CollectionPage', 'ProfilePage', 'ContactPage', 'AboutPage'].includes(seo[route].type), `${route}: page type ${seo[route].type} is not a schema.org page type`);
   for (const type of ['Person', 'Organization', 'WebSite', seo[route].type]) assert(nodes.some((n) => n['@type'] === type), `${route}: missing ${type}`);
-  for (const video of nodes.filter((n) => n['@type'] === 'VideoObject')) for (const key of ['name', 'description', 'contentUrl', 'thumbnailUrl']) assert(video[key], `${route}: VideoObject needs ${key}`);
+  for (const video of nodes.filter((n) => n['@type'] === 'VideoObject')) {
+    for (const key of ['name', 'description', 'contentUrl', 'thumbnailUrl', 'uploadDate', 'duration']) assert(video[key], `${route}: VideoObject needs ${key}`);
+    assert(/^\d{4}-\d{2}-\d{2}$/.test(video.uploadDate), `${route}: VideoObject uploadDate must be an ISO date`);
+  }
+  const studio = nodes.find((n) => n['@type'] === 'Organization');
+  assert(studio.logo?.url && studio.alternateName && studio.description, `${route}: Untold.works needs its logo, alternate name and description`);
+  const offers = studio.hasOfferCatalog?.itemListElement ?? [];
+  assert(offers.length === 6 && offers.every((offer) => routes.includes(new URL(offer.itemOffered.url).pathname) && offer.itemOffered.name), `${route}: Untold.works must list its six services, each on a published page`);
+  const webpage = nodes.find((n) => n['@type'] === seo[route].type);
+  if (servicePages.includes(route)) {
+    const service = webpage.mainEntity;
+    assert(service?.['@type'] === 'Service' && service.name && service.serviceType && service.description && service.url === origin + route, `${route}: service page must name its Service`);
+  }
+  const questions = faq[route] ?? [];
+  const faqPages = nodes.filter((n) => n['@type'] === 'FAQPage');
+  assert.equal(faqPages.length, questions.length ? 1 : 0, `${route}: FAQPage data must match the page's questions`);
+  if (questions.length) {
+    const shown = visibleText(html);
+    assert.deepEqual(faqPages[0].mainEntity.map((q) => [q.name, q.acceptedAnswer.text]), questions, `${route}: FAQPage data must equal src/data/faq.json`);
+    for (const [question, answer] of questions) assert(shown.includes(squash(question)) && shown.includes(squash(answer)), `${route}: question not shown on the page: ${question}`);
+  }
   if (/<video\b/.test(html)) assert(nodes.some((n) => n['@type'] === 'VideoObject') || !html.includes('/video/cl-bailey-factory-event.mp4'), `${route}: film without VideoObject`);
   assert.equal(nodes.filter((n) => n['@type'] === 'Person').length, 1, `${route}: duplicate identity`);
   assert.equal(nodes.find((n) => n['@type'] === 'Person').name, 'Joshua Semolik');
@@ -111,6 +136,7 @@ assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]).so
 assert(!sitemap.includes('<lastmod>'), 'Do not invent page modification dates');
 const videos = await readFile(join(dist, 'video-sitemap.xml'), 'utf8');
 for (const match of videos.matchAll(/<video:(?:content|thumbnail)_loc>(.*?)<\/video:(?:content|thumbnail)_loc>/g)) await access(join(dist, new URL(match[1]).pathname));
+assert.equal((videos.match(/<video:video>/g) ?? []).length, (videos.match(/<video:publication_date>\d{4}-\d{2}-\d{2}<\/video:publication_date>/g) ?? []).length, 'Every film in the video sitemap needs its publication date');
 const redirects = await readFile(join(dist, '_redirects'), 'utf8');
 for (const line of redirects.split('\n').filter((line) => line.trim() && !line.startsWith('#'))) {
   const [from, to, status] = line.trim().split(/\s+/);
@@ -124,5 +150,6 @@ const depth = new Map([['/', 0]]);
 for (const [route, value] of depth) for (const a of pages.get(route).anchors) if (a.origin === origin && pages.has(a.pathname) && !depth.has(a.pathname)) depth.set(a.pathname, value + 1);
 assert.equal(depth.size, routes.length, 'Every page must be reachable from home');
 console.log(`✓ ${routes.length} static pages: unique metadata, canonical URLs, identity and breadcrumb data, valid internal links and fragments`);
+console.log(`✓ ${servicePages.length} service pages name their Service; ${Object.keys(faq).length} pages show their questions and carry matching FAQPage data; every film has its upload date`);
 console.log(`✓ ${assets.size} local asset references; exact sitemap coverage; video sitemap; no orphan pages or stray HTML`);
 console.log(`✓ Every page is within ${Math.max(...depth.values())} links of the homepage`);

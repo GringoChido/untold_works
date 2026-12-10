@@ -1,0 +1,56 @@
+/* The Systems stop, December 2026 (Joshua: "this whole page looks FLAT ... give it more LIFE and Creativity and Depth"):
+   a problem board (portfolio.css), then each system on its own riso band with its pipeline and card, then the line they run as. */
+/* A chapter per system */
+.pf-site .sy-chapter { padding-block: clamp(56px, 7vw, 104px); scroll-margin-top: 16px; }
+.pf-site .sy-chapter-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 40px clamp(32px, 5vw, 88px); align-items: center; padding-top: 16px; border-top: 2px solid currentColor; }
+.pf-site .sy-credit { display: flex; align-items: center; gap: 10px; margin: 2px 0 0; font-size: 14px; font-weight: 750; line-height: 1.4; }
+.pf-site .sy-credit::before { content: ''; flex: none; width: 22px; height: 3px; background: var(--band-plate); }
+.pf-site .sy-chapter .pc-title, .pf-site .sy-chapter .pc-title a { color: inherit; }
+
+/* One line at Billiard Factory: five stations on a wire, a signal running along it, and the loop back to the plan. */
+.pf-site .sy-loop { padding-block: clamp(56px, 7vw, 104px); }
+.pf-site .sy-loop-line { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 clamp(12px, 1.6vw, 24px); margin: clamp(40px, 4.4vw, 64px) 0 0; padding: 0; list-style: none; }
+.pf-site .sy-loop-line::before { content: ''; position: absolute; top: 22px; left: 0; right: 0; height: 2px; background: var(--pf-rule); }
+.pf-site .sy-loop-line::after { content: ''; position: absolute; top: 17px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--riso-orange); box-shadow: 0 0 0 4px rgb(231 99 41 / 25%); opacity: 0; }
+.pf-site .sy-loop-line li { position: relative; display: flex; }
+.pf-site .sy-loop-line :is(a, div) { display: flex; flex-direction: column; gap: 4px; width: 100%; padding: 0 0 4px; color: inherit; text-decoration: none; font-size: 15px; line-height: 1.4; }
+.pf-site .sy-loop-n { display: grid; place-items: center; width: 46px; height: 46px; margin-bottom: 14px; border-radius: 50%; background: var(--paper); color: var(--riso-ink); box-shadow: 3px 3px 0 var(--riso-orange); font-size: 15px; font-weight: 850; font-variant-numeric: tabular-nums; }
+.pf-site .sy-loop-line strong { font-size: clamp(21px, 1.8vw, 27px); font-weight: 850; font-stretch: 85%; line-height: 1.05; letter-spacing: -.02em; }
+.pf-site .sy-loop-verb { color: var(--riso-orange); font-weight: 800; }
+.pf-site .sy-loop-line a strong::after { content: ' →'; font-weight: 700; }
+.pf-site .sy-loop-line a:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.pf-site .sy-loop-back { display: flex; align-items: center; gap: 12px; margin: clamp(28px, 3vw, 40px) 0 0; padding-top: 18px; border-top: 2px dashed var(--pf-rule); font-size: clamp(18px, 1.4vw, 21px); font-weight: 750; }
+.pf-site .sy-loop-back span { color: var(--riso-orange); font-size: 1.5em; line-height: 1; }
+
+/* The pipeline: each step in a box, an arrow into the next, the steps lighting up in turn. */
+.pf-site .sy-flow { display: flex; flex-wrap: wrap; align-items: stretch; row-gap: 12px; margin: 2px 0 0; padding: 0; list-style: none; }
+.pf-site .sy-flow li { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 9px 13px 11px; border: 2px solid currentColor; font-size: 15px; font-weight: 800; line-height: 1.2; }
+.pf-site .sy-flow li:not(:last-child) { margin-right: 34px; }
+.pf-site .sy-flow li:not(:last-child)::after { content: '→'; position: absolute; top: 50%; right: -27px; transform: translateY(-54%); font-size: 18px; font-weight: 800; color: var(--band-plate); }
+.pf-site .sy-flow li span { font-size: 11px; font-weight: 800; letter-spacing: .04em; opacity: .72; font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pf-site .sy-loop-line::after { animation: sy-wire 6s ease-in-out infinite; }
+  .pf-site .sy-flow li { animation: sy-run 5.6s calc(var(--i) * .75s) step-end infinite; }
+}
+@keyframes sy-wire {
+  0% { left: 0; opacity: 0; }
+  6% { opacity: 1; }
+  88% { left: calc(100% - 12px); opacity: 1; }
+  96%, 100% { left: calc(100% - 12px); opacity: 0; }
+}
+@keyframes sy-run {
+  0% { background: var(--band-tag); color: var(--band-tag-ink); border-color: var(--band-tag); }
+  13%, 100% { background: transparent; color: inherit; border-color: currentColor; }
+}
+
+@media (max-width: 1100px) {
+  .pf-site .sy-loop-line { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .pf-site .sy-loop-line::before { top: 0; bottom: 0; left: 22px; right: auto; width: 2px; height: auto; }
+  .pf-site .sy-loop-line::after { display: none; }
+  .pf-site .sy-loop-line :is(a, div) { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 2px 18px; align-items: center; }
+  .pf-site .sy-loop-n { grid-row: span 3; margin: 0; }
+}
+@media (max-width: 760px) {
+  .pf-site .sy-chapter-grid { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,82 @@
+/* The first six months on the Billiard Factory page: the engagement as a wall calendar. Month pages and dated tiles share one grid; an orange thread runs through every date. */
+.six-cal { --six-gap: 22px; }
+.plate-paper { --plate: var(--paper); --plate-ink: var(--ink); --plate-offset: #c96e48; }
+
+/* The calendar grid: 20 cells, so 5, 4, 2 and 1 columns all fill their rows. */
+.six-cal { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: var(--six-gap); row-gap: 44px; margin: clamp(32px, 4vw, 52px) 0 0; padding: 0; list-style: none; }
+.six-cell { position: relative; display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; min-width: 0; scroll-margin-top: 16px; }
+
+/* The thread and its pins */
+.six-date { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0; padding: 20px 0 12px; font-size: 14px; font-weight: 800; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.six-date::before { content: ''; position: absolute; top: 0; left: 0; right: calc(-1 * var(--six-gap)); height: 5px; background: var(--orange); transform-origin: left; }
+.six-pin { position: absolute; top: -6px; left: 0; width: 17px; height: 17px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 3px var(--paper); }
+.six-month .six-pin { border-radius: 0; background: var(--plate); box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--ink); }
+.is-next .six-date::before { background: repeating-linear-gradient(90deg, var(--orange) 0 12px, transparent 12px 20px); }
+.six-event.is-next .six-pin { background: var(--paper); box-shadow: inset 0 0 0 3px var(--ink), 0 0 0 3px var(--paper); }
+.six-flag { padding: 2px 7px; background: var(--ink); color: var(--paper); font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+
+/* Art: one 4:3 frame for photos, logos, type and month pages */
+.six-art {
+  position: relative; container-type: inline-size; aspect-ratio: 4 / 3; overflow: hidden; margin: 0 8px 8px 0;
+  background: var(--plate); color: var(--plate-ink); box-shadow: 8px 8px 0 var(--plate-offset); transition: box-shadow .5s var(--ease-out-expo, ease);
+}
+.six-art img { display: block; width: 100%; height: 100%; transition: transform .9s var(--ease-out-expo, ease); }
+.six-art--logo { display: grid; place-items: center; box-shadow: inset 0 0 0 2px var(--ink), 8px 8px 0 var(--plate-offset); }
+.six-art--logo img.six-logo { width: 64%; height: auto; }
+.six-type { position: absolute; inset: 7cqi 7cqi auto; display: block; font-weight: 900; font-stretch: 62%; line-height: .86; letter-spacing: -.02em; text-wrap: balance; }
+.six-event:hover .six-art { box-shadow: 4px 4px 0 var(--plate-offset); }
+.six-event:hover .six-art--logo { box-shadow: inset 0 0 0 2px var(--ink), 4px 4px 0 var(--plate-offset); }
+.six-event:hover .six-art--image img { transform: scale(1.03); }
+
+/* A month is a calendar page: the number large behind, the name set to fill the width. */
+.six-month-n { position: absolute; top: -.08em; right: 4cqi; font-size: 64cqi; font-weight: 900; font-stretch: 62%; line-height: 1; letter-spacing: -.04em; opacity: .2; font-variant-numeric: tabular-nums; }
+.pf-site .six-cal .six-month-name { position: absolute; left: 7cqi; bottom: 6cqi; margin: 0; font-weight: 900; font-stretch: 62%; line-height: .84; letter-spacing: -.02em; text-shadow: none; animation: none; }
+.six-month.is-next .six-art { outline: 3px dashed var(--plate-ink); outline-offset: -12px; }
+
+/* Text under each tile */
+.six-text { margin: 0; padding-top: 12px; }
+.pf-site .six-what { margin: 0; font-size: 19px; font-weight: 800; font-stretch: 85%; line-height: 1.1; letter-spacing: -.02em; text-shadow: none; animation: none; }
+.six-what a { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size .4s var(--ease-out-quart, ease); }
+.six-cell:hover .six-what a { background-size: 100% 2px; }
+.six-note { margin: 6px 0 0; font-size: 14px; line-height: 1.45; }
+.six-credit { margin: 6px 0 0; font-size: 12px; line-height: 1.4; color: var(--pf-muted); }
+.six-count { font-size: 14px; font-weight: 700; color: var(--pf-muted); }
+.six-cell:has(.pf-stretch:focus-visible) { outline: 3px solid var(--focus-ring, var(--orange-text)); outline-offset: 6px; }
+
+/* Where each row ends, the thread stops at the edge. */
+.six-cell:nth-child(5n) .six-date::before { right: 0; }
+
+@media (max-width: 1279px) {
+  .six-cal { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .six-cell:nth-child(5n) .six-date::before { right: calc(-1 * var(--six-gap)); }
+  .six-cell:nth-child(4n) .six-date::before { right: 0; }
+}
+@media (max-width: 999px) {
+  .six-cal { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .six-cell:nth-child(4n) .six-date::before { right: calc(-1 * var(--six-gap)); }
+  .six-cell:nth-child(2n) .six-date::before { right: 0; }
+}
+/* Phones: one column, each date a row with its picture beside the words. */
+@media (max-width: 599px) {
+  .six-cal { --six-gap: 0px; }
+  .six-cal { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
+  .six-cell { grid-row: auto; grid-template-rows: auto auto; grid-template-columns: minmax(0, .42fr) minmax(0, .58fr); column-gap: 14px; }
+  .six-cell .six-date::before { right: 0; }
+  .six-date { grid-column: 1 / -1; }
+  .six-art { grid-column: 1; margin: 0 6px 6px 0; box-shadow: 6px 6px 0 var(--plate-offset); }
+  .six-text { grid-column: 2; padding-top: 0; }
+  .six-month .six-art { grid-column: 1 / -1; aspect-ratio: auto; height: 92px; }
+  .pf-site .six-cal .six-month-name { font-size: min(64px, 17vw) !important; bottom: 12px; left: 16px; }
+  .six-month-n { font-size: 120px; top: -18px; right: 12px; }
+  .six-month .six-count { grid-column: 1 / -1; padding-top: 8px; }
+  .pf-site .six-what { font-size: 18px; }
+  .six-type { inset: 8cqi 8cqi auto; }
+}
+
+/* The thread draws itself in as each row scrolls into view. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .six-date::before { animation: six-draw linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+  }
+}
+@keyframes six-draw { from { transform: scaleX(0); } }

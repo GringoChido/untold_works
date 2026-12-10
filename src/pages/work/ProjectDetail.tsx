@@ -6,6 +6,7 @@ import { ShopifyShowcase } from './ShopifyShowcase';
 import { NotFound } from '../NotFound';
 import { CaseFilm } from '../../components/CaseFilm';
 import { CaseNext } from '../../components/CaseNext';
+import { CaseProblem } from '../../components/CaseProblem';
 import { CaseOpener } from '../../components/CaseOpener';
 import { ContentFactoryDay, ContentFactoryMonth } from '../../components/ContentFactoryShowcase';
 import { Footer } from '../../components/Footer';
@@ -77,6 +78,7 @@ export const ProjectDetail = () => {
           <>
             <section className="pb-8 pt-10 md:pb-10 md:pt-14" aria-labelledby="project-title">
               <p className="lbl m-0 text-[13px]">{project.name}</p>
+              <CaseProblem />
               <h1 id="project-title" className="cs-h1 cs-h1--compact mt-5 break-words">
                 {copy.headline}
               </h1>

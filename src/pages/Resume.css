@@ -163,7 +163,7 @@
   .pf-site .pf-resume-note { grid-column: 2; grid-row: 2; margin: 0; font-size: 8.6pt; line-height: 1.3; color: #4a4a44; text-align: right; }
   .pf-site .pf-resume-bullets { gap: 2pt; margin-top: 3pt; }
   .pf-site .pf-resume-bullets li { max-width: none; padding-left: 10pt; font-size: 9.6pt; line-height: 1.38; }
-  .pf-site .pf-resume-bullets li::before { content: '–'; top: 0; width: auto; height: auto; background: none; }
+  .pf-site .pf-resume-bullets li::before { content: '•'; top: 0; width: auto; height: auto; background: none; }
 
   .pf-site .pf-resume-earlier { margin-top: 11pt; padding: 5pt 0 0; border-top: 1pt solid #1f1f1b; }
   .pf-site .pf-resume-earlier > h2 { margin-bottom: 4pt; }
@@ -183,7 +183,10 @@
   .pf-site .pf-resume-education ul { gap: 3pt; margin: 0; }
   .pf-site .pf-resume-education li { display: block; font-size: 9.6pt; line-height: 1.36; }
   .pf-site .pf-resume-education strong { font-size: 9.6pt; }
-  .pf-site .pf-resume-education strong::after { content: ' — '; font-weight: 400; }
+  .pf-site .pf-resume-education strong::after { content: ', '; font-weight: 400; }
   .pf-site .pf-resume-education span + span { display: block; }
   .pf-site .pf-resume-languages p { margin: 0; font-size: 9.6pt; }
 }
+
+@media print { .resume-download { display: none; } }
+@media print { .pf-resume :is(h1, h2, h3) { text-shadow: none !important; } }

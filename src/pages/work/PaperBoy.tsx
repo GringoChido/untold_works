@@ -1,5 +1,6 @@
 import { CaseFilm } from '../../components/CaseFilm';
 import { CaseNext } from '../../components/CaseNext';
+import { CaseProblem } from '../../components/CaseProblem';
 import { Footer } from '../../components/Footer';
 import { Header } from '../../components/Header';
 import { Layout } from '../../components/Layout';
@@ -30,11 +31,12 @@ export const PaperBoy = () => {
 
   return (
     <Layout>
-      <Header crumbs={[{ label: 'Work', to: '/work' }, { label: 'Story', to: '/story' }, { label: 'PaperBoy for Big Al’s' }]} />
+      <Header crumbs={[{ label: 'Work', to: '/work' }, { label: 'Studio', to: '/studio' }, { label: 'PaperBoy for Big Al’s' }]} />
       <main id="main" ref={reveal} className="cs-page pb-page flex flex-col">
         <section className="pb-story" aria-labelledby="paperboy-title">
           <div className="pb-story-copy">
             <p className="pf-meta">Big Al’s / PaperBoy <span>0:56 · Launch film</span></p>
+            <CaseProblem />
             <h1 id="paperboy-title" className="cs-h1">An arcade classic, with a new spin.</h1>
             <p className="cs-lead">The original Paperboy game was the spark. I built Big Al’s an arcade, a character and a neighborhood story.</p>
             <p className="pb-direction">Yellow cap. Red bike. Gold chain. A new kind of delivery.</p>

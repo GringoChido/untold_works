@@ -1,4 +1,5 @@
 import { CaseNext } from '../../components/CaseNext';
+import { CaseProblem } from '../../components/CaseProblem';
 import { CaseOpener } from '../../components/CaseOpener';
 import { Footer } from '../../components/Footer';
 import { Header } from '../../components/Header';
@@ -42,10 +43,11 @@ export const Savor = () => {
 
   return (
     <Layout>
-      <Header crumbs={[{ label: 'Work', to: '/work' }, { label: 'Experience', to: '/experience' }, { label: 'Savor' }]} />
+      <Header crumbs={[{ label: 'Work', to: '/work' }, { label: 'Websites', to: '/websites' }, { label: 'Savor' }]} />
       <main id="main" ref={reveal} className="cs-page flex flex-col">
         <section className="cs-hero" aria-labelledby="savor-title">
           <p className="pf-meta">Savor <span>Agency collaboration with IDW Studio</span></p>
+          <CaseProblem />
           <div className="cs-hero-grid">
             <h1 id="savor-title" className="cs-h1 cs-h1--statement">Explain unfamiliar food technology through familiar food.</h1>
             <p className="cs-lead">Savor makes fats from carbon. The site starts with food people know, then explains the process.</p>
@@ -63,7 +65,6 @@ export const Savor = () => {
         </figure>
 
         <CaseOpener
-          challenge="Give visitors a familiar way into an unfamiliar ingredient."
           role="Website and content storytelling. IDW Studio led the brief, production and post."
           collaborators={['IDW Studio', 'Savor’s team', 'Chef Series kitchens']}
           scope={['Website story', 'Content storytelling', 'Chef Series content']}

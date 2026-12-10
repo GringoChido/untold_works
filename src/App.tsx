@@ -5,47 +5,62 @@ import { ProjectInquiries } from './components/ProjectInquiries';
 import { pageComponent } from './pageLoader';
 const About = pageComponent('About');
 const Category = pageComponent('Category');
+const Websites = pageComponent('Websites');
+const Systems = pageComponent('Systems');
+const Musicians = pageComponent('Musicians');
+const Concept = pageComponent('Concept');
 const Home = pageComponent('Home');
 const Work = pageComponent('Work');
 const MarketingIntelligence = pageComponent('MarketingIntelligence');
 const Contact = pageComponent('Contact');
 const Resume = pageComponent('Resume');
+const Privacy = pageComponent('Privacy');
 const NotFound = pageComponent('NotFound');
-const ElenaPinderhughes = pageComponent('ElenaPinderhughes');
+const ArtistSites = pageComponent('ArtistSites');
 const EngineRoom = pageComponent('EngineRoom');
 const GlasperBlueNote = pageComponent('GlasperBlueNote');
 const LalahHathaway = pageComponent('LalahHathaway');
 const LandingPages = pageComponent('LandingPages');
+const BlackRadioExperience = pageComponent('BlackRadioExperience');
 const Noxguard = pageComponent('Noxguard');
 const ProjectDetail = pageComponent('ProjectDetail');
 const BilliardFactoryEngagement = pageComponent('BilliardFactoryEngagement');
 const Savor = pageComponent('Savor');
 const HolidayGiftGuide = pageComponent('HolidayGiftGuide');
 const Succabone = pageComponent('Succabone');
-const PhotoVideo = pageComponent('PhotoVideo');
+const PhotoStudio = pageComponent('PhotoStudio');
+const PhotoStudioCommercial = pageComponent('PhotoStudioCommercial');
+const PhotoStudioCatalog = pageComponent('PhotoStudioCatalog');
+const PhotoStudioEveryMonth = pageComponent('PhotoStudioEveryMonth');
 const PaperBoy = pageComponent('PaperBoy');
 const BuyingGuides = pageComponent('BuyingGuides');
-const FirstSixMonths = pageComponent('FirstSixMonths');
 
 /** Retired routes, each to the place its content now lives (mirrored as 301s in scripts/legacy-redirects.txt). */
 const retired: [string, string][] = [
-  ['/work/kibok-coffee', '/experience'],
-  ['/work/casa-schuck', '/experience'],
-  ['/work/regal-billiards', '/experience'],
-  ['/work/lexington-billiards-and-spas', '/experience'],
-  ['/work/voztre', '/experience'],
-  ['/work/village-tenders', '/experience'],
-  ['/work/messes-happen', '/story'],
+  ['/work/kibok-coffee', '/websites'],
+  ['/work/casa-schuck', '/websites'],
+  ['/work/casa-schuck-ops-dashboard', '/systems'],
+  ['/work/regal-billiards', '/websites'],
+  ['/work/lexington-billiards-and-spas', '/websites'],
+  ['/work/voztre', '/websites'],
+  ['/work/village-tenders', '/websites'],
+  ['/work/messes-happen', '/studio'],
+  ['/story', '/studio'],
+  ['/first-six-months', '/work/billiard-factory-and-c-l-bailey#first-six-months'],
+  ['/work/elena-pinderhughes', '/work/artist-sites#elena-pinderhughes'],
+  ['/work/derrick-hodge', '/work/artist-sites#derrick-hodge'],
+  ['/work/qmillion', '/work/artist-sites#qmillion'],
+  ['/work/second-son-productions', '/work/artist-sites#second-son-productions'],
   ['/marketing-intelligence', '/data-studio'],
   ['/work-together', '/contact'],
   ['/for-your-business', '/'],
   ['/consulting', '/contact'],
   ['/brand-and-product', '/concept'],
   ['/platforms', '/systems'],
-  ['/websites', '/experience'],
+  ['/experience', '/websites'],
   ['/campaigns', '/campaign'],
-  ['/photography-and-video', '/story'],
-  ['/art-of-prompting', '/story#how-its-made'],
+  ['/photography-and-video', '/studio'],
+  ['/art-of-prompting', '/studio/catalog#anatomy'],
   ['/how-we-help', '/contact'],
   ['/website-design-rebuilds', '/contact'],
   ['/site-map', '/work'],
@@ -54,7 +69,6 @@ const retired: [string, string][] = [
   ['/work/art-science-and-r-r-now-release-films', '/work/robert-glasper-blue-note#release-films'],
   ['/work/robtober', '/work/robert-glasper-blue-note#robtober'],
   ['/work/blue-note-los-angeles', '/work/robert-glasper-blue-note#blue-note-los-angeles'],
-  ['/work/black-radio-experience', '/work/robert-glasper-blue-note#black-radio-experience'],
   ['/work/color-of-noize', '/work/robert-glasper-blue-note#color-of-noize'],
   ['/work/savor-chef-series', '/work/savor#chef-series'],
 ];
@@ -128,21 +142,25 @@ export const App = () => (
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/work" element={<Work />} />
-        <Route path="/first-six-months" element={<FirstSixMonths />} />
-        <Route path="/concept" element={<Category slug="concept" />} />
-        <Route path="/story" element={<PhotoVideo />} />
-        <Route path="/experience" element={<Category slug="experience" />} />
+        <Route path="/concept" element={<Concept />} />
+        <Route path="/studio" element={<PhotoStudio />} />
+        <Route path="/studio/commercial" element={<PhotoStudioCommercial />} />
+        <Route path="/studio/catalog" element={<PhotoStudioCatalog />} />
+        <Route path="/studio/every-month" element={<PhotoStudioEveryMonth />} />
+        <Route path="/websites" element={<Websites />} />
+        <Route path="/websites/musicians" element={<Musicians />} />
         <Route path="/campaign" element={<Category slug="campaign" />} />
-        <Route path="/systems" element={<Category slug="systems" />} />
+        <Route path="/systems" element={<Systems />} />
         <Route path="/data-studio" element={<MarketingIntelligence />} />
         <Route path="/work/landing-pages" element={<LandingPages />} />
+        <Route path="/work/black-radio-experience" element={<BlackRadioExperience />} />
         <Route path="/work/engine-room" element={<EngineRoom />} />
         <Route path="/work/noxguard" element={<Noxguard />} />
         <Route path="/work/billiard-factory-and-c-l-bailey" element={<BilliardFactoryEngagement />} />
         <Route path="/work/robert-glasper-blue-note" element={<GlasperBlueNote />} />
         <Route path="/work/savor" element={<Savor />} />
         <Route path="/work/lalah-hathaway" element={<LalahHathaway />} />
-        <Route path="/work/elena-pinderhughes" element={<ElenaPinderhughes />} />
+        <Route path="/work/artist-sites" element={<ArtistSites />} />
         <Route path="/work/holiday-gift-guide" element={<HolidayGiftGuide />} />
         <Route path="/work/succabone-supper-club" element={<Succabone />} />
         <Route path="/work/paperboy" element={<PaperBoy />} />
@@ -150,6 +168,7 @@ export const App = () => (
         <Route path="/work/:slug" element={<ProjectDetail />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/resume" element={<Resume />} />
+        <Route path="/privacy" element={<Privacy />} />
         <Route path="/about" element={<About />} />
         {retired.map(([from, to]) => <Route key={from} path={from} element={<Navigate to={to} replace />} />)}
         <Route path="*" element={<NotFound />} />

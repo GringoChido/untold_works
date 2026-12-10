@@ -1,7 +1,9 @@
 // Acceptance check on the prerendered build: the six-stop chain, one home stop per project, card art rules,
 // the hiring journey, and the claims that must stay out.
+import { createHash } from 'crypto';
 import { readdir, readFile, stat } from 'fs/promises';
 import { basename, join, resolve } from 'path';
+import sharp from 'sharp';
 import { projects, routes, stopRoutes, stops } from './routes.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -30,17 +32,35 @@ const expectIn = (text, needle, where) => {
 };
 
 // 1. The six stops, in order, with the rail on every page.
-const STOP_ORDER = ['/concept', '/story', '/experience', '/campaign', '/systems', '/data-studio'];
+const STOP_ORDER = ['/concept', '/studio', '/websites', '/campaign', '/systems', '/data-studio'];
 if (JSON.stringify(stopRoutes) !== JSON.stringify(STOP_ORDER)) fail('stops: expected ' + STOP_ORDER.join(' ') + ', got ' + stopRoutes.join(' '));
 const html = new Map();
 for (const route of routes) {
   try { html.set(route, await pageHtml(route)); } catch { fail(route + ': not prerendered'); }
 }
+// December 9, 2026 (Joshua: "THERE MUST BE CONSISTENCY"): all six stop pages open the same way, the stop header with its number, name, problem and how I help, before anything else in main.
+for (const route of STOP_ORDER) {
+  const main = (html.get(route) ?? '').match(/<main\b[\s\S]*$/)?.[0] ?? '';
+  const first = main.indexOf('<header class="stop-head"');
+  const h1 = main.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '';
+  const stop = stops.find((entry) => '/' + entry.slug === route || (entry.slug === 'data-studio' && route === '/data-studio'));
+  if (first < 0) fail(route + ': the stop header is missing');
+  else if (/<(section|figure|video|img)\b/.test(main.slice(0, first))) fail(route + ': something sits above the stop header');
+  if (stop && decode(h1).trim() !== stop.name) fail(route + ': the h1 must be the stop name, got ' + decode(h1));
+  if ((main.match(/<h1\b/g) ?? []).length !== 1) fail(route + ': one h1 only');
+}
+// December 9, 2026 (Joshua: "We need ONE NAV!"): the header holds one menu, the six stops in order then About and Contact, and nothing in the header repeats it.
+const NAV_ORDER = [...STOP_ORDER, '/about', '/contact'];
 for (const [route, page] of html) {
-  const rail = page.match(/<nav class="chain-rail"[\s\S]*?<\/nav>/)?.[0];
-  if (!rail) { fail(route + ': chain rail missing'); continue; }
-  const hrefs = [...rail.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
-  if (JSON.stringify(hrefs) !== JSON.stringify(STOP_ORDER)) fail(route + ': chain rail out of order');
+  const header = page.match(/<header class="site-header[\s\S]*?<\/header>/)?.[0] ?? '';
+  const nav = header.match(/<nav aria-label="Primary"[\s\S]*?<\/nav>/)?.[0];
+  if (!nav) { fail(route + ': primary menu missing'); continue; }
+  const hrefs = [...nav.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+  if (JSON.stringify(hrefs) !== JSON.stringify(NAV_ORDER)) fail(route + ': menu must be the six stops then About and Contact, got ' + hrefs.join(' '));
+  if (/chain-rail/.test(page)) fail(route + ': a second stop menu is back');
+  const crumbs = header.match(/<nav aria-label="Breadcrumb"[\s\S]*?<\/nav>/)?.[0] ?? '';
+  if (NAV_ORDER.includes(route) && crumbs) fail(route + ': breadcrumb repeats the menu on a menu page');
+  if (header.match(/<nav aria-label="Primary"/g)?.length !== 1) fail(route + ': more than one primary menu');
   if (/January 2025|Jan 2025/.test(decode(page))) fail(route + ': Billiard Factory dated to January 2025');
   if (/Film unavailable|Film could not load|The player could not load/.test(decode(page))) fail(route + ': transient media error saved into the page');
 }
@@ -48,7 +68,9 @@ for (const [route, page] of html) {
 // 2. Every project is filed once: a card on its home stop page only, and listed on /work.
 const cardsOn = (page) => [...page.matchAll(/data-card="([^"]+)"/g)].map((m) => m[1]);
 const work = html.get('/work') ?? '';
-if (projects.length !== 34) fail('projects: expected 34, found ' + projects.length);
+// December 9, 2026: /work is a compact index (Joshua: "Compact index"). Picture cards live only on the stop pages.
+if (/<article class="pc"/.test(work) || /<img /.test(mainOf(work))) fail('/work: picture cards or images on the index');
+if (projects.length !== 31) fail('projects: expected 31, found ' + projects.length);
 for (const project of projects) {
   const page = html.get(project.projectPage);
   if (!page) continue;
@@ -68,15 +90,99 @@ for (const stop of stops) {
   if (!page) continue;
   const text = decode(page);
   expectIn(text, stop.line, '/' + stop.slug);
-  expectIn(text, stop.aiLine, '/' + stop.slug);
+  if (stop.aiLine) expectIn(text, stop.aiLine, '/' + stop.slug);
   expectIn(text, stop.thread, '/' + stop.slug);
+  if (stop.slug !== 'studio') {
+    expectIn(text, 'How I help', '/' + stop.slug); expectIn(text, stop.lead, '/' + stop.slug);
+    const [problem, help, ai] = [stop.line, 'How I help', stop.aiLine].map((needle) => text.indexOf(needle));
+    if (!(problem < help && help < ai)) fail('/' + stop.slug + ': the stop must open on the problem, then how I help, then the AI line');
+  }
+}
+// December 9, 2026 (Joshua: "remove PaperBoy, the Factory Event and the Holiday spot were made with AI."; the Websites card
+// "needs to be ... the Home page of https://succabonesupperclub.com/").
+for (const [route, page] of html) if (decode(page).includes('the Holiday spot were made with AI')) fail(route + ': the removed Studio AI line is back');
+// December 9, 2026 (Joshua: "Yes, drop it"): the /studio line "PaperBoy and the product films were made with AI." stays gone.
+for (const [route, page] of html) if (decode(page).includes('the product films were made with AI')) fail(route + ': the removed Selected work AI line is back');
+if (projects.find((project) => project.projectPage === '/work/succabone-supper-club')?.card.src !== 'succabone-home-live.jpg') fail('Websites card: Succabone must show its live homepage');
+// December 9, 2026 (Joshua: "I just want to shift messaging"): pages lead with the visitor's problem and how I help, not with what I did.
+for (const [route, page] of html) for (const phrase of ['How I lead it', 'The story keeps moving after launch', 'What this shows about how I work']) if (decode(page).toLowerCase().includes(phrase.toLowerCase())) fail(route + ': old portfolio framing: ' + phrase);
+// December 9, 2026 (Joshua: "Start case pages"): every case opens on the problem it solved, above its headline.
+{
+  const caseProblems = JSON.parse(await readFile(join(ROOT, 'src/data/caseProblems.json'), 'utf8'));
+  const caseRoutes = [...projects.map((project) => project.projectPage).filter((route) => route.startsWith('/work/')), '/work/billiard-factory-and-c-l-bailey'];
+  for (const route of caseRoutes) {
+    const page = html.get(route) ?? '';
+    const problem = caseProblems[route];
+    if (!problem) { fail(route + ': no problem line in src/data/caseProblems.json'); continue; }
+    if (/[–—]/.test(problem) || /\b(?:small|lets?|dead)\b/i.test(problem)) fail(route + ': the problem line breaks the copy rules');
+    const at = page.indexOf('class="case-problem"');
+    if (at < 0 || at > page.indexOf('<h1')) fail(route + ': the problem must sit above the headline');
+    const text = decode(page);
+    expectIn(text, 'The problem ' + problem, route);
+    if (text.split(problem).length !== 2) fail(route + ': the problem line appears more than once');
+  }
+  for (const route of Object.keys(caseProblems)) if (!caseRoutes.includes(route)) fail('src/data/caseProblems.json: no case page at ' + route);
+  for (const [route, page] of html) if ((page.match(/id="at-a-glance"[\s\S]*?<\/section>/)?.[0] ?? '').includes('The challenge')) fail(route + ': the opener repeats the problem as "The challenge"');
+}
+// December 2026: Concept tells the first stop as four moves, each with real work beside it, before its cards.
+// Collect opens on the NBA Entertainment logo Joshua supplied (December 9), cleaned up, in place of a tape timecode.
+{
+  const concept = html.get('/concept') ?? '';
+  let last = -1;
+  for (const id of ['collect', 'connect', 'choose', 'carry']) { const at = concept.indexOf('id="' + id + '"'); if (at <= last) fail('/concept: move missing or out of order: ' + id); last = at; }
+  if (concept.indexOf('id="carry"') > concept.indexOf('data-card')) fail('/concept: the four moves must come before the cards');
+  for (const src of ['/images/spring-gallery-collections-live-', '/images/tierra-pitch-in-the-room-']) expectIn(concept, src, '/concept');
+  // December 9, 2026 (Joshua: "it's a link to my About Page!!! This is the First thing I'm introducing to try and get A CLIENT"; "The DATA Studio is the FINAL GOAL"):
+  // Collect is the first audit of what a brand already has, not Joshua's 1999 story, and it points to where the work ends, Data Studio.
+  const collect = concept.slice(concept.indexOf('id="collect"'), concept.indexOf('id="connect"'));
+  if (/href="\/about"/.test(collect) || /NBA|Beta tapes/.test(decode(collect))) fail('/concept: Collect must be about the client, not the About story');
+  if (!collect.includes('href="/data-studio"') || !collect.includes('class="cx-inv"')) fail('/concept: Collect takes stock of what the brand has and points to Data Studio');
+  const asks = concept.match(/<ol class="cx-asks">[\s\S]*?<\/ol>/)?.[0] ?? '';
+  const end = concept.match(/<section[^>]*id="the-end"[\s\S]*?<\/section>/)?.[0] ?? '';
+  if (!end.includes('href="/data-studio"')) fail('/concept: Start with the end must link Data Studio');
+  // The live app's own menu, read on December 9, 2026: fifteen views, Chat included.
+  const liveViews = ['Home', 'Today', 'All KPIs', 'Sales', 'Ads', 'TV', 'Email', 'Social', 'Leads', 'Chat', 'Customers', 'Traffic', 'Behaviour', 'Why', 'Notes'];
+  for (const view of liveViews) if (!end.includes('<strong>' + view + '</strong>')) fail('/concept: Start with the end is missing the ' + view + ' view');
+  for (const feed of asks.match(/class="cx-asks-feeds"[\s\S]*?<\/p>/g) ?? []) for (const name of decode(feed).replace(/^.*?Shows up in/i, '').split('·').map((n) => n.trim()).filter(Boolean)) if (name !== 'Every view' && !liveViews.includes(name)) fail('/concept: a first question feeds "' + name + '", which is not a Data Studio view');
+  if ((asks.match(/<li>/g) ?? []).length !== 8 || (asks.match(/cx-asks-feeds/g) ?? []).length !== 8) fail('/concept: eight first questions, each saying where its answer shows up');
+  // December 9, 2026 (Joshua: "i HATE the Hero Image!"; "this is the DOORWAY to getting the Client"): the AI artwork hero is gone. Concept opens on the
+  // stop header, then six starting points in the visitor's words, each linked to its proof, what you walk away with, the moves, questions and one ask.
+  if (/untold-idea-form|Loose threads in\./.test(concept)) fail('/concept: the AI artwork hero is back');
+  const starts = ['discovery', 'analysis', 'exploring-ai', 'brand', 'rebrand', 'onboarding'];
+  for (const id of starts) {
+    const card = concept.match(new RegExp('<li[^>]*id="' + id + '"[\\s\\S]*?</li>'))?.[0] ?? '';
+    if (!card) fail('/concept: starting point missing: ' + id);
+    else if (!/<h3>“[^<]+”<\/h3>/.test(card) || !/href="\/(work\/|data-studio|concept#)/.test(card)) fail('/concept: ' + id + ' needs the visitor’s words and its proof');
+  }
+  const at = (needle) => concept.indexOf(needle);
+  // Joshua: "Questions people ask first. this needs to be Higher".
+  const order = [at('class="stop-head"'), at('id="cx-start-title"'), at('id="cx-questions-title"'), at('id="cx-end-title"'), at('id="cx-asks-title"'), at('id="cx-handoff-title"'), at('id="collect"'), at('id="cx-cta-title"'), at('data-card')];
+  if (order.some((n, i) => n < 0 || (i && n < order[i - 1]))) fail('/concept: stop header, starting points, questions people ask, the end, the questions I ask, what you walk away with, the moves, the ask, then the cards');
+  for (const phrase of ['Where do you want to start?', 'Questions people ask first.', 'The questions I ask first.', 'Things your team can use on Monday.', 'Start with a conversation.']) expectIn(decode(concept), phrase, '/concept');
+  // December 9, 2026: each move opens on what the visitor gets; the story behind it follows, nothing removed.
+  for (const phrase of ['How your idea gets made', 'Before anything gets made, we find out what’s true', 'Your pieces already share something.', 'You get options worth choosing between', 'An idea is finished when other people can run with it', '27 rooms you can shop', 'All three approved, launching February.']) expectIn(decode(concept), phrase, '/concept');
+  const ids = ['collect', 'connect', 'choose', 'carry'];
+  ids.forEach((id, i) => {
+    const move = concept.slice(concept.indexOf('id="' + id + '"'), i < ids.length - 1 ? concept.indexOf('id="' + ids[i + 1] + '"') : undefined);
+    const first = move.slice(move.indexOf('</h3>')).match(/<p\b[^>]*>/)?.[0] ?? '';
+    if (!first.includes('cx-gain')) fail('/concept: the ' + id + ' move must open on what the visitor gets');
+  });
 }
 // Lead cards appear on home (each stop's first lead) and only there besides stop pages, /work and next-case links.
 const home = html.get('/') ?? '';
+// December 2026: What's next? closes on the London grand opening marquee, credited to its photographer.
+expectIn(home, '/images/blue-note-london-storefront-1600.webp', 'home close');
+// December 9, 2026 (Joshua: Home stop cards show "what Potential Clients are looking for", not the project): each stop keeps
+// its first lead's own art, marked data-card-art. The art may sit nowhere else but Home. Later on December 9 (Joshua: "When I click
+// on these card Images, they shouldnt go to the Project, they should go to the category Page"): the art opens its stop page.
+const homeArt = new Map([...mainOf(home).matchAll(/<a\b[^>]*data-card-art="([^"]+)"[\s\S]*?<\/a>/g)].map((m) => [m[1], m[0]]));
 for (const stop of stops) {
   const first = stop.projects.find((project) => project.tier === 'lead');
-  if (first && !cardsOn(home).includes(first.projectPage)) fail('home: first lead card missing for ' + stop.name);
+  const art = first && homeArt.get(first.projectPage);
+  if (first && (!art || !art.includes('href="/' + stop.slug + '"'))) fail('home: first lead art missing or not linked to its stop page for ' + stop.name);
+  if (art && first.projectPage !== '/' + stop.slug && art.includes('href="' + first.projectPage + '"')) fail('home: the ' + stop.name + ' art must open the stop page, not the project');
 }
+for (const [route, page] of html) if (route !== '/' && page.includes('data-card-art=')) fail(route + ': lead art outside a card belongs on Home only');
 for (const [route, page] of html) {
   if (route === '/work' || stopRoutes.includes(route)) continue;
   const records = cardsOn(page).filter((card) => projects.find((project) => project.projectPage === card)?.tier === 'record');
@@ -118,58 +224,303 @@ for (const [route, page] of html) {
 }
 // December 2026: no repeats across the site. Outside project cards, a card's art appears only on its own project
 // page, and every other image appears on one page. Collaborator logos are the one shared set.
+// A Studio tile's art follows the same rule: besides the tile, it may appear only on the one page the tile opens.
+const tileOwner = new Map();
+for (const [target, link] of homeArt) for (const names of imagesIn(link)) for (const name of names) {
+  if (owner.get(name) !== target) fail(`home lead art: ${name} is not the card art of ${target}`);
+}
+for (const [route, page] of html) {
+  for (const tile of mainOf(page).match(/<a\b[^>]*data-tile="[^"]+"[\s\S]*?<\/a>/g) ?? []) {
+    const target = tile.match(/data-tile="([^"]+)"/)[1];
+    for (const names of imagesIn(tile)) for (const name of names) {
+      if (owner.has(name) || (tileOwner.has(name) && tileOwner.get(name) !== target)) fail(`tile art: ${name} on ${route} belongs to ${owner.get(name) ?? tileOwner.get(name)}`);
+      tileOwner.set(name, target);
+    }
+  }
+}
 const bodyPages = new Map();
 for (const [route, page] of html) {
   const body = mainOf(page)
     .replace(/<li\b[^>]*aria-hidden="true"[^>]*>[\s\S]*?<\/li>/g, '')
     .replace(/<article class="pc"[\s\S]*?<\/article>/g, '')
+    .replace(/<a\b[^>]*data-card-art="[^"]+"[\s\S]*?<\/a>/g, '')
+    .replace(/<a\b[^>]*data-tile="[^"]+"[\s\S]*?<\/a>/g, '')
     .replace(/<img\b[^>]*src="\/images\/collaborators\/[^>]*>/g, '');
   for (const names of imagesIn(body)) for (const name of names) bodyPages.set(name, (bodyPages.get(name) ?? new Set()).add(route));
 }
 for (const [name, pages] of bodyPages) {
-  const own = owner.get(name);
+  const own = owner.get(name) ?? tileOwner.get(name);
   const elsewhere = own ? [...pages].filter((route) => route !== own) : pages.size > 1 ? [...pages] : [];
   if (elsewhere.length) fail(own ? `repeat: ${own}'s card art ${name} also appears on ${elsewhere.join(', ')}` : `repeat: image ${name} appears on ${elsewhere.join(', ')}`);
+}
+
+// The Studio, December 2026: the same picture under any name. Every image, poster and film in <main> is compared by
+// file content and, for images, by a 16 x 16 difference hash plus colour, so one frame saved under two names or sizes
+// still counts as one. Card art may also appear on its own project page; a Studio tile's art may also appear on the
+// page the tile opens (data-tile). Every other picture appears on one page, and every film plays on one page.
+const elementsIn = (fragment) => {
+  const found = [];
+  let rest = fragment;
+  for (const pattern of [/<video\b[\s\S]*?<\/video>/g, /<picture\b[\s\S]*?<\/picture>/g]) {
+    for (const match of rest.match(pattern) ?? []) { found.push(match); rest = rest.replace(match, ''); }
+  }
+  return [...found, ...(rest.match(/<img\b[^>]*>/g) ?? [])];
+};
+const urlsIn = (element) => [...element.matchAll(/(?:src|srcset|poster)="([^"]+)"/g)]
+  .flatMap((m) => m[1].split(',').map((part) => part.trim().split(/\s+/)[0]))
+  .filter((url) => url.startsWith('/'));
+const isFilm = (url) => /\.(?:mp4|webm|mov)$/i.test(url.split(/[?#]/)[0]);
+const isPicture = (url) => /\.(?:webp|jpe?g|png|avif)$/i.test(url.split(/[?#]/)[0]);
+const distPath = (url) => join(DIST, decodeURIComponent(url.split(/[?#]/)[0]));
+const contentHashes = new Map();
+const contentHash = (url) => {
+  if (!contentHashes.has(url)) contentHashes.set(url, readFile(distPath(url)).then((bytes) => createHash('sha256').update(bytes).digest('hex')).catch(() => null));
+  return contentHashes.get(url);
+};
+const pictureHashes = new Map();
+const pictureHash = (url) => {
+  if (!pictureHashes.has(url)) pictureHashes.set(url, (async () => {
+    const grey = await sharp(distPath(url)).greyscale().resize(17, 16, { fit: 'fill' }).raw().toBuffer();
+    const bits = [];
+    for (let y = 0; y < 16; y += 1) for (let x = 0; x < 16; x += 1) bits.push(grey[y * 17 + x + 1] > grey[y * 17 + x] ? 1 : 0);
+    const { channels } = await sharp(distPath(url)).removeAlpha().stats();
+    return { bits, colour: channels.map((channel) => channel.mean) };
+  })().catch(() => null));
+  return pictureHashes.get(url);
+};
+const distance = (a, b) => a.bits.reduce((sum, bit, i) => sum + (bit === b.bits[i] ? 0 : 1), 0);
+const colourGap = (a, b) => Math.max(...a.colour.map((value, i) => Math.abs(value - b.colour[i])));
+
+// Who may show a picture besides its one page: card art on its own project page, tile art on the page its tile opens.
+const allowedFor = new Map();
+const allow = async (url, route) => {
+  const hash = await contentHash(url);
+  if (hash) allowedFor.set(hash, (allowedFor.get(hash) ?? new Set()).add(route));
+};
+for (const [, page] of html) {
+  for (const card of page.match(/<article class="pc" data-card="[^"]+"[\s\S]*?<\/article>/g) ?? []) {
+    const route = card.match(/data-card="([^"]+)"/)[1];
+    for (const element of elementsIn(card)) for (const url of urlsIn(element)) await allow(url, route);
+  }
+  for (const tile of page.match(/<a\b[^>]*data-tile="[^"]+"[\s\S]*?<\/a>/g) ?? []) {
+    const route = tile.match(/data-tile="([^"]+)"/)[1];
+    for (const element of elementsIn(tile)) for (const url of urlsIn(element)) await allow(url, route);
+  }
+}
+
+const placements = [];
+for (const [route, page] of html) {
+  const body = mainOf(page)
+    .replace(/<li\b[^>]*aria-hidden="true"[^>]*>[\s\S]*?<\/li>/g, '')
+    .replace(/<article class="pc"[\s\S]*?<\/article>/g, '')
+    .replace(/<a\b[^>]*data-card-art="[^"]+"[\s\S]*?<\/a>/g, '')
+    .replace(/<a\b[^>]*data-tile="[^"]+"[\s\S]*?<\/a>/g, '')
+    .replace(/<img\b[^>]*src="\/images\/collaborators\/[^>]*>/g, '');
+  for (const element of elementsIn(body)) {
+    const urls = [...new Set(urlsIn(element))];
+    const hashes = new Set((await Promise.all(urls.map(contentHash))).filter(Boolean));
+    const films = urls.filter(isFilm);
+    const pictures = urls.filter(isPicture);
+    const look = pictures.length ? await pictureHash(pictures[pictures.length - 1]) : null;
+    placements.push({ route, label: (films[0] ?? pictures[pictures.length - 1] ?? urls[0] ?? '').split('/').pop(), hashes, films, look });
+  }
+}
+const allowedRoutes = (placement) => new Set([...placement.hashes].flatMap((hash) => [...(allowedFor.get(hash) ?? [])]));
+const byContent = new Map();
+for (const placement of placements) for (const hash of placement.hashes) byContent.set(hash, [...(byContent.get(hash) ?? []), placement]);
+const reported = new Set();
+for (const [hash, group] of byContent) {
+  const allowed = allowedFor.get(hash) ?? new Set();
+  const routes = [...new Set(group.map((placement) => placement.route))];
+  const outside = routes.filter((route) => !allowed.has(route));
+  const film = group.some((placement) => placement.films.length);
+  if (outside.length > (allowed.size ? 0 : 1)) {
+    if (group.every((placement) => reported.has(placement))) continue;
+    group.forEach((placement) => reported.add(placement));
+    fail(`${film ? 'film plays on more than one page' : 'same picture on more than one page'}: ${group[0].label} on ${routes.join(', ')}`);
+  }
+}
+const looks = placements.filter((placement) => placement.look);
+for (let i = 0; i < looks.length; i += 1) {
+  for (let j = i + 1; j < looks.length; j += 1) {
+    const [a, b] = [looks[i], looks[j]];
+    if (a.route === b.route || [...a.hashes].some((hash) => b.hashes.has(hash))) continue;
+    if (distance(a.look, b.look) > 6 || colourGap(a.look, b.look) > 12) continue;
+    if (allowedRoutes(a).has(b.route) || allowedRoutes(b).has(a.route)) continue;
+    fail(`near-identical pictures on two pages: ${a.label} on ${a.route} and ${b.label} on ${b.route}`);
+  }
 }
 
 // 4. Home: identity, sections in order, no location, the hero loop.
 if (!/<h1[^>]*>\s*Joshua Semolik\s*<\/h1>/.test(home)) fail('home: the h1 must be "Joshua Semolik"');
 const homeText = decode(home);
 if (homeText.includes('Austin')) fail('home: shows a location');
-['Director of Integrated Marketing | Creative Direction & Applied AI', 'Concept to Results.', 'One campaign, start to finish: Holiday Gift Guide 2026', 'Employers, clients, artists & collaborators', 'I lead the strategy.', 'What’s', 'Let’s talk about your team.'].forEach((phrase) => expectIn(homeText, phrase, 'home'));
+['Director of Integrated Marketing | Creative Direction & Applied AI', 'Concept to Results.', 'One campaign, start to finish: Holiday Gift Guide 2026', 'Employers, clients, artists & collaborators', 'Clear strategy.', 'Built with AI.', 'Start from the goal.', 'What’s', 'Stuck somewhere between the idea and the sale? I get you from one to the other', 'Clear on the goal, curious about what’s next, and close to the work.', 'Start where you’re stuck.', 'Tell me what you’re working on.'].forEach((phrase) => expectIn(homeText, phrase, 'home'));
+if ((home.match(/<section[^>]*id="contact"[\s\S]*?<\/section>/)?.[0] ?? '').includes(encodeURIComponent('Senior leadership opportunity'))) fail('home close: the email must open a general subject, for brands and hiring teams alike');
 { let last = -1; for (const id of ['chain', 'collaborator-title', 'how-i-lead', 'contact']) { const at = home.indexOf('id="' + id + '"'); if (at <= last) fail('home: section missing or out of order: ' + id); last = at; } }
-// December 2026 review: no availability banner on Home or the case closes; the six months live on their own page.
+// December 2026 review: no availability banner on Home or the case closes.
 if (homeText.includes('Open to full-time') || home.includes('id="first-six-months"')) fail('home: shows the availability line or the six-months strip');
 for (const [route, page] of html) if (decode(page).includes('exploring full-time leadership roles')) fail(route + ': repeats the availability line');
-const six = await pageHtml('/first-six-months');
-if (!/<h1[^>]*>\s*The first six months\.\s*<\/h1>/.test(six)) fail('/first-six-months: the h1 must be "The first six months."');
-expectIn(await pageHtml('/work'), 'href="/first-six-months"', 'link to the six months from /work');
-if (!/<video\b[^>]*width="1280"[^>]*height="720"/.test(home)) fail('home: the hero loop must be 16:9 (1280 by 720)');
+// December 9, 2026: the six-months calendar lives on the Billiard Factory page (Joshua: "Fold it in"); its old address redirects there and nothing links to it.
+const bfCase = html.get('/work/billiard-factory-and-c-l-bailey') ?? '';
+expectIn(bfCase, 'id="first-six-months"', 'Billiard Factory six months');
+expectIn(bfCase, 'class="six-cal"', 'Billiard Factory six months calendar');
+if ((bfCase.match(/class="six-cell /g) ?? []).length !== 20) fail('Billiard Factory six months: the calendar must keep 20 cells so every row fills');
+for (const [route, page] of html) if (page.includes('href="/first-six-months"')) fail(route + ': links to the retired /first-six-months');
+// December 9, 2026: the four artist sites are one record (Joshua: "One record"); each old address redirects to its section.
+const artistSites = html.get('/work/artist-sites') ?? '';
+const legacy = await readFile(join(ROOT, 'scripts/legacy-redirects.txt'), 'utf-8');
+for (const id of ['elena-pinderhughes', 'derrick-hodge', 'qmillion', 'second-son-productions']) {
+  expectIn(artistSites, 'id="' + id + '"', '/work/artist-sites');
+  if (!new RegExp('^/work/' + id + '\\s+/work/artist-sites#' + id + '\\s+301$', 'm').test(legacy)) fail('/work/' + id + ' must 301 to its section on /work/artist-sites');
+  for (const [route, page] of html) if (page.includes('href="/work/' + id + '"')) fail(route + ': links to the retired /work/' + id);
+}
+expectIn(artistSites, 'ba3KhYBhMys', '/work/artist-sites Color of Noize film');
+if (!/^\/first-six-months\s+\/work\/billiard-factory-and-c-l-bailey#first-six-months\s+301$/m.test(await readFile(join(ROOT, 'scripts/legacy-redirects.txt'), 'utf-8'))) fail('/first-six-months must 301 to the Billiard Factory six months');
+if (!/<video\b[^>]*width="1920"[^>]*height="1080"/.test(home)) fail('home: the hero loop must be 16:9 (1920 by 1080)');
+if (!home.includes('/video/home-loop-mobile.mp4')) fail('home: the hero loop needs its phone file');
+// December 9, 2026 (Joshua: "REMOVE"): the reel caption, the Blue Note photo credit on Home and the Studio reel caption are gone.
+for (const [route, gone] of [['/', 'Cuts from films I made with AI'], ['/', 'Photograph: Rob Jones'], ['/studio', 'Reel: shots from the finished films']]) if (decode(html.get(route) ?? '').includes(gone)) fail(route + ': removed caption is back: ' + gone);
+if (/we-were-here-street/.test(html.get('/studio') ?? '') || /we-were-here-street/.test(html.get('/campaign') ?? '')) fail('We Were Here: the card must not use the street frame');
 const loop = home.match(/<video\b[^>]*>[\s\S]*?<\/video>/)?.[0] ?? '';
 if (!loop.includes('/video/home-loop.mp4') || !/\bmuted\b/.test(loop) || !/\bloop\b/.test(loop) || !/playsinline/i.test(loop)) fail('home: hero loop must be muted, looping and inline');
 if (/\bcontrols\b/.test(loop.match(/<video\b[^>]*>/)?.[0] ?? '')) fail('home: hero loop shows native controls');
 for (const route of ['/work', '/about', '/contact', '/resume', '/data-studio', '/work/billiard-factory-and-c-l-bailey']) expectIn(home, 'href="' + route + '"', 'homepage journey');
 
+// December 9, 2026 (Joshua: "Websites, build or rebuild is the most important... all of the visitors need a site"): stop 03 is the website door.
+{
+  const web = html.get('/websites') ?? '';
+  const webText = decode(web);
+  const doors = [['years-old', '“Our site is years old.”', '/websites#years-old'], ['starting', '“We’re just getting started.”', '/websites#starting'], ['music', '“I make music.”', '/websites/musicians'], ['your-team', '“We want our team to run it.”', '/websites#your-team']];
+  for (const [id, quote, to] of doors) {
+    expectIn(web, 'id="' + id + '"', '/websites door');
+    expectIn(webText, quote, '/websites');
+  }
+  for (const title of ['Where are you starting from?', 'What makes it an AI site.', 'Built with AI.', 'Answers with AI.', 'Built for search and AI discovery.', 'Succabone Supper Club got 14 pages, four chef profiles, a journal and a 28-piece launch kit.']) expectIn(webText, title, '/websites');
+  // December 9, 2026 (Joshua: "In English, Spanish or both. Needs to be Down the Page!"; "Needs to talk about more technical aspects... Creative is part of it!!!!";
+  // the doors "need LIFE"): doors with a moving sketch each, everything it takes to run, the AI site, English and Spanish, then the cases.
+  const doorsAt = web.indexOf('id="web-doors-title"'), hoodAt = web.indexOf('id="web-hood-title"'), aiAt = web.indexOf('id="web-ai-title"'), langAt = web.indexOf('id="web-lang-title"'), casesAt = web.indexOf('Lead projects');
+  if (doorsAt < 0 || hoodAt < doorsAt || aiAt < hoodAt || langAt < aiAt || casesAt < langAt) fail('/websites: the doors, under the hood, what makes it an AI site, English and Spanish, then the cases');
+  if ((web.match(/<svg class="web-door-art"/g) ?? []).length !== 4) fail('/websites: every door opens on its moving sketch');
+  const hood = web.match(/<section[^>]*id="under-the-hood"[\s\S]*?<\/section>/)?.[0] ?? '';
+  for (const title of ['Creative', 'Code', 'Hosting', 'Domains and email', 'Security', 'Payments', 'Merch and store setup', 'Maintenance']) if (!hood.includes('<h3>' + title + '</h3>')) fail('/websites under the hood: missing ' + title);
+  for (const to of ['/work/off-storis', '/work/lalah-hathaway', '/work/succabone-supper-club']) if (!hood.includes('href="' + to + '"')) fail('/websites under the hood: needs proof from ' + to);
+  // December 9, 2026 (Joshua: sell bilingual EN/ES sites outright, "YES").
+  for (const phrase of ['In English, Spanish or both.', 'in English, Spanish or both, and every inquiry reaches a person.']) expectIn(webText, phrase, '/websites');
+  const lang = web.match(/<section[^>]*id="bilingual"[\s\S]*?<\/section>/)?.[0] ?? '';
+  for (const to of ['/work/c-l-bailey-portal-and-concierge', '/work/c-l-bailey-brand-bible']) if (!lang.includes('href="' + to + '"')) fail('/websites English and Spanish: needs proof from ' + to);
+  // December 9, 2026 (Joshua: "Musicians YES"): a page of its own, linked from the music door on /websites and Home.
+  const mu = html.get('/websites/musicians') ?? '';
+  const muText = decode(mu);
+  if (!/<h1[^>]*>Musicians<\/h1>/.test(mu)) fail('/websites/musicians: the h1 must be "Musicians"');
+  for (const phrase of ['Fans hear the song, then can’t find the rest of you.', 'How I help', 'What you get.', 'A site that feels like the record.', 'A list you own.', 'Films for the release.', 'A festival, online.', 'Tell me what you’re working on.']) expectIn(muText, phrase, '/websites/musicians');
+  for (const to of ['/work/lalah-hathaway', '/work/robert-glasper-blue-note', '/work/black-radio-experience']) if (!mu.includes('data-card="' + to + '"')) fail('/websites/musicians: missing the card for ' + to);
+  if (!mu.includes('href="/work/artist-sites"')) fail('/websites/musicians: must link the artist sites');
+  if (!/<a[^>]*aria-current="(page|true)"[^>]*href="\/websites"|<a[^>]*href="\/websites"[^>]*aria-current="(page|true)"/.test(mu.match(/<nav aria-label="Primary"[\s\S]*?<\/nav>/)?.[0] ?? '')) fail('/websites/musicians: the menu must mark Websites as current');
+  if (!(web.match(/<li[^>]*id="music"[\s\S]*?<\/li>\s*<\/ul>/)?.[0] ?? '').includes('href="/websites/musicians"')) fail('/websites: the music door must link to /websites/musicians');
+  // December 9, 2026 (Joshua: "remove this Block from Home page"; "I dont sit with Sales in a Strategy!"): no websites band, no Sit with Sales, no handoff heading.
+  if (/home-web|Built your website years ago\?/.test(home)) fail('home: the websites band was removed');
+  for (const gone of ['Sit with Sales', 'Plans get lost in the handoff', 'So I stay for the build']) if (homeText.includes(gone)) fail('home: retired line "' + gone + '"');
+  // December 9, 2026 (Joshua: "Remove it"): the orange "Why landing pages matter" block with the Sales CRM hinge is off Home.
+  if (/home-pages|is-hinge/.test(home) || ['Why landing pages matter', 'The ad gets the click', 'The hinge'].some((line) => homeText.includes(line))) fail('home: the landing pages block was removed');
+  // December 9, 2026 (Joshua: "there is NO reference to stuff being built out in AI these offerings"): most How I help items name the AI, and only where the linked case shows it.
+  const aiItems = stops.flatMap((stop) => stop.help ?? []).filter((item) => /\bAI\b/.test(item.label));
+  if (aiItems.length < 12) fail('home chain: only ' + aiItems.length + ' How I help items name AI');
+  for (const item of aiItems) {
+    const page = html.get(item.to.split('#')[0]) ?? '';
+    if (!/\bAI\b|Claude Code|ChatGPT|Higgsfield/.test(decode(mainOf(page)))) fail('home chain: "' + item.label + '" claims AI but ' + item.to + ' never mentions it');
+  }
+// December 9, 2026 (Joshua: "I NEED PEOPLE TO SEE WHAT THEY NEED... all of those should be clickable to bring them to proof"): each Home stop card lists what a visitor comes for, not one project.
+  const chainGrid = home.match(/<ol class="home-chain-row"[\s\S]*?<\/ol>/)?.[0] ?? '';
+  const cards = chainGrid.match(/<li class="home-stop">[\s\S]*?<\/ul><\/li>/g) ?? [];
+  if (cards.length !== stops.length) fail('home chain: expected ' + stops.length + ' stop cards, found ' + cards.length);
+  if (/class="pc"|class="home-stop-more"|class="pc-client"/.test(chainGrid) || /\d+ projects?/.test(decode(chainGrid))) fail('home chain: cards show what visitors need, not project titles, clients or counts');
+  stops.forEach((stop, i) => {
+    const card = cards[i] ?? '';
+    if (stop.help?.length !== 3) fail('home chain: ' + stop.name + ' needs three How I help items, one size for every card');
+    if (!decode(card).includes('How I help')) fail('home chain: ' + stop.name + ' card needs its How I help label');
+    for (const item of stop.help ?? []) {
+      if (!card.includes('href="' + item.to + '"') || !decode(card).includes(item.label)) fail('home chain: ' + stop.name + ' must link "' + item.label + '" to ' + item.to);
+      if (!/^\/(work\/|studio|websites|concept|data-studio)/.test(item.to)) fail('home chain: ' + item.label + ' must lead to proof, not ' + item.to);
+      if (/[–—]|\b(small|let|lets|dead)\b/i.test(item.label)) fail('home chain: copy rules in "' + item.label + '"');
+    }
+  });
+  for (const route of ['/websites', '/']) if (!html.get(route)?.includes('href="/work/succabone-supper-club"')) fail(route + ': Succabone Supper Club must be shown');
+  for (const [route, page] of html) {
+    if (!(page.match(/<nav aria-label="Primary"[\s\S]*?<\/nav>/)?.[0] ?? '').includes('href="/websites"')) fail(route + ': the menu must offer Websites');
+    if (page.includes('href="/experience"')) fail(route + ': links to the retired /experience');
+    if (decode(page).includes('People visit your site. Then nothing happens.')) fail(route + ': the old Experience problem line');
+  }
+  if (!(await readFile(join(DIST, 'llms.txt'), 'utf-8')).includes('six stops: Concept, Studio, Websites, Campaign, Systems and Results.')) fail('llms.txt: the six stops by their current names');
+  if (!/^\/experience\s+\/websites\s+301$/m.test(await readFile(join(ROOT, 'scripts/legacy-redirects.txt'), 'utf-8'))) fail('/experience must 301 to /websites');
+}
 // 5. Pages that carry specific facts.
 const studio = html.get('/data-studio') ?? '';
 const studioText = decode(studio);
-const shipped = studioText.indexOf('A change shipped'), deeper = studioText.indexOf('Go deeper');
-if (shipped < 0 || deeper < 0 || shipped > deeper) fail('/data-studio: "A change shipped" must come before "Go deeper"');
+// December 9, 2026 (Joshua: "I dont want all the Project details & credits to collapse ... I want the information visible on the Page"):
+// nothing on the page folds or hides behind tabs, and the story runs problem, what it looks like, what you get, the views, the system, then proof.
+if (/<details|<summary|role="tab|role="tabpanel"|\shidden(=|>|\s)/.test(studio.slice(studio.indexOf('<main'), studio.indexOf('</main>')))) fail('/data-studio: everything stays on the page, nothing collapsed or tabbed');
+{
+  const at = (needle) => studio.indexOf(needle);
+  const order = [at('class="stop-head"'), at('id="dsc-title"'), at('id="studio-shipped-title"'), at('id="system-title"'), at('id="screen-title"'), at('id="views-title"'), at('id="how-title"'), at('id="compare-title"'), at('id="trace-title"'), at('id="rules-title"')];
+  if (order.some((n, i) => n < 0 || (i && n < order[i - 1]))) fail('/data-studio: the problem, the shipped change, the system, screen, views, workflows, trace and rules');
+  // December 9, 2026 (Joshua: "Put all the cards smaller and together, like all the Marketing together, all the Sales together"):
+  // one panel per area holding its own views, each view a name and its question. Replaces the fifteen separate cards.
+  const open = studio.slice(at('<section class="dsc-open"'), at('id="screen-title"'));
+  if (!open.includes('id="system-title"') || !open.includes('class="dsc-loop-art"')) fail('/data-studio: the system sits at the top, inside the opener');
+  const panels = [...studio.matchAll(/<div class="dsc-area" data-area="([a-z]+)">([\s\S]*?)<\/ul><\/div>/g)].map(([, area, body]) => area + ':' + (body.match(/id="view-/g) ?? []).length);
+  if (panels.join(' ') !== 'marketing:4 sales:4 experience:3 leadership:4') fail('/data-studio: four area panels with their own views, got ' + panels.join(' '));
+  if ((studio.match(/<li id="view-[a-z-]+"><h4>[^<]+<\/h4><p>[^<]+\?<\/p><\/li>/g) ?? []).length !== 15) fail('/data-studio: all fifteen views on the page, each with its name and question');
+  if (studio.includes('dsc-view-grid') || studio.includes('Open the team app')) fail('/data-studio: no separate view cards and no link to the team app');
+  if ((studio.match(/class="pf-trace-step"/g) ?? []).length !== 7) fail('/data-studio: all seven trace steps on the page');
+  if ((studio.match(/id="workflow-[a-z-]+"/g) ?? []).length !== 5) fail('/data-studio: all five workflows on the page');
+  if ((studio.match(/class="dsc-tool-who"/g) ?? []).length !== 7) fail('/data-studio: every part of the system says who runs it');
+  const screen = studio.match(/<section[^>]*id="screen"[\s\S]*?<\/section>/)?.[0] ?? '';
+  if (!decode(screen).includes('Every number is invented')) fail('/data-studio: the illustrative screen says its numbers are invented');
+}
 expectIn(studioText, 'I direct Data Studio. It is built through Untold.works for the Billiard Factory team.', '/data-studio');
-for (const phrase of ['source', 'incomplete records', 'illustrative scenarios', 'first human reply', 'CRM', 'recorded', 'Fourteen', 'Synthetic example']) expectIn(studioText, phrase, 'data studio evidence boundaries');
+// December 9, 2026 (Joshua: "Data Studio headline next"): the headline names the visitor's problem, not the work.
+if (!/<h2[^>]*>Clicks in one place\. Sales in another\.<\/h2>/.test(studio)) fail('/data-studio: the Data Studio headline must name the problem: Clicks in one place. Sales in another.');
+{
+  const [gets, evidence, role] = ['What your team gets after launch.', 'Evidence in the brief, a clear handoff to sales and a next step after every review.', 'I lead the strategy and stay close to what customers do once the work is live.'].map((needle) => studioText.indexOf(needle));
+  if (gets < 0 || evidence < 0 || role < 0 || !(gets < evidence && evidence < role)) fail('/data-studio: the how-I-work section must open on what the team gets, then my role');
+}
+// December 2026: the four how-I-work points appear once (Joshua kept the short version).
+if (studioText.split('Start from a decision someone has to make.').length !== 2 || studioText.includes('How I work, in full')) fail('/data-studio: how-I-work points must appear once');
+for (const phrase of ['source', 'incomplete records', 'illustrative scenarios', 'first human reply', 'CRM', 'recorded', 'Fifteen', 'Synthetic example']) expectIn(studioText, phrase, 'data studio evidence boundaries');
+for (const phrase of ['Fifteen views. Four areas.', 'What are people asking, and did anyone answer?']) expectIn(studioText, phrase, '/data-studio: the Chat view');
 expectIn(studio, 'class="dsc-loop', 'data studio system map');
 for (const needle of ['dsc-route', 'Interchange', 'the whole line']) if (studio.includes(needle)) fail('data studio: transit-line graphic or wording: ' + needle);
 for (const [route, page] of html) if (/I build (?:and direct )?Data Studio/.test(decode(page))) fail(route + ': old Data Studio credit');
 
-const story = html.get('/story') ?? '';
-expectIn(decode(story), 'Make them feel something.', '/story');
-expectIn(story, 'id="how-its-made"', '/story');
-for (const phrase of ['You don’t need it all figured out.', 'Here’s how we get there.', 'For agencies', 'What are you imagining?']) if (decode(story).includes(phrase)) fail('/story: client-sales section remains: ' + phrase);
-const players = [...story.matchAll(/<video\b([^>]*)>([\s\S]*?)<\/video>/g)];
-for (const film of ['cl-bailey-factory-event', 'bf-holiday-tv', 'velocity-ball-launch']) {
-  const player = players.find((match) => match[0].includes(`/video/${film}.mp4`));
-  if (!player) { fail('/story: missing film ' + film); continue; }
-  if (/(?:^|\s)(?:autoplay|muted|loop)(?:\s|=|$)/.test(player[1])) fail('/story: ' + film + ' must play on request with sound');
+// The Studio, December 2026: stop 02 sells photo and film to brands, in its own voice and with its own close.
+const studioLanding = html.get('/studio') ?? '';
+expectIn(decode(studioLanding), 'Six months of campaign photo and film, made with AI.', '/studio');
+for (const id of ['problems', 'films', 'camera']) expectIn(studioLanding, 'id="' + id + '"', '/studio');
+// The films list names every film Joshua made in films.json and links to the page where it plays.
+const filmList = JSON.parse(await readFile(join(ROOT, 'src/data/films.json'), 'utf8'));
+const filmsIndex = studioLanding.match(/<section id="films"[\s\S]*?<\/section>/)?.[0] ?? '';
+for (const film of filmList.filter((entry) => entry.creator)) for (const page of film.pages) {
+  if (!filmsIndex.includes('href="' + page + '"') && !filmsIndex.includes('href="' + page + '#')) fail('/studio films list: no link to ' + page + ' for ' + film.id);
+}
+const studioProblems = { '/studio/commercial': 'We need a commercial and can’t afford a shoot.', '/studio/catalog': 'Our photos look like a catalog.', '/studio/every-month': 'We launch something every month.' };
+for (const [route, problem] of Object.entries(studioProblems)) {
+  expectIn(studioLanding, 'data-tile="' + route + '"', '/studio tiles');
+  const page = html.get(route) ?? '';
+  const h1 = decode(page.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '').trim();
+  if (h1 !== problem) fail(route + ': the h1 must be "' + problem + '"');
+  for (const beat of ['What we make for it.', 'The work.', 'What it replaces.', 'Send us one product photo']) expectIn(decode(page), beat, route);
+}
+expectIn(html.get('/studio/catalog') ?? '', 'id="correction"', '/studio/catalog');
+expectIn(html.get('/studio/catalog') ?? '', 'id="anatomy"', '/studio/catalog');
+for (const route of ['/studio', ...Object.keys(studioProblems)]) {
+  const text = decode(html.get(route) ?? '');
+  for (const phrase of ['Let’s talk about your team.', 'How I lead it', 'Tell me what you’re working on.', 'How I help', 'You don’t need it all figured out.', 'Here’s how we get there.', 'For agencies', 'What are you imagining?']) if (text.includes(phrase)) fail(route + ': hiring or old sales copy on a Studio page: ' + phrase);
+}
+for (const [route, film] of [['/work/black-radio-experience', 'bre-reel-friday-hip-hop'], ['/work/black-radio-experience', 'bre-reel-glasper-set'], ['/work/black-radio-experience', 'bre-reel-saturday-recap'], ['/work/c-l-bailey-factory-event', 'cl-bailey-factory-event'], ['/studio/every-month', 'bf-holiday-tv'], ['/studio/every-month', 'bf-black-friday-tv']]) {
+  const player = [...(html.get(route) ?? '').matchAll(/<video\b([^>]*)>([\s\S]*?)<\/video>/g)].find((match) => match[0].includes(`/video/${film}.mp4`));
+  if (!player) { fail(route + ': missing film ' + film); continue; }
+  if (/(?:^|\s)(?:autoplay|muted|loop)(?:\s|=|$)/.test(player[1])) fail(route + ': ' + film + ' must play on request with sound');
 }
 const paperboy = await pageText('/work/paperboy');
 expectIn(paperboy, 'Concept, creative direction & AI-assisted film: Joshua Semolik.', '/work/paperboy');
@@ -179,6 +530,60 @@ const guides = await pageText('/work/buying-guides');
 const glasper = await pageHtml('/work/robert-glasper-blue-note');
 for (const id of ['releases', 'release-films', 'robtober', 'blue-note-los-angeles', 'black-radio-experience', 'color-of-noize']) expectIn(glasper, 'id="' + id + '"', 'Glasper chapters');
 ['Second Son Productions', 'Blue Note London', 'Rob Jones', 'Todd Cooper', 'Code Derivation', 'Black Radio Experience'].forEach((phrase) => expectIn(decode(glasper), phrase, 'music engagement'));
+// December 2026: the Black Radio Experience has its own case; the Glasper chapter points to it and claims no filming credit.
+expectIn(glasper, 'href="/work/black-radio-experience"', 'Glasper chapter pointer');
+// December 9, 2026 (Joshua: "these BLOCKS ARE FLAT ... NO SHOT OF THE CLUB ... Use this Grab for the Music Cards"): each chapter prints
+// on its own colour, Blue Note Los Angeles shows the room, the festival chapter shows its case card and Releases shows all four records.
+{
+  const section = (id) => glasper.match(new RegExp('<section id="' + id + '"[\\s\\S]*?</section>'))?.[0] ?? '';
+  // December 9, 2026 (Joshua: "Blue Note London, opening night. Needs some Context! ... I managed the team that launched the content capture
+  // and execution and delivery of content ... REMOVE Context, not a production credit"): London is the seventh chapter, on its own band, with his credit.
+  const bands = ['releases', 'release-films', 'robtober', 'blue-note-los-angeles', 'blue-note-london', 'black-radio-experience', 'color-of-noize'].map((id) => section(id).match(/^<section[^>]*rb-band--([a-z]+)/)?.[1]);
+  if (bands.some((band) => !band) || new Set(bands).size !== 7) fail('Glasper: each of the seven chapters needs its own colour band: ' + bands.join(', '));
+  const london = decode(section('blue-note-london'));
+  ['September 23, 2026', 'Coltrane', 'I managed the team behind the launch content', 'Rob Jones'].forEach((phrase) => expectIn(london, phrase, 'Glasper: Blue Note London chapter'));
+  if (/not a production credit|don’t claim a production role/.test(decode(glasper))) fail('Glasper: Blue Note London is his credited work now, not context');
+  // Later on December 9 (Joshua shared the NEW LONDON clips: "add some video Clips to this block"): the launch team's footage runs as a
+  // silent, looping, inline film above the photographs, credited to the team he managed.
+  // It is a StudioLoop, which mutes the video in script (React does not print the muted attribute), so it has no controls and no sound.
+  const londonLoop = section('blue-note-london').match(/<div class="ps-loop[^"]*"><video\b[^>]*>[\s\S]*?<\/video>/)?.[0] ?? '';
+  if (!londonLoop.includes('/video/blue-note-london-opening-night.mp4') || !/\bloop\b/.test(londonLoop) || !/playsinline/i.test(londonLoop) || /\b(controls|autoplay)\b/.test(londonLoop)) fail('Glasper: the London chapter needs its silent, looping opening-night film');
+  expectIn(london, 'Footage from the launch team I managed', 'Glasper: Blue Note London film credit');
+  if (!section('blue-note-los-angeles').includes('blue-note-la-band')) fail('Glasper: Blue Note Los Angeles must show the room');
+  if (!section('black-radio-experience').includes('data-card="/work/black-radio-experience"')) fail('Glasper: the festival chapter must show its case card');
+  if ((section('releases').match(/class="gl-vinyl--/g) ?? []).length !== 4) fail('Glasper: Releases must show the four records');
+}
+if (projects.find((project) => project.projectPage === '/work/robert-glasper-blue-note')?.card.src !== 'glasper-r-r-now-selfie.jpg') fail('music card: Glasper must show the R+R=NOW frame Joshua picked');
+// December 9, 2026 (Joshua: "/systems ... looks FLAT! ... give it more LIFE and Creativity and Depth"; "do that to all the pages you think need
+// that design"): Systems wires five problems to five systems, prints each system on its own colour band with its card and shows the line they
+// run as at Billiard Factory; Campaign opens on its problem board with its cards on bands; Engine Room's chapters print on bands.
+{
+  const sectionIn = (page, id) => page.match(new RegExp('<section id="' + id + '"[\\s\\S]*?</section>'))?.[0] ?? '';
+  const boardRows = (page, list) => (page.match(new RegExp('class="' + list + '"[\\s\\S]*?</ol>'))?.[0].match(/<li/g) ?? []).length;
+  const systemsPage = await pageHtml('/systems');
+  const chapters = { 'engine-room': '/work/engine-room', 'content-factory': '/work/content-factory', 'c-l-bailey-portal': '/work/c-l-bailey-portal-and-concierge', omi: '/work/omi-lead-intake', tekniplex: '/work/tekniplex' };
+  const systemBands = Object.entries(chapters).map(([id, route]) => {
+    const chapter = sectionIn(systemsPage, id);
+    if (!chapter.includes('data-card="' + route + '"')) fail('/systems: the ' + id + ' chapter must show its card');
+    return chapter.match(/^<section[^>]*rb-band--([a-z]+)/)?.[1];
+  });
+  if (systemBands.some((band) => !band) || new Set(systemBands).size !== 5) fail('/systems: each of the five systems needs its own colour band: ' + systemBands.join(', '));
+  if (boardRows(systemsPage, 'pb-rows') !== 5) fail('/systems: the problem board must wire five problems to five systems');
+  if (boardRows(systemsPage, 'sy-loop-line') !== 5) fail('/systems: the Billiard Factory line must show its five stages');
+  const campaignPage = await pageHtml('/campaign');
+  if (boardRows(campaignPage, 'pb-rows') !== 4) fail('/campaign: the problem board must wire its four lead projects');
+  if ((campaignPage.match(/class="stop-band rb-band/g) ?? []).length !== 2) fail('/campaign: lead projects and records must each sit on a colour band');
+  const engineRoom = await pageHtml('/work/engine-room');
+  const engineBands = (engineRoom.match(/<section[^>]*rb-band--[a-z]+/g) ?? []).map((tag) => tag.match(/rb-band--([a-z]+)/)[1]);
+  if (new Set(engineBands).size < 4) fail('/work/engine-room: its four chapters need their own colour bands: ' + engineBands.join(', '));
+  // Later on December 9 (Joshua: "this page needs some Lifestyle Images to make these blocks Look Alive"): the Home Field film frame and
+  // room carry the steps and the worked example, and each handoff shows the work it hands to as a picture that opens that case.
+  ['/images/hf-filmstill-', '/images/home-field-shot-'].forEach((image) => expectIn(engineRoom, image, '/work/engine-room lifestyle images'));
+  ['/work/content-factory', '/work/landing-pages'].forEach((route) => { if (!new RegExp('<a\\b[^>]*data-tile="' + route + '"[\\s\\S]*?<img').test(engineRoom)) fail('/work/engine-room: the handoff to ' + route + ' needs its picture tile'); });
+}
+const bre = await pageHtml('/work/black-radio-experience');
+['I built and managed the festival’s digital', 'Content Director', 'no filming or editing credit', 'Robert Glasper'].forEach((phrase) => expectIn(decode(bre), phrase, '/work/black-radio-experience'));
+expectIn(bre, '/video/black-radio-experience-recap.mp4', '/work/black-radio-experience');
 const savor = await pageHtml('/work/savor');
 expectIn(savor, 'id="chef-series"', 'Savor');
 ['IDW Studio', 'Chef Series'].forEach((phrase) => expectIn(decode(savor), phrase, 'Savor case'));
@@ -195,6 +600,10 @@ for (const needle of ['cs-page', 'Two of 28 pieces, ready to publish.', 'Credits
 const lalah = await pageText('/work/lalah-hathaway');
 ['original media, room concept and creative feedback', 'moved the subscribed contacts', 'public vinyl and T-shirt checkout remains closed'].forEach((phrase) => expectIn(lalah, phrase, 'Lalah case'));
 const about = await pageText('/about');
+// December 9, 2026 (Joshua: "Now update the About page copy too", after "I dont sit with Sales in a Strategy!"): About speaks like Home, high-level and AI-forward.
+for (const phrase of ['I help brands, businesses and artists turn ideas into sites, films and campaigns, built with AI and made to sell.', 'Clear strategy, built with AI, run by your team.', 'Start from the goal.', 'AI drafts the analysis for the team to review']) expectIn(about, phrase, '/about');
+for (const gone of ['Shoulder to shoulder with Sales', 'Sit with Sales', 'sales team was in the CRM', 'the sales team’s CRM']) if (about.includes(gone)) fail('/about: retired line "' + gone + '"');
+if (about.includes('stay to build the work')) fail('/about: old wording: stay to build the work');
 if (about.includes('Austin')) fail('/about: shows a location');
 for (const phrase of ['The path.', 'Imagine it.', 'Education']) expectIn(about, phrase, '/about');
 if (/When this site says “we,”/.test(about)) fail('/about: the "we" sentence remains');
@@ -202,11 +611,14 @@ if (/When this site says “we,”/.test(about)) fail('/about: the "we" sentence
 // 6. Contact and résumé.
 const contact = await pageHtml('/contact');
 for (const needle of ['href="mailto:joshua@untold.works', 'href="/resume"', 'linkedin.com/in/semolik']) expectIn(contact, needle, 'contact page');
-expectIn(decode(contact), 'A project', 'contact audiences');
-for (const route of ['/about', '/contact']) if (/full-time leadership role|Exploring full-time|open to the right full-time/.test(decode(html.get(route) ?? ''))) fail(route + ': job-hunting line');
+// December 9, 2026 (Joshua: "now update the Contact page copy too"): Contact speaks like Home and About, and asks for what a visitor needs, the win and the date.
+for (const phrase of ['What are you working on?', 'Tell me where you’re stuck. I’ll start from your goal, build it with AI and teach your team to keep it going.', 'What you need.', 'What a win looks like.', 'When you need it.', 'A few lines are enough to start.']) expectIn(decode(contact), phrase, '/contact');
+for (const gone of ['I work with brands and teams on creative direction', 'Based in Austin.', 'The conversation starts here.']) if (decode(contact).includes(gone)) fail('/contact: retired line "' + gone + '"');
+{ const say = contact.match(/<div class="pf-contact-say">[\s\S]*?<\/dl>/)?.[0] ?? ''; if (!say.includes('What a win looks like.') || contact.indexOf('pf-contact-say') > contact.indexOf('pf-contact-channels')) fail('/contact: the three prompts sit beside the channels, in the opening'); }
+for (const route of ['/about']) if (/full-time leadership role|Exploring full-time|open to the right full-time/.test(decode(html.get(route) ?? ''))) fail(route + ': job-hunting line');
 for (const route of ['/', '/work', '/about', '/data-studio', '/contact', '/resume', '/work/billiard-factory-and-c-l-bailey', '/work/lalah-hathaway', '/work/robert-glasper-blue-note', '/work/succabone-supper-club']) expectIn(html.get(route) ?? '', 'href="/resume"', 'résumé reachable from ' + route);
 const resume = await pageText('/resume');
-for (const phrase of ['Executive Education', 'Oct 2025 – Jan 2026', 'Jun 2026 – Present', 'Direct Data Studio', 'regional Emmy nominations', 'Head of Brand & Concept', 'Tierra cue collection', 'Holiday Gift Guide', 'five years of Robtober content', 'Austin, Texas']) expectIn(resume, phrase, 'résumé facts');
+for (const phrase of ['Executive Education', 'Oct 2025 to Jan 2026', 'Jun 2026 to Present', 'Direct Data Studio', 'regional Emmy nominations', 'Head of Brand & Concept', 'Tierra cue collection', 'Holiday Gift Guide', 'five years of Robtober content', 'Austin, Texas']) expectIn(resume, phrase, 'résumé facts');
 expectIn(decode(contact), 'Austin, Texas', 'location on /contact');
 for (const [route, page] of html) {
   if (['/contact', '/resume'].includes(route)) continue;
@@ -216,7 +628,7 @@ expectIn(home, '"addressLocality":"Austin"', 'structured data location');
 
 // 7. The sitemap and published media.
 const sitemap = await readFile(join(DIST, 'sitemap.xml'), 'utf-8');
-if (/\/(blog|portfolio|solutions|network-systems|brand-and-product|platforms|websites|campaigns|photography-and-video|art-of-prompting)\b/.test(sitemap)) fail('retired routes in sitemap');
+if (/\/(blog|portfolio|solutions|network-systems|brand-and-product|platforms|experience|campaigns|photography-and-video|art-of-prompting|story)\b/.test(sitemap)) fail('retired routes in sitemap');
 for (const route of routes) if (!sitemap.includes('https://untold.works' + (route === '/' ? '/' : route) + '<')) fail(route + ': missing from sitemap');
 
 // 8. Claims that stay out, approved media only, no WebGL.
@@ -232,17 +644,26 @@ const walk = async (dir) => (await Promise.all((await readdir(dir)).map(async (e
   const path = join(dir, entry);
   return (await stat(path)).isDirectory() ? walk(path) : [path];
 }))).flat();
-// Films selected from Joshua's supplied and verified sources, plus the 16:9 home loop cut from them and from his NorCal, OMI and Color of Noize films.
-const approvedVideos = new Set(['home-loop.mp4', 'gift-guide-social.mp4', 'bf-holiday-tv.mp4', 'bf-gift-list.mp4', 'cl-bailey-factory-event.mp4', 'cl-bailey-factory-event-mobile.mp4', 'bf-storefront.mp4', 'bf-storefront-mobile.mp4', 'glasper-r-r-now.mp4', 'glasper-r-r-now-mobile.mp4', 'robert-glasper-birthday.mp4', 'robert-glasper-birthday-mobile.mp4', 'black-radio-experience-recap.mp4', 'black-radio-experience-recap-mobile.mp4', 'savor-food.mp4', 'savor-food-mobile.mp4', 'velocity-ball-launch.mp4', 'velocity-ball-launch-mobile.mp4', 'photo-video/paperboy-final.mp4', 'custom-built.mp4', 'custom-built-mobile.mp4', 'content-factory-reel.mp4'].map((name) => join(DIST, 'video', name)));
+// Films selected from Joshua's supplied and verified sources, plus the 16:9 home loop cut from them and from his NorCal, OMI and Color of Noize films,
+// and the Studio's loops: the reels, the PaperBoy tile and the Succabone spot cut from finished films only (PaperBoy from its
+// final edit), and two Factory Event takes from his Higgsfield account that are in no finished film (checked frame by frame).
+const approvedVideos = new Set(['bre-reel-friday-hip-hop.mp4', 'bre-reel-glasper-set.mp4', 'bre-reel-saturday-recap.mp4', 'home-loop.mp4', 'home-loop-mobile.mp4', 'gift-guide-social.mp4', 'bf-holiday-tv.mp4', 'bf-gift-list.mp4', 'cl-bailey-factory-event.mp4', 'cl-bailey-factory-event-mobile.mp4', 'bf-storefront.mp4', 'bf-storefront-mobile.mp4', 'glasper-r-r-now.mp4', 'glasper-r-r-now-mobile.mp4', 'robert-glasper-birthday.mp4', 'robert-glasper-birthday-mobile.mp4', 'black-radio-experience-recap.mp4', 'black-radio-experience-recap-mobile.mp4', 'savor-food.mp4', 'savor-food-mobile.mp4', 'photo-video/paperboy-final.mp4', 'custom-built.mp4', 'custom-built-mobile.mp4', 'content-factory-reel.mp4', 'studio-reel.mp4', 'studio-paperboy-tile.mp4', 'studio-times-square.mp4', 'studio-corner.mp4', 'studio-camera-reel.mp4', 'studio-succabone.mp4', 'bf-black-friday-tv.mp4', 'blue-note-london-opening-night.mp4'].map((name) => join(DIST, 'video', name)));
 const approvedMedia = new Set(['home-loop-poster.webp'].map((name) => join(DIST, 'video', name)));
 const approvedHtml = new Set([...routes.map((route) => pageFile(route)), join(DIST, '404.html')]);
 for (const file of await walk(DIST)) {
   if (file.endsWith('.html') && !approvedHtml.has(file)) fail('unexpected HTML page in dist: ' + file.replace(DIST, 'dist'));
   if (/\.(mp4|webm|mov)$/i.test(file) && !approvedVideos.has(file)) fail('unapproved video file in dist: ' + file);
   if (file.startsWith(join(DIST, 'video') + '/') && !/\.(mp4|webm|mov)$/i.test(file) && !approvedMedia.has(file)) fail('unapproved file in dist/video: ' + file);
+  // December 9, 2026 (Joshua: "Yes, all of them"): no en or em dash anywhere a visitor or crawler reads, ranges included ("Oct 16 to 31").
+  if (/\.(html|txt|xml|js|css|json|webmanifest)$/.test(file)) {
+    const dash = (await readFile(file, 'utf-8')).match(/.{0,30}(?:[–—]|&[nm]dash;|&#821[12];).{0,30}/);
+    if (dash) fail('en or em dash in ' + file.replace(DIST, 'dist') + ': ' + dash[0]);
+  }
   if (!/\.(html|txt|xml|js)$/.test(file)) continue;
   const raw = await readFile(file, 'utf-8');
-  if (file.endsWith('.html') && raw.includes('href="/Joshua-Semolik-Resume.pdf"')) fail('résumé download link in ' + file.replace(DIST, 'dist'));
+  // December 9, 2026: the live Data Studio menu has fifteen views (Chat included); Joshua: "Yes, add Chat".
+  if (/fourteen (live |working )?views|Fourteen, in four areas/i.test(raw)) fail('old Data Studio view count (fourteen) in ' + file.replace(DIST, 'dist'));
+
   if (file.endsWith('.html') && raw.includes('bf-tunbridge-field-house')) fail('retired Tunbridge room image in ' + file.replace(DIST, 'dist'));
   if (/\.js$/.test(file)) {
     if (/WebGLRenderer|THREE\.|three\.module/.test(raw)) fail('three.js or WebGL in bundle: ' + file);
@@ -255,8 +676,13 @@ for (const file of await walk(DIST)) {
   });
 }
 
+// December 10: approved dual client/hiring paths and a downloadable résumé.
+expectIn(html.get('/') ?? '', 'Leadership roles / Résumé', 'home hiring path');
+expectIn(html.get('/resume') ?? '', 'href="/Joshua-Semolik-Resume.pdf"', 'résumé PDF');
+expectIn(decode(contact), 'Hiring for a full-time leadership role?', 'contact hiring path');
+
 if (failures.length) {
   console.error('\n' + failures.length + ' problem(s):\n' + failures.map((failure) => '  ✗ ' + failure).join('\n'));
   process.exit(1);
 }
-console.log(`✓ Six stops in order with the chain rail on ${html.size} pages; ${projects.length} projects each filed once and listed on /work; card art unique and mockup-free; no image twice on a page or on two pages; home, Data Studio, Story and case facts verified; no banned claims, no unapproved media, no WebGL`);
+console.log(`✓ Six stops in order with one menu on ${html.size} pages; ${projects.length} projects each filed once and listed on /work; card art unique and mockup-free; no image twice on a page or on two pages; home, Data Studio, Studio and case facts verified; no banned claims, no unapproved media, no WebGL`);

@@ -1,0 +1,6 @@
+.site-privacy { max-width: 860px; margin-inline: auto; padding-block: clamp(40px, 6vw, 80px); }
+.site-privacy h1 { font-size: clamp(48px, 7vw, 88px); line-height: 1; }
+.site-privacy section { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--print-rule); }
+.site-privacy h2 { font-size: clamp(26px, 3vw, 36px); }
+.site-privacy p { font-size: 18px; line-height: 1.6; }
+.site-privacy a { text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }

@@ -1,4 +1,5 @@
 import { CaseNext } from '../../components/CaseNext';
+import { CaseProblem } from '../../components/CaseProblem';
 import { NoxguardGallery } from '../../components/NoxguardGallery';
 import { Footer } from '../../components/Footer';
 import { Header } from '../../components/Header';
@@ -41,6 +42,7 @@ export const Noxguard = () => {
       <main id="main" ref={reveal} className="cs-page flex flex-col">
         <section className="cs-hero" aria-labelledby="noxguard-title">
           <p className="pf-meta">Noxguard <span>Through Untold.works</span></p>
+          <CaseProblem />
           <div className="cs-hero-grid">
             <h1 id="noxguard-title" className="cs-h1">Noxguard</h1>
             <p className="cs-lead">A rebrand that works from the pallet to the sales call. I delivered the rebrand, website and a photo and video campaign for a diesel exhaust fluid supplier.</p>

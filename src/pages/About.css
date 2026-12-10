@@ -25,6 +25,11 @@
 .pf-site .pf-about .ab-glance div:nth-child(-n+2) { border-top: 2px solid var(--ink); }
 .pf-site .pf-about .ab-glance dt { font-size: 13px; font-weight: 750; line-height: 1.4; }
 .pf-site .pf-about .ab-glance dd { margin: 4px 0 0; font-size: 15px; line-height: 1.45; }
+/* Beside the copy, the portrait takes the copy's height and crops from the top, so the opening has no gap. */
+@media (min-width: 601px) {
+  .pf-site .pf-about .ab-portrait { position: relative; align-self: stretch; min-height: 300px; }
+  .pf-site .pf-about .ab-portrait img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; object-position: 50% 0; }
+}
 
 /* The path: four chapters, each marked by an overprinted pair of inks */
 .pf-site .pf-about .ab-chapters { margin: 0; padding: 0; list-style: none; }
@@ -137,7 +142,7 @@
 }
 @media (max-width: 860px) {
   .pf-site .pf-about .ab-hero { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: 'id id' 'copy copy' 'portrait glance'; grid-template-rows: none; }
-  .pf-site .pf-about .ab-portrait { margin-top: 40px; }
+  .pf-site .pf-about .ab-portrait { margin-top: clamp(28px, 3vw, 40px); }
   .pf-site .pf-about .ab-glance { grid-template-columns: 1fr; }
   .pf-site .pf-about .ab-glance div:nth-child(2) { border-top-width: 1px; border-top-color: var(--pf-rule); }
   .pf-site .pf-about .ab-make { grid-template-columns: 1fr; grid-template-areas: 'head' 'parts'; }
