@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Img } from './Img';
+import { studioServices, type StudioPath } from '../data/studioServices';
 import { STUDIO_BRIEF_HREF, STUDIO_PILOT_HREF } from '../site';
 
 /** Browsers keep /video/ files for a week (netlify.toml), so bump this whenever a Studio loop changes. */
@@ -62,32 +63,26 @@ export const Billing = ({ rows }: { rows: [string, ReactNode][] }) => (
   </dl>
 );
 
-/** The Studio's close: one big circle, two ways to start. Replaces the hiring close on Studio pages. */
-export const StudioClose = () => (
+export const StudioClose = ({ path }: { path?: StudioPath }) => (
   <section className="ps-close" aria-labelledby="ps-close-title">
     <div className="ps-close-circle">
-      <h2 id="ps-close-title">Start with one product photo.</h2>
-      <p>Send it over. We agree the brief, scope and fee first, then aim to deliver three finished frames within a week of approval. You decide what happens next.</p>
+      <h2 id="ps-close-title">What are we making together?</h2>
+      <p>{path ? studioServices[path].brief : 'Send the idea, the audience, the channels and the date you’re working toward. We’ll come back with a production approach, the people involved and what we need to scope the work.'}</p>
       <div className="ps-close-actions">
-        <a className="ps-btn" href={STUDIO_PILOT_HREF}>Send us one product photo <span aria-hidden="true">→</span></a>
-        <a className="ps-btn ps-btn--line" href={STUDIO_BRIEF_HREF}>Start a brief <span aria-hidden="true">→</span></a>
+        <a className="ps-btn" href={STUDIO_BRIEF_HREF}>Start a brief <span aria-hidden="true">↗</span></a>
+        <a className="ps-btn ps-btn--line" href={STUDIO_PILOT_HREF}>Discuss a pilot <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>
 );
 
-const problems = [
-  { to: '/studio/commercial', label: 'We need a commercial and can’t afford a shoot.' },
-  { to: '/studio/catalog', label: 'Our photos look like a catalog.' },
-  { to: '/studio/every-month', label: 'We launch something every month.' },
-];
-
-/** The way on from a problem page: the other problems, and back to the Studio. */
-export const StudioMore = ({ current }: { current: string }) => (
+export const StudioMore = ({ current }: { current: StudioPath }) => (
   <nav className="ps-more" aria-label="More from the Studio">
     <p className="ps-label">More from the Studio</p>
     <ul>
-      {problems.filter((problem) => problem.to !== current).map((problem) => <li key={problem.to}><Link to={problem.to}>{problem.label}<span aria-hidden="true">→</span></Link></li>)}
+      {Object.entries(studioServices).filter(([path]) => path !== current).map(([path, service]) => (
+        <li key={path}><Link to={path}>{service.name}<span aria-hidden="true">→</span></Link></li>
+      ))}
       <li><Link to="/studio">Back to the Studio<span aria-hidden="true">→</span></Link></li>
     </ul>
   </nav>

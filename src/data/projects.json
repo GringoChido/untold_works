@@ -264,7 +264,9 @@
     "index": "02",
     "name": "Studio",
     "line": "More launches than shoot budget.",
-    "lead": "Commercials, product photos and a steady stream of launch content.",
+    "pageLine": "Commercials, photography and campaigns with a look of your own.",
+    "lead": "We develop the concept, direct the production and deliver the films, stills and edits your team needs for launch and the months that follow.",
+    "aiLine": "We plan what to shoot, what to create with AI and how to bring the two together in the edit.",
     "thread": "Room and lifestyle imagery, made with AI.",
     "help": [
       {

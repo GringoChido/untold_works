@@ -428,6 +428,8 @@ for (const route of ['/work', '/about', '/contact', '/resume', '/data-studio', '
     if (!/Netlify|MailerLite|Shopify/.test(beforeProof.slice(offsets[2]))) fail(route + ': missing tools');
     if (!beforeProof.includes('href="mailto:')) fail(route + ': missing project inquiry link');
     expectIn(beforeProof, 'class="ws-copy"', route + ' reusable resource');
+    const captures = body.slice(offsets[4], offsets[5]).match(/<section class="ws-screens"[\s\S]*?<\/section>/)?.[0] ?? '';
+    if ((captures.match(/data-tile="\/work\//g) ?? []).length !== 2 || (captures.match(/<img\b/g) ?? []).length !== 2 || (captures.match(/aria-haspopup="dialog"/g) ?? []).length !== 2) fail(route + ': two visible, expandable project captures belong in the proof section');
   }
   for (const title of ['Where are you starting from?', 'Where does AI help?', 'Design and development.', 'Answers with limits.', 'Search and AI discovery.']) expectIn(webText, title, '/websites');
   for (const [route, sections] of [
@@ -541,7 +543,8 @@ for (const [route, page] of html) if (/I build (?:and direct )?Data Studio/.test
 
 // The Studio, December 2026: stop 02 sells photo and film to brands, in its own voice and with its own close.
 const studioLanding = html.get('/studio') ?? '';
-expectIn(decode(studioLanding), 'Six months of campaign photo and film, made with AI.', '/studio');
+expectIn(decode(studioLanding), 'How we help', '/studio');
+expectIn(studioLanding, '/video/studio-reel.mp4', '/studio');
 for (const id of ['problems', 'films', 'camera']) expectIn(studioLanding, 'id="' + id + '"', '/studio');
 // The films list names every film Joshua made in films.json and links to the page where it plays.
 const filmList = JSON.parse(await readFile(join(ROOT, 'src/data/films.json'), 'utf8'));
@@ -549,17 +552,38 @@ const filmsIndex = studioLanding.match(/<section id="films"[\s\S]*?<\/section>/)
 for (const film of filmList.filter((entry) => entry.creator)) for (const page of film.pages) {
   if (!filmsIndex.includes('href="' + page + '"') && !filmsIndex.includes('href="' + page + '#')) fail('/studio films list: no link to ' + page + ' for ' + film.id);
 }
-const studioProblems = { '/studio/commercial': 'We need a commercial and can’t afford a shoot.', '/studio/catalog': 'Our photos look like a catalog.', '/studio/every-month': 'We launch something every month.' };
-for (const [route, problem] of Object.entries(studioProblems)) {
+const studioServices = {
+  '/studio/commercial': ['Commercials', 'What should the film do?', 'Adobe Premiere', 'Succabone Supper Club', 'C.L. Bailey'],
+  '/studio/catalog': ['Product imagery', 'What do buyers need to see?', 'ImageKit', 'The correction pass.', 'The finished frame'],
+  '/studio/every-month': ['Ongoing production', 'What sets the pace?', 'Adobe Premiere', 'drafts included', 'Billiard Factory'],
+};
+for (const [route, [label, question, tool, ...proof]] of Object.entries(studioServices)) {
   expectIn(studioLanding, 'data-tile="' + route + '"', '/studio tiles');
-  const page = html.get(route) ?? '';
-  const h1 = decode(page.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '').trim();
-  if (h1 !== problem) fail(route + ': the h1 must be "' + problem + '"');
-  for (const beat of ['What we make for it.', 'The work.', 'What it replaces.', 'Send us one product photo']) expectIn(decode(page), beat, route);
+  const body = mainOf(html.get(route) ?? '');
+  const opening = decode(body.split('id="process"')[0]);
+  const evidence = decode(body.split('id="proof"')[1] ?? '');
+  for (const phrase of [label, question, 'What you get']) expectIn(opening, phrase, route);
+  expectIn(decode(body.split('id="tools"')[1]?.split('id="proof"')[0] ?? ''), tool, route);
+  for (const phrase of proof) expectIn(evidence, phrase, route);
+  if ((body.match(/aria-pressed="(?:true|false)"/g) ?? []).length < 3) fail(route + ': missing production choices');
+}
+for (const route of ['/studio', ...Object.keys(studioServices)]) {
+  const body = mainOf(html.get(route) ?? '');
+  const order = [route === '/studio' ? 'id="problems"' : 'class="ps-scope"', 'id="process"', 'id="tools"', 'id="proof"', 'class="ps-questions"', 'class="ps-close"'];
+  const offsets = order.map(token => body.indexOf(token));
+  if (offsets.some((at, i) => at < 0 || (i && at <= offsets[i - 1]))) fail(route + ': expected offer, process, tools, work, questions and brief in order');
+  const beforeProof = body.slice(0, offsets[3]);
+  if (/href="\/work\/|<video\b|C\.L\. Bailey|Succabone|Billiard Factory|Hathaway/i.test(beforeProof)) fail(route + ': examples and client work belong after skills');
+  if ((beforeProof.match(/class="ps-output"/g) ?? []).length !== 4) fail(route + ': each production stage needs an output');
+  for (const phrase of ['Tools and skills', 'Higgsfield', 'Start a brief']) expectIn(decode(beforeProof), phrase, route);
+  const close = body.slice(offsets[5]);
+  for (const phrase of ['Studio%20brief', 'Studio%20pilot']) expectIn(close, phrase, route);
+  if (close.indexOf('Studio%20pilot') < close.indexOf('Studio%20brief')) fail(route + ': the brief should come first');
+  if (/can’t afford a shoot|What it replaces|Start with one product photo/i.test(decode(body))) fail(route + ': old limited offer');
 }
 expectIn(html.get('/studio/catalog') ?? '', 'id="correction"', '/studio/catalog');
 expectIn(html.get('/studio/catalog') ?? '', 'id="anatomy"', '/studio/catalog');
-for (const route of ['/studio', ...Object.keys(studioProblems)]) {
+for (const route of ['/studio', ...Object.keys(studioServices)]) {
   const text = decode(html.get(route) ?? '');
   for (const phrase of ['Let’s talk about your team.', 'How I lead it', 'Tell me what you’re working on.', 'How I help', 'You don’t need it all figured out.', 'Here’s how we get there.', 'For agencies', 'What are you imagining?']) if (text.includes(phrase)) fail(route + ': hiring or old sales copy on a Studio page: ' + phrase);
 }

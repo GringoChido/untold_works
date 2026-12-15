@@ -420,8 +420,8 @@
   }
  },
  "/studio": {
-  "title": "The Studio: AI Product Photos, Commercials and Film | Untold.works",
-  "description": "Campaign photo and film made with AI and directed like a shoot: commercials, lifestyle images from catalog photos, and a new look for every launch.",
+  "title": "Creative Direction, Photography and Film | Untold.works",
+  "description": "Commission a commercial, a product image library or an ongoing production program. Explore creative direction, camera work, AI production and editing.",
   "type": "CollectionPage",
   "image": {
    "src": "/images/studio-reel-poster-1280.webp",
@@ -432,8 +432,8 @@
   }
  },
  "/studio/commercial": {
-  "title": "A Commercial Without a Shoot | The Studio | Untold.works",
-  "description": "A spot with a story, a cast, real-looking places and music, made with AI and directed like a shoot. The C.L. Bailey Factory Event film, 1:05.",
+  "title": "Commercials and Campaign Films | Untold.works",
+  "description": "Develop a brand film or commercial from concept and script to camera or AI production, sound, editing and versions for TV, digital and social.",
   "type": "WebPage",
   "image": {
    "src": "/images/studio-times-square-poster-1600.webp",
@@ -444,8 +444,8 @@
   }
  },
  "/studio/catalog": {
-  "title": "From Catalog Photo to Lifestyle Image | The Studio | Untold.works",
-  "description": "Your catalog photo, placed in a room your customer would live in, checked against the product and corrected before anything moves.",
+  "title": "Product Photography and Image Libraries | Untold.works",
+  "description": "Build an image library for an entire collection. Explore art direction, product photography, AI lifestyle scenes and review across products and channels.",
   "type": "WebPage",
   "image": {
    "src": "/images/studio-cards-table-1600.webp",
@@ -456,8 +456,8 @@
   }
  },
  "/studio/every-month": {
-  "title": "A New Look for Every Launch | The Studio | Untold.works",
-  "description": "Stills and film for a launch every month, made with AI for Billiard Factory and C.L. Bailey, with the Holiday Gift Guide TV spot.",
+  "title": "Ongoing Creative Production for Campaigns | Untold.works",
+  "description": "Plan a season of photography, films and channel versions. Connect campaign direction, production, approvals and delivery across your marketing calendar.",
   "type": "WebPage",
   "image": {
    "src": "/images/bf-holiday-tv-gift-board.webp",

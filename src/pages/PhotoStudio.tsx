@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FaqSchema, faqFor } from '../components/Faq';
+import { StudioActions, StudioOffers, StudioProduction, StudioQuestions } from '../components/StudioProduction';
 import { Footer } from '../components/Footer';
 import { Header } from '../components/Header';
 import { Img } from '../components/Img';
@@ -11,26 +11,13 @@ import { ThroughLine } from '../components/ThroughLine';
 import { stopBySlug } from '../data/categories';
 import metadata from '../data/seo.json';
 import { usePageMeta } from '../hooks/usePageMeta';
-import { STUDIO_BRIEF_HREF, STUDIO_PILOT_HREF } from '../site';
+import { STUDIO_BRIEF_HREF } from '../site';
 import './PhotoStudio.css';
-
-const months = ['06', '07', '08', '09', '10', '11'];
-
-/** Where each of the Studio's two questions is answered in pictures. */
-const questionProof = [['See one frame taken apart', '/studio/catalog#anatomy'], ['See the correction pass', '/studio/catalog#correction']] as const;
-
-const stages = [
-  { name: 'Brief', people: 'We agree on the product, the audience and where it runs.', ai: 'Nothing yet.', approval: 'The idea' },
-  { name: 'Treatment', people: 'We write the story and the look, shot by shot.', ai: 'Drafts reference frames to react to.' },
-  { name: 'Shoot', people: 'We direct every frame against your real product.', ai: 'Renders the stills, then moves the approved ones.', approval: 'The look' },
-  { name: 'Edit', people: 'We pick the takes, cut it and score it.', ai: 'Another take when a shot is not right.', approval: 'The cut' },
-  { name: 'Deliver', people: 'We finish it for every place it runs.', ai: 'Nothing. People sign it off.' },
-];
 
 type Play = { video: string; width: number; height: number } | { youtube: string };
 type Film = { title: string; client: string; length: string; to: string; where: string; frame: string; alt: string; play: Play };
 
-/** Every film on the site that Joshua directed: one frame from the film itself, and it plays right here; the story page tells how it was made. */
+/** The film index opens the selected film on request and links to its production story. */
 const films: Film[] = [
   { title: 'PaperBoy', client: 'Big Al’s', length: '0:56', to: '/work/paperboy', where: 'PaperBoy', frame: 'studio-film-paperboy.jpg', alt: 'A PaperBoy pack hits a window and cracks the glass' , play: { video: '/video/photo-video/paperboy-final.mp4', width: 720, height: 1280 } },
   { title: 'R+R=NOW', client: 'Robert Glasper, Blue Note', length: '0:51', to: '/work/robert-glasper-blue-note#release-films', where: 'Robert Glasper', frame: 'studio-film-r-r-now.jpg', alt: 'Hands on a trumpet’s valves in hot orange light' , play: { youtube: 'xxGPdk9Yj_U' } },
@@ -45,7 +32,7 @@ const films: Film[] = [
   { title: 'Holiday Gift Guide', client: 'Billiard Factory', length: '0:30', to: '/studio/every-month', where: 'Every launch', frame: 'studio-film-holiday.jpg', alt: 'A red ribbon and bow on a cream box, the film’s opening frame' , play: { video: '/video/bf-holiday-tv.mp4', width: 1280, height: 720 } },
 ];
 
-/** Stop 02, the Studio: photo and film made with AI, for brands. The one part of the site that sells a service, and it speaks as "we". */
+/** Stop 02, the Studio: photo and film made with AI, for brands. The Studio speaks as "we". */
 export const PhotoStudio = () => {
   const stop = stopBySlug('studio');
   usePageMeta({ ...metadata['/studio'], path: '/studio' });
@@ -55,97 +42,23 @@ export const PhotoStudio = () => {
 
   return <Layout className="ps-page ps-landing stop-page"><Header crumbs={[{ label: 'Work', to: '/work' }, { label: 'Studio' }]} />
     <main id="main" className="ps-main">
-      <StopHeader stop={stop} label="How we help" />
-      <section className="ps-hero" aria-labelledby="ps-title">
-        <StudioLoop className="ps-hero-film" src="/video/studio-reel.mp4" poster="/images/studio-reel-poster-1280.webp" width={1280} height={720} eager
-          label="A silent reel of shots from four films made with AI: PaperBoy for Big Al’s, the C.L. Bailey Factory Event, Custom Built and Shoot Pool, Not People!" />
-        <div className="ps-hero-copy">
-          <p className="ps-label">The Studio of Untold.works</p>
-          <h2 id="ps-title">Six months of campaign photo and film, made with AI.</h2>
-          <p className="ps-hero-sub">Directed by people who spent years behind a camera.</p>
-          <div className="ps-actions">
-            <a className="ps-btn" href="#problems">See what we make <span aria-hidden="true">↓</span></a>
-            <a className="ps-btn ps-btn--line" href={STUDIO_PILOT_HREF}>Send us one product photo <span aria-hidden="true">→</span></a>
-          </div>
-        </div>
-      </section>
+      <StopHeader stop={stop} label="How we help"><StudioActions /></StopHeader>
+      <StudioOffers />
+      <StudioProduction />
 
-      <section className="ps-intro" aria-labelledby="ps-intro-title">
-        <p className="ps-label">What we do</p>
-        <h2 id="ps-intro-title">Films and photographs for brands that need to be seen this week, not next quarter.</h2>
-        <div className="ps-intro-copy">
-          <p>We make commercials, product photos and a steady stream of content for every launch. Some of it starts on a set <a href="#camera">with a camera</a>. Some of it starts with AI, directed shot by shot against your real product.</p>
-          <p>The tools changed. The taste didn’t. A person picks, cuts and checks every frame before your audience ever sees it.</p>
-        </div>
-      </section>
-
-      <section id="problems" className="ps-offers" aria-labelledby="ps-offers-title">
+      <section id="proof" className="ps-proof" aria-labelledby="ps-title">
         <div className="ps-section-head">
-          <h2 id="ps-offers-title" className="ps-h2">What we make.</h2>
-          <p>Three problems we hear, and what we make for each. Pick the one that sounds like yours.</p>
+          <h2 className="ps-h2" id="ps-title">The studio reel.</h2>
+          <p>Four films made with AI. Look for the moment each product enters the story, from the pack in a bicycle basket to a pool table taking shape piece by piece.</p>
         </div>
-        <div className="ps-offer-grid">
-          <Link to="/studio/commercial" data-tile="/studio/commercial" className="ps-offer plate-burgundy">
-            <span className="ps-offer-art"><StudioLoop src="/video/studio-paperboy-tile.mp4" poster="/images/studio-paperboy-tile-poster-800.webp" width={540} height={960} label="PaperBoy rides his red bike with a basket full of PaperBoy packs, then a woman on her porch holds one up, from the final film made with AI" control={false} /></span>
-            <span className="ps-offer-text">
-              <span className="ps-offer-n">01 · Commercials</span>
-              <strong>“We need a commercial and can’t afford a shoot.”</strong>
-              <span className="ps-offer-line">A 15 to 60 second film with a cast, locations and music. No crew on location.</span>
-              <span className="ps-offer-go">See commercials <span aria-hidden="true">→</span></span>
-            </span>
-          </Link>
-          <Link to="/studio/catalog" data-tile="/studio/catalog" className="ps-offer plate-ochre">
-            <span className="ps-offer-art">
-              <Img src="studio-cards-table.jpg" alt="A leather card case on a wooden table between three friends laughing over a hand of cards" sizes="(max-width: 767px) 100vw, 33vw" />
-              <span className="ps-offer-inset"><span className="ps-offer-chip">Your photo</span><Img src="studio-cards-catalog.jpg" alt="The same card case with two decks, a score pad and pencil, photographed on white" sizes="(max-width: 767px) 40vw, 14vw" /></span>
-            </span>
-            <span className="ps-offer-text">
-              <span className="ps-offer-n">02 · Product photos</span>
-              <strong>“Our photos look like a catalog.”</strong>
-              <span className="ps-offer-line">Your catalog photo, placed in a room your customer would actually live in.</span>
-              <span className="ps-offer-go">See product photos <span aria-hidden="true">→</span></span>
-            </span>
-          </Link>
-          <Link to="/studio/every-month" data-tile="/studio/every-month" className="ps-offer plate-teal">
-            <span className="ps-offer-art ps-offer-cycle">
-              {months.map((month, index) => <Img key={month} src={`studio-month-${month}.jpg`} alt="" sizes="(max-width: 767px) 100vw, 33vw" style={{ '--i': index } as CSSProperties} />)}
-            </span>
-            <span className="ps-offer-text">
-              <span className="ps-offer-n">03 · Every launch</span>
-              <strong>“We launch something every month.”</strong>
-              <span className="ps-offer-line">A campaign’s worth of stills and film every month, made to one look.</span>
-              <span className="ps-offer-go">See every launch <span aria-hidden="true">→</span></span>
-            </span>
-          </Link>
-        </div>
-      </section>
-
-      <section className="ps-how" aria-labelledby="ps-how-title">
-        <div className="ps-section-head">
-          <h2 id="ps-how-title" className="ps-h2">How a film gets made.</h2>
-          <p>Five stages and three sign-offs. Nothing moves until you approve the still.</p>
-        </div>
-        <ol className="ps-stages">
-          {stages.map((stage, index) => <li key={stage.name}>
-            <span className="ps-stage-n">0{index + 1}</span>
-            <h3>{stage.name}</h3>
-            <p><span>People</span>{stage.people}</p>
-            <p><span>AI</span>{stage.ai}</p>
-            {stage.approval && <p className="ps-approval">You approve: {stage.approval.toLowerCase()}</p>}
-          </li>)}
-        </ol>
-      </section>
-
-      <section className="ps-questions" aria-labelledby="ps-questions-title">
-        <h2 id="ps-questions-title" className="ps-h2">The two questions we hear first.</h2>
-        <div className="ps-question-grid">
-          {faqFor('/studio').map(([question, answer], index) => <div key={question}>
-            <h3>{question}</h3>
-            <p>{answer}</p>
-            <Link className="ps-link" to={questionProof[index][1]}>{questionProof[index][0]} <span aria-hidden="true">→</span></Link>
-          </div>)}
-        </div>
-        <FaqSchema path="/studio" />
+        <StudioLoop className="ps-camera-reel" src="/video/studio-reel.mp4" poster="/images/studio-reel-poster-1280.webp" width={1280} height={720}
+          label="A silent reel of shots from four AI films, PaperBoy, The Factory Event, Custom Built and Shoot Pool, Not People!" />
+        <Billing rows={[
+          ['Big Al’s', <Link to="/work/paperboy">PaperBoy</Link>],
+          ['C.L. Bailey', <Link to="/work/c-l-bailey-factory-event">The Factory Event</Link>],
+          ['Billiard Factory', <><Link to="/work/product-films">Custom Built</Link> and <Link to="/work/home-field">Shoot Pool, Not People!</Link></>],
+          ['Production', 'AI imagery and motion. See each project for individual credits.'],
+        ]} />
       </section>
 
       <section className="ps-work" aria-labelledby="ps-work-title">
@@ -159,7 +72,7 @@ export const PhotoStudio = () => {
       <section id="films" className="ps-films-index" aria-labelledby="ps-films-title">
         <div className="ps-section-head">
           <h2 id="ps-films-title" className="ps-h2">Every film. Press play.</h2>
-          <p>Each one plays right here, with sound. The link under it tells the story behind it.</p>
+          <p>Choose a film to play it with sound. Open the story below it for the brief, production decisions and credits.</p>
         </div>
         <div className="ps-filmgrid">
           {films.map((film) => <div key={film.title} className="ps-film">
@@ -193,18 +106,19 @@ export const PhotoStudio = () => {
 
       <section id="camera" className="ps-camera" aria-labelledby="ps-camera-title">
         <div className="ps-section-head">
-          <h2 id="ps-camera-title" className="ps-h2">When it has to be real, we bring a camera.</h2>
-          <p>Years behind the camera taught us lenses, light, locations, wardrobe, the edit and the music. Now all of it goes into the direction.</p>
+          <h2 id="ps-camera-title" className="ps-h2">Behind the camera.</h2>
+          <p>For NorCal, the story was in the fields and the people who worked them. For Robert Glasper, it was in the exchanges between musicians as they played.</p>
         </div>
         <StudioLoop className="ps-camera-reel" src="/video/studio-camera-reel.mp4" poster="/images/studio-camera-reel-poster-1280.webp" width={1280} height={720}
           label="A silent reel from two films shot with a camera: a grower with a farm tool on his shoulder in a dry field, R+R=NOW players on sax and keys, the NorCal team against the San Francisco skyline, and growers working among tall plants" />
         <Billing rows={[
           ['We Were Here', <>NorCal Cannabis Company. Directed by Joshua Semolik. <Link to="/work/we-were-here">See the film</Link></>],
-          ['R+R=NOW', <>Robert Glasper, Blue Note. Directed, shot and edited by Joshua Semolik. <Link to="/work/robert-glasper-blue-note#release-films">See the film</Link></>],
+          ['R+R=NOW', <>Robert Glasper, Blue Note. Directed, shot and edited by Joshua Semolik with Second Son Productions. <Link to="/work/robert-glasper-blue-note#release-films">See the film</Link></>],
           ['Made', 'Shot with a camera, before AI'],
         ]} />
       </section>
 
+      <StudioQuestions path="/studio" />
       <StudioClose />
 
       <section className="ps-stop" aria-label="The Studio in the chain">

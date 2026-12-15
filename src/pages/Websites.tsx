@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { WebsitePlatform } from './WebsiteSamples';
 import { WebsiteActions, WebsiteClose, WebsiteMethod } from './WebsitePage';
+import { WebsiteScreens } from '../components/WebsiteScreens';
 import { Footer } from '../components/Footer';
 import { Header } from '../components/Header';
 import { Layout } from '../components/Layout';
@@ -211,6 +212,7 @@ export const Websites = () => {
               <Link className="pf-link" to="/work/c-l-bailey-brand-bible">See the dealer guide <span aria-hidden="true">→</span></Link>
             </div>
           </div>
+          <WebsiteScreens path={path} />
           <ThroughLine stop={stop} />
           <details className="ws-archive">
             <summary>Explore all {stop.projects.length} website projects</summary>

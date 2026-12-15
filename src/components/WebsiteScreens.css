@@ -1,0 +1,29 @@
+.ws-screens { margin-top: clamp(34px, 4vw, 60px); border-top: 2px solid var(--ink); padding-top: 20px; }
+.ws-screen-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px clamp(20px, 3vw, 48px); }
+.ws-screen-pair figure { display: flex; flex-direction: column; margin: 0; }
+.ws-screen-pair a { display: block; text-decoration: none; }
+.ws-screen-picture {
+  display: block;
+  background: #e3dbc9;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--pf-rule);
+}
+.ws-screen-picture img { width: 100%; height: 100%; object-fit: contain; object-position: center; }
+@media (max-width: 760px) { .ws-screen-picture { aspect-ratio: auto; } .ws-screen-picture img { height: auto; } }
+.ws-screen-pair strong { display: flex; justify-content: space-between; gap: 10px; margin: 18px 0 8px; font-size: clamp(22px, 2vw, 30px); line-height: 1.1; font-stretch: 77%; font-weight: 850; }
+.ws-screen-pair a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+.ws-screen-pair figcaption { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.ws-screen-pair p { font-size: clamp(16px, 1.23vw, 18px); line-height: 1.5; max-width: 57ch; margin: 0; text-wrap: pretty; }
+.ws-screen-pair button { min-height: 44px; margin-top: auto; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; color: var(--orange-text); }
+.ws-screen-pair button span { margin-inline-start: 5px; font-size: 19px; }
+.ws-screen-viewer { border: 0; padding: 0; margin: auto; width: fit-content; max-width: 95vw; max-height: 96dvh; color: #f2ebdd; background: #1f1f1b; --focus-ring: #efa178; }
+.ws-screen-viewer::backdrop { background: rgb(15 14 12 / 88%); }
+.ws-screen-viewer > div { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 8px 16px; line-height: 1.2; }
+.ws-screen-viewer button { min-height: 44px; white-space: nowrap; }
+.ws-screen-viewer img { display: block; max-width: 95vw; width: auto; max-height: calc(93dvh - 130px); height: auto; margin: auto; }
+.ws-screen-viewer a { cursor: zoom-in; display: block; text-align: center; text-underline-offset: 4px; }
+.ws-screen-viewer a span { display: block; padding: 14px; }
+.ws-screen-viewer a:focus-visible { outline-offset: -3px; }
+body:has(.ws-screen-viewer[open]) { overflow: hidden; }
+@media (max-width: 760px) { .ws-screen-pair { grid-template-columns: minmax(0, 1fr); } }

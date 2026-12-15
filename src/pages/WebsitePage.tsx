@@ -1,6 +1,7 @@
 import { useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { FaqSchema, faqFor } from '../components/Faq';
+import { WebsiteScreens } from '../components/WebsiteScreens';
 import { Footer } from '../components/Footer';
 import { Header } from '../components/Header';
 import { Layout } from '../components/Layout';
@@ -182,6 +183,7 @@ export function WebsitePage({ path, title, problem, help, email, questions, meth
             </div>
             <img src={src} alt={alt} width={width} height={height} loading="lazy" />
           </Link>
+          <WebsiteScreens path={path} />
           {moreWork}
         </section>
         <WebsiteClose path={path} email={email} questions={questions} />

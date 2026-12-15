@@ -31,12 +31,11 @@ Home has four sections, in order: the masthead (orange field; `Joshua Semolik` a
 
 Stops 02 (Studio) and 03 (Websites) sell a service outright. Every other stop opens on the visitor's problem and sells through its proof.
 
-- **Audience:** marketing leads at product brands (home goods, food and drink, consumer products) with more products and channels than shoot budget. Hiring teams read it as proof.
-- **Voice:** "we" (Untold.works). "I" everywhere else on the site. The only "I" in the Studio is a credit ("Directed by Joshua Semolik").
-- **Pages:** `/studio` (first screen with the reel, problem tiles, selected work, every film and where it plays, how a film gets made, the camera, two questions, the close, the stop band) and three problem pages, `/studio/commercial`, `/studio/catalog` and `/studio/every-month`, each with four beats: the problem over moving work, what we make for it, the work, what it replaces.
-- **Close:** one big orange circle with "Send us one product photo" (email, subject "Studio pilot") and "Start a brief" (email, subject "Studio brief"). It replaces "Let's talk about your team." on Studio pages. No price on the page.
-- **Look:** the site's plates and Archivo on an ink ground. Poster-scale condensed titles, full-bleed film, flat colour tiles set edge to edge, credits set like a billing block ("Made with AI" or "Shot" lives there, never over a face). Black and white only on the camera tile. Muted loops play in view and pause out of it; films with sound play on request; reduced motion gets posters.
-- **Rules:** every film plays on one page; tile art may also appear on the page its tile opens; every number traces to a file (`docs/studio-numbers.md`).
+- **Audience** includes brand, marketing and creative leaders commissioning a production or a season of campaigns. Speak as "we" on these pages. Use individual names and team credits for completed work.
+- **Scope** starts with what clients can commission. The Studio links to commercials, product imagery and ongoing production. Each service page offers three production priorities and explains what the client gets.
+- **Order** starts with the offer, then the production process and deliverables, then tools and skills. Follow with the reel or examples, individual credits, questions and a project invitation. Keep the campaign brief primary and the pilot optional.
+- **Look** uses paper for the stop page and ink for its three services. Keep the Studio posters, Archivo, campaign plates, full-bleed motion, billing blocks and orange close. Preserve the distinction between camera work, AI, production tests and released work.
+- **Data** lives in `src/data/studioServices.ts`, `src/data/faq.json` and the production pages. Keep the existing film index, on-request sound, reduced-motion posters and counts tied to `docs/studio-numbers.md`.
 
 ## Websites
 
@@ -47,7 +46,7 @@ Stop 03 is where anyone who needs a site starts, and every visitor needs one.
 - **Pages:** On `/websites`, each “Where are you starting from?” card is one link to its audience page. Rebuild opens `/websites/rebuild`, Launch opens `/websites/launch`, Music opens `/websites/musicians` and Your team opens `/websites/your-team`. Each page carries the relevant project links, a worked example, questions and an email invitation. The main stop continues through Under the hood, AI, bilingual work and the project cards.
 - **Sells:** current sites built with AI, in English, Spanish or both. No start-small offer, no price on the page, no separate page for teaching AI. AI search is offered, never promised as rankings.
 - **Close:** "Tell me what you're working on."
-- **Order:** Each page opens with the full offer and three interactive choices. Follow with process and deliverables, tools and skills, a clearly marked illustration, then credited work. Save specific industries and individual scenarios for the illustration or later.
+- **Order:** Each page opens with the full offer and three interactive choices. Follow with process and deliverables, tools and skills, a clearly marked illustration, then credited work. Save specific industries and individual scenarios for the illustration or later. Keep two real, expandable website captures linked to the work in the proof section of each page. These are in `src/components/WebsiteScreens.tsx`.
 - **Data:** The starting cards, technical services and AI guidance live in `src/data/websites.ts`. The interactive choices live in `src/pages/WebsiteSamples.tsx` and `src/pages/WebsiteBuilds.tsx`. The later illustrations live in `src/pages/WebsiteExamples.tsx`, `src/pages/WebsiteBuilds.tsx` and the bilingual section of `src/pages/Websites.tsx`.
 
 ## Cards
