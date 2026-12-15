@@ -1,22 +1,22 @@
-/** Where a website visitor starts, in their words, with the cases that prove it. Shown on /websites and on Home. */
+/** Each starting point opens a service page. Keep the IDs for existing /websites# links. */
 export const webDoors = [
   {
     id: 'years-old',
-    to: '/websites#years-old',
+    to: '/websites/rebuild',
     n: '01 · Rebuild',
     plate: 'plate-burgundy',
     quote: '“Our site is years old.”',
-    line: 'An old WordPress build, or a template nobody touches. Rebuilt on today’s tools, keeping what still works.',
-    proof: [['Coca-Cola FEMSA', '/work/coca-cola-femsa'], ['Billiard Factory storefront', '/work/off-storis']],
+    line: 'Your best pages still bring in business. I’ll help you keep what works and fix the places customers get stuck.',
+    action: 'Plan your rebuild',
   },
   {
     id: 'starting',
-    to: '/websites#starting',
+    to: '/websites/launch',
     n: '02 · Launch',
     plate: 'plate-ochre',
     quote: '“We’re just getting started.”',
-    line: 'A look, a site and launch content, made together. Succabone Supper Club got 14 pages, four chef profiles, a journal and a 28-piece launch kit.',
-    proof: [['Succabone Supper Club', '/work/succabone-supper-club'], ['Noxguard', '/work/noxguard']],
+    line: 'A look, a site and the words and images to announce it. Give your first customers a way to book, buy or get a quote.',
+    action: 'Plan your launch',
   },
   {
     id: 'music',
@@ -25,16 +25,16 @@ export const webDoors = [
     plate: 'plate-teal',
     quote: '“I make music.”',
     line: 'A site that feels like the record, with the films and the launch around it. Made for the fan who just heard you and wants more.',
-    proof: [['Websites for musicians', '/websites/musicians'], ['Lalah Hathaway', '/work/lalah-hathaway'], ['Artist sites', '/work/artist-sites']],
+    action: 'Websites for musicians',
   },
   {
     id: 'your-team',
-    to: '/websites#your-team',
+    to: '/websites/your-team',
     n: '04 · Your team',
     plate: 'plate-ink',
     quote: '“We want our team to run it.”',
-    line: 'I teach your team the same AI tools, so the site stays current after launch. New pages and offers, without waiting on a developer.',
-    proof: [['Billiard Factory & C.L.\u00a0Bailey', '/work/billiard-factory-and-c-l-bailey'], ['Engine Room', '/work/engine-room']],
+    line: 'Your team learns to draft with AI, preview changes and publish new pages and offers without waiting on a developer.',
+    action: 'Run the site in-house',
   },
 ] as const;
 

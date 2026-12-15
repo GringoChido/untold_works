@@ -11,7 +11,8 @@ const origin = 'https://untold.works';
 const seo = JSON.parse(await readFile(join(root, 'src/data/seo.json'), 'utf8'));
 const faq = JSON.parse(await readFile(join(root, 'src/data/faq.json'), 'utf8'));
 // Pages that sell a service name it as their main entity, so search and AI answer engines can tie the service to its page.
-const servicePages = ['/concept', '/studio', '/studio/catalog', '/studio/commercial', '/studio/every-month', '/websites', '/websites/musicians', '/campaign', '/systems', '/data-studio'];
+const servicePages = ['/concept', '/studio', '/studio/catalog', '/studio/commercial', '/studio/every-month',
+  '/websites', ...routes.filter((route) => route.startsWith('/websites/')), '/campaign', '/systems', '/data-studio'];
 const visibleText = (html) => decode((html.match(/<main[\s\S]*?<\/main>/)?.[0] ?? '').replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ');
 const squash = (s) => s.replace(/\s+/g, ' ').trim();
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&#x27;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');

@@ -81,14 +81,14 @@ export const Websites = () => {
           </div>
           <ul className="web-door-grid">
             {webDoors.map((door) => (
-              <li key={door.id} id={door.id} className={`web-door ${door.plate}`}>
-                {doorArt[door.id]}
-                <p className="web-door-n">{door.n}</p>
-                <h3>{door.quote}</h3>
-                <p className="web-door-line">{door.line}</p>
-                <ul aria-label="See it in">
-                  {door.proof.map(([label, to]) => <li key={to}><Link to={to}>{label}{'\u00a0'}<span aria-hidden="true">→</span></Link></li>)}
-                </ul>
+              <li key={door.id} id={door.id}>
+                <Link to={door.to} className={`web-door ${door.plate}`} aria-labelledby={`${door.id}-quote ${door.id}-action`}>
+                  {doorArt[door.id]}
+                  <p className="web-door-n">{door.n}</p>
+                  <h3 id={`${door.id}-quote`}>{door.quote}</h3>
+                  <p className="web-door-line">{door.line}</p>
+                  <span className="web-door-action" id={`${door.id}-action`}>{door.action} <span aria-hidden="true">→</span></span>
+                </Link>
               </li>
             ))}
           </ul>

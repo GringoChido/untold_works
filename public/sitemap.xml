@@ -169,8 +169,20 @@
     <image:image><image:loc>https://untold.works/images/bf-holiday-tv-gift-board.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://untold.works/websites/rebuild</loc>
+    <image:image><image:loc>https://untold.works/images/bf-table-finder.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://untold.works/websites/launch</loc>
+    <image:image><image:loc>https://untold.works/images/succabone-homepage-1200.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://untold.works/websites/musicians</loc>
     <image:image><image:loc>https://untold.works/images/lalah-made-in-chicago-live-1200.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://untold.works/websites/your-team</loc>
+    <image:image><image:loc>https://untold.works/images/engine-room-studio-artwork-1200.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://untold.works/about</loc>

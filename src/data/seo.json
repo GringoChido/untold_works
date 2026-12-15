@@ -467,15 +467,51 @@
    "type": "image/webp"
   }
  },
+ "/websites/rebuild": {
+  "title": "Website Redesigns and Rebuilds | Joshua Semolik",
+  "description": "Rebuild an aging website around the tasks customers come for. Plan the content move, redirects, forms and checkout with Joshua Semolik at Untold.works.",
+  "type": "WebPage",
+  "image": {
+   "src": "/images/bf-table-finder.webp",
+   "alt": "Billiard Factory’s table finder asks about the shopper’s room, style, finish and budget",
+   "width": 1440,
+   "height": 900,
+   "type": "image/webp"
+  }
+ },
+ "/websites/launch": {
+  "title": "First Websites and New Business Launches | Joshua Semolik",
+  "description": "Open your business with a website, copy, imagery and launch posts built around how people book, buy or ask for a quote. See the Succabone Supper Club launch.",
+  "type": "WebPage",
+  "image": {
+   "src": "/images/succabone-homepage-1200.webp",
+   "alt": "Succabone Supper Club’s homepage pairs a chef tying an apron with an invitation to check availability",
+   "width": 1200,
+   "height": 777,
+   "type": "image/webp"
+  }
+ },
  "/websites/musicians": {
   "title": "Websites for Musicians and Artists | Joshua Semolik",
   "description": "Artist sites that feel like the record, with release films, festival content and a fan list you own. Lalah Hathaway, Robert Glasper and Blue Note, and more.",
   "type": "WebPage",
   "image": {
    "src": "/images/lalah-made-in-chicago-live-1200.webp",
-   "alt": "Lalah Hathaway’s Made in Chicago site",
+   "alt": "Lalah Hathaway in a room lined with records on her Made in Chicago site, with links to listen and explore",
    "width": 1200,
    "height": 800,
+   "type": "image/webp"
+  }
+ },
+ "/websites/your-team": {
+  "title": "Website Training for In-House Teams | Joshua Semolik",
+  "description": "Teach your team to edit, review and publish on your own website. Practice with a real offer, reusable page layouts, AI writing prompts and a launch checklist.",
+  "type": "WebPage",
+  "image": {
+   "src": "/images/engine-room-studio-artwork-1200.webp",
+   "alt": "Billiard Factory’s Engine Room studio view shows a campaign offer and the team’s publishing checklist",
+   "width": 1200,
+   "height": 750,
    "type": "image/webp"
   }
  },

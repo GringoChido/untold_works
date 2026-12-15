@@ -41,7 +41,10 @@ https://untoldworks1.netlify.app/work https://untold.works/work 301!
 https://untoldworks1.netlify.app/studio/commercial https://untold.works/studio/commercial 301!
 https://untoldworks1.netlify.app/studio/catalog https://untold.works/studio/catalog 301!
 https://untoldworks1.netlify.app/studio/every-month https://untold.works/studio/every-month 301!
+https://untoldworks1.netlify.app/websites/rebuild https://untold.works/websites/rebuild 301!
+https://untoldworks1.netlify.app/websites/launch https://untold.works/websites/launch 301!
 https://untoldworks1.netlify.app/websites/musicians https://untold.works/websites/musicians 301!
+https://untoldworks1.netlify.app/websites/your-team https://untold.works/websites/your-team 301!
 https://untoldworks1.netlify.app/about https://untold.works/about 301!
 https://untoldworks1.netlify.app/resume https://untold.works/resume 301!
 https://untoldworks1.netlify.app/contact https://untold.works/contact 301!
@@ -89,7 +92,10 @@ http://untoldworks1.netlify.app/work https://untold.works/work 301!
 http://untoldworks1.netlify.app/studio/commercial https://untold.works/studio/commercial 301!
 http://untoldworks1.netlify.app/studio/catalog https://untold.works/studio/catalog 301!
 http://untoldworks1.netlify.app/studio/every-month https://untold.works/studio/every-month 301!
+http://untoldworks1.netlify.app/websites/rebuild https://untold.works/websites/rebuild 301!
+http://untoldworks1.netlify.app/websites/launch https://untold.works/websites/launch 301!
 http://untoldworks1.netlify.app/websites/musicians https://untold.works/websites/musicians 301!
+http://untoldworks1.netlify.app/websites/your-team https://untold.works/websites/your-team 301!
 http://untoldworks1.netlify.app/about https://untold.works/about 301!
 http://untoldworks1.netlify.app/resume https://untold.works/resume 301!
 http://untoldworks1.netlify.app/contact https://untold.works/contact 301!
@@ -272,8 +278,14 @@ http://untoldworks1.netlify.app/* https://untold.works/:splat 301!
 /studio/catalog/ /studio/catalog 301
 /studio/every-month.html /studio/every-month 301!
 /studio/every-month/ /studio/every-month 301
+/websites/rebuild.html /websites/rebuild 301!
+/websites/rebuild/ /websites/rebuild 301
+/websites/launch.html /websites/launch 301!
+/websites/launch/ /websites/launch 301
 /websites/musicians.html /websites/musicians 301!
 /websites/musicians/ /websites/musicians 301
+/websites/your-team.html /websites/your-team 301!
+/websites/your-team/ /websites/your-team 301
 /about.html /about 301!
 /about/ /about 301
 /resume.html /resume 301!

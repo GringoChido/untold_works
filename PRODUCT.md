@@ -18,7 +18,7 @@ The site is one chain of six stops, and the chain is the navigation:
 |---|---|---|
 | 01 | Concept | `/concept` |
 | 02 | Studio | `/studio` |
-| 03 | Websites | `/websites` (and `/websites/musicians`; `/experience` 301s here) |
+| 03 | Websites | `/websites` with Rebuild, Launch, Musicians and Your team (`/experience` redirects here) |
 | 04 | Campaign | `/campaign` |
 | 05 | Systems | `/systems` |
 | 06 | Results | `/data-studio` (Data Studio is its case) |
@@ -44,7 +44,7 @@ Stop 03 is where anyone who needs a site starts, and every visitor needs one.
 
 - **Audience:** businesses with a site built years ago (often an old WordPress build), new businesses launching, musicians and artists, and teams that want to run their own site. Hiring teams read it as proof.
 - **Voice:** "I", like the rest of the site. "WordPress" appears only in the visitor's own words, never as a client claim.
-- **Pages:** `/websites` (the stop head with the problem "Your site was built for a different internet." and how I help; "Where are you starting from?", four doors with proof links: "Our site is years old.", "We're just getting started." with Succabone Supper Club first, "I make music.", "We want our team to run it."; "In English, Spanish or both."; "What makes it an AI site.": built with AI, answers with AI, found by AI search; then the stop's cards) and `/websites/musicians` (the fan's problem, four offers with proof, the music cases).
+- **Pages:** On `/websites`, each “Where are you starting from?” card is one link to its audience page. Rebuild opens `/websites/rebuild`, Launch opens `/websites/launch`, Music opens `/websites/musicians` and Your team opens `/websites/your-team`. Each page carries the relevant project links, a worked example, questions and an email invitation. The main stop continues through Under the hood, AI, bilingual work and the project cards.
 - **Sells:** current sites built with AI, in English, Spanish or both. No start-small offer, no price on the page, no separate page for teaching AI. AI search is offered, never promised as rankings.
 - **Close:** "Tell me what you're working on."
 - **Data:** doors, bilingual proof and AI proof live in `src/data/websites.ts`.

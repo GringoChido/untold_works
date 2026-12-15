@@ -1,106 +1,107 @@
 import { Link } from 'react-router-dom';
-import './ConnectedOffer.css';
-import './Websites.css';
-import { CaseNext } from '../components/CaseNext';
-import { Faq } from '../components/Faq';
-import { Footer } from '../components/Footer';
-import { Header } from '../components/Header';
-import { Layout } from '../components/Layout';
 import { CardGrid } from '../components/ProjectCard';
-import { projectEntries } from '../data/categories';
-import metadata from '../data/seo.json';
-import { usePageMeta } from '../hooks/usePageMeta';
-
-const pages = metadata as Record<string, { title: string; description: string }>;
-const path = '/websites/musicians';
+import { entryFor } from '../data/categories';
+import { WebsiteExample, WebsitePage } from './WebsitePage';
 
 const offers = [
   {
     n: '01 · Your site',
     plate: 'plate-burgundy',
     title: 'A site that feels like the record.',
-    line: 'Lalah Hathaway’s site is an album you explore like a room, designed and built with AI.',
-    proof: ['Lalah Hathaway', '/work/lalah-hathaway'],
+    line: 'The artwork, credits and music set the pace. A listener can play the single, a writer can find a photo credit and a presenter can reach your booking contact.',
+    proof: ['Four artist sites', '/work/artist-sites'],
   },
   {
     n: '02 · Your fans',
     plate: 'plate-ochre',
     title: 'A list you own.',
-    line: 'Lalah’s newsletter and merch run alongside the site, after a review of more than 5,000 audience records.',
+    line: 'Give people a reason to sign up, like first notice of a hometown show. I connect the signup, write the welcome and test the confirmation all the way to a fan’s inbox.',
     proof: ['Lalah Hathaway', '/work/lalah-hathaway'],
   },
   {
     n: '03 · Your release',
     plate: 'plate-teal',
     title: 'Films for the release.',
-    line: 'Release films, a residency, and venue and festival content for Robert Glasper and Blue Note, with Second Son Productions.',
-    proof: ['Robert Glasper & Blue Note', '/work/robert-glasper-blue-note'],
+    line: 'A rehearsal, a conversation or a single take can give someone a way into a song. I directed, shot and edited the Art Science and R+R=NOW release films for Robert Glasper.',
+    proof: ['Watch the release films', '/work/robert-glasper-blue-note#release-films'],
   },
   {
     n: '04 · Your stage',
     plate: 'plate-ink',
     title: 'A festival, online.',
-    line: 'The Black Radio Experience at Blue Note Jazz Festival in Napa Valley: the site, the content and the socials.',
+    line: 'Before the weekend, people need passes and a place to stay. At the gate, they need the map and set times. I ran the site, content and socials for the Black Radio Experience in Napa.',
     proof: ['Black Radio Experience', '/work/black-radio-experience'],
   },
 ] as const;
 
 const proof = ['/work/lalah-hathaway', '/work/robert-glasper-blue-note', '/work/black-radio-experience']
-  .map((route) => projectEntries.find(({ project }) => project.projectPage === route)!.project);
+  .map((route) => entryFor(route)!.project);
 
-/** Websites for musicians and artists: the fan's problem, what you get, then the music work. */
-export const Musicians = () => {
-  usePageMeta({ ...pages[path], path });
+export const Musicians = () => (
+  <WebsitePage
+    path="/websites/musicians"
+    title="Musicians"
+    problem="Fans hear the song, then can’t find the rest of you."
+    help="I build a home for the record, the films and the tour. A fan who finds you in a clip can hear the whole track, find a show and stay in touch for the next one."
+    email={{
+      subject: 'An artist website and release',
+      action: 'Tell me about your next release',
+      brief: 'Send a track or performance link, the next date that matters and what you want a fan to do after the first listen. If your manager, label or booking agent is involved, tell me who handles what.',
+    }}
+    feature={{
+      project: 'Lalah Hathaway · Made in Chicago',
+      to: '/work/lalah-hathaway',
+      headline: 'Step inside the record.',
+      copy: 'The neon sign opens the videos. The record shelves take you to Lalah’s Chicago playlist. Her team brought the room idea, photographs, video and music. I designed and built the site with AI, including a menu for fans who want to go straight to the songs.',
+      link: 'Explore Lalah Hathaway’s site',
+    }}
+    faq={{
+      title: 'Before the release.',
+      intro: 'The date on the calendar matters. So do the assets you have, the links still coming from the label and who will update the site from the road.',
+      plate: 'teal',
+    }}
+  >
+    <section className="web-section" aria-labelledby="mu-get-title">
+      <div className="web-head">
+        <h2 id="mu-get-title">What you get.</h2>
+        <p>An artist, a producer and a festival need different things from a site. Here’s how I put the pieces together.</p>
+      </div>
+      <ul className="web-door-grid">
+        {offers.map((offer) => (
+          <li key={offer.n}>
+            <Link to={offer.proof[1]} className={`web-door ${offer.plate}`}>
+              <p className="web-door-n">{offer.n}</p>
+              <h3>{offer.title}</h3>
+              <p className="web-door-line">{offer.line}</p>
+              <span className="web-door-action">{offer.proof[0]} <span aria-hidden="true">→</span></span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
 
-  return (
-    <Layout className="offer-site stop-page">
-      <Header crumbs={[{ label: 'Work', to: '/work' }, { label: 'Websites', to: '/websites' }, { label: 'Musicians' }]} />
-      <main id="main" className="flex flex-col">
-        <header className="stop-head">
-          <div>
-            <span className="stop-head-n">03 / Websites</span>
-            <h1 id="musicians-title">Musicians</h1>
-          </div>
-          <div>
-            <p className="stop-head-line">Fans hear the song, then can’t find the rest of you.</p>
-            <p className="stop-lead"><span>How I help</span> A site that feels like the record, with the films, the launch and the fan list around it.</p>
-            <p className="stop-head-ai">Lalah Hathaway’s first working version was built with AI in about five days.</p>
-          </div>
-        </header>
+    <WebsiteExample
+      title="One link through release week."
+      intro="That QR code on the tour poster will still be there six months from now. I give the record a permanent address and change what a fan finds there as the release unfolds."
+      items={[
+        ['Announcement', 'Lead with the cover, the date and a clip you’ve cleared to share. If the distributor has a pre-save link, it goes here. Otherwise fans can sign up for a release-day email.'],
+        ['Release day', 'Swap the advance invitation for “Listen now.” Test the links on a phone, put the full video and credits beside the record and check the image fans see when they text the link to a friend.'],
+        ['On tour', 'Put the city, venue and ticket link together. A sold-out show can point to the venue’s waiting list. A promoter should be able to get an approved bio, press photo and booking contact without hunting through social posts.'],
+        ['The next record', 'Move the new release to the front. Keep the old album page, credits, films and listening links together so anyone who saved the original address still lands on the music they came for.'],
+      ]}
+    >
+      <p>Elena Pinderhughes’ site opens with her debut album, <em>I Hope You Feel It Too</em>. A presenter can also find her featured work, film and television credits, press and contact details.</p>
+      <Link className="pf-link" to="/work/artist-sites#elena-pinderhughes">See Elena’s artist site <span aria-hidden="true">→</span></Link>
+    </WebsiteExample>
 
-        <section className="web-section" aria-labelledby="mu-get-title">
-          <div className="web-head">
-            <h2 id="mu-get-title">What you get.</h2>
-            <p>A home for the music, the people who love it and everything you release next.</p>
-          </div>
-          <ul className="web-door-grid">
-            {offers.map((offer) => (
-              <li key={offer.n} className={`web-door ${offer.plate}`}>
-                <p className="web-door-n">{offer.n}</p>
-                <h3>{offer.title}</h3>
-                <p className="web-door-line">{offer.line}</p>
-                <ul aria-label="See it in">
-                  <li><Link to={offer.proof[1]}>{offer.proof[0]}{' '}<span aria-hidden="true">→</span></Link></li>
-                </ul>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="web-section" aria-labelledby="mu-work-title">
-          <div className="web-head">
-            <h2 id="mu-work-title">The music work.</h2>
-            <p>An album, a record label and a festival. Plus <Link to="/work/artist-sites">four artist sites</Link>: an album, an artist, a producer and a roster.</p>
-          </div>
-          <div className="mu-cards">
-            <CardGrid projects={proof} />
-          </div>
-        </section>
-
-        <Faq path={path} plate="teal" title="Musician questions, answered." intro="What artists ask before they write. Anything else, just ask." />
-        <CaseNext next={null} />
-      </main>
-      <Footer />
-    </Layout>
-  );
-};
+    <section className="web-section" aria-labelledby="mu-work-title">
+      <div className="web-head">
+        <h2 id="mu-work-title">The music work.</h2>
+        <p>From an album room to a festival weekend, with Robert Glasper, Blue Note and Second Son Productions among the collaborators.</p>
+      </div>
+      <div className="mu-cards">
+        <CardGrid projects={proof} />
+      </div>
+    </section>
+  </WebsitePage>
+);

@@ -6,6 +6,9 @@ import { pageComponent } from './pageLoader';
 const About = pageComponent('About');
 const Category = pageComponent('Category');
 const Websites = pageComponent('Websites');
+const WebsiteRebuild = pageComponent('WebsiteRebuild');
+const WebsiteLaunch = pageComponent('WebsiteLaunch');
+const WebsiteTeam = pageComponent('WebsiteTeam');
 const Systems = pageComponent('Systems');
 const Musicians = pageComponent('Musicians');
 const Concept = pageComponent('Concept');
@@ -148,7 +151,10 @@ export const App = () => (
         <Route path="/studio/catalog" element={<PhotoStudioCatalog />} />
         <Route path="/studio/every-month" element={<PhotoStudioEveryMonth />} />
         <Route path="/websites" element={<Websites />} />
+        <Route path="/websites/rebuild" element={<WebsiteRebuild />} />
+        <Route path="/websites/launch" element={<WebsiteLaunch />} />
         <Route path="/websites/musicians" element={<Musicians />} />
+        <Route path="/websites/your-team" element={<WebsiteTeam />} />
         <Route path="/campaign" element={<Category slug="campaign" />} />
         <Route path="/systems" element={<Systems />} />
         <Route path="/data-studio" element={<MarketingIntelligence />} />

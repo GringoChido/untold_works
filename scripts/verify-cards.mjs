@@ -391,12 +391,26 @@ for (const route of ['/work', '/about', '/contact', '/resume', '/data-studio', '
 {
   const web = html.get('/websites') ?? '';
   const webText = decode(web);
-  const doors = [['years-old', '“Our site is years old.”', '/websites#years-old'], ['starting', '“We’re just getting started.”', '/websites#starting'], ['music', '“I make music.”', '/websites/musicians'], ['your-team', '“We want our team to run it.”', '/websites#your-team']];
-  for (const [id, quote, to] of doors) {
-    expectIn(web, 'id="' + id + '"', '/websites door');
-    expectIn(webText, quote, '/websites');
+  const doors = [
+    ['years-old', '“Our site is years old.”', '/websites/rebuild', ['/work/coca-cola-femsa', '/work/off-storis']],
+    ['starting', '“We’re just getting started.”', '/websites/launch', ['/work/succabone-supper-club', '/work/noxguard']],
+    ['music', '“I make music.”', '/websites/musicians', ['/work/lalah-hathaway', '/work/artist-sites']],
+    ['your-team', '“We want our team to run it.”', '/websites/your-team', ['/work/billiard-factory-and-c-l-bailey', '/work/engine-room']],
+  ];
+  const grid = web.match(/<ul class="web-door-grid">([\s\S]*?)<\/ul>/)?.[1] ?? '';
+  if ((grid.match(/<a\b/g) ?? []).length !== doors.length) fail('/websites: one link per starting point');
+  for (const [id, quote, to, cases] of doors) {
+    const card = grid.split('<li id="' + id + '">')[1]?.split('</li>')[0]?.trim() ?? '';
+    if (!/^<a\b[^>]*>[\s\S]*<\/a>$/.test(card) || !card.includes('href="' + to + '"')) fail('/websites: the whole ' + id + ' card must link to ' + to);
+    expectIn(decode(card), quote, '/websites ' + id);
+    expectIn(card, 'class="web-door-art"', '/websites ' + id);
+    const page = html.get(to) ?? '';
+    for (const project of cases) expectIn(mainOf(page), 'href="' + project + '"', to);
+    const nav = page.match(/<nav aria-label="Primary"[\s\S]*?<\/nav>/)?.[0] ?? '';
+    if (!/<a[^>]*aria-current="(page|true)"[^>]*href="\/websites"|<a[^>]*href="\/websites"[^>]*aria-current="(page|true)"/.test(nav)) fail(to + ': the menu must mark Websites as current');
   }
-  for (const title of ['Where are you starting from?', 'What makes it an AI site.', 'Built with AI.', 'Answers with AI.', 'Built for search and AI discovery.', 'Succabone Supper Club got 14 pages, four chef profiles, a journal and a 28-piece launch kit.']) expectIn(webText, title, '/websites');
+  for (const title of ['Where are you starting from?', 'What makes it an AI site.', 'Built with AI.', 'Answers with AI.', 'Built for search and AI discovery.']) expectIn(webText, title, '/websites');
+  for (const fact of ['14-page site', 'four chef profiles', 'journal', '28 social pieces']) expectIn(decode(html.get('/websites/launch') ?? ''), fact, '/websites/launch');
   // December 9, 2026 (Joshua: "In English, Spanish or both. Needs to be Down the Page!"; "Needs to talk about more technical aspects... Creative is part of it!!!!";
   // the doors "need LIFE"): doors with a moving sketch each, everything it takes to run, the AI site, English and Spanish, then the cases.
   const doorsAt = web.indexOf('id="web-doors-title"'), hoodAt = web.indexOf('id="web-hood-title"'), aiAt = web.indexOf('id="web-ai-title"'), langAt = web.indexOf('id="web-lang-title"'), casesAt = web.indexOf('Lead projects');
@@ -415,9 +429,6 @@ for (const route of ['/work', '/about', '/contact', '/resume', '/data-studio', '
   if (!/<h1[^>]*>Musicians<\/h1>/.test(mu)) fail('/websites/musicians: the h1 must be "Musicians"');
   for (const phrase of ['Fans hear the song, then can’t find the rest of you.', 'How I help', 'What you get.', 'A site that feels like the record.', 'A list you own.', 'Films for the release.', 'A festival, online.', 'Tell me what you’re working on.']) expectIn(muText, phrase, '/websites/musicians');
   for (const to of ['/work/lalah-hathaway', '/work/robert-glasper-blue-note', '/work/black-radio-experience']) if (!mu.includes('data-card="' + to + '"')) fail('/websites/musicians: missing the card for ' + to);
-  if (!mu.includes('href="/work/artist-sites"')) fail('/websites/musicians: must link the artist sites');
-  if (!/<a[^>]*aria-current="(page|true)"[^>]*href="\/websites"|<a[^>]*href="\/websites"[^>]*aria-current="(page|true)"/.test(mu.match(/<nav aria-label="Primary"[\s\S]*?<\/nav>/)?.[0] ?? '')) fail('/websites/musicians: the menu must mark Websites as current');
-  if (!(web.match(/<li[^>]*id="music"[\s\S]*?<\/li>\s*<\/ul>/)?.[0] ?? '').includes('href="/websites/musicians"')) fail('/websites: the music door must link to /websites/musicians');
   // December 9, 2026 (Joshua: "remove this Block from Home page"; "I dont sit with Sales in a Strategy!"): no websites band, no Sit with Sales, no handoff heading.
   if (/home-web|Built your website years ago\?/.test(home)) fail('home: the websites band was removed');
   for (const gone of ['Sit with Sales', 'Plans get lost in the handoff', 'So I stay for the build']) if (homeText.includes(gone)) fail('home: retired line "' + gone + '"');

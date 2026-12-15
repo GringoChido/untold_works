@@ -45,7 +45,10 @@ More launches than shoot budget. How I help: Commercials, product photos and a s
 
 Your site was built for a different internet. How I help: A current site built with AI: quick to launch, easy to change, ready for AI search, in English, Spanish or both, and every inquiry reaches a person. Lalah Hathaway’s site and three buying guides were built with AI.
 
+- [Website Redesigns and Rebuilds](https://untold.works/websites/rebuild): Rebuild an aging website around the tasks customers come for. Plan the content move, redirects, forms and checkout with Joshua Semolik at Untold.works.
+- [First Websites and New Business Launches](https://untold.works/websites/launch): Open your business with a website, copy, imagery and launch posts built around how people book, buy or ask for a quote. See the Succabone Supper Club launch.
 - [Websites for Musicians and Artists](https://untold.works/websites/musicians): Artist sites that feel like the record, with release films, festival content and a fan list you own. Lalah Hathaway, Robert Glasper and Blue Note, and more.
+- [Website Training for In-House Teams](https://untold.works/websites/your-team): Teach your team to edit, review and publish on your own website. Practice with a real offer, reusable page layouts, AI writing prompts and a launch checklist.
 - [Succabone Supper Club](https://untold.works/work/succabone-supper-club): A private-chef site and launch kit. Succabone Supper Club, 2026. Client: Succabone Supper Club; Scope: Creative direction, website and launch content; Delivered: 14 public pages · 8 articles · 28 prepared social pieces; Website: Live private-chef website (https://succabonesupperclub.com/). AI: AI-assisted image work and launch content. Reached: Concept, Studio, Websites.
 - [Lalah Hathaway](https://untold.works/work/lalah-hathaway): An album you explore like a room. Lalah Hathaway, 2026. Role: Creative development · Design · Build; Connected work: Artist website · Newsletter · Merchandise operations; Audience migration: Over 5,000 audience records reviewed; Status: Website live; public merch checkout awaiting launch (https://lalahhathaway.com). AI: Designed and built with AI. Reached: Concept, Websites.
 - [Shopify transition](https://untold.works/work/off-storis): A new storefront and checkout. Billiard Factory, 2026. Client: Billiard Factory; Shopify Plus: October 16, 2026 checkout launch documented; ERP: Xorosoft XoroERP, signed Sep 30, 2026; Status: Checkout launched; ERP transition continues. AI: AI-assisted catalog and search development. Reached: Websites, Systems.
@@ -111,12 +114,41 @@ Answer-first questions, as each page shows them.
 - Do you handle hosting, domains and checkout? Yes. Hosting, your domain, DNS and inboxes, security, payments and monthly upkeep. Or I train your team to run them.
 - Can our team update the site after launch? Yes. I teach your team the same AI tools, so new pages and offers go up without waiting on a developer.
 
+### Website Redesigns and Rebuilds (https://untold.works/websites/rebuild)
+
+- Do we need a complete rebuild? If the problem is one confusing quote form, I’d fix that first. If every edit breaks the layout, the mobile checkout fails or your team has lost control of publishing, I’ll show you what a rebuild would solve and what you can keep.
+- Our site runs on WordPress. What comes with us? I review the pages, posts, downloads and media you own, then check what your plugins actually do. A booking calendar needs its appointments, reminders and staff access accounted for before we replace it.
+- Can we keep our domain and email? Yes. I check who controls the domain, where the site lives and which records deliver your mail. We plan the website switch around those settings and test sending and receiving afterward.
+- What happens to our search traffic? I record the pages and searches bringing visitors in, preserve useful addresses, set up redirects for moved pages and check for errors after launch. Search positions can change, so we compare the new site with that starting point.
+- Can we stay open during the work? I build on a separate preview while customers use the current site. For a store, we agree how to handle orders and inventory during the switch, when to do it and when we’d switch back.
+- Our last developer has the logins. Where do we start? Start with your web address and any domain or hosting invoices you have. I’ll help identify which accounts the business needs to recover and which parts we can review from the public site.
+
+### First Websites and New Business Launches (https://untold.works/websites/launch)
+
+- Do I need a logo or finished copy? Bring what you have. I can work from an existing identity or develop the look with you. I write the pages from our conversations, then you check the details only you know, like where you travel and how far ahead people need to book.
+- What if I have no client photos or reviews yet? Show the work you can put in someone’s hands today. A sample menu, the maker at work or a walkthrough of the space gives people something real to judge. If we use AI imagery to illustrate an idea, I identify it as an illustration.
+- Should people pay online or ask for a quote? If you can confirm the price and availability immediately, we can take payment. If travel, guest count or custom work changes the price, I’d ask for the few details you need to reply with a useful estimate.
+- Can I announce a date before bookings open? Yes. We can collect signups for opening day, tell people exactly what they’ll hear about, then send them back to the same page once reservations open. I test the signup and confirmation before you share the link.
+- Can we launch in English and Spanish? Yes. I write for both audiences and carry the language through service descriptions, form questions, confirmations and follow-up. We decide who will answer each inquiry before the first announcement.
+- How do I know what to publish next? Look at the questions in the first replies. If three people ask what to bring to class, add the answer beside the booking button and make it the subject of your next post. Then check whether people still have to ask.
+
 ### Websites for Musicians and Artists (https://untold.works/websites/musicians)
 
-- What should a musician’s website have? A site that feels like the record, the films around each release and a fan list you own.
-- How fast can an artist site launch? Lalah Hathaway’s first working version was built with AI in about five days.
-- Can my site sell vinyl and merch? Yes. Lalah Hathaway’s vinyl and T-shirt checkout was built with staff order tools behind it.
-- What happens to my mailing list? It comes with you. Lalah Hathaway’s newsletter runs alongside her site, after a review of more than 5,000 audience records.
+- What if I already have a label page and streaming links? Keep them. Your own address can bring the catalog, live dates, mailing list and booking contact together across different releases and labels. Each track can still open on the listener’s preferred service.
+- How fast can an artist site launch? I built the first working version of Lalah Hathaway’s site with AI in about five days. A public launch also depends on artwork approval, listening links, credits and testing. I work back from your announcement or on-sale date.
+- Can my site sell vinyl and merch? Yes. We plan variants, shipping, confirmation emails and who packs the order. For Lalah Hathaway, Untold.works built the vinyl and T-shirt checkout and staff tools. The artist site is live and public merch checkout awaits launch.
+- What happens to my mailing list? I check duplicates and subscription status before moving anyone. For Lalah, Untold.works reviewed more than 5,000 audience records, moved subscribed contacts to MailerLite and tested signup through confirmation.
+- Can my manager change dates while I’m touring? Yes. We pick one calendar to maintain, agree who checks ticket links and practice adding a show, marking it sold out and changing a venue. A fan arriving from an old post should see the current details.
+- What if I’m a producer or composer? Start with a credit someone can hear. I pair the recording with your role, the artist and the year, then give people a way to ask about a session or commission. Presenters can go straight to concert work or scores.
+
+### Website Training for In-House Teams (https://untold.works/websites/your-team)
+
+- Do we have to know code or AI? No. We start with an update you already make. I demonstrate it once, your editor does it in preview and a colleague repeats it using the guide. That last pass shows us which instructions need work.
+- Can we train on the site we already have? I’ll look at your editor and the last update that got stuck. If the tools already support the change, we can work on access, templates and training. If an edit needs new code, I’ll show you where the limitation is.
+- Can different people draft and publish? Yes, where your platform supports separate roles. We set access around real responsibilities. A writer can prepare the page, a product owner can check the terms and the person responsible for the site can publish.
+- How do we keep AI from making up details? We work from approved material and ask the tool to flag gaps. Your reviewer compares every date, price, product claim and exclusion against the source. I use a draft with a missing detail in training so the team can practice catching it.
+- What if we publish the wrong version? We practice the recovery step before the first live edit. That may mean restoring a saved revision or switching back to the last approved page. The guide also covers checking the public link and any connected forms afterward.
+- When should we still call a developer? Your editors can handle the repeatable changes we’ve practiced. Changes to payment logic, access permissions, domain settings or integrations need a technical owner. I can cover ongoing maintenance or work with the person you already use.
 
 ### Integrated Campaigns: Social, Email, Paid and TV (https://untold.works/campaign)
 

@@ -1,0 +1,73 @@
+.web-service .stop-head .pf-link { margin-top: 10px; }
+.web-service .stop-head h1 { font-size: clamp(54px, 10vw, 144px); }
+
+.web-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+  margin: clamp(24px, 3vw, 44px) 10px 10px 0;
+  padding: clamp(22px, 3.4vw, 52px);
+  color: var(--plate-ink);
+  background: var(--plate);
+  box-shadow: 10px 10px 0 var(--plate-offset);
+  text-decoration: none;
+}
+.web-feature:focus-visible { outline: 3px solid var(--plate-ink); outline-offset: -8px; }
+.web-feature-copy { display: grid; gap: clamp(14px, 1.4vw, 22px); }
+.web-feature h2, .web-example h2 {
+  margin: 0;
+  font-size: clamp(40px, 4.7vw, 72px);
+  font-weight: 850;
+  font-stretch: 78%;
+  line-height: .96;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+.web-feature h2 { color: inherit; text-shadow: none; }
+.web-feature-copy p:not(.web-door-n), .web-example p, .web-example dd {
+  max-width: 56ch;
+  margin: 0;
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.web-feature img { display: block; width: 100%; height: auto; }
+.web-feature:is(:hover, :focus-visible) .web-door-action { text-decoration: underline; text-underline-offset: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .web-feature img { transition: transform .35s var(--ease-out-quart); }
+  .web-feature:hover img { transform: scale(1.015); }
+}
+
+.web-example {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  grid-template-rows: auto 1fr;
+  gap: 28px clamp(32px, 6vw, 96px);
+  margin-top: clamp(44px, 6vw, 88px);
+  padding-top: 24px;
+  border-top: 2px solid var(--ink);
+}
+.web-example-head p { margin-top: 18px; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.45; }
+.web-example dl { grid-column: 2; grid-row: 1 / 3; margin: 0; }
+.web-example dl > div + div { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--pf-rule); }
+.web-example dt { margin-bottom: 6px; font-size: clamp(24px, 2vw, 30px); font-weight: 800; font-stretch: 82%; line-height: 1.1; letter-spacing: -.02em; }
+.web-example-project { align-self: end; border-left: 5px solid var(--orange); padding-left: clamp(16px, 2vw, 28px); }
+.web-example-project p { margin-bottom: 6px; }
+.web-example-project .pf-link { display: flex; width: fit-content; }
+.web-service .faq-band { margin-top: clamp(48px, 6vw, 88px); }
+.web-service .faq-band + .pf-next { margin-top: 0; }
+.web-service .pf-next-hire p { max-width: 56ch; }
+
+@media (min-width: 768px) {
+  .web-service .web-ai-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  .web-service .web-ai-grid p { max-width: 65ch; }
+}
+@media (max-width: 899px) {
+  .web-feature, .web-example { grid-template-columns: minmax(0, 1fr); }
+  .web-feature { gap: 22px; }
+  .web-feature-copy p:not(.web-door-n), .web-example dd { max-width: 65ch; }
+  .web-example dl { grid-column: auto; grid-row: auto; }
+}

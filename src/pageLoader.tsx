@@ -14,6 +14,9 @@ const loaders = {
   About: () => import('./pages/About').then((m) => m.About),
   Category: () => import('./pages/Category').then((m) => m.Category),
   Websites: () => import('./pages/Websites').then((m) => m.Websites),
+  WebsiteRebuild: () => import('./pages/WebsitePages').then((m) => m.WebsiteRebuild),
+  WebsiteLaunch: () => import('./pages/WebsitePages').then((m) => m.WebsiteLaunch),
+  WebsiteTeam: () => import('./pages/WebsitePages').then((m) => m.WebsiteTeam),
   Systems: () => import('./pages/Systems').then((m) => m.Systems),
   Musicians: () => import('./pages/Musicians').then((m) => m.Musicians),
   Concept: () => import('./pages/Concept').then((m) => m.Concept),
@@ -49,7 +52,9 @@ export const loadPage = (name: PageName) => {
 
 const routePages: Record<string, PageName> = {
   '/': 'Home', '/work': 'Work', '/about': 'About', '/contact': 'Contact', '/resume': 'Resume', '/privacy': 'Privacy',
-  '/concept': 'Concept', '/studio': 'PhotoStudio', '/websites': 'Websites', '/websites/musicians': 'Musicians', '/campaign': 'Category', '/systems': 'Systems', '/data-studio': 'MarketingIntelligence',
+  '/concept': 'Concept', '/studio': 'PhotoStudio', '/websites': 'Websites', '/campaign': 'Category', '/systems': 'Systems', '/data-studio': 'MarketingIntelligence',
+  '/websites/rebuild': 'WebsiteRebuild', '/websites/launch': 'WebsiteLaunch',
+  '/websites/musicians': 'Musicians', '/websites/your-team': 'WebsiteTeam',
   '/studio/commercial': 'PhotoStudioCommercial', '/studio/catalog': 'PhotoStudioCatalog', '/studio/every-month': 'PhotoStudioEveryMonth',
   '/work/holiday-gift-guide': 'HolidayGiftGuide', '/work/artist-sites': 'ArtistSites', '/work/engine-room': 'EngineRoom',
   '/work/robert-glasper-blue-note': 'GlasperBlueNote', '/work/lalah-hathaway': 'LalahHathaway',

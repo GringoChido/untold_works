@@ -9,11 +9,15 @@
 .web-door-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(16px, 1.6vw, 24px); margin: clamp(24px, 3vw, 36px) 0 0; padding: 0 12px 12px 0; list-style: none; }
 @media (min-width: 601px) { .web-door-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; } }
 @media (min-width: 1101px) { .web-door-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.web-door-grid > li { display: grid; scroll-margin-top: 24px; }
 .web-door {
-  --focus-ring: var(--plate-ink); display: flex; flex-direction: column; gap: 14px; padding: clamp(20px, 2vw, 28px); background: var(--plate); color: var(--plate-ink); scroll-margin-top: 24px;
+  position: relative; display: flex; flex-direction: column; gap: 14px; padding: clamp(20px, 2vw, 28px); background: var(--plate); color: var(--plate-ink); text-decoration: none;
   box-shadow: 10px 10px 0 var(--plate-offset); transition: transform .35s var(--ease-out-quart), box-shadow .35s var(--ease-out-quart);
 }
+/* Include the printed offset in the hit area, even as the card lifts. */
+.web-door::after { content: ''; position: absolute; inset: 0 -10px -10px 0; }
 .web-door:hover { transform: translate(-4px, -4px); box-shadow: 14px 14px 0 var(--plate-offset); }
+.web-door:hover::after { inset: 0 -14px -14px 0; }
 
 /* December 9, 2026 (Joshua: "It needs LIFE its FLAT!"): each door opens on a moving sketch of its site. */
 .web-door-art { display: block; width: 100%; height: auto; margin-bottom: 6px; overflow: visible; }
@@ -33,6 +37,8 @@
   .wd-type { transform-box: fill-box; transform-origin: 0 50%; animation: wd-type 4s var(--ease-out-quart) infinite; }
   .wd-cursor { animation: wd-cursor 4s var(--ease-out-quart) infinite; }
   .web-door:hover .wd-bar { animation-duration: .5s; }
+  .web-door-action > span { transition: transform .35s var(--ease-out-quart); }
+  :is(.web-door, .web-feature):is(:hover, :focus-visible) .web-door-action > span { transform: translateX(4px); }
 }
 @keyframes wd-wipe { 0%, 12% { transform: translateX(-104px); } 48%, 100% { transform: translateX(0); } }
 @keyframes wd-old { 0%, 12% { opacity: 1; } 40%, 100% { opacity: .15; } }
@@ -44,9 +50,10 @@
 .web-door-n { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
 .web-door h3 { margin: 0; color: inherit; font-size: clamp(26px, 2.2vw, 34px); font-weight: 850; font-stretch: 80%; line-height: 1; letter-spacing: -.02em; text-shadow: none; text-wrap: balance; }
 .web-door-line { margin: 0; font-size: 16px; line-height: 1.5; }
-.web-door ul { display: flex; flex-direction: column; gap: 8px; margin: auto 0 0; padding: 14px 0 0; border-top: 1px solid currentColor; list-style: none; }
-.web-door a { color: inherit; font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-.web-door a:focus-visible { outline: 3px solid var(--plate-ink); outline-offset: 3px; }
+.web-door-action { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 14px; border-top: 1px solid currentColor; font-size: 16px; font-weight: 750; line-height: 1.3; }
+.web-door-action > span { font-size: 24px; line-height: 1; }
+.web-door:focus-visible { outline: 3px solid var(--plate-ink); outline-offset: -8px; }
+.web-door:is(:hover, :focus-visible) .web-door-action { text-decoration: underline; text-underline-offset: 4px; }
 
 .web-ai-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px clamp(24px, 3vw, 48px); margin: clamp(24px, 3vw, 36px) 0 0; padding: 0; list-style: none; }
 @media (min-width: 901px) { .web-ai-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
