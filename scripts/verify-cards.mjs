@@ -89,12 +89,12 @@ for (const stop of stops) {
   const page = html.get('/' + stop.slug);
   if (!page) continue;
   const text = decode(page);
-  expectIn(text, stop.line, '/' + stop.slug);
+  expectIn(text, stop.pageLine ?? stop.line, '/' + stop.slug);
   if (stop.aiLine) expectIn(text, stop.aiLine, '/' + stop.slug);
   expectIn(text, stop.thread, '/' + stop.slug);
   if (stop.slug !== 'studio') {
     expectIn(text, 'How I help', '/' + stop.slug); expectIn(text, stop.lead, '/' + stop.slug);
-    const [problem, help, ai] = [stop.line, 'How I help', stop.aiLine].map((needle) => text.indexOf(needle));
+    const [problem, help, ai] = [stop.pageLine ?? stop.line, 'How I help', stop.aiLine].map((needle) => text.indexOf(needle));
     if (!(problem < help && help < ai)) fail('/' + stop.slug + ': the stop must open on the problem, then how I help, then the AI line');
   }
 }
@@ -409,7 +409,21 @@ for (const route of ['/work', '/about', '/contact', '/resume', '/data-studio', '
     const nav = page.match(/<nav aria-label="Primary"[\s\S]*?<\/nav>/)?.[0] ?? '';
     if (!/<a[^>]*aria-current="(page|true)"[^>]*href="\/websites"|<a[^>]*href="\/websites"[^>]*aria-current="(page|true)"/.test(nav)) fail(to + ': the menu must mark Websites as current');
   }
-  for (const title of ['Where are you starting from?', 'What makes it an AI site.', 'Built with AI.', 'Answers with AI.', 'Built for search and AI discovery.']) expectIn(webText, title, '/websites');
+  // On all five pages the customer can try a scenario and see the process and tools before the portfolio.
+  for (const route of ['/websites', ...doors.map(([, , to]) => to)]) {
+    const body = mainOf(html.get(route) ?? '');
+    const sequence = ['class="ws-sample ', 'id="process"', 'id="tools"', 'id="proof"', 'class="ws-questions"', 'id="case-next-title"'];
+    const offsets = sequence.map((token) => body.indexOf(token));
+    if (offsets.some((at, i) => at < 0 || (i > 0 && at <= offsets[i - 1]))) fail(route + ': expected example, process, tools, proof, questions and contact in order');
+    const beforeProof = body.slice(0, body.indexOf('id="proof"'));
+    if (beforeProof.includes('href="/work/')) fail(route + ': project link before the service walkthrough');
+    if ((beforeProof.match(/aria-pressed="(true|false)"/g) ?? []).length !== 3 || !beforeProof.includes('aria-pressed="true"')) fail(route + ': expected three choices and a selected example');
+    if ((beforeProof.match(/class="ws-output"/g) ?? []).length !== 4) fail(route + ': each step needs a deliverable');
+    if (!/Netlify|MailerLite|Shopify/.test(beforeProof.slice(offsets[2]))) fail(route + ': missing tools');
+    if (!beforeProof.includes('href="mailto:')) fail(route + ': missing project inquiry link');
+    expectIn(beforeProof, 'class="ws-copy"', route + ' reusable resource');
+  }
+  for (const title of ['Where are you starting from?', 'Where does AI help?', 'A working first draft.', 'Answers with limits.', 'Search and AI discovery.']) expectIn(webText, title, '/websites');
   for (const fact of ['14-page site', 'four chef profiles', 'journal', '28 social pieces']) expectIn(decode(html.get('/websites/launch') ?? ''), fact, '/websites/launch');
   // December 9, 2026 (Joshua: "In English, Spanish or both. Needs to be Down the Page!"; "Needs to talk about more technical aspects... Creative is part of it!!!!";
   // the doors "need LIFE"): doors with a moving sketch each, everything it takes to run, the AI site, English and Spanish, then the cases.
@@ -418,11 +432,13 @@ for (const route of ['/work', '/about', '/contact', '/resume', '/data-studio', '
   if ((web.match(/<svg class="web-door-art"/g) ?? []).length !== 4) fail('/websites: every door opens on its moving sketch');
   const hood = web.match(/<section[^>]*id="under-the-hood"[\s\S]*?<\/section>/)?.[0] ?? '';
   for (const title of ['Creative', 'Code', 'Hosting', 'Domains and email', 'Security', 'Payments', 'Merch and store setup', 'Maintenance']) if (!hood.includes('<h3>' + title + '</h3>')) fail('/websites under the hood: missing ' + title);
-  for (const to of ['/work/off-storis', '/work/lalah-hathaway', '/work/succabone-supper-club']) if (!hood.includes('href="' + to + '"')) fail('/websites under the hood: needs proof from ' + to);
+  const evidence = mainOf(web).split('id="proof"')[1]?.split('class="ws-questions"')[0] ?? '';
+  for (const to of ['/work/off-storis', '/work/lalah-hathaway', '/work/succabone-supper-club', '/data-studio#change-shipped']) if (!evidence.includes('href="' + to + '"')) fail('/websites: needs proof from ' + to);
   // December 9, 2026 (Joshua: sell bilingual EN/ES sites outright, "YES").
-  for (const phrase of ['In English, Spanish or both.', 'in English, Spanish or both, and every inquiry reaches a person.']) expectIn(webText, phrase, '/websites');
+  for (const phrase of ['In English, Spanish or both.', '¿Hacen entregas en mi zona?']) expectIn(webText, phrase, '/websites');
   const lang = web.match(/<section[^>]*id="bilingual"[\s\S]*?<\/section>/)?.[0] ?? '';
-  for (const to of ['/work/c-l-bailey-portal-and-concierge', '/work/c-l-bailey-brand-bible']) if (!lang.includes('href="' + to + '"')) fail('/websites English and Spanish: needs proof from ' + to);
+  expectIn(lang, 'lang="es"', '/websites Spanish example');
+  for (const to of ['/work/c-l-bailey-portal-and-concierge', '/work/c-l-bailey-brand-bible']) if (!evidence.includes('href="' + to + '"')) fail('/websites English and Spanish: needs proof from ' + to);
   // December 9, 2026 (Joshua: "Musicians YES"): a page of its own, linked from the music door on /websites and Home.
   const mu = html.get('/websites/musicians') ?? '';
   const muText = decode(mu);

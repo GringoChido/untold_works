@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { leads, records, stopNeighbours, stopPath, type Stop } from '../data/categories';
 import { CardGrid } from './ProjectCard';
@@ -10,7 +11,7 @@ export const StopLead = ({ stop, className = 'stop-lead', label = 'How I help' }
 );
 
 /** Number, name, the visitor's problem, how I help and the AI line: how every stop opens. */
-export const StopHeader = ({ stop, level = 'h1', title, label }: { stop: Stop; level?: 'h1' | 'h2'; title?: string; label?: string }) => {
+export const StopHeader = ({ stop, level = 'h1', title, label, children }: { stop: Stop; level?: 'h1' | 'h2'; title?: string; label?: string; children?: ReactNode }) => {
   const Heading = level;
   return (
     <header className="stop-head">
@@ -19,10 +20,10 @@ export const StopHeader = ({ stop, level = 'h1', title, label }: { stop: Stop; l
         <Heading id={`stop-${stop.slug}-title`}>{title ?? stop.name}</Heading>
       </div>
       <div>
-        <p className="stop-head-line">{stop.line}</p>
+        <p className="stop-head-line">{stop.pageLine ?? stop.line}</p>
         <StopLead stop={stop} label={label} />
         {stop.aiLine && <p className="stop-head-ai">{stop.aiLine}</p>}
-        <p className="stop-head-count">{count(stop)}</p>
+        {children ?? <p className="stop-head-count">{count(stop)}</p>}
       </div>
     </header>
   );

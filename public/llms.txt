@@ -43,12 +43,12 @@ More launches than shoot budget. How I help: Commercials, product photos and a s
 
 ### 03. Websites (https://untold.works/websites)
 
-Your site was built for a different internet. How I help: A current site built with AI: quick to launch, easy to change, ready for AI search, in English, Spanish or both, and every inquiry reaches a person. Lalah Hathaway’s site and three buying guides were built with AI.
+Someone finds you on their phone. Can they book, buy or get an answer before they put it down? How I help: I write, design and build your site in English, Spanish or both. I connect it to the calendar, store or inbox your team uses and test what happens after the click. I use AI to build a working preview early. You can try it on your phone while the big decisions are still open.
 
-- [Website Redesigns and Rebuilds](https://untold.works/websites/rebuild): Rebuild an aging website around the tasks customers come for. Plan the content move, redirects, forms and checkout with Joshua Semolik at Untold.works.
-- [First Websites and New Business Launches](https://untold.works/websites/launch): Open your business with a website, copy, imagery and launch posts built around how people book, buy or ask for a quote. See the Succabone Supper Club launch.
-- [Websites for Musicians and Artists](https://untold.works/websites/musicians): Artist sites that feel like the record, with release films, festival content and a fan list you own. Lalah Hathaway, Robert Glasper and Blue Note, and more.
-- [Website Training for In-House Teams](https://untold.works/websites/your-team): Teach your team to edit, review and publish on your own website. Practice with a real offer, reusable page layouts, AI writing prompts and a launch checklist.
+- [Website Redesigns and Rebuilds](https://untold.works/websites/rebuild): Decide what to keep, repair or rebuild. See how Joshua Semolik plans a website move, protects useful links and checks search traffic, inquiries and checkout.
+- [First Websites and New Business Launches](https://untold.works/websites/launch): Launch a new business with a clear offer, an original look and a website ready for orders, bookings or quotes. Try three examples and see the launch process.
+- [Websites for Musicians and Artists](https://untold.works/websites/musicians): Build an artist site around your record, live set and tour. Explore release pages, films, press kits, ticket links and a mailing list your team controls.
+- [Website Training for In-House Teams](https://untold.works/websites/your-team): Learn to write, review, publish and correct a website offer in-house. Try an AI editing exercise and see the templates and training your team takes away.
 - [Succabone Supper Club](https://untold.works/work/succabone-supper-club): A private-chef site and launch kit. Succabone Supper Club, 2026. Client: Succabone Supper Club; Scope: Creative direction, website and launch content; Delivered: 14 public pages · 8 articles · 28 prepared social pieces; Website: Live private-chef website (https://succabonesupperclub.com/). AI: AI-assisted image work and launch content. Reached: Concept, Studio, Websites.
 - [Lalah Hathaway](https://untold.works/work/lalah-hathaway): An album you explore like a room. Lalah Hathaway, 2026. Role: Creative development · Design · Build; Connected work: Artist website · Newsletter · Merchandise operations; Audience migration: Over 5,000 audience records reviewed; Status: Website live; public merch checkout awaiting launch (https://lalahhathaway.com). AI: Designed and built with AI. Reached: Concept, Websites.
 - [Shopify transition](https://untold.works/work/off-storis): A new storefront and checkout. Billiard Factory, 2026. Client: Billiard Factory; Shopify Plus: October 16, 2026 checkout launch documented; ERP: Xorosoft XoroERP, signed Sep 30, 2026; Status: Checkout launched; ERP transition continues. AI: AI-assisted catalog and search development. Reached: Websites, Systems.
@@ -105,14 +105,14 @@ Answer-first questions, as each page shows them.
 - Will it look fake? Not when every frame is directed. Each one starts from the real product and a written call on lens, light and place.
 - Will my product be accurate? We check every frame against your catalog photo and fix what drifts before anything moves.
 
-### Websites Built with AI: New Sites and Rebuilds (https://untold.works/websites)
+### Web Design, Rebuilds and Team Training (https://untold.works/websites)
 
-- What does “built with AI” mean for a website? The site is designed and coded with AI tools, so it launches faster and stays easy to change. The first working version of Lalah Hathaway’s site took about five days.
-- Can you rebuild an old WordPress site? Yes. An old WordPress build, or a template nobody touches, gets rebuilt on today’s tools, keeping what still works.
-- Can my site be in English and Spanish? Yes. I work in English and Spanish, so your site can speak to both audiences, from the first page to the inquiry. C.L. Bailey’s public site runs in both.
-- Will my site show up in AI search? I build readable pages with clear content, structured data and crawlable links, then check indexing in search tools. That helps search engines and AI answer engines understand the site. Rankings, citations and inclusion are decided by each platform and cannot be guaranteed.
-- Do you handle hosting, domains and checkout? Yes. Hosting, your domain, DNS and inboxes, security, payments and monthly upkeep. Or I train your team to run them.
-- Can our team update the site after launch? Yes. I teach your team the same AI tools, so new pages and offers go up without waiting on a developer.
+- What do you need to give me a scope and estimate? Send your current link if you have one, the action that matters most and any fixed date. I’ll ask about the content we can reuse, the tools the site needs to talk to and who approves the work. I separate launch essentials from things we can decide later.
+- What will I see before the site is built? First we agree on the offer and the pages needed to explain it. Then I put the most important decision into a working preview. You can try it on a phone, share it with a colleague and change direction before I build the rest.
+- Can we keep our existing store, booking system or developer? Often, yes. I start by testing what your current setup can do. If your developer handles the build, I can lead the creative direction, supply the page layouts and copy, then review the working site with your team.
+- Can the whole inquiry work in English and Spanish? Yes. We agree on product names, regional terms and the person who will reply in each language. I test the forms, confirmations and staff notifications in both. If an outside booking service has a language limit, we plan for it before launch.
+- Will my site show up in AI search? I check that important pages are public, linked and readable, and that the structured data agrees with what people see. I use Google Search Console to check indexing. Search engines and AI platforms decide which pages appear. I can’t guarantee a position or citation.
+- Who runs the site after launch? We agree who owns the domain, hosting, store and analytics accounts and confirm your access. I can manage maintenance or train an editor and a backup. Either way, we identify who handles time-sensitive fixes and how to reach them.
 
 ### Website Redesigns and Rebuilds (https://untold.works/websites/rebuild)
 

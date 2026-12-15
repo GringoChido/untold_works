@@ -1,38 +1,8 @@
 import { Link } from 'react-router-dom';
 import { CardGrid } from '../components/ProjectCard';
 import { entryFor } from '../data/categories';
-import { WebsiteExample, WebsitePage } from './WebsitePage';
-
-const offers = [
-  {
-    n: '01 · Your site',
-    plate: 'plate-burgundy',
-    title: 'A site that feels like the record.',
-    line: 'The artwork, credits and music set the pace. A listener can play the single, a writer can find a photo credit and a presenter can reach your booking contact.',
-    proof: ['Four artist sites', '/work/artist-sites'],
-  },
-  {
-    n: '02 · Your fans',
-    plate: 'plate-ochre',
-    title: 'A list you own.',
-    line: 'Give people a reason to sign up, like first notice of a hometown show. I connect the signup, write the welcome and test the confirmation all the way to a fan’s inbox.',
-    proof: ['Lalah Hathaway', '/work/lalah-hathaway'],
-  },
-  {
-    n: '03 · Your release',
-    plate: 'plate-teal',
-    title: 'Films for the release.',
-    line: 'A rehearsal, a conversation or a single take can give someone a way into a song. I directed, shot and edited the Art Science and R+R=NOW release films for Robert Glasper.',
-    proof: ['Watch the release films', '/work/robert-glasper-blue-note#release-films'],
-  },
-  {
-    n: '04 · Your stage',
-    plate: 'plate-ink',
-    title: 'A festival, online.',
-    line: 'Before the weekend, people need passes and a place to stay. At the gate, they need the map and set times. I ran the site, content and socials for the Black Radio Experience in Napa.',
-    proof: ['Black Radio Experience', '/work/black-radio-experience'],
-  },
-] as const;
+import { WebsitePage } from './WebsitePage';
+import { ArtistPaths } from './WebsiteSamples';
 
 const proof = ['/work/lalah-hathaway', '/work/robert-glasper-blue-note', '/work/black-radio-experience']
   .map((route) => entryFor(route)!.project);
@@ -42,66 +12,80 @@ export const Musicians = () => (
     path="/websites/musicians"
     title="Musicians"
     problem="Fans hear the song, then can’t find the rest of you."
-    help="I build a home for the record, the films and the tour. A fan who finds you in a clip can hear the whole track, find a show and stay in touch for the next one."
+    help="I design the site around the sound of the record. A fan can hear the whole track, a promoter can see the band play and your team can reach those fans when the next dates go up."
     email={{
       subject: 'An artist website and release',
-      action: 'Tell me about your next release',
-      brief: 'Send a track or performance link, the next date that matters and what you want a fan to do after the first listen. If your manager, label or booking agent is involved, tell me who handles what.',
+      action: 'Send me a track',
+      brief: 'Send a song or a live performance, the next date that matters and what you want someone to do after the first listen. Tell me who’s involved on the label, booking and management side.',
+    }}
+    method={{
+      title: 'One address for the life of a record.',
+      takeaway: {
+        title: 'The release-day link check',
+        label: 'Copy the release checklist',
+        lines: [
+          '1. Open the link in yesterday’s announcement.',
+          '2. Play the right version of the track on each service, signed out where possible.',
+          '3. Check the artwork, credits and video.',
+          '4. Follow the next show to the ticket seller.',
+          '5. Join the list and find the welcome email.',
+        ],
+      },
+      intro: 'The QR code on a tour poster might get its first scan six months after the show. I give the record a permanent page and change what leads as the release unfolds.',
+      steps: [
+        {
+          title: 'Listen before designing.',
+          work: 'Send the track, a rough cover and a performance you love. I look for a visual idea in the music. A live cut might open on a held shot of the band, with the credits set like liner notes. We try it on a phone with the sound off.',
+          output: 'A working first screen, a visual direction and a list of photos, footage and permissions we still need.',
+        },
+        {
+          title: 'Build the announcement and the release together.',
+          work: 'We lead with the date, a cleared clip and a pre-save link if your distributor supplies one. I prepare the listening version alongside it. Management can check credits, territories, links and the image people see when they share it before the switch.',
+          output: 'Two previews, one public link and a release-day checklist with a name beside each change.',
+        },
+        {
+          title: 'Give the people booking you something to send.',
+          work: 'A presenter needs to hear the lineup they can actually book, so I put a live performance up front. A writer needs a current bio and downloadable photos with names, captions and permissions. We separate booking, press and management inquiries.',
+          output: 'A shareable electronic press kit with a live clip, approved copy, photo credits and direct contacts.',
+        },
+        {
+          title: 'Keep the back catalog playing.',
+          work: 'When a new single takes the front page, the previous record keeps its films, players, credits and links. Your manager practices changing a show from the road. We check that a fan arriving from an old post can still get to the right music.',
+          output: 'A repeatable release page, a tour update guide and a check of listening, ticket and signup links.',
+        },
+      ],
+    }}
+    tools={{
+      title: 'What you get.',
+      items: [
+        ['A site that feels like the record.', 'Art direction + Claude Code', 'I build a phone preview from the artwork, typography and motion we choose. If the concept invites people to explore, I also give them a direct menu, keyboard access and a quieter version for reduced motion.'],
+        ['A list you own.', 'MailerLite', 'We give fans a reason to join, like first notice of hometown tickets. I check who opted in, test the confirmation and welcome email, and show your team how to export the list.'],
+        ['Films for the release.', 'Camera direction + editing', 'I can direct, shoot and edit a live take or work with footage you provide. We plan the full performance, vertical cuts, captions and credits together. Any AI artwork is a separate creative decision.'],
+        ['A festival, online.', 'Bandsintown + event schedules', 'For a tour, I can pull dates from the calendar your team already updates. For a festival I plan the switch from passes and travel to a phone schedule, venue map and last-minute set changes.'],
+      ],
     }}
     feature={{
       project: 'Lalah Hathaway · Made in Chicago',
       to: '/work/lalah-hathaway',
       headline: 'Step inside the record.',
-      copy: 'The neon sign opens the videos. The record shelves take you to Lalah’s Chicago playlist. Her team brought the room idea, photographs, video and music. I designed and built the site with AI, including a menu for fans who want to go straight to the songs.',
+      copy: 'The neon sign opens the videos. The record shelves take you to Lalah’s Chicago playlist. Her team brought the room idea, photography, video and music. I designed and built the site with AI, including a direct menu for fans looking for a particular song.',
       link: 'Explore Lalah Hathaway’s site',
     }}
-    faq={{
-      title: 'Before the release.',
-      intro: 'The date on the calendar matters. So do the assets you have, the links still coming from the label and who will update the site from the road.',
-      plate: 'teal',
-    }}
+    moreWork={
+      <>
+        <div className="ws-evidence">
+          <h3>From the first single to the festival gate.</h3>
+          <div>
+            <p>With Second Son Productions, I directed, shot and edited the Art Science and R+R=NOW release films for Robert Glasper. As Content Director for the Black Radio Experience, I ran the website, content and social channels.</p>
+            <Link className="pf-link" to="/work/robert-glasper-blue-note#release-films">Watch the release films <span aria-hidden="true">→</span></Link>
+            <Link className="pf-link" to="/work/artist-sites">See Elena Pinderhughes’ live site and three artist previews <span aria-hidden="true">→</span></Link>
+          </div>
+        </div>
+        <div className="mu-cards"><CardGrid projects={proof} /></div>
+      </>
+    }
+    questions="Before the release."
   >
-    <section className="web-section" aria-labelledby="mu-get-title">
-      <div className="web-head">
-        <h2 id="mu-get-title">What you get.</h2>
-        <p>An artist, a producer and a festival need different things from a site. Here’s how I put the pieces together.</p>
-      </div>
-      <ul className="web-door-grid">
-        {offers.map((offer) => (
-          <li key={offer.n}>
-            <Link to={offer.proof[1]} className={`web-door ${offer.plate}`}>
-              <p className="web-door-n">{offer.n}</p>
-              <h3>{offer.title}</h3>
-              <p className="web-door-line">{offer.line}</p>
-              <span className="web-door-action">{offer.proof[0]} <span aria-hidden="true">→</span></span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </section>
-
-    <WebsiteExample
-      title="One link through release week."
-      intro="That QR code on the tour poster will still be there six months from now. I give the record a permanent address and change what a fan finds there as the release unfolds."
-      items={[
-        ['Announcement', 'Lead with the cover, the date and a clip you’ve cleared to share. If the distributor has a pre-save link, it goes here. Otherwise fans can sign up for a release-day email.'],
-        ['Release day', 'Swap the advance invitation for “Listen now.” Test the links on a phone, put the full video and credits beside the record and check the image fans see when they text the link to a friend.'],
-        ['On tour', 'Put the city, venue and ticket link together. A sold-out show can point to the venue’s waiting list. A promoter should be able to get an approved bio, press photo and booking contact without hunting through social posts.'],
-        ['The next record', 'Move the new release to the front. Keep the old album page, credits, films and listening links together so anyone who saved the original address still lands on the music they came for.'],
-      ]}
-    >
-      <p>Elena Pinderhughes’ site opens with her debut album, <em>I Hope You Feel It Too</em>. A presenter can also find her featured work, film and television credits, press and contact details.</p>
-      <Link className="pf-link" to="/work/artist-sites#elena-pinderhughes">See Elena’s artist site <span aria-hidden="true">→</span></Link>
-    </WebsiteExample>
-
-    <section className="web-section" aria-labelledby="mu-work-title">
-      <div className="web-head">
-        <h2 id="mu-work-title">The music work.</h2>
-        <p>From an album room to a festival weekend, with Robert Glasper, Blue Note and Second Son Productions among the collaborators.</p>
-      </div>
-      <div className="mu-cards">
-        <CardGrid projects={proof} />
-      </div>
-    </section>
+    <ArtistPaths />
   </WebsitePage>
 );

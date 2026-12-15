@@ -47,7 +47,8 @@ Stop 03 is where anyone who needs a site starts, and every visitor needs one.
 - **Pages:** On `/websites`, each “Where are you starting from?” card is one link to its audience page. Rebuild opens `/websites/rebuild`, Launch opens `/websites/launch`, Music opens `/websites/musicians` and Your team opens `/websites/your-team`. Each page carries the relevant project links, a worked example, questions and an email invitation. The main stop continues through Under the hood, AI, bilingual work and the project cards.
 - **Sells:** current sites built with AI, in English, Spanish or both. No start-small offer, no price on the page, no separate page for teaching AI. AI search is offered, never promised as rankings.
 - **Close:** "Tell me what you're working on."
-- **Data:** doors, bilingual proof and AI proof live in `src/data/websites.ts`.
+- **Order:** Each page shows an interactive example, the process and deliverables, tools and skills, then credited work. Cases come after the buyer can try the approach. Keep the examples clearly distinct from client work.
+- **Data:** The starting cards, technical services and AI guidance live in `src/data/websites.ts`. The interactive examples live in `src/pages/WebsiteSamples.tsx`.
 
 ## Cards
 

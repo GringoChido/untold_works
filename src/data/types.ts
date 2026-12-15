@@ -55,6 +55,8 @@ export type Stop = {
   index: string;
   name: string;
   line: string;
+  /** Longer opening question on the service page. */
+  pageLine?: string;
   aiLine?: string;
   /** How I lead the work at this stop, in one line. */
   lead: string;

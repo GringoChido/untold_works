@@ -469,7 +469,7 @@
  },
  "/websites/rebuild": {
   "title": "Website Redesigns and Rebuilds | Joshua Semolik",
-  "description": "Rebuild an aging website around the tasks customers come for. Plan the content move, redirects, forms and checkout with Joshua Semolik at Untold.works.",
+  "description": "Decide what to keep, repair or rebuild. See how Joshua Semolik plans a website move, protects useful links and checks search traffic, inquiries and checkout.",
   "type": "WebPage",
   "image": {
    "src": "/images/bf-table-finder.webp",
@@ -481,7 +481,7 @@
  },
  "/websites/launch": {
   "title": "First Websites and New Business Launches | Joshua Semolik",
-  "description": "Open your business with a website, copy, imagery and launch posts built around how people book, buy or ask for a quote. See the Succabone Supper Club launch.",
+  "description": "Launch a new business with a clear offer, an original look and a website ready for orders, bookings or quotes. Try three examples and see the launch process.",
   "type": "WebPage",
   "image": {
    "src": "/images/succabone-homepage-1200.webp",
@@ -493,7 +493,7 @@
  },
  "/websites/musicians": {
   "title": "Websites for Musicians and Artists | Joshua Semolik",
-  "description": "Artist sites that feel like the record, with release films, festival content and a fan list you own. Lalah Hathaway, Robert Glasper and Blue Note, and more.",
+  "description": "Build an artist site around your record, live set and tour. Explore release pages, films, press kits, ticket links and a mailing list your team controls.",
   "type": "WebPage",
   "image": {
    "src": "/images/lalah-made-in-chicago-live-1200.webp",
@@ -505,7 +505,7 @@
  },
  "/websites/your-team": {
   "title": "Website Training for In-House Teams | Joshua Semolik",
-  "description": "Teach your team to edit, review and publish on your own website. Practice with a real offer, reusable page layouts, AI writing prompts and a launch checklist.",
+  "description": "Learn to write, review, publish and correct a website offer in-house. Try an AI editing exercise and see the templates and training your team takes away.",
   "type": "WebPage",
   "image": {
    "src": "/images/engine-room-studio-artwork-1200.webp",
@@ -516,8 +516,8 @@
   }
  },
  "/websites": {
-  "title": "Websites Built with AI: New Sites and Rebuilds | Joshua Semolik",
-  "description": "Websites built with AI: new sites and rebuilds, ready for AI search, in English, Spanish or both, with hosting and checkout handled. Succabone, Lalah Hathaway and more.",
+  "title": "Web Design, Rebuilds and Team Training | Joshua Semolik",
+  "description": "Website design, development and training in English and Spanish. See how Joshua Semolik builds and tests bookings, orders and inquiries from the first click.",
   "type": "CollectionPage",
   "image": {
    "src": "/images/lalah-made-in-chicago-live-1200.webp",

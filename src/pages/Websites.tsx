@@ -1,20 +1,16 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import './ConnectedOffer.css';
-import './Websites.css';
-import { CaseNext } from '../components/CaseNext';
-import { Faq } from '../components/Faq';
+import { CustomerPath } from './WebsiteSamples';
+import { WebsiteActions, WebsiteClose, WebsiteMethod } from './WebsitePage';
 import { Footer } from '../components/Footer';
 import { Header } from '../components/Header';
 import { Layout } from '../components/Layout';
 import { StopCards, StopHeader, StopNav } from '../components/Stop';
 import { ThroughLine } from '../components/ThroughLine';
-import { stopBySlug, stopPath } from '../data/categories';
+import { stopBySlug } from '../data/categories';
 import metadata from '../data/seo.json';
-import { aiSite, bilingual, underTheHood, webDoors } from '../data/websites';
+import { aiSite, underTheHood, webDoors } from '../data/websites';
 import { usePageMeta } from '../hooks/usePageMeta';
-
-const pages = metadata as Record<string, { title: string; description: string }>;
 
 const frame = (children: ReactNode) => (
   <svg className="web-door-art" viewBox="0 0 240 132" aria-hidden="true">
@@ -62,22 +58,27 @@ const hoodIcons: Record<string, ReactNode> = {
   care: <path d="M30 8a10 10 0 0 0-9 14L8 35l5 5 13-13a10 10 0 0 0 14-9l-6 6-6-2-2-6Z" />,
 };
 
-/** Stop 03 as the website door: the problem, four places people start, everything a site needs to run, what makes it an AI site, English and Spanish, then the cases. */
+const email = {
+  subject: 'A website project',
+  action: 'Talk about your site',
+  brief: 'Send your current link or a few lines about what you’re launching. Tell me what a customer should be able to do, where it gets difficult today and any date we need to work back from.',
+};
+
 export const Websites = () => {
   const stop = stopBySlug('websites');
-  const path = stopPath(stop.slug);
-  usePageMeta({ ...pages[path], path });
+  const path = '/websites';
+  usePageMeta({ ...metadata[path], path });
 
   return (
-    <Layout className="offer-site stop-page">
+    <Layout className="web-service stop-page">
       <Header crumbs={[{ label: 'Work', to: '/work' }, { label: stop.name }]} />
       <main id="main" className="flex flex-col">
-        <StopHeader stop={stop} />
+        <StopHeader stop={stop}><WebsiteActions email={email} /></StopHeader>
 
         <section className="web-section" aria-labelledby="web-doors-title">
           <div className="web-head">
             <h2 id="web-doors-title">Where are you starting from?</h2>
-            <p>Four places people start. Pick the one that sounds like yours.</p>
+            <p>Choose a starting point to try an example, see my process and take a checklist, brief or prompt back to your team.</p>
           </div>
           <ul className="web-door-grid">
             {webDoors.map((door) => (
@@ -94,13 +95,53 @@ export const Websites = () => {
           </ul>
         </section>
 
+        <CustomerPath />
+
+        <WebsiteMethod
+          title="Bring me a question your customers ask."
+          intro="“Can we get it by Friday?” might need a delivery estimate, a stock check or a call to the shop. I start with the person who answers that question today."
+          takeaway={{
+            title: 'A five-line website brief',
+            label: 'Copy the brief',
+            lines: [
+              'Our best customer is looking for ___.',
+              'They usually find us through ___.',
+              'Before they commit, they ask ___.',
+              'On the site they should be able to ___.',
+              'After that, ___ needs to receive ___.',
+            ],
+          }}
+          steps={[
+            {
+              title: 'Decide what the site has to do.',
+              work: 'We trace a recent call, order or booking back to the link that started it. If you’re opening, we walk through the first one you want to receive. I sketch the pages and the work that happens offscreen.',
+              output: 'A site map, a list of connections to your existing tools and a clear scope for launch.',
+            },
+            {
+              title: 'Try the hardest decision on a phone.',
+              work: 'I write the words, choose the type and images, then build the part that needs to earn someone’s trust. For a custom order, that might mean showing the finish up close and explaining what changes the price before asking for an email.',
+              output: 'A working preview with your offer in it. You can put it in a customer’s hands and watch where they hesitate.',
+            },
+            {
+              title: 'Connect both sides of the screen.',
+              work: 'I build out the pages, connect the forms, checkout or calendar and try the awkward cases. Can a keyboard user correct a missing field? What happens when the last seat sells? Does the right person get the request?',
+              output: 'A site your team has tried, with the test results and remaining decisions in front of you before approval.',
+            },
+            {
+              title: 'Check what happens after launch.',
+              work: 'I check live links, search visibility and completed actions. We compare the inquiries people sent with the ones your team could act on. If the wrong jobs keep coming in, we might need a clearer service area beside the form.',
+              output: 'Access to the accounts, a guide to common edits and a first review of what to improve.',
+            },
+          ]}
+        />
+
         <section className="web-hood" id="under-the-hood" aria-labelledby="web-hood-title">
-          <div className="web-head">
+          <div className="web-head" id="tools">
             <div>
-              <p className="web-label">Under the hood</p>
-              <h2 id="web-hood-title">Everything it takes to run.</h2>
+              <p className="ws-kicker">Tools and skills · Under the hood</p>
+              <h2 id="web-hood-title">What keeps it running.</h2>
             </div>
-            <p>People see the design and the words. Under them sit the code, the hosting, the domain, the checkout and the upkeep. I handle all of it and show your team how it works. Creative is part of the job, not the whole job.</p>
+            <p>I choose the tools around the work. If your staff already manages stock in Shopify, that’s where a sale should land. If you update one menu a week, I want to see how the chef changes it.</p>
           </div>
           <ul className="web-hood-grid">
             {underTheHood.map((item) => (
@@ -108,7 +149,6 @@ export const Websites = () => {
                 <svg viewBox="0 0 48 48" aria-hidden="true">{hoodIcons[item.id]}</svg>
                 <h3>{item.title}</h3>
                 <p>{item.line}</p>
-                {'proof' in item && <Link to={item.proof[1]}>{item.proof[0]}{'\u00a0'}<span aria-hidden="true">→</span></Link>}
               </li>
             ))}
           </ul>
@@ -116,41 +156,67 @@ export const Websites = () => {
 
         <section className="web-section" aria-labelledby="web-ai-title">
           <div className="web-head">
-            <h2 id="web-ai-title">What makes it an AI site.</h2>
-            <p>Three things a site built today should do, and where each one already runs.</p>
+            <h2 id="web-ai-title">Where does AI help?</h2>
+            <p>If the answer is always the same, I’d put it on the page. If a buyer needs help choosing between dozens of products, we can try a conversation.</p>
           </div>
           <ul className="web-ai-grid">
             {aiSite.map((item) => (
               <li key={item.title}>
                 <h3>{item.title}</h3>
                 <p>{item.line}</p>
-                <Link className="pf-link" to={item.proof[1]}>{item.proof[0]}{'\u00a0'}<span aria-hidden="true">→</span></Link>
               </li>
             ))}
           </ul>
         </section>
 
-        <section className="web-section" id="bilingual" aria-labelledby="web-lang-title">
-          <div className="web-head">
-            <h2 id="web-lang-title">In English, Spanish or both.</h2>
-            <p>I work in English and Spanish, so your site can speak to both audiences, from the first page to the inquiry.</p>
+        <section className="web-lang rb-band rb-band--teal" id="bilingual" aria-labelledby="web-lang-title">
+          <div>
+            <h2 className="ws-heading" id="web-lang-title">In English, Spanish or both.</h2>
+            <p className="ws-intro">I write for both audiences. Each language gets its own address. People can switch languages and stay on the same product. I carry their choice through the form, any error messages and the reply.</p>
           </div>
-          <ul className="web-ai-grid web-ai-grid--two">
-            {bilingual.map((item) => (
-              <li key={item.title}>
-                <h3>{item.title}</h3>
-                <p>{item.line}</p>
-                <Link className="pf-link" to={item.proof[1]}>{item.proof[0]}{'\u00a0'}<span aria-hidden="true">→</span></Link>
-              </li>
-            ))}
-          </ul>
+          <div className="web-lang-example">
+            <p className="ws-kicker">Example · Checking delivery</p>
+            <div>
+              <h3>“Do you deliver to my ZIP code?”</h3>
+              <p>We received your request. Our delivery team will email you in English by tomorrow.</p>
+            </div>
+            <div lang="es">
+              <h3>“¿Hacen entregas en mi zona?”</h3>
+              <p>Recibimos tu solicitud. Nuestro equipo de entregas te responderá en español por correo electrónico a más tardar mañana.</p>
+            </div>
+          </div>
         </section>
 
-        <ThroughLine stop={stop} />
-        <StopCards stop={stop} />
-        <Faq path={path} plate="teal" title="Website questions, answered." intro="What people ask before they write. Anything else, just ask." />
+        <section id="proof" className="ws-proof" aria-labelledby="proof-title">
+          <p className="ws-kicker">The work behind it · Billiard Factory</p>
+          <h2 className="ws-heading" id="proof-title">The order arrived. Which ad brought it in?</h2>
+          <div className="web-trace">
+            <div>
+              <h3>What went missing</h3>
+              <p>In the commerce work I directed, checkout was dropping the campaign source. The team could see an order and still have a hard time connecting it to the campaign.</p>
+            </div>
+            <div>
+              <h3>What changed</h3>
+              <p>The team carried the first and latest campaign sources through the cart to the order, respecting visitor opt-outs. That’s why I check the record on the other side of the sale.</p>
+              <Link to="/data-studio#change-shipped" className="pf-link">See the checkout change <span aria-hidden="true">→</span></Link>
+            </div>
+          </div>
+          <div className="ws-evidence">
+            <h3>Product questions in two languages.</h3>
+            <div>
+              <p>C.L. Bailey’s site covers collections, product care and room sizes in English and Spanish. The AI concierge helps buyers compare models and check room fit. A dealer handles the quote. The brand guide gives dealers writing rules in both languages.</p>
+              <Link className="pf-link" to="/work/c-l-bailey-portal-and-concierge">See how the concierge works <span aria-hidden="true">→</span></Link>
+              <Link className="pf-link" to="/work/c-l-bailey-brand-bible">See the dealer guide <span aria-hidden="true">→</span></Link>
+            </div>
+          </div>
+          <ThroughLine stop={stop} />
+          <details className="ws-archive">
+            <summary>Explore all {stop.projects.length} website projects</summary>
+            <StopCards stop={stop} />
+          </details>
+        </section>
         <StopNav stop={stop} />
-        <CaseNext next={null} />
+        <WebsiteClose path={path} email={email} questions="Planning your project." />
       </main>
       <Footer />
     </Layout>

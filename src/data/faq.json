@@ -12,12 +12,12 @@
   ["Will my product be accurate?", "We check every frame against your catalog photo and fix what drifts before anything moves."]
  ],
  "/websites": [
-  ["What does “built with AI” mean for a website?", "The site is designed and coded with AI tools, so it launches faster and stays easy to change. The first working version of Lalah Hathaway’s site took about five days."],
-  ["Can you rebuild an old WordPress site?", "Yes. An old WordPress build, or a template nobody touches, gets rebuilt on today’s tools, keeping what still works."],
-  ["Can my site be in English and Spanish?", "Yes. I work in English and Spanish, so your site can speak to both audiences, from the first page to the inquiry. C.L. Bailey’s public site runs in both."],
-  ["Will my site show up in AI search?", "I build readable pages with clear content, structured data and crawlable links, then check indexing in search tools. That helps search engines and AI answer engines understand the site. Rankings, citations and inclusion are decided by each platform and cannot be guaranteed."],
-  ["Do you handle hosting, domains and checkout?", "Yes. Hosting, your domain, DNS and inboxes, security, payments and monthly upkeep. Or I train your team to run them."],
-  ["Can our team update the site after launch?", "Yes. I teach your team the same AI tools, so new pages and offers go up without waiting on a developer."]
+  ["What do you need to give me a scope and estimate?", "Send your current link if you have one, the action that matters most and any fixed date. I’ll ask about the content we can reuse, the tools the site needs to talk to and who approves the work. I separate launch essentials from things we can decide later."],
+  ["What will I see before the site is built?", "First we agree on the offer and the pages needed to explain it. Then I put the most important decision into a working preview. You can try it on a phone, share it with a colleague and change direction before I build the rest."],
+  ["Can we keep our existing store, booking system or developer?", "Often, yes. I start by testing what your current setup can do. If your developer handles the build, I can lead the creative direction, supply the page layouts and copy, then review the working site with your team."],
+  ["Can the whole inquiry work in English and Spanish?", "Yes. We agree on product names, regional terms and the person who will reply in each language. I test the forms, confirmations and staff notifications in both. If an outside booking service has a language limit, we plan for it before launch."],
+  ["Will my site show up in AI search?", "I check that important pages are public, linked and readable, and that the structured data agrees with what people see. I use Google Search Console to check indexing. Search engines and AI platforms decide which pages appear. I can’t guarantee a position or citation."],
+  ["Who runs the site after launch?", "We agree who owns the domain, hosting, store and analytics accounts and confirm your access. I can manage maintenance or train an editor and a backup. Either way, we identify who handles time-sensitive fixes and how to reach them."]
  ],
  "/websites/rebuild": [
   ["Do we need a complete rebuild?", "If the problem is one confusing quote form, I’d fix that first. If every edit breaks the layout, the mobile checkout fails or your team has lost control of publishing, I’ll show you what a rebuild would solve and what you can keep."],

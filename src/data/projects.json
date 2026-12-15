@@ -472,8 +472,9 @@
     "index": "03",
     "name": "Websites",
     "line": "Your site was built for a different internet.",
-    "aiLine": "Lalah Hathaway’s site and three buying guides were built with AI.",
-    "lead": "A current site built with AI: quick to launch, easy to change, ready for AI search, in English, Spanish or both, and every inquiry reaches a person.",
+    "pageLine": "Someone finds you on their phone. Can they book, buy or get an answer before they put it down?",
+    "aiLine": "I use AI to build a working preview early. You can try it on your phone while the big decisions are still open.",
+    "lead": "I write, design and build your site in English, Spanish or both. I connect it to the calendar, store or inbox your team uses and test what happens after the click.",
     "thread": "Shoppable guides for Black Friday, Cyber Week and Holiday.",
     "help": [
       {

@@ -1,10 +1,9 @@
-import type { ReactNode } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { Faq } from '../components/Faq';
+import { FaqSchema, faqFor } from '../components/Faq';
 import { Footer } from '../components/Footer';
 import { Header } from '../components/Header';
 import { Layout } from '../components/Layout';
-import type { Plate } from '../components/ProblemBoard';
 import metadata from '../data/seo.json';
 import { webDoors } from '../data/websites';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -12,23 +11,127 @@ import { EMAIL } from '../site';
 import './Websites.css';
 import './WebsitePage.css';
 
+type WebPath = '/websites' | typeof webDoors[number]['to'];
+type Email = { subject: string; action: string; brief: string };
+const emailLink = (subject: string) => `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}`;
+
+export function WebsiteActions({ email }: { email: Email }) {
+  return (
+    <div className="ws-actions">
+      <a className="pf-btn" href={emailLink(email.subject)}>{email.action} <span aria-hidden="true">↗</span></a>
+      <Link className="pf-link" to="#process">How I work <span aria-hidden="true">↓</span></Link>
+    </div>
+  );
+}
+
+export function WebsiteClose({ path, email, questions }: { path: WebPath; email: Email; questions: string }) {
+  return (
+    <>
+      <section className="ws-questions" aria-labelledby="ws-questions-title">
+        <h2 className="ws-heading" id="ws-questions-title">{questions}</h2>
+        <div>
+          {faqFor(path).map(([question, answer]) => (
+            <details key={question}>
+              <summary>{question}</summary>
+              <p>{answer}</p>
+            </details>
+          ))}
+        </div>
+        <FaqSchema path={path} />
+      </section>
+      <section className="pf-next ws-close" aria-labelledby="case-next-title">
+        <div className="pf-next-hire">
+          <h2 id="case-next-title">Tell me what you’re working on.</h2>
+        </div>
+        <div>
+          <p>{email.brief}</p>
+          <div className="pf-next-actions">
+            <a className="pf-btn" href={emailLink(email.subject)}>{EMAIL} <span aria-hidden="true">↗</span></a>
+            {path !== '/websites' && <Link className="pf-link" to="/websites#web-doors-title"><span aria-hidden="true">←</span> All website services</Link>}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+type Method = {
+  title: string;
+  intro: string;
+  takeaway: { title: string; label: string; lines: string[] };
+  steps: { title: string; work: string; output: string }[];
+};
+
+function Takeaway({ title, label, lines }: Method['takeaway']) {
+  const [status, setStatus] = useState('');
+  const text = useRef<HTMLDivElement>(null);
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(lines.join('\n'));
+      setStatus('Copied');
+    } catch {
+      if (text.current) window.getSelection()?.selectAllChildren(text.current);
+      setStatus('Select the text and copy it manually.');
+    }
+  }
+  return (
+    <aside className="ws-takeaway" aria-labelledby="takeaway-title">
+      <h3 id="takeaway-title">{title}</h3>
+      <div ref={text}>{lines.map((line) => <p key={line}>{line}</p>)}</div>
+      <div className="ws-copy">
+        <button type="button" onClick={copy}>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+            <path d="M5 14H2V2h11v3" /><rect x="6" y="6" width="11" height="12" />
+          </svg>
+          {label}
+        </button>
+        <span role="status">{status}</span>
+      </div>
+    </aside>
+  );
+}
+
+export function WebsiteMethod({ title, intro, steps, takeaway }: Method) {
+  return (
+    <section className="ws-method" id="process" aria-labelledby="process-title">
+      <div>
+        <p className="ws-kicker">How I work</p>
+        <h2 id="process-title" className="ws-heading">{title}</h2>
+        <p className="ws-intro">{intro}</p>
+        <Link className="pf-link" to="#tools">Tools and skills <span aria-hidden="true">↓</span></Link>
+      </div>
+      <ol>
+        {steps.map(({ title, work, output }) => (
+          <li key={title}>
+            <h3>{title}</h3>
+            <p>{work}</p>
+            <p className="ws-output"><strong>You get</strong> {output}</p>
+          </li>
+        ))}
+      </ol>
+      <Takeaway {...takeaway} />
+    </section>
+  );
+}
+
 type WebsitePageProps = {
-  path: typeof webDoors[number]['to'];
+  path: Exclude<WebPath, '/websites'>;
   title: string;
   problem: string;
   help: string;
-  email: { subject: string; action: string; brief: string };
+  email: Email;
+  questions: string;
+  method: Method;
+  tools: { title: string; items: [skill: string, tool: string, application: string][] };
   feature: { project: string; to: string; headline: string; copy: string; link: string };
-  faq: { title: string; intro: string; plate: Plate };
+  moreWork: ReactNode;
   children: ReactNode;
 };
 
-/** The opening example uses the same screenshot as the page’s share image. */
-export function WebsitePage({ path, title, problem, help, email, feature, faq, children }: WebsitePageProps) {
+export function WebsitePage({ path, title, problem, help, email, questions, method, tools, feature, moreWork, children }: WebsitePageProps) {
   usePageMeta({ ...metadata[path], path });
   const door = webDoors.find((item) => item.to === path)!;
   const { src, alt, width, height } = metadata[path].image;
-  const href = `mailto:${EMAIL}?subject=${encodeURIComponent(email.subject)}`;
 
   return (
     <Layout className="stop-page web-service">
@@ -41,67 +144,44 @@ export function WebsitePage({ path, title, problem, help, email, feature, faq, c
           </div>
           <div>
             <p className="stop-head-line">{problem}</p>
-            <p className="stop-lead"><span>How I help</span>{help}</p>
-            <a className="pf-link" href={href}>{email.action} <span aria-hidden="true">↗</span></a>
+            <p className="stop-lead"><span>How I help</span> {help}</p>
+            <WebsiteActions email={email} />
           </div>
         </header>
 
-        <Link className={`web-feature ${door.plate}`} to={feature.to} data-tile={feature.to} aria-labelledby="feature-project feature-link">
-          <div className="web-feature-copy">
-            <p className="web-door-n" id="feature-project">{feature.project}</p>
-            <h2>{feature.headline}</h2>
-            <p>{feature.copy}</p>
-            <span className="web-door-action" id="feature-link">{feature.link} <span aria-hidden="true">→</span></span>
-          </div>
-          <img src={src} alt={alt} width={width} height={height} fetchPriority="high" />
-        </Link>
-
         {children}
+        <WebsiteMethod {...method} />
 
-        <Faq path={path} {...faq} />
-        <section className="pf-next pf-next--solo" aria-labelledby="case-next-title">
-          <div className="pf-next-hire">
-            <h2 id="case-next-title">Tell me what you’re working on.</h2>
-            <p>{email.brief}</p>
-            <div className="pf-next-actions">
-              <a className="pf-btn" href={href}>{EMAIL} <span aria-hidden="true">↗</span></a>
-              <Link className="pf-link" to="/websites#web-doors-title"><span aria-hidden="true">←</span> All website services</Link>
-            </div>
-          </div>
+        <section className="ws-tools rb-band rb-band--ink" id="tools" aria-labelledby="tools-title">
+          <p className="ws-kicker">Tools and skills</p>
+          <h2 className="ws-heading" id="tools-title">{tools.title}</h2>
+          <ul>
+            {tools.items.map(([skill, tool, application]) => (
+              <li key={skill}>
+                <p className="ws-tool">{tool}</p>
+                <h3>{skill}</h3>
+                <p>{application}</p>
+              </li>
+            ))}
+          </ul>
         </section>
+
+        <section id="proof" className="ws-proof" aria-labelledby="proof-title">
+          <h2 id="proof-title" className="ws-kicker">The work behind it</h2>
+          <Link className={`web-feature ${door.plate}`} to={feature.to} data-tile={feature.to} aria-labelledby="feature-project feature-link">
+            <div className="web-feature-copy">
+              <p className="web-door-n" id="feature-project">{feature.project}</p>
+              <h3>{feature.headline}</h3>
+              <p>{feature.copy}</p>
+              <span className="web-door-action" id="feature-link">{feature.link} <span aria-hidden="true">→</span></span>
+            </div>
+            <img src={src} alt={alt} width={width} height={height} loading="lazy" />
+          </Link>
+          {moreWork}
+        </section>
+        <WebsiteClose path={path} email={email} questions={questions} />
       </main>
       <Footer />
     </Layout>
-  );
-}
-
-type SectionProps = { title: string; intro: string; items: [string, string][] };
-
-export function WebsiteDeliverables({ title, intro, items }: SectionProps) {
-  return (
-    <section className="web-section" aria-labelledby="deliverables-title">
-      <div className="web-head">
-        <h2 id="deliverables-title">{title}</h2>
-        <p>{intro}</p>
-      </div>
-      <ul className="web-ai-grid">
-        {items.map(([heading, copy]) => <li key={heading}><h3>{heading}</h3><p>{copy}</p></li>)}
-      </ul>
-    </section>
-  );
-}
-
-export function WebsiteExample({ title, intro, items, children }: SectionProps & { children: ReactNode }) {
-  return (
-    <section className="web-example" aria-labelledby="example-title">
-      <div className="web-example-head">
-        <h2 id="example-title">{title}</h2>
-        <p>{intro}</p>
-      </div>
-      <dl>
-        {items.map(([label, copy]) => <div key={label}><dt>{label}</dt><dd>{copy}</dd></div>)}
-      </dl>
-      <div className="web-example-project">{children}</div>
-    </section>
   );
 }

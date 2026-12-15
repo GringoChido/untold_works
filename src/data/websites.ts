@@ -6,7 +6,7 @@ export const webDoors = [
     n: '01 · Rebuild',
     plate: 'plate-burgundy',
     quote: '“Our site is years old.”',
-    line: 'Your best pages still bring in business. I’ll help you keep what works and fix the places customers get stuck.',
+    line: 'Find out what to keep, what needs a repair and how to move without losing the links customers use.',
     action: 'Plan your rebuild',
   },
   {
@@ -15,7 +15,7 @@ export const webDoors = [
     n: '02 · Launch',
     plate: 'plate-ochre',
     quote: '“We’re just getting started.”',
-    line: 'A look, a site and the words and images to announce it. Give your first customers a way to book, buy or get a quote.',
+    line: 'See how your first offer shapes the design, the words and the way people book or buy.',
     action: 'Plan your launch',
   },
   {
@@ -24,7 +24,7 @@ export const webDoors = [
     n: '03 · Music',
     plate: 'plate-teal',
     quote: '“I make music.”',
-    line: 'A site that feels like the record, with the films and the launch around it. Made for the fan who just heard you and wants more.',
+    line: 'Give fans a way into the record, a reason to stay in touch and a place to find the next show.',
     action: 'Websites for musicians',
   },
   {
@@ -33,52 +33,33 @@ export const webDoors = [
     n: '04 · Your team',
     plate: 'plate-ink',
     quote: '“We want our team to run it.”',
-    line: 'Your team learns to draft with AI, preview changes and publish new pages and offers without waiting on a developer.',
+    line: 'Try a publishing exercise. Catch a bad AI draft, approve the offer and take it down on time.',
     action: 'Run the site in-house',
   },
 ] as const;
 
-/** Sites in English, Spanish or both, with the cases that already run that way. */
-export const bilingual = [
-  {
-    title: 'Product pages in both.',
-    line: 'C.L. Bailey’s public site runs in English and Spanish: product, collection, care and room-size pages.',
-    proof: ['C.L. Bailey portal and concierge', '/work/c-l-bailey-portal-and-concierge'],
-  },
-  {
-    title: 'Brand rules in both.',
-    line: 'C.L. Bailey’s Brand Bible gives every dealer eleven modules, with copy rules in English and Spanish.',
-    proof: ['C.L. Bailey Brand Bible', '/work/c-l-bailey-brand-bible'],
-  },
-] as const;
-
-/** What makes a site current today, each with the case that shows it. */
 export const aiSite = [
   {
-    title: 'Built with AI.',
-    line: 'Quick to make and quick to change. The first working version of Lalah Hathaway’s site took about five days.',
-    proof: ['Lalah Hathaway', '/work/lalah-hathaway'],
+    title: 'A working first draft.',
+    line: 'I use ChatGPT to explore ways to explain the offer and Claude Code to build the preview. I choose the direction, edit the words and check the code. You try the page and flag anything your team couldn’t deliver.',
   },
   {
-    title: 'Answers with AI.',
-    line: 'On C.L. Bailey’s bilingual site, an AI concierge answers product questions without inventing prices or lead times, then points buyers to a dealer.',
-    proof: ['C.L. Bailey portal and concierge', '/work/c-l-bailey-portal-and-concierge'],
+    title: 'Answers with limits.',
+    line: 'If customers ask the same product question every day, I can build an assistant around your approved catalog. I test a known answer, a missing price and a discontinued item. When the source runs out, the customer gets a person to ask.',
   },
   {
-    title: 'Built for search and AI discovery.',
-    line: 'Written and structured so search engines and AI answer engines can read it and cite it. I manage Billiard Factory’s paid media and SEO/AEO contractor team.',
-    proof: ['Billiard Factory & C.L.\u00a0Bailey', '/work/billiard-factory-and-c-l-bailey'],
+    title: 'Search and AI discovery.',
+    line: 'I turn your own expertise into useful pages. A room diagram and a worked measurement can answer “Will it fit?” I check that search engines can read the text, follow the links and see the same facts in the page data as visitors do.',
   },
 ] as const;
 
-/** Everything a site needs to run, creative included, with the case that shows it where there is one. */
 export const underTheHood = [
-  { id: 'creative', title: 'Creative', line: 'Design, words, photos and films. The part people remember.', proof: ['Succabone Supper Club', '/work/succabone-supper-club'] },
-  { id: 'code', title: 'Code', line: 'Built with AI on today’s tools. Fast pages, clean code, quick to change.', proof: ['Lalah Hathaway', '/work/lalah-hathaway'] },
-  { id: 'hosting', title: 'Hosting', line: 'Fast, secure hosting, set up, watched and in your name.' },
-  { id: 'domains', title: 'Domains and email', line: 'Your domain, DNS and inboxes connected. Succabone got its own domain, HTTPS and form alerts.', proof: ['Succabone Supper Club', '/work/succabone-supper-club'] },
-  { id: 'security', title: 'Security', line: 'HTTPS, protected forms, spam filters and updates, handled before anyone asks.' },
-  { id: 'payments', title: 'Payments', line: 'A checkout that takes the money and pays you. I directed Billiard Factory’s move to headless Shopify Plus.', proof: ['Billiard Factory storefront', '/work/off-storis'] },
-  { id: 'merch', title: 'Merch and store setup', line: 'Products, sizes, stock and shipping. Lalah Hathaway’s vinyl and T-shirt checkout was built with staff order tools behind it.', proof: ['Lalah Hathaway', '/work/lalah-hathaway'] },
-  { id: 'care', title: 'Maintenance', line: 'Updates, backups and fixes every month. Or I train your team to do it.' },
+  { id: 'creative', title: 'Creative', line: 'I write the offer, direct the look and plan the photography, films or AI illustrations that explain what a buyer gets.' },
+  { id: 'code', title: 'Code', line: 'For a custom build I use React and TypeScript. If your current editor fits the job, I can improve the templates you already use.' },
+  { id: 'hosting', title: 'Hosting', line: 'On Netlify I can give you a preview link for review, publish the approved version and keep a previous release available.' },
+  { id: 'domains', title: 'Domains and email', line: 'I check domain ownership and DNS records before a switch. Then we test the site address, business email and form alerts.' },
+  { id: 'security', title: 'Security', line: 'I check HTTPS, form validation, spam controls and who can publish. Each person gets the access their role needs.' },
+  { id: 'payments', title: 'Payments', line: 'With Shopify I follow a test order from shipping choices through checkout, the receipt and the staff order screen.' },
+  { id: 'merch', title: 'Merch and store setup', line: 'I organize sizes, finishes and stock. We try the last available item, a sold-out option and an address outside your shipping area.' },
+  { id: 'care', title: 'Maintenance', line: 'I can handle updates and backups or train your team. We agree who checks broken links, failed forms and changes in Google Search Console.' },
 ] as const;
