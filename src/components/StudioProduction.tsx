@@ -1,72 +1,29 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Img } from './Img';
 import { FaqSchema, faqFor } from './Faq';
 import { studioMethod, studioServices, type StudioPath } from '../data/studioServices';
 import { STUDIO_BRIEF_HREF } from '../site';
 
-const ink = '#1f1f1b', orange = '#c96e48', teal = '#2a5c5f', paper = '#f2ebdd', wine = '#6b1e2f', ochre = '#d8b47f';
+type Concept = { src: string; alt: string };
 
-/** Service posters are original illustrations. Client footage and production credits appear in the work section. */
-function StudioPrint({ path }: { path: StudioPath }) {
-  return (
-    <svg className="ps-print" viewBox="0 0 540 342" aria-hidden="true">
-      {path === '/studio/commercial' ? <>
-        <rect width="540" height="342" fill={wine} />
-        <circle cx="270" cy="171" r="157" fill={orange} />
-        <path d="M307 208L540 60V342H509Z" fill={ochre} />
-        <path d="M307 208L540 122V309Z" fill={paper} />
-        <path d="M0 240H170V261H0ZM216 254L151 342H175L237 261L299 342H326L261 254Z" fill={ink} />
-        <rect x="116" y="143" width="231" height="128" rx="12" fill={ink} />
-        <path d="M347 182L402 153V267L347 238M116 164H75V196H116M232 270V342H243V270" fill={ink} />
-        <path d="M151 173H291V242H151Z" fill={teal} />
-        <path d="M204 185L246 207L204 230Z" fill={paper} />
-        <circle cx="318" cy="171" r="8" fill={orange} />
-        {[160, 294].map(x => <g key={x} transform={`translate(${x} 95)`}>
-          <circle r="66" fill={ink} />
-          <g className="ps-rotate">
-            {[0, 60, 120, 180, 240, 300].map(a => <circle key={a} transform={`rotate(${a})`} cy="-40" r="16" fill={paper} />)}
-          </g>
-          <circle r="9" fill={ochre} />
-        </g>)}
-      </> : path === '/studio/catalog' ? <>
-        <rect width="540" height="342" fill={ochre} />
-        <path d="M0 342V0H84L540 342Z" fill={paper} />
-        <path d="M0 342V264L540 231V342Z" fill={orange} />
-        <circle cx="332" cy="143" r="122" fill={wine} />
-        <path d="M331 21A122 122 0 0 1 454 143H331Z" fill={orange} />
-        <path d="M103 267L212 228L432 244L349 293Z" fill={ink} />
-        <path d="M103 267L349 293V342H103Z" fill={teal} />
-        <path d="M349 293L432 244V342H349Z" fill={ink} />
-        <g className="ps-light">
-          <path d="M214 91H275V116Q305 133 305 161V241Q305 258 244 258Q183 258 183 241V161Q183 132 214 116Z" fill={teal} />
-          <path d="M214 109V119Q193 134 193 158V233" stroke={paper} strokeWidth="4" fill="none" />
-          <rect x="209" y="66" width="71" height="38" fill={ink} />
-          <path d="M214 71H275M214 78H275M214 85H275" stroke={ochre} strokeWidth="2" />
-          <path d="M183 161Q244 174 305 161V219Q244 232 183 219Z" fill={paper} />
-          <circle cx="244" cy="195" r="20" fill={orange} />
-          <circle cx="357" cy="221" r="46" fill={ochre} />
-          <path d="M357 175A46 46 0 0 0 357 267Z" fill={paper} />
-        </g>
-        <path d="M34 79V34H79M461 34H506V79M34 263V308H79M461 308H506V263" fill="none" stroke={ink} strokeWidth="5" />
-      </> : <>
-        <rect width="540" height="342" fill={teal} />
-        <circle cx="270" cy="171" r="154" fill={ochre} />
-        <g transform="rotate(-10 270 171)">
-          <rect x="-30" y="62" width="600" height="218" fill={ink} />
-          <g className="ps-perforation">
-            {Array.from({ length: 23 }, (_, i) => <path key={i} transform={`translate(${i * 28 - 42})`} d="M0 72h16v12H0ZM0 258h16v12H0Z" fill={paper} />)}
-          </g>
-          {[-1, 0, 1].map(i => <g key={i} transform={`translate(${i * 192})`}>
-            <rect x="183" y="96" width="174" height="151" fill={[paper, orange, wine][i + 1]} />
-            <circle cx="270" cy={143 + i * 18} r="36" fill={[orange, paper, ochre][i + 1]} />
-            <path d="M183 247V212L239 170L324 247Z" fill={i === 1 ? orange : teal} />
-            <path d="M202 247L310 155L357 203V247Z" fill={i === 0 ? wine : ink} />
-          </g>)}
-        </g>
-      </>}
-    </svg>
-  );
-}
+const concepts = {
+  '/studio/commercial': {
+    card: { src: 'studio-service-car-window.jpg', alt: 'A woman in cream sunglasses leans out of a burgundy car as a yellow cab passes' },
+    hero: { src: 'studio-service-elevated.jpg', alt: 'A sprinter in a billowing orange jacket races beneath an elevated train' },
+    caption: 'Sports campaign',
+  },
+  '/studio/catalog': {
+    card: { src: 'studio-service-court.jpg', alt: 'A player plants a worn cream and vermilion high-top on the court as a basketball blurs past' },
+    hero: { src: 'studio-service-headphones.jpg', alt: 'A musician listens with eyes closed, light catching the brushed metal of his headphones' },
+    caption: 'Audio campaign',
+  },
+  '/studio/every-month': {
+    card: { src: 'studio-service-proofs.jpg', alt: 'Two creatives laughing as they pick frames from a contact sheet' },
+    hero: { src: 'studio-service-rooftop.jpg', alt: 'A rooftop film shoot at sunset, with a model’s vermilion dress billowing across the city skyline' },
+    caption: 'Fashion shoot',
+  },
+} satisfies Record<StudioPath, { card: Concept; hero: Concept; caption: string }>;
 
 export function StudioActions() {
   return <div className="ps-actions">
@@ -86,7 +43,7 @@ export function StudioOffers() {
       {(Object.keys(studioServices) as StudioPath[]).map((path, i) => {
         const service = studioServices[path];
         return <Link key={path} to={path} className={`ps-offer ${service.plate}`} data-tile={path}>
-          <StudioPrint path={path} />
+          <Img {...concepts[path].card} className="ps-photo" sizes="(max-width: 760px) 94vw, (min-width: 1440px) 421px, 30vw" />
           <span className="ps-offer-text">
             <span className="ps-offer-n">0{i + 1} · Studio</span>
             <strong>{service.name}</strong>
@@ -96,6 +53,7 @@ export function StudioOffers() {
         </Link>;
       })}
     </div>
+    <p className="ps-credit">Studio concepts made with AI</p>
   </section>;
 }
 
@@ -111,7 +69,10 @@ export function StudioScope({ path }: { path: StudioPath }) {
         <p className="ps-lead">{lead}</p>
         <StudioActions />
       </div>
-      <StudioPrint path={path} />
+      <figure>
+        <Img {...concepts[path].hero} className="ps-photo" eager fetchPriority="high" sizes="(max-width: 850px) 94vw, (min-width: 1440px) 644px, 45vw" />
+        <figcaption className="ps-credit">{concepts[path].caption} concept made with AI</figcaption>
+      </figure>
     </header>
     <section className="ps-scope" aria-labelledby="ps-scope-title">
       <div>

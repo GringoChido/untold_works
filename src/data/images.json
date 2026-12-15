@@ -2011,6 +2011,78 @@
    1280
   ]
  },
+ "studio-service-car-window.jpg": {
+  "base": "studio-service-car-window",
+  "width": 2016,
+  "height": 1344,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2016
+  ]
+ },
+ "studio-service-court.jpg": {
+  "base": "studio-service-court",
+  "width": 2048,
+  "height": 1360,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2048
+  ]
+ },
+ "studio-service-elevated.jpg": {
+  "base": "studio-service-elevated",
+  "width": 2336,
+  "height": 1744,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2336
+  ]
+ },
+ "studio-service-headphones.jpg": {
+  "base": "studio-service-headphones",
+  "width": 2336,
+  "height": 1744,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2336
+  ]
+ },
+ "studio-service-proofs.jpg": {
+  "base": "studio-service-proofs",
+  "width": 2048,
+  "height": 1360,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2048
+  ]
+ },
+ "studio-service-rooftop.jpg": {
+  "base": "studio-service-rooftop",
+  "width": 2336,
+  "height": 1744,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2336
+  ]
+ },
  "studio-succabone-poster.jpg": {
   "base": "studio-succabone-poster",
   "width": 1080,

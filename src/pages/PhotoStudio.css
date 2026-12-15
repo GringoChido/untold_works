@@ -57,7 +57,10 @@
 .ps-offers { padding-top: clamp(30px, 3.8vw, 56px); }
 .ps-offer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.7vw, 26px); }
 .ps-offer { display: flex; flex-direction: column; background: var(--plate); color: var(--plate-ink); text-decoration: none; }
-.ps-print { width: 100%; display: block; height: auto; }
+.ps-photo { display: block; width: 100%; height: auto; object-fit: cover; aspect-ratio: 3 / 2; }
+.ps-credit { margin: 10px 0 0; font-size: 14px; line-height: 1.45; color: var(--pf-muted); }
+.ps-service-head figure { margin: 0; }
+.ps-service-head .ps-photo { aspect-ratio: 4 / 3; }
 .ps-offer-text { flex: 1; display: flex; flex-direction: column; gap: 12px; padding: clamp(20px, 2vw, 30px); }
 .ps-offer-n { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
 .ps-offer-text strong { font-size: clamp(31px, 3.35vw, 52px); font-weight: 900; font-stretch: 62%; line-height: .98; letter-spacing: -.015em; text-wrap: balance; }
@@ -86,20 +89,9 @@
 .ps-scope-note p:not(.ps-offer-n) { margin: 0; line-height: 1.5; font-size: clamp(17px, 1.25vw, 19px); text-wrap: pretty; }
 .ps-scope-note .ps-delivery { border-top: 1px solid; margin-top: 20px !important; padding-top: 16px; }
 .ps-delivery strong, .ps-output strong { display: block; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; }
-@media (prefers-reduced-motion: no-preference) {
-  .ps-rotate { animation: ps-turn 4.8s ease-in-out; }
-  .ps-light { animation: ps-light 4.8s ease-in-out; }
-  .ps-perforation { animation: ps-roll 2.4s linear 2; }
-  .ps-offer { transition: transform .28s var(--ease-out-quart); }
-  .ps-offer:hover { transform: translateY(-5px); }
-  @keyframes ps-turn { to { transform: rotate(360deg); } }
-  @keyframes ps-roll { to { transform: translateX(28px); } }
-  @keyframes ps-light { 50% { transform: translateX(-8px); } }
-}
 @media (max-width: 850px) {
   .ps-service-head, .ps-scope { grid-template-columns: minmax(0, 1fr); }
   .ps-service-head h1 { font-size: clamp(46px, 10.6vw, 80px); max-width: 20ch; }
-  .ps-service-head .ps-print { max-width: 620px; justify-self: center; }
   .ps-options [aria-pressed=true] span { transform: rotate(90deg); }
 }
 @media (max-width: 760px) {

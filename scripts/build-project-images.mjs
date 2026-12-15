@@ -161,6 +161,13 @@ const images = [
   ['assets/films/blue-note-london-opening-night-poster.jpg', 'blue-note-london-opening-night-poster', 'blue-note-london-opening-night-poster.jpg'],
   ['assets/campaigns/clb-ooh-trestle-street.png', 'clb-ooh-trestle-street', 'clb-ooh-trestle-street.png'],  // The Studio, December 2026: frames and stills from Joshua's own Higgsfield account (see assets/README.md), and
   // a black-and-white frame from the R+R=NOW release film he directed, shot and edited, and first frames of the Studio loops.
+  // Six original AI concepts, one per Studio card or service header.
+  ['assets/studio/studio-service-car-window.jpg', 'studio-service-car-window', 'studio-service-car-window.jpg'],
+  ['assets/studio/studio-service-court.jpg', 'studio-service-court', 'studio-service-court.jpg'],
+  ['assets/studio/studio-service-proofs.jpg', 'studio-service-proofs', 'studio-service-proofs.jpg'],
+  ['assets/studio/studio-service-elevated.jpg', 'studio-service-elevated', 'studio-service-elevated.jpg'],
+  ['assets/studio/studio-service-headphones.jpg', 'studio-service-headphones', 'studio-service-headphones.jpg'],
+  ['assets/studio/studio-service-rooftop.jpg', 'studio-service-rooftop', 'studio-service-rooftop.jpg'],
   ['assets/studio/studio-reel-poster.jpg', 'studio-reel-poster', 'studio-reel-poster.jpg'],
   ['assets/studio/studio-paperboy-tile-poster.jpg', 'studio-paperboy-tile-poster', 'studio-paperboy-tile-poster.jpg'],
   ['assets/studio/studio-times-square-poster.jpg', 'studio-times-square-poster', 'studio-times-square-poster.jpg'],

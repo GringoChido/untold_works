@@ -224,7 +224,7 @@ for (const [route, page] of html) {
 }
 // December 2026: no repeats across the site. Outside project cards, a card's art appears only on its own project
 // page, and every other image appears on one page. Collaborator logos are the one shared set.
-// A Studio tile's art follows the same rule: besides the tile, it may appear only on the one page the tile opens.
+// Linked tiles may share art with their destinations, except for the Studio service concepts checked below.
 const tileOwner = new Map();
 for (const [target, link] of homeArt) for (const names of imagesIn(link)) for (const name of names) {
   if (owner.get(name) !== target) fail(`home lead art: ${name} is not the card art of ${target}`);
@@ -291,7 +291,30 @@ const pictureHash = (url) => {
 const distance = (a, b) => a.bits.reduce((sum, bit, i) => sum + (bit === b.bits[i] ? 0 : 1), 0);
 const colourGap = (a, b) => Math.max(...a.colour.map((value, i) => Math.abs(value - b.colour[i])));
 
-// Who may show a picture besides its one page: card art on its own project page, tile art on the page its tile opens.
+// Studio concepts get exactly one placement, even across a tile and its destination.
+// Include every card and poster. Group the responsive sizes within each element.
+const artwork = [];
+for (const [route, page] of html) {
+  for (const element of elementsIn(page)) {
+    const versions = new Map(urlsIn(element).filter(isPicture).map(url => [base(url), url]));
+    for (const [name, url] of versions) artwork.push({ route, name, url, concept: element.includes('class="ps-photo"') });
+  }
+}
+const concepts = artwork.filter(image => image.concept);
+if (concepts.length !== 6) fail('Studio needs six individual concepts');
+for (const concept of concepts) {
+  const look = await pictureHash(concept.url);
+  if (!look) { fail('Cannot read Studio image ' + concept.url); continue; }
+  for (const other of artwork) {
+    if (other === concept) continue;
+    const match = await pictureHash(other.url);
+    if (other.name === concept.name || (match && distance(look, match) <= 12 && colourGap(look, match) <= 16)) {
+      fail(`Studio image ${concept.name} on ${concept.route} repeated as ${other.name} on ${other.route}`);
+    }
+  }
+}
+
+// Who may show a picture besides its one page: card art on its own project page, tile art on the page it opens.
 const allowedFor = new Map();
 const allow = async (url, route) => {
   const hash = await contentHash(url);
@@ -573,6 +596,10 @@ for (const route of ['/studio', ...Object.keys(studioServices)]) {
   const offsets = order.map(token => body.indexOf(token));
   if (offsets.some((at, i) => at < 0 || (i && at <= offsets[i - 1]))) fail(route + ': expected offer, process, tools, work, questions and brief in order');
   const beforeProof = body.slice(0, offsets[3]);
+  const opening = body.slice(0, offsets[1]);
+  expectIn(opening, 'concept' + (route === '/studio' ? 's' : '') + ' made with AI', route);
+  const photos = opening.match(/<img\b[^>]*class="ps-photo"[^>]*>/g) ?? [];
+  if (photos.length !== (route === '/studio' ? 3 : 1) || photos.some(photo => !/src="[^"]+\.webp"/.test(photo) || !/alt="[^"]+"/.test(photo))) fail(route + ': expected a photographic still for each Studio offer');
   if (/href="\/work\/|<video\b|C\.L\. Bailey|Succabone|Billiard Factory|Hathaway/i.test(beforeProof)) fail(route + ': examples and client work belong after skills');
   if ((beforeProof.match(/class="ps-output"/g) ?? []).length !== 4) fail(route + ': each production stage needs an output');
   for (const phrase of ['Tools and skills', 'Higgsfield', 'Start a brief']) expectIn(decode(beforeProof), phrase, route);
