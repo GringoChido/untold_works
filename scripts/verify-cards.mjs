@@ -393,7 +393,7 @@ for (const route of ['/work', '/about', '/contact', '/resume', '/data-studio', '
   const webText = decode(web);
   const doors = [
     ['years-old', '“We’ve outgrown our website.”', '/websites/rebuild', ['/work/coca-cola-femsa', '/work/off-storis']],
-    ['starting', '“We need one site for all our divisions.”', '/websites/launch', ['/work/coca-cola-femsa', '/work/c-l-bailey-portal-and-concierge', '/work/off-storis']],
+    ['starting', '“We’re ready for a new website.”', '/websites/launch', ['/work/coca-cola-femsa', '/work/c-l-bailey-portal-and-concierge', '/work/off-storis']],
     ['music', '“Our music lives in too many places.”', '/websites/musicians', ['/work/lalah-hathaway', '/work/artist-sites']],
     ['your-team', '“We want our team to run it.”', '/websites/your-team', ['/work/billiard-factory-and-c-l-bailey', '/work/engine-room']],
   ];
@@ -434,8 +434,12 @@ for (const route of ['/work', '/about', '/contact', '/resume', '/data-studio', '
     for (const section of sections) expectIn(content, section, route);
     if (/print shop|weekend classes|boiler service|shop oak dining tables|first website/i.test(content)) fail(route + ': missing the scope of the overall website');
   }
-  const launch = decode(mainOf(html.get('/websites/launch') ?? ''));
-  for (const fact of ['National construction company', 'Retail franchise', 'Industrial manufacturer', 'Company and divisions', 'Markets and services', 'Project portfolio', 'Regions and offices', 'Careers and trade partners', 'Business development portal', 'custom back end', 'Ingenia', 'order screens are prototypes']) expectIn(launch, fact, '/websites/launch');
+  const launchBody = mainOf(html.get('/websites/launch') ?? '');
+  const launch = decode(launchBody);
+  for (const fact of ['Reposition the brand', 'Expand into new markets', 'Connect sales and service', 'private portals', 'custom back end', 'Ingenia', 'order screens are prototypes']) expectIn(launch, fact, '/websites/launch');
+  const example = launchBody.indexOf('id="launch-example"');
+  if (example < launchBody.indexOf('id="tools"') || example > launchBody.indexOf('id="proof"')) fail('/websites/launch: illustrative scope belongs after tools and before client work');
+  if (/construction|hospital|franchise|industrial manufacturer|choose an industry/i.test(decode(launchBody.slice(0, example)) + decode(grid))) fail('/websites/launch: lead with business goals across industries');
   if (/print shop|weekend classes|first website|supper club/i.test(launch)) fail('/websites/launch: keep the focus on full corporate builds');
   // December 9, 2026 (Joshua: "In English, Spanish or both. Needs to be Down the Page!"; "Needs to talk about more technical aspects... Creative is part of it!!!!";
   // the doors "need LIFE"): doors with a moving sketch each, everything it takes to run, the AI site, English and Spanish, then the cases.

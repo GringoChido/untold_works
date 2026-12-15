@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <pattern id="stripe" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+      <rect width="11" height="24" fill="#1f1f1b"/>
+    </pattern>
+    <path id="fan" d="M0 0 -27 -280H27Z"/>
+    <g id="petals">
+      <use xlink:href="#fan"/>
+      <use xlink:href="#fan" transform="rotate(22.5)"/>
+      <use xlink:href="#fan" transform="rotate(45)"/>
+      <use xlink:href="#fan" transform="rotate(67.5)"/>
+    </g>
+  </defs>
+  <rect width="1200" height="630" fill="#d8b47f"/>
+  <rect width="600" height="630" fill="#6b1e2f"/>
+  <g transform="translate(300 315)" fill="#f2ebdd">
+    <use xlink:href="#petals"/>
+    <use xlink:href="#petals" transform="rotate(90)"/>
+    <use xlink:href="#petals" transform="rotate(180)"/>
+    <use xlink:href="#petals" transform="rotate(270)"/>
+    <circle r="122" fill="#6b1e2f"/>
+    <circle cx="10" cy="8" r="86" fill="#c96e48"/>
+    <circle r="86" fill="#f2ebdd"/>
+  </g>
+  <path d="M600 0h600v315H600z" fill="#2a5c5f"/>
+  <path d="M600 315A300 300 0 0 1 900 15V315Z" fill="#c96e48"/>
+  <path d="M900 15a300 300 0 0 1 300 300H900Z" fill="#f2ebdd"/>
+  <path d="M600 315h300v300a300 300 0 0 1 -300 -300Z" fill="url(#stripe)"/>
+  <path d="M900 315h300a300 300 0 0 1 -300 300Z" fill="#6b1e2f"/>
+  <circle cx="900" cy="315" r="159" fill="#1f1f1b"/>
+  <circle cx="912" cy="325" r="86" fill="#2a5c5f"/>
+  <circle cx="900" cy="315" r="86" fill="#c96e48"/>
+</svg>

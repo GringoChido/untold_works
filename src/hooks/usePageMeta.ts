@@ -26,7 +26,7 @@ const pageServices: Record<string, { name: string; serviceType: string; descript
     description: metadata['/websites'].description },
   '/websites/rebuild': { name: 'Website rebuilds', serviceType: 'Website redesign and migration',
     description: metadata['/websites/rebuild'].description },
-  '/websites/launch': { name: 'Corporate websites and sales portals', serviceType: 'Corporate website design, back-end development and systems integration',
+  '/websites/launch': { name: 'Complete website builds', serviceType: 'Website strategy, creative direction, development and systems integration',
     description: metadata['/websites/launch'].description },
   '/websites/musicians': { name: 'Artist, label and festival websites', serviceType: 'Music website design and development',
     description: metadata['/websites/musicians'].description },

@@ -39,7 +39,7 @@ const platform = [
     name: 'Public website',
     title: 'A clear view of the company.',
     pages: 'Company, divisions, markets, capabilities, project and product libraries, offices, careers and news.',
-    build: 'I connect pages through shared content. A visitor exploring healthcare can see relevant projects, meet the division leaders and find the offices that did the work.',
+    build: 'I connect pages through shared content. Visitors exploring a service can see related work, meet the people behind it and find the right team to contact.',
     team: 'Marketing directs the brand. Regional editors contribute new work without having to rebuild the same page in three places.',
   },
   {

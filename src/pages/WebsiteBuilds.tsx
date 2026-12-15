@@ -1,97 +1,68 @@
+import metadata from '../data/seo.json';
 import { Sample } from './WebsiteSamples';
 import './WebsiteBuilds.css';
 
-const builds = [
+const goals = [
   {
-    name: 'National construction company',
-    title: 'A builder with a national footprint.',
-    overview: 'A hospital owner can explore your healthcare work, meet the people who delivered it and reach the office that would lead their project.',
+    name: 'Reposition the brand',
+    title: 'Show what you’ve become.',
+    overview: 'People know you for the work that made your name. The next website needs to show them what else you can do and why it matters to them.',
     scope: [
-      ['Company and divisions', 'The homepage opens on a signature build. From there, visitors can explore the company, leadership, safety practices and the distinct capabilities of the building, civil and infrastructure divisions.'],
-      ['Markets and services', 'Healthcare, aviation, education and industrial clients each get a dedicated section. An airport authority can see how your team handles construction in an active terminal and which services you deliver in-house.'],
-      ['Project portfolio', 'Visitors filter by market, region and delivery method. Each project brings together site photography, film, scope, the team’s role, construction challenges and documented results.'],
-      ['Regions and offices', 'Each office has a local presence with its leaders, completed projects, current work, news and contacts. A regional director can publish an update that also appears on the company news page.'],
-      ['Careers and trade partners', 'Field crews, graduates and experienced leaders can explore career paths and openings by region. Trade partners have a dedicated route to qualification requirements, local contacts and their sign-in.'],
-      ['Business development portal', 'Inside the portal, teams search approved project sheets, technical capabilities and staff bios to assemble qualifications for a pursuit. The back end connects regional inquiries to the CRM and keeps internal files private.'],
+      ['Positioning', 'I interview the people who know your customers best. We decide what the company should be known for and identify the work, expertise and results that back it up.'],
+      ['Creative direction', 'I shape the voice, photography, film and design around that idea. We see how the identity works on the homepage, in a detailed case study and in the campaign that introduces the site.'],
+      ['A connected body of work', 'I build a searchable library that links capabilities, people and results. Teams can publish new work once and feature it across the site and in sales presentations.'],
     ],
   },
   {
-    name: 'Retail franchise',
-    title: 'One brand across every location.',
-    overview: 'A national campaign leads customers to the nearest participating store. Local teams manage their own pages while headquarters directs the brand.',
+    name: 'Expand into new markets',
+    title: 'Give a global brand a local voice.',
+    overview: 'A new audience needs to know what’s available where they are, who understands their market and how to do business with you in their language.',
     scope: [
-      ['Corporate and brand site', 'The flagship site brings together the brand story, collections, services, company news and careers. Shared layouts carry the identity into each market and store.'],
-      ['Store locator and local sites', 'Customers search by city, ZIP code or service. Each store gets a permanent page with hours, local photography, available services, directions and booking options.'],
-      ['Products and commerce', 'A common product catalog draws on your inventory and commerce systems. Shoppers can check store availability, arrange pickup or schedule a showroom consultation where those options are offered.'],
-      ['National and regional campaigns', 'Headquarters prepares the creative, offer rules and start dates. Regional teams choose participating locations. The same campaign can support local landing pages, paid media and in-store materials.'],
-      ['Franchise development', 'Prospective operators explore the model, available markets and selection process. Applications go to franchise development, separate from customer service, local sales and employment requests.'],
-      ['Franchisee and sales portals', 'Operators sign in for campaign assets, training and store updates. Local sales teams manage inquiries for their territory. The back end connects location records, permissions and CRM activity to regional reporting.'],
+      ['Brand structure', 'We decide which brands and markets share a website, where a local presence needs its own identity and how people move between them.'],
+      ['Local experiences', 'I design navigation, language choices, regional content and search around what people can actually access in each market. Local teams review the words, images and offers.'],
+      ['Regional publishing', 'I give teams the tools to manage their own material within shared brand standards. We rehearse a market launch and document how to bring the next region online.'],
     ],
   },
   {
-    name: 'Industrial manufacturer',
-    title: 'From the factory to the dealer network.',
-    overview: 'Engineers can specify a product, procurement can find a supplier and distributors can support the sale with current technical material.',
+    name: 'Connect sales and service',
+    title: 'Make the site useful long after the sale.',
+    overview: 'A customer who first visited to compare options may come back to manage an account, find support or start the next purchase. I design those experiences together.',
     scope: [
-      ['Corporate and facilities', 'The corporate site introduces divisions, production capabilities, facilities and quality programs. Plant pages connect buyers and prospective employees to the right regional team.'],
-      ['Industries and applications', 'Industry pages connect actual installations and operating requirements to relevant product families. A specifier can move from an application to the models designed for it.'],
-      ['Technical product catalog', 'A searchable catalog compares dimensions, materials and configurations. Product records connect to drawings, certifications, installation guides and current data sheets.'],
-      ['Sales and distribution', 'Buyers locate authorized distributors by territory and product line. Quote requests carry the product selections and application details into the correct account team’s CRM.'],
-      ['Support and service', 'Customers search by product or model for manuals, parts and support. Regional service teams can publish updates linked to every affected product.'],
-      ['Dealer portal and back end', 'Dealers sign in to find account-specific materials, build quotes and download launch assets. Integrations with product and ERP systems keep approved specifications and commercial terms aligned.'],
+      ['Discovery and commerce', 'I organize products, services, comparisons and customer stories around how people decide. The next step could be a conversation, a proposal or online checkout.'],
+      ['Account and partner access', 'I design private spaces for account history, shared documents, sales resources and support. People see the records and tools their role allows.'],
+      ['Connected operations', 'I work with your technical team to connect customer, order and service records. We agree where each record belongs and how teams will handle a failed update.'],
     ],
   },
 ] as const;
 
-/** Original two-tone architectural prints for the three illustrative scopes. */
-function Skyline({ industry }: { industry: number }) {
+const brand = metadata['/websites/launch'].image;
+
+function GoalPrint({ index }: { index: number }) {
+  if (index === 0) return <img className="ws-goal-print" src={brand.src} width={brand.width} height={brand.height} alt="" />;
   return (
-    <svg className="ws-skyline" viewBox="0 0 520 225" aria-hidden="true">
-      <defs>
-        <pattern id="ws-windows" width="15" height="14" patternUnits="userSpaceOnUse">
-          <rect x="2" y="2" width="9" height="9" fill="#f2ebdd" />
-        </pattern>
-        <pattern id="ws-beams" width="26" height="14" patternUnits="userSpaceOnUse">
-          <path d="M0 1l13 12L26 1" stroke="currentColor" fill="none" strokeWidth="2.5" />
-        </pattern>
-        <pattern id="ws-ribs" width="6" height="6" patternUnits="userSpaceOnUse">
-          <path d="M2 0v6" stroke="#f2ebdd" strokeWidth="2" />
-        </pattern>
-      </defs>
-      <rect width="520" height="225" fill="#d8b47f" />
-      <circle cx={industry === 1 ? 135 : 388} cy="105" r="88" fill="#c96e48" />
-      <path fill="#2a5c5f" d="M0 225V106h38V85h30v43h42v-24h28v32h66v-16h54V96h39v18h28V88h28v46h73V88h32v22h24V97h38v128Z" />
-      {industry === 0 && <g fill="currentColor">
-        <path d="M216 220V5h10v215M67 32h333l18 14H67z" fill="url(#ws-beams)" stroke="currentColor" strokeWidth="3" />
-        <path d="M89 32 221 5l115 27m27 14v45m-5 0h10l-5 9z" fill="none" stroke="currentColor" strokeWidth="2.5" />
-        <path d="M75 46h52v16H75zM226 46h19v17h-19zM0 225v-56l113-22v78zm28-67V86h94v72z" />
-        <path d="M32 89h87v72H32z" fill="url(#ws-windows)" />
-        <path d="M120 225V77l73-19 52 20v147z" />
-        <path d="M124 80l68-17v153h-68z" fill="url(#ws-ribs)" />
-        <path d="M245 225v-78l63-23 145 26v75z" fill="#6b1e2f" />
-        {[0, 1, 2, 3].map(i => <path key={i} transform={`translate(0 ${i * 22})`} d="M237 147l71-26 153 28v7l-153-27-71 25z" fill="#f2ebdd" />)}
-        <path d="M278 225V100h5v125m26 0V99h5v126m30 0V106h5v119m30 0V113h5v112m30 0V119h5v106m30 0V125h5v100" />
-        <path d="M0 225v-10h520v10M460 225v-51h60v51" />
-      </g>}
-      {industry === 1 && <g fill="currentColor">
-        <path d="M0 225V93l250-59 270 60v131Z" />
-        <path d="M250 34v191H0V93z" fill="#6b1e2f" />
-        <path d="M0 96l250-58 270 59M0 143l250-31 270 30" stroke="#f2ebdd" strokeWidth="8" fill="none" />
-        <path d="M18 150l214-26v88H18zm250-25 236 26v61H268z" fill="#2a5c5f" />
-        {[53,95,139,183,311,355,399,443,485].map(x => <rect key={x} x={x} y="131" width="6" height="84" />)}
-        <path d="M32 109l184-38v18L32 120zm240-37 160 34v13l-160-30z" fill="#d8b47f" />
-        <path d="M0 225v-8l250-12 270 12v8z" fill="#f2ebdd" />
-      </g>}
-      {industry === 2 && <g fill="currentColor">
-        <path d="M52 174 64 20h23l8 154m25 0 7-127h20l9 127" />
-        <path d="M64 33h24m38 29h22" stroke="#f2ebdd" strokeWidth="8" />
-        {[0,1,2,3].map(i => <g key={i} transform={`translate(${i * 130} 0)`}>
-          <path d="M0 225v-88l130-58v146z" />
-          <path d="M15 144l99-45v45Z" fill="#f2ebdd" />
-          <path d="M4 155h122v70H4z" fill="url(#ws-ribs)" />
-          <rect x="25" y="169" width="78" height="56" fill="#6b1e2f" />
-        </g>)}
-      </g>}
+    <svg className="ws-goal-print" viewBox="0 0 600 315" aria-hidden="true">
+      <rect width="600" height="315" fill="#2a5c5f" />
+      {index === 1 ? <>
+        <circle cx="87" cy="157" r="86" fill="#c96e48" />
+        <circle cx="513" cy="157" r="86" fill="#d8b47f" />
+        <circle cx="300" cy="157" r="145" fill="#6b1e2f" />
+        <g fill="none" stroke="#f2ebdd" strokeWidth="4">
+          {[145, 125, 84, 32].map(rx => <ellipse key={rx} cx="300" cy="157" rx={rx} ry="145" />)}
+          <path d="M156 157h288m-274-61h260m-260 122h260M203 50h194M203 264h194" />
+          <ellipse cx="300" cy="157" rx="296" ry="44" transform="rotate(-17 300 157)" />
+        </g>
+        <circle cx="468" cy="71" r="12" fill="#f2ebdd" />
+      </> : <>
+        <rect x="300" width="300" height="315" fill="#6b1e2f" />
+        {[0, 1, 2, 3, 4, 5].map(i => (
+          <path key={i} d={`M0 ${40 + 20 * i}h176c103 0 141 135 247 135h177`} stroke="#d8b47f" fill="none" strokeWidth="9" />
+        ))}
+        {[0, 1, 2, 3, 4, 5].map(i => (
+          <path key={i} d={`M0 ${175 + 20 * i}h176c103 0 141-135 247-135h177`} stroke="#f2ebdd" fill="none" strokeWidth="9" />
+        ))}
+        <circle cx="300" cy="158" r="63" fill="#1f1f1b" />
+        <circle cx="300" cy="158" r="39" fill="#c96e48" />
+      </>}
     </svg>
   );
 }
@@ -99,22 +70,63 @@ function Skyline({ industry }: { industry: number }) {
 export function WebsiteBuilds() {
   return <Sample
     plate="plate-ochre"
-    title="Explore a full website build."
-    prompt="Choose an industry to see how I’d organize the company’s public presence, the tools its people use and the systems behind both."
-    label="Industry"
-    options={builds.map(({ name, title, overview, scope }, index) => ({
+    title="What’s driving the launch?"
+    prompt="Your priorities may overlap. Choose one to see how it shapes the design, the content and the tools your team will use."
+    label="Launch priority"
+    options={goals.map(({ name, title, overview, scope }, index) => ({
       name,
       sheet: <>
-        <p className="ws-imprint">Illustrative build · 0{index + 1}</p>
-        <Skyline industry={index} />
+        <p className="ws-imprint">Launch priority · 0{index + 1}</p>
+        <GoalPrint index={index} />
         <h3>{title}</h3>
         <p>{overview}</p>
       </>,
-      scope: <ol className="ws-build-scope" aria-label={`Website scope for a ${name.toLowerCase()}`}>
+      scope: <ol className="ws-build-scope" aria-label={name}>
         {scope.map(([heading, detail]) => (
           <li key={heading}><h3>{heading}</h3><p>{detail}</p></li>
         ))}
       </ol>,
     }))}
   />;
+}
+
+export function LaunchExample() {
+  return (
+    <aside className="ws-launch-example" id="launch-example" aria-labelledby="launch-example-title">
+      <div>
+        <p className="ws-kicker">One example · Construction</p>
+        <h2 id="launch-example-title">From portfolio to proposal.</h2>
+        <p>For a construction company, I’d connect the project portfolio to the firm’s services, offices, people and careers. A prospective client could explore similar work, while a candidate could meet the team behind it.</p>
+        <p>Inside a private portal, the sales team could use the same approved photos and project details in a proposal, then add staffing and pricing information for that client alone.</p>
+      </div>
+      <svg className="ws-skyline" viewBox="0 0 520 225" aria-hidden="true">
+        <defs>
+          <pattern id="ws-windows" width="15" height="14" patternUnits="userSpaceOnUse">
+            <rect x="2" y="2" width="9" height="9" fill="#f2ebdd" />
+          </pattern>
+          <pattern id="ws-beams" width="26" height="14" patternUnits="userSpaceOnUse">
+            <path d="M0 1l13 12L26 1" stroke="currentColor" fill="none" strokeWidth="2.5" />
+          </pattern>
+          <pattern id="ws-ribs" width="6" height="6" patternUnits="userSpaceOnUse">
+            <path d="M2 0v6" stroke="#f2ebdd" strokeWidth="2" />
+          </pattern>
+        </defs>
+        <rect width="520" height="225" fill="#d8b47f" />
+        <circle cx="388" cy="105" r="88" fill="#c96e48" />
+        <path fill="#2a5c5f" d="M0 225V106h38V85h30v43h42v-24h28v32h66v-16h54V96h39v18h28V88h28v46h73V88h32v22h24V97h38v128Z" />
+        <g fill="currentColor">
+          <path d="M216 220V5h10v215M67 32h333l18 14H67z" fill="url(#ws-beams)" stroke="currentColor" strokeWidth="3" />
+          <path d="M89 32 221 5l115 27m27 14v45m-5 0h10l-5 9z" fill="none" stroke="currentColor" strokeWidth="2.5" />
+          <path d="M75 46h52v16H75zM226 46h19v17h-19zM0 225v-56l113-22v78zm28-67V86h94v72z" />
+          <path d="M32 89h87v72H32z" fill="url(#ws-windows)" />
+          <path d="M120 225V77l73-19 52 20v147z" />
+          <path d="M124 80l68-17v153h-68z" fill="url(#ws-ribs)" />
+          <path d="M245 225v-78l63-23 145 26v75z" fill="#6b1e2f" />
+          {[0, 1, 2, 3].map(i => <path key={i} transform={`translate(0 ${i * 22})`} d="M237 147l71-26 153 28v7l-153-27-71 25z" fill="#f2ebdd" />)}
+          <path d="M278 225V100h5v125m26 0V99h5v126m30 0V106h5v119m30 0V113h5v112m30 0V119h5v106m30 0V125h5v100" />
+          <path d="M0 225v-10h520v10M460 225v-51h60v51" />
+        </g>
+      </svg>
+    </aside>
+  );
 }

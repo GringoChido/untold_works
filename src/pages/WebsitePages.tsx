@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { WebsitePage } from './WebsitePage';
-import { WebsiteBuilds } from './WebsiteBuilds';
+import { LaunchExample, WebsiteBuilds } from './WebsiteBuilds';
 import { TeamOperations, RebuildOptions } from './WebsiteSamples';
 
 export const WebsiteRebuild = () => (
@@ -89,67 +89,74 @@ export const WebsiteLaunch = () => (
   <WebsitePage
     path="/websites/launch"
     title="Launch"
-    problem="Your company spans divisions, markets and regional offices. Can a buyer see the full scale of what you build?"
-    help="I design and build corporate websites for construction companies, retail franchises and manufacturers. The public site, private sales portals and custom back end are all part of the same build."
+    problem="What should people understand about your company in the first minute? What will bring them back a year from now?"
+    help="I lead the strategy, creative direction and development of your new website. I bring the brand, content, commerce, private portals and custom back end together in one build."
     email={{
-      subject: 'Corporate website, portals and back-end development',
-      action: 'Scope a full build',
-      brief: 'Tell me which divisions and regions the site needs to cover, who will use the private portals and which systems you already run. A corporate overview, an RFP or a link to your current site is a good place to start.',
+      subject: 'Planning a new website and digital platform',
+      action: 'Discuss your launch',
+      brief: 'Tell me what’s changing in the business, who the website needs to serve and what you want to make possible. Send a brief, an RFP or a link to your current site if you have one.',
     }}
     method={{
-      title: 'How a national website comes together.',
-      intro: 'For a major contractor, I’d bring a regional president, a project executive, recruiting, marketing, business development and IT into the process. Each knows something a corporate sitemap alone will miss.',
+      title: 'How the website takes shape.',
+      intro: 'I start with two conversations. The first is about where you’re taking the business. The second is with the people who will use the site every day. Their answers guide what we build and how we measure success.',
       takeaway: {
-        title: 'Brief for a corporate website build',
+        title: 'Brief for a new website',
         label: 'Copy the project brief',
         lines: [
-          'Which brands, divisions, markets and offices belong on the site?',
-          'What should an owner, candidate or partner be able to find?',
-          'What content, project records and media need to move?',
-          'What belongs in a private portal? Who should have access?',
-          'Which systems own customer, hiring and project data?',
-          'Who approves the launch in each region?',
+          'What is changing in the business, and why launch now?',
+          'Who do we need to reach? What should they understand about us?',
+          'What should people be able to do on the public site and after signing in?',
+          'Which stories, products, services and resources should the site bring together?',
+          'What systems need to connect, and who will manage the site?',
+          'What would a successful first year look like?',
         ],
       },
       steps: [
         {
-          title: 'Map the company and its audiences.',
-          work: 'I review the existing sites, project lists, proposals and search data. We map how a healthcare owner evaluates the firm, how a superintendent finds a career and how a trade partner reaches the right office. Those decisions shape the navigation.',
-          output: 'A site map, content inventory, integration plan and agreed scope for every division.',
+          title: 'Define the ambition and the scope.',
+          work: 'I bring leadership, marketing, sales, operations and technology into the same conversation. We compare what customers ask for with what the company wants to be known for. Then we map the audiences, content and capabilities the site needs.',
+          output: 'A positioning brief, site map, content inventory and plan for what to launch together or in phases.',
         },
         {
-          title: 'Give the work a visual identity.',
-          work: 'I direct the photography, film, writing and design. We build the homepage, market pages, project profiles and regional pages together. A hospital expansion might open on the finished campus, then show how the team kept patient access open through construction.',
-          output: 'An interactive design prototype, a production plan for field crews and a reusable library of page layouts.',
+          title: 'Put the brand into a working design.',
+          work: 'I direct the writing, photography, film, typography and motion. We try them in a working prototype, from the opening impression through the deeper pages where people compare options, explore your work or decide to get in touch.',
+          output: 'A creative direction you can experience on desktop and mobile, a production plan and a reusable design system.',
         },
         {
-          title: 'Build the site and the systems behind it.',
-          work: 'I build the public pages, search, content management system and private portals. A project editor can connect a hospital to its market, region and team once. The website displays the approved story in each place. Business development can also find the proposal materials cleared for internal use.',
-          output: 'A working website, searchable project library, role-based portals and connections to the systems your teams use.',
+          title: 'Build the public site and the private tools.',
+          work: 'I build the pages, search and content management system alongside the features your business needs. Your team can manage a library of work, run a store or share resources through a private portal. We connect the systems that already hold the information.',
+          output: 'A working website with the agreed portals, data connections, publishing tools and access controls.',
         },
         {
-          title: 'Launch across regions and train the teams.',
-          work: 'We migrate the content and rehearse the rollout with a regional team. Editors publish projects. Recruiting checks job listings. Sales traces inquiries to the CRM. IT checks access and recovery. I review redirects, mobile performance, keyboard navigation and analytics before the wider release.',
-          output: 'A launch plan by region, verified content and integrations, training for site owners and a schedule for post-launch reviews.',
+          title: 'Launch with the people who will run it.',
+          work: 'Before release, we rehearse publishing, check accessibility and performance, and test the connections with your teams. I coordinate the site launch with the campaign, train the people taking over and review results against the goals we set together.',
+          output: 'A release plan, launch materials, team training and a schedule for reviewing performance and making improvements.',
         },
       ],
     }}
     tools={{
       title: 'What goes into the build.',
       items: [
-        ['Corporate identity and content.', 'Creative direction · Photography · Film', 'I shape the company story and direct location shoots, leadership interviews and project films. Each project profile explains the challenge, the work your team performed and the outcome you can document.'],
-        ['A website your divisions can manage.', 'React · TypeScript · Content management', 'I build reusable components and linked records for markets, projects, people and locations. Regional editors can update local content while corporate controls shared brand elements and publication rules.'],
-        ['Private sales and partner portals.', 'Custom back end · Databases · Sign-in', 'I build the data model, search and permissions behind each workspace. Sales can assemble qualifications from approved projects and team bios. Dealers or trade partners see the documents and resources assigned to them.'],
-        ['Connections to your existing systems.', 'APIs · CRM · ERP · Recruiting', 'I work with IT to connect the systems that own the data. A new role can come from your hiring platform, an inquiry can reach the right CRM team and a distributor catalog can draw from approved product records.'],
-        ['AI for large content libraries.', 'AI-assisted search and editorial review', 'I can use AI to suggest market tags and draft profiles from approved project sheets. Your project leads verify scopes, roles and outcomes. Private proposal material stays out of public search.'],
-        ['Releases and reporting.', 'GitHub · Netlify · Google Analytics 4', 'I use versioned previews for regional sign-off. At launch we check important searches, contact requests by market, job applications where the hiring system reports them and the opportunities sales accepts.'],
+        ['A distinctive identity.', 'Creative direction · Photography · Film', 'I translate the brand into a visual and editorial approach that works across a flagship homepage, a detailed catalog, a campaign and a signed-in experience.'],
+        ['Content that works across the site.', 'React · TypeScript · Content management', 'I build reusable layouts and connect related content. An editor can update a service, profile or product once and see the change wherever that information belongs.'],
+        ['Private sales and partner portals.', 'Custom back end · Databases · Sign-in', 'I build the search, permissions and account views behind the site. Sales teams can assemble presentations from approved assets. Partners can access the resources assigned to their accounts.'],
+        ['Commerce and business systems.', 'Shopify · APIs · CRM · ERP', 'I map where customer, product and order information lives. Then I work with your technical team to connect the site to those systems and test how changes travel between them.'],
+        ['AI for large content libraries.', 'AI-assisted search and editorial review', 'I can use AI to suggest tags, group related material and draft summaries from approved sources. Your editors check facts, usage rights and language before publication.'],
+        ['Launch and measurement.', 'GitHub · Netlify · Google Analytics 4', 'I use versioned previews for review. After launch we compare performance with the business goals, using sales records, orders, account activity and audience data where available.'],
       ],
     }}
+    example={<LaunchExample />}
     feature={{
       project: 'Coca-Cola FEMSA · Corporate website',
       to: '/work/coca-cola-femsa',
+      image: {
+        src: '/images/coca-cola-femsa-card-1200.webp',
+        alt: 'Coca-Cola FEMSA audience diagram connecting journalists, shareholders and job seekers to corporate navigation',
+        width: 1200,
+        height: 675,
+      },
       headline: 'One company. Many audiences.',
-      copy: 'As project lead for Ingenia, I led Coca-Cola FEMSA’s corporate website redesign. Our team worked with corporate communications, investor relations and sustainability to organize the site for shareholders, journalists and job seekers. I led the work from discovery through launch and training.',
+      copy: 'As project lead for Ingenia, I guided Coca-Cola FEMSA’s corporate redesign from discovery through launch and training. Our team worked with communications, investor relations and sustainability to organize the site around the needs of shareholders, journalists and job seekers.',
       link: 'Explore the corporate redesign',
     }}
     moreWork={
@@ -164,7 +171,7 @@ export const WebsiteLaunch = () => (
         </div>
       </div>
     }
-    questions="Planning a corporate launch."
+    questions="Planning your launch."
   >
     <WebsiteBuilds />
   </WebsitePage>

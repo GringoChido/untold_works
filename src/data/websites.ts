@@ -14,8 +14,8 @@ export const webDoors = [
     to: '/websites/launch',
     n: '02 · Launch',
     plate: 'plate-ochre',
-    quote: '“We need one site for all our divisions.”',
-    line: 'A corporate website, sales portals and custom back end for a national builder, retail franchise or manufacturer.',
+    quote: '“We’re ready for a new website.”',
+    line: 'Bring your brand, content, sales tools and business systems together in one complete build.',
     action: 'Explore a full build',
   },
   {

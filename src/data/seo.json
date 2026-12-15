@@ -480,15 +480,15 @@
   }
  },
  "/websites/launch": {
-  "title": "Corporate Website Builds and Sales Portals | Joshua Semolik",
-  "description": "Full corporate website builds for national construction companies, retail franchises and manufacturers, with project portfolios, sales portals and custom back ends.",
+  "title": "Website Strategy, Design and Development | Joshua Semolik",
+  "description": "Launch a complete website with Untold.works. Bring brand strategy, creative direction, content, commerce, private portals and custom development together.",
   "type": "WebPage",
   "image": {
-   "src": "/images/coca-cola-femsa-card-1200.webp",
-   "alt": "Coca-Cola FEMSA audience diagram connecting journalists, shareholders and job seekers to corporate navigation",
+   "src": "/images/website-launch.svg",
+   "alt": "An abstract Untold.works print in burgundy, teal and orange for website strategy, design and development",
    "width": 1200,
-   "height": 675,
-   "type": "image/webp"
+   "height": 630,
+   "type": "image/svg+xml"
   }
  },
  "/websites/musicians": {

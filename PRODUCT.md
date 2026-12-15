@@ -42,7 +42,7 @@ Stops 02 (Studio) and 03 (Websites) sell a service outright. Every other stop op
 
 Stop 03 is where anyone who needs a site starts, and every visitor needs one.
 
-- **Audience:** businesses rebuilding an existing site, companies commissioning a full corporate website, musicians and artists, and teams that want to run their own site. Launch leads with the entire web presence of a national construction company, followed by retail franchises and manufacturers. Sales portals and back-end systems support that full scope. Hiring teams read it as proof.
+- **Audience:** organizations rebuilding an existing site, companies commissioning a new website, musicians and artists, and teams that want to run their own site. Launch leads with business goals and the scope of a complete build, from brand strategy through creative direction, portals and integrations. Keep industry examples brief, clearly illustrative and later on the page. Hiring teams read it as proof.
 - **Voice:** "I", like the rest of the site. "WordPress" appears only in the visitor's own words, never as a client claim.
 - **Pages:** On `/websites`, each “Where are you starting from?” card is one link to its audience page. Rebuild opens `/websites/rebuild`, Launch opens `/websites/launch`, Music opens `/websites/musicians` and Your team opens `/websites/your-team`. Each page carries the relevant project links, a worked example, questions and an email invitation. The main stop continues through Under the hood, AI, bilingual work and the project cards.
 - **Sells:** current sites built with AI, in English, Spanish or both. No start-small offer, no price on the page, no separate page for teaching AI. AI search is offered, never promised as rankings.
