@@ -1,20 +1,28 @@
 import { useState, type ReactNode } from 'react';
+import { WebsitePrint } from './WebsitePrint';
 import './WebsiteSamples.css';
+import './WebsiteBuilds.css';
 
 type SampleProps = {
   plate: string;
   title: string;
   prompt: string;
   label: string;
-  options: { name: string; sheet: ReactNode; scope?: ReactNode }[];
+  imprint?: string;
+  art: (index: number) => ReactNode;
+  options: readonly {
+    name: string;
+    title: string;
+    overview: string;
+    scope: readonly (readonly [string, string])[];
+  }[];
 };
 
-/** Each choice changes the worked example. The full project method remains in the page below. */
-export function Sample({ plate, title, prompt, label, options }: SampleProps) {
+export function Sample({ plate, title, prompt, label, imprint = label, art, options }: SampleProps) {
   const [selection, setSelection] = useState(0);
   const active = options[selection];
   return (
-    <section className={`ws-sample ${plate}${active.scope ? ' ws-build' : ''}`} aria-labelledby="sample-title">
+    <section className={`ws-sample ${plate} ws-build`} aria-labelledby="sample-title">
       <div className="ws-sample-choice">
         <h2 id="sample-title">{title}</h2>
         <p>{prompt}</p>
@@ -27,171 +35,174 @@ export function Sample({ plate, title, prompt, label, options }: SampleProps) {
         </div>
       </div>
       <div className="ws-sample-result" aria-live="polite" aria-atomic="true">
-        <div key={active.name} className="ws-sheet">{active.sheet}</div>
+        <div key={active.name} className="ws-sheet">
+          <p className="ws-imprint">{imprint} · 0{selection + 1}</p>
+          {art(selection)}
+          <h3>{active.title}</h3>
+          <p>{active.overview}</p>
+        </div>
       </div>
-      {active.scope}
+      <ol className="ws-build-scope" aria-label={active.name}>
+        {active.scope.map(([heading, detail]) => (
+          <li key={heading}><h3>{heading}</h3><p>{detail}</p></li>
+        ))}
+      </ol>
     </section>
   );
 }
 
-const platform = [
-  {
-    name: 'Public website',
-    title: 'A clear view of the company.',
-    pages: 'Company, divisions, markets, capabilities, project and product libraries, offices, careers and news.',
-    build: 'I connect pages through shared content. Visitors exploring a service can see related work, meet the people behind it and find the right team to contact.',
-    team: 'Marketing directs the brand. Regional editors contribute new work without having to rebuild the same page in three places.',
-  },
-  {
-    name: 'Sales and partner portals',
-    title: 'A private side to the business.',
-    pages: 'Sales libraries, proposal materials, dealer catalogs, training resources, partner onboarding and account dashboards.',
-    build: 'I build workspaces around what people need to find and share. A sales director can assemble a presentation from approved material. A dealer can download the latest campaign for their market.',
-    team: 'Each group signs in to the records, documents and tools its role allows. The public site can share approved content with both.',
-  },
-  {
-    name: 'Back end and integrations',
-    title: 'The systems behind both.',
-    pages: 'The content database, search, account access, publishing approvals and connections to sales, inventory and hiring systems.',
-    build: 'I map where each record belongs. A product can draw specifications from a catalog, inventory from the ERP and editorial photography from the website. Your staff knows where to correct each one.',
-    team: 'IT can see what connects to what, how to spot a failed update and which team owns the source.',
-  },
-];
-
 export function WebsitePlatform() {
   return <Sample plate="plate-ink" title="What’s in a complete build?"
-    prompt="Your customers, partners and people all use the website differently. Explore the three parts I design together."
-    label="Parts of a website build"
-    options={platform.map(({ name, title, pages, build, team }, index) => ({
-      name,
-      sheet: <>
-        <p className="ws-imprint">Build overview · 0{index + 1}</p>
-        <h3>{title}</h3>
-        <ol className="ws-path">
-          <li><strong>Scope</strong>{pages}</li>
-          <li><strong>How it works</strong>{build}</li>
-        </ol>
-        <p className="ws-check"><strong>Who runs it</strong>{team}</p>
-      </>,
-    }))} />;
+    prompt="Explore the three parts of a website I design together, from the first impression to the systems your team uses every day."
+    label="Parts of a website build" imprint="Build overview"
+    art={index => <WebsitePrint path="/websites" index={index} />}
+    options={[
+      {
+        name: 'Public website',
+        title: 'Give people a reason to choose you.',
+        overview: 'Some people arrive ready to buy. Others are looking for a reason to put you on the shortlist. The design should make both decisions easier.',
+        scope: [
+          ['Brand and story', 'I shape the positioning, writing, photography and film around what makes you worth choosing. That gives people the same sense of the company wherever they first arrive.'],
+          ['Discovery', 'I design navigation, search and connected libraries of work around the questions people bring. They can follow an idea across your services, people and results.'],
+          ['Sales and service', 'I build the paths from comparison to conversation, purchase and support. We decide when people can finish online and when they need someone who knows their account.'],
+        ],
+      },
+      {
+        name: 'Sales and partner portals',
+        title: 'Keep the relationship going.',
+        overview: 'A customer, a partner and your sales team may all be working on the same decision. Each needs a different view of the work and a clear next step.',
+        scope: [
+          ['Customer accounts', 'I design signed-in spaces for shared documents, activity, orders and support. We decide what customers can manage directly and what requires your team’s attention.'],
+          ['Sales tools', 'I build searchable libraries and proposal tools that draw on the same approved work as your website. Account teams can add private material for each conversation.'],
+          ['Partner access', 'I give partners a place to find training, campaign assets and account resources. We define access by relationship, market and role, then test those views together.'],
+        ],
+      },
+      {
+        name: 'Back end and integrations',
+        title: 'Make one change count everywhere.',
+        overview: 'When the same information lives in several systems, people spend time deciding which version to trust. I design the back end around who owns each fact.',
+        scope: [
+          ['Shared content', 'I model how information fits together and build the editing tools. Your team can see where a change will appear on public pages, in other languages and behind a sign-in.'],
+          ['Business systems', 'I work with IT to connect your CRM, commerce and operations software through their available APIs. We define what moves, in which direction and how often.'],
+          ['Reliability', 'We test incomplete records, delayed updates and interruptions. I build reporting around the problems your team needs to spot and document how to correct them.'],
+        ],
+      },
+    ]} />;
 }
-
-const migrations = [
-  {
-    name: 'Bring multiple brands together',
-    title: 'From separate sites to a group portfolio.',
-    present: 'An acquisition brings several domains, competing service descriptions and years of regional search history.',
-    future: 'One corporate site explains the group. Distinct brands retain the identity and local pages their customers recognize. Offices share a directory, project library and publishing tools.',
-    move: 'Map domains and overlapping content, agree which names survive and migrate one brand at a time. Compare search visibility and inquiries by brand and region.',
-  },
-  {
-    name: 'Replace a retail platform',
-    title: 'A new storefront across every market.',
-    present: 'National promotions, local stock, product information and checkout have grown apart. Stores spend time correcting what customers saw online.',
-    future: 'A common storefront supports collections, product comparisons, regional availability, local services, fulfillment and account support.',
-    move: 'Reconcile catalog identifiers, variants, stock sources and order history. Rehearse store pickup, delivery and returns with operations before switching traffic.',
-  },
-  {
-    name: 'Modernize a corporate site',
-    title: 'A publishing system for every division.',
-    present: 'Corporate, recruiting and regional offices maintain separate copies of the same content across an aging website and several microsites.',
-    future: 'Shared layouts connect markets, offices, careers, people, projects and news. Local editors own regional stories. The central team controls brand standards and language versions.',
-    move: 'Map each content type to a new home, preserve approved documents and test the new editor with every department. Move the public pages once teams can manage them.',
-  },
-];
 
 export function RebuildOptions() {
-  return <Sample plate="plate-burgundy" title="What are you replacing?"
-    prompt="A merger, a new commerce platform and a corporate redesign call for different moves. Compare the scope of each rebuild."
-    label="Rebuild strategy"
-    options={migrations.map(({ name, title, present, future, move }) => ({
-      name,
-      sheet: <>
-        <p className="ws-imprint">Illustrative rebuild</p>
-        <h3>{title}</h3>
-        <p>{present}</p>
-        <p className="ws-check"><strong>The new site</strong>{future}</p>
-        <p className="ws-check"><strong>The transition</strong>{move}</p>
-      </>,
-    }))} />;
+  return <Sample plate="plate-burgundy" title="What needs to change?"
+    prompt="A redesign can change how people see you, how they use the site and what your team can build next. Explore each priority."
+    label="Rebuild priority"
+    art={index => <WebsitePrint path="/websites/rebuild" index={index} />}
+    options={[
+      {
+        name: 'Reintroduce the brand',
+        title: 'Show what you can do today.',
+        overview: 'If your best sales conversation tells a different story from your homepage, the rebuild starts with that conversation.',
+        scope: [
+          ['A sharper story', 'I compare what customers value, what your people say and what the site actually shows. We decide which strengths deserve more space and which claims need evidence.'],
+          ['A new visual identity', 'I direct the writing, design, photography and motion. We try the new look on the homepage and on the deeper pages where people compare options and decide who to trust.'],
+          ['A stronger body of work', 'I turn years of scattered material into a library of expertise and results. Your team can connect new work to the right people, services and campaigns as it comes in.'],
+        ],
+      },
+      {
+        name: 'Unify the experience',
+        title: 'Make the whole business easy to explore.',
+        overview: 'People should be able to find what they need without learning your organization chart. I rebuild the site around the decisions they came to make.',
+        scope: [
+          ['A map of the whole site', 'We decide which sites, audiences and languages belong together, where a separate identity matters and how a visitor can move between them.'],
+          ['Navigation and search', 'I use the words customers use to name sections, organize related material and design filters. We try the new structure with people who know the business and people meeting it for the first time.'],
+          ['Continuity', 'I connect the public pages to commerce, accounts and support. We preserve important entry points and check that customers can pick up where they left off.'],
+        ],
+      },
+      {
+        name: 'Replace aging technology',
+        title: 'Change the platform on your terms.',
+        overview: 'A rebuild is a chance to retire years of workarounds. We can keep the systems that serve you well and replace the parts that limit your growth.',
+        scope: [
+          ['A platform decision', 'I compare the cost of adapting what you have with the cost of moving. We weigh operating costs, publishing freedom, integration limits and the skills your team already has.'],
+          ['A working migration', 'I move a representative set of content and data into a pilot build. Your people can test editing, search, access and critical connections before the full transfer.'],
+          ['A controlled release', 'We plan the sequence around business deadlines. I document how to reconcile changes during the move, what would pause a release and how to recover if a check fails.'],
+        ],
+      },
+    ]} />;
 }
-
-const music = [
-  {
-    name: 'Touring artist',
-    title: 'A home for the entire catalog.',
-    scope: 'Albums, credits, live sessions, films, tour dates, tickets, merchandise, press and booking share a permanent address. The look can change with each era.',
-    team: 'Management updates the calendar, the label supplies release links and the artist’s team controls the fan list, media library and store.',
-  },
-  {
-    name: 'Label or management roster',
-    title: 'Distinct artists. One shared catalog.',
-    scope: 'Every artist has a profile with their own visual direction, releases, videos, shows and press materials. A collaboration appears under each credited act and in the label catalog.',
-    team: 'The label sets release dates and territories. Managers can update their artists. Press and booking teams find approved biographies, images, credits and contacts.',
-  },
-  {
-    name: 'Festival or concert series',
-    title: 'The whole weekend, all year long.',
-    scope: 'Lineup, programming by stage, passes, travel, accessibility, sponsors and a mobile guide work together. After the last encore, performances and interviews become an archive people can return to.',
-    team: 'Programming owns the schedule. Production updates venue details. Marketing publishes announcements, partner features and the invitation to next year’s event.',
-  },
-];
 
 export function MusicPlatforms() {
-  return <Sample plate="plate-teal" title="Who is the site for?"
-    prompt="A touring act, a label roster and a festival each need their own identity and a different set of tools behind the scenes."
-    label="Music website"
-    options={music.map(({ name, title, scope, team }, index) => ({
-      name,
-      sheet: <>
-        <p className="ws-imprint">Example · {name}</p>
-        <div className={`ws-album ws-album--${index}`} aria-hidden="true">
-          <span className="ws-record" style={{ transform: `rotate(${index * 45}deg)` }} />
-          <span className="ws-sleeve">{['Night', 'Record', 'Live'][index]}<br />{['Service', 'Label', 'Series'][index]}</span>
-        </div>
-        <h3>{title}</h3>
-        <p>{scope}</p>
-        <p className="ws-check"><strong>Behind the site</strong>{team}</p>
-      </>,
-    }))} />;
+  return <Sample plate="plate-teal" title="Where should the music take people?"
+    prompt="Start with the experience you want fans to have. See how the creative direction, catalog and business fit together."
+    label="Music website priority"
+    art={index => <WebsitePrint path="/websites/musicians" index={index} />}
+    options={[
+      {
+        name: 'Create a visual identity',
+        title: 'Make the site sound like you.',
+        overview: 'The pace of a cut, the grain of a photograph and the space around a line of type can tell someone a lot about the music before they press play.',
+        scope: [
+          ['Art direction', 'I start with the sound and the artwork. We try different colors, layouts and ways of moving through a page until the site feels at home alongside the music.'],
+          ['Photography and film', 'I can direct and shoot new work or edit from material you supply. We plan full performances for the site and shorter edits that bring people there.'],
+          ['Room to change', 'I build a design that can take on a new look for each era. Listening, tickets, shopping and press stay easy to find as the art changes around them.'],
+        ],
+      },
+      {
+        name: 'Connect the catalog',
+        title: 'Give every song a way into the next.',
+        overview: 'One performance can open up years of music. The site can make the connections between recordings, collaborators and live shows part of the story.',
+        scope: [
+          ['A living archive', 'I build permanent pages for releases, performances and people. Your team can connect the same recording to a film, a collaboration and a tour without rebuilding each page.'],
+          ['Credits and context', 'I bring liner notes, photography, interviews and credits into the listening experience. We agree who verifies names, rights and release dates before publication.'],
+          ['Press and booking', 'I create a direct route to current biographies, approved images, video and contacts. Your team can update professional materials as the public catalog grows.'],
+        ],
+      },
+      {
+        name: 'Grow a direct audience',
+        title: 'Give fans a reason to come back.',
+        overview: 'When a listener is ready to see a show, buy a record or hear about the next release, the site should make that relationship easy to start and easy to keep.',
+        scope: [
+          ['Live events', 'I connect calendars, show pages, ticket providers and on-sale dates. Your team can manage announcements and keep event details current across the site.'],
+          ['A direct store', 'I bring music, editions and merchandise into the same visual world. We plan inventory, checkout, fulfillment and the support a fan needs after ordering.'],
+          ['Fan communication', 'I build signup and welcome emails around what people choose to hear about. We track which releases and shows bring in new subscribers where your tools can report it.'],
+        ],
+      },
+    ]} />;
 }
 
-const teams = [
-  {
-    name: 'Corporate and regional teams',
-    title: 'A newsroom across offices.',
-    responsibilities: 'Corporate owns the brand, navigation and company announcements. Regional editors publish local projects, leadership changes and recruiting stories. Language reviewers approve translations.',
-    workspace: 'A shared content library, regional permissions, editorial calendar, review queue and previews for each language.',
-    handoff: 'Editors launch a new regional section, connect it to company pages and train a second office using the same guide.',
-  },
-  {
-    name: 'Retail and franchise teams',
-    title: 'Headquarters and stores in sync.',
-    responsibilities: 'Merchandising owns the catalog. Marketing directs the campaign. Operators manage local details, participation and staffing. Sales owns customer follow-up.',
-    workspace: 'A franchise portal with approved artwork, campaign schedules, store records, local landing pages and access to territory-specific reporting.',
-    handoff: 'A regional lead prepares the rollout, store managers verify their pages and sales confirms that inquiries reach the correct teams.',
-  },
-  {
-    name: 'Sales and dealer networks',
-    title: 'One source for the sales force.',
-    responsibilities: 'Product teams own specifications. Marketing maintains photography, presentations and case studies. Sales directors decide what each partner can share.',
-    workspace: 'A private resource center with role-based libraries, account contacts, current product records, expiration dates and CRM connections.',
-    handoff: 'The product team releases a collection. Sales builds a presentation and a dealer checks their own portal. Everyone verifies that superseded material is out of circulation.',
-  },
-];
-
 export function TeamOperations() {
-  return <Sample plate="plate-ink" title="Who will run it?"
-    prompt="Explore how I’d divide responsibility across departments, give people the right tools and prepare them to manage the site together."
-    label="Team structure"
-    options={teams.map(({ name, title, responsibilities, workspace, handoff }) => ({
-      name,
-      sheet: <>
-        <p className="ws-imprint">Illustrative team structure</p>
-        <h3>{title}</h3>
-        <p>{responsibilities}</p>
-        <p className="ws-check"><strong>What I build</strong>{workspace}</p>
-        <p className="ws-check"><strong>How we rehearse the handoff</strong>{handoff}</p>
-      </>,
-    }))} />;
+  return <Sample plate="plate-ink" title="What should your team be able to do?"
+    prompt="Choose a priority to see what I’d build into the website and what your people would learn to run themselves."
+    label="Team priority"
+    art={index => <WebsitePrint path="/websites/your-team" index={index} />}
+    options={[
+      {
+        name: 'Publish independently',
+        title: 'Put the people closest to the work in charge.',
+        overview: 'Your people know when the story changes. I give them the tools to plan, build and launch whole sections of the site on their own schedule.',
+        scope: [
+          ['A flexible editor', 'I turn your design into reusable page sections, navigation and content types. Editors can assemble a campaign or expand the site while the typography, spacing and mobile layouts hold together.'],
+          ['A clear route to release', 'I build previews, review stages and scheduling around how your people work. Everyone can see what is ready, what is waiting and who can take it live.'],
+          ['Hands-on training', 'Your team runs a release from brief to results. I use that rehearsal to simplify awkward steps and leave a playbook your next hire can follow.'],
+        ],
+      },
+      {
+        name: 'Protect the brand',
+        title: 'Give people room to create within the brand.',
+        overview: 'The challenge is deciding which details should always be consistent and where local knowledge or editorial judgment makes the work stronger.',
+        scope: [
+          ['A shared design system', 'I build the approved type, color, motion and accessibility choices into the editor. Your people can see which combinations work before they publish.'],
+          ['An asset library', 'I organize approved copy, images and video by use, language and rights. Editors can see what is current and where a replacement will appear.'],
+          ['Editorial standards', 'We agree which changes need a second pair of eyes. I train reviewers to check sources, voice, translations and AI-assisted drafts against your own standards.'],
+        ],
+      },
+      {
+        name: 'Bring partners into the work',
+        title: 'Open the right parts of the site to others.',
+        overview: 'Your website can be a shared place to work with people outside the organization. The right access depends on what each relationship involves.',
+        scope: [
+          ['Private portals', 'I build signed-in spaces for shared work, training and approved resources. We decide which information comes from the public site and which belongs to an account alone.'],
+          ['Permissions', 'I connect roles to the records, actions and reporting each person needs. We test what people can see, contribute, approve and share with others.'],
+          ['Ongoing ownership', 'I train your team to bring new partners on board, change responsibilities and close access. The guides include who handles questions and when to involve IT.'],
+        ],
+      },
+    ]} />;
 }

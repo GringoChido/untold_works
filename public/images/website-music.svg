@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 600 315">
+  <defs>
+    <pattern id="grooves" width="600" height="315" patternUnits="userSpaceOnUse">
+      <circle cx="171" cy="158" r="134" fill="none" stroke="#f2ebdd" stroke-width="1.6"/>
+      <circle cx="171" cy="158" r="126" fill="none" stroke="#f2ebdd" stroke-width="1.6"/>
+      <circle cx="171" cy="158" r="118" fill="none" stroke="#f2ebdd" stroke-width="1.6"/>
+      <circle cx="171" cy="158" r="91" fill="none" stroke="#f2ebdd" stroke-width="1.6"/>
+      <circle cx="171" cy="158" r="83" fill="none" stroke="#f2ebdd" stroke-width="1.6"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="315" fill="#d8b47f"/>
+  <rect x="170" width="430" height="315" fill="#6b1e2f"/>
+  <circle cx="171" cy="158" r="148" fill="#1f1f1b"/>
+  <circle cx="171" cy="158" r="145" fill="url(#grooves)"/>
+  <path d="M171 158 65 55A148 148 0 0 1 137 14L171 158 277 261A148 148 0 0 1 205 302Z" fill="#f2ebdd" opacity=".16"/>
+  <circle cx="171" cy="158" r="60" fill="#c96e48"/>
+  <circle cx="171" cy="158" r="11" fill="#f2ebdd"/>
+  <g transform="translate(266 158)" stroke-width="15" stroke-linecap="round" fill="none">
+    <path d="M0-10v20m26-35v50m26-77v104m26-152v200m26-149v98m26-72v46m26-99v152m26-200v248" stroke="#d8b47f"/>
+    <path d="M208-94V94m26-143v98m26-73v48m26-75v102m26-61v20" stroke="#f2ebdd"/>
+  </g>
+</svg>

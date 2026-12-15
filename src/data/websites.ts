@@ -6,7 +6,7 @@ export const webDoors = [
     n: '01 · Rebuild',
     plate: 'plate-burgundy',
     quote: '“We’ve outgrown our website.”',
-    line: 'Bring brands together, modernize the corporate site or replace the commerce platform across locations.',
+    line: 'Rethink how people see your brand, find what they need and do business with you. Keep the parts they count on.',
     action: 'Plan your rebuild',
   },
   {
@@ -24,7 +24,7 @@ export const webDoors = [
     n: '03 · Music',
     plate: 'plate-teal',
     quote: '“Our music lives in too many places.”',
-    line: 'A home for an artist, label or festival, with the catalog, films, tour dates, tickets, store and fan list together.',
+    line: 'Give the music a visual identity, open up the catalog and bring fans closer through film, live shows and a store.',
     action: 'Explore music sites',
   },
   {
@@ -33,7 +33,7 @@ export const webDoors = [
     n: '04 · Your team',
     plate: 'plate-ink',
     quote: '“We want our team to run it.”',
-    line: 'Give departments, regional offices and partners the tools, access and training to manage the site together.',
+    line: 'Give your people the freedom to publish, run campaigns and share work with partners while keeping the brand consistent.',
     action: 'Run the site in-house',
   },
 ] as const;
@@ -45,11 +45,11 @@ export const aiSite = [
   },
   {
     title: 'Answers with limits.',
-    line: 'If customers ask the same product question every day, I can build an assistant around your approved catalog. I test a known answer, a missing price and a discontinued item. When the source runs out, the customer gets a person to ask.',
+    line: 'I can build a search assistant around material you approve. We test it against questions your team knows well, questions with conflicting answers and questions only a person should handle. I build in a route to that person.',
   },
   {
     title: 'Search and AI discovery.',
-    line: 'I turn your own expertise into useful pages. A room diagram and a worked measurement can answer “Will it fit?” I check that search engines can read the text, follow the links and see the same facts in the page data as visitors do.',
+    line: 'I work with your experts to answer the questions buyers ask before they contact you. I give those answers a permanent home, link them to related work and check that search engines can read the same facts a visitor sees.',
   },
 ] as const;
 
@@ -60,6 +60,6 @@ export const underTheHood = [
   { id: 'domains', title: 'Domains and email', line: 'I check domain ownership and DNS records before a switch. Then we test the site address, business email and form alerts.' },
   { id: 'security', title: 'Security', line: 'I check HTTPS, form validation, spam controls and who can publish. Each person gets the access their role needs.' },
   { id: 'payments', title: 'Commerce and payments', line: 'I plan product catalogs, availability by location, Shopify checkout, fulfillment and the order information that operations needs.' },
-  { id: 'merch', title: 'Sales and dealer portals', line: 'I build private libraries, account views and publishing tools around your people, territories and rules for sharing material.' },
+  { id: 'merch', title: 'Sales and partner portals', line: 'I build private libraries, account views and publishing tools around your people, territories and rules for sharing material.' },
   { id: 'care', title: 'Maintenance', line: 'I can handle updates and backups or train your team. We agree who checks broken links, failed forms and changes in Google Search Console.' },
 ] as const;

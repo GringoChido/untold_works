@@ -1,6 +1,5 @@
 import metadata from '../data/seo.json';
 import { Sample } from './WebsiteSamples';
-import './WebsiteBuilds.css';
 
 const goals = [
   {
@@ -73,26 +72,14 @@ export function WebsiteBuilds() {
     title="What’s driving the launch?"
     prompt="Your priorities may overlap. Choose one to see how it shapes the design, the content and the tools your team will use."
     label="Launch priority"
-    options={goals.map(({ name, title, overview, scope }, index) => ({
-      name,
-      sheet: <>
-        <p className="ws-imprint">Launch priority · 0{index + 1}</p>
-        <GoalPrint index={index} />
-        <h3>{title}</h3>
-        <p>{overview}</p>
-      </>,
-      scope: <ol className="ws-build-scope" aria-label={name}>
-        {scope.map(([heading, detail]) => (
-          <li key={heading}><h3>{heading}</h3><p>{detail}</p></li>
-        ))}
-      </ol>,
-    }))}
+    options={goals}
+    art={index => <GoalPrint index={index} />}
   />;
 }
 
 export function LaunchExample() {
   return (
-    <aside className="ws-launch-example" id="launch-example" aria-labelledby="launch-example-title">
+    <aside className="ws-project-example" id="launch-example" aria-labelledby="launch-example-title">
       <div>
         <p className="ws-kicker">One example · Construction</p>
         <h2 id="launch-example-title">From portfolio to proposal.</h2>

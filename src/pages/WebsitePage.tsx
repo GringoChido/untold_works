@@ -123,10 +123,10 @@ type WebsitePageProps = {
   questions: string;
   method: Method;
   tools: { title: string; items: [skill: string, tool: string, application: string][] };
-  example?: ReactNode;
+  example: ReactNode;
   feature: {
     project: string; to: string; headline: string; copy: string; link: string;
-    image?: { src: string; alt: string; width: number; height: number };
+    image: { src: string; alt: string; width: number; height: number };
   };
   moreWork: ReactNode;
   children: ReactNode;
@@ -135,7 +135,7 @@ type WebsitePageProps = {
 export function WebsitePage({ path, title, problem, help, email, questions, method, tools, example, feature, moreWork, children }: WebsitePageProps) {
   usePageMeta({ ...metadata[path], path });
   const door = webDoors.find((item) => item.to === path)!;
-  const { src, alt, width, height } = feature.image ?? metadata[path].image;
+  const { src, alt, width, height } = feature.image;
 
   return (
     <Layout className="stop-page web-service">

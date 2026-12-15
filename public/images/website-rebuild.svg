@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 600 315">
+  <defs>
+    <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
+      <path d="M0 26V0h26" fill="none" stroke="#f2ebdd" stroke-width="2"/>
+    </pattern>
+    <path id="arrow" d="M-112-52H0v-71L123 0 0 123V52h-112z"/>
+  </defs>
+  <rect width="600" height="315" fill="#2a5c5f"/>
+  <rect width="299" height="315" fill="url(#grid)"/>
+  <rect x="299" width="301" height="315" fill="#d8b47f"/>
+  <circle cx="299" cy="158" r="143" fill="#1f1f1b"/>
+  <g transform="translate(107 158)" stroke="#f2ebdd" fill="none" stroke-width="3">
+    <use xlink:href="#arrow" x="-83"/>
+    <use xlink:href="#arrow" x="-42"/>
+    <use xlink:href="#arrow"/>
+  </g>
+  <g transform="translate(253 158)">
+    <use xlink:href="#arrow" fill="#f2ebdd"/>
+    <use xlink:href="#arrow" x="80" fill="#c96e48"/>
+    <use xlink:href="#arrow" x="160" fill="#6b1e2f"/>
+  </g>
+  <path d="m334 106 52 52-52 52m-67-104 52 52-52 52m-67-104 52 52-52 52" fill="none" stroke="#1f1f1b" stroke-width="9"/>
+</svg>

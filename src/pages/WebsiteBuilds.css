@@ -1,5 +1,5 @@
-.ws-skyline, .ws-goal-print { width: 100%; height: auto; display: block; }
-.ws-launch-example {
+.ws-project-example svg, .ws-goal-print { width: 100%; height: auto; display: block; }
+.ws-project-example {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   align-items: center;
@@ -8,9 +8,9 @@
   border-bottom: 1px solid var(--pf-rule);
   padding-bottom: clamp(32px, 4vw, 60px);
 }
-.ws-launch-example h2 { margin: 0; font-size: clamp(32px, 3.2vw, 50px); font-weight: 840; font-stretch: 80%; line-height: 1.03; letter-spacing: -.025em; text-wrap: balance; }
-.ws-launch-example p:not(.ws-kicker) { margin: 14px 0 0; max-width: 62ch; font-size: clamp(17px, 1.25vw, 19px); line-height: 1.5; text-wrap: pretty; }
-.ws-launch-example + .ws-proof { margin-top: clamp(32px, 4vw, 60px); }
+.ws-project-example h2 { margin: 0; font-size: clamp(32px, 3.2vw, 50px); font-weight: 840; font-stretch: 80%; line-height: 1.03; letter-spacing: -.025em; text-wrap: balance; }
+.ws-project-example p:not(.ws-kicker) { margin: 14px 0 0; max-width: 62ch; font-size: clamp(17px, 1.25vw, 19px); line-height: 1.5; text-wrap: pretty; }
+.ws-project-example + .ws-proof { margin-top: clamp(32px, 4vw, 60px); }
 .ws-build .ws-sheet { padding: clamp(20px, 2.2vw, 34px); }
 .ws-build .ws-sheet h3 { font-size: clamp(30px, 8.6cqi, 46px); }
 .ws-build-scope {
@@ -30,11 +30,12 @@
   content: counter(list-item, decimal-leading-zero);
   display: block;
   margin-bottom: 12px;
-  color: #6b1e2f;
+  color: #efcf9e;
   font-weight: 850;
   font-size: 14px;
   letter-spacing: .08em;
 }
+.plate-ochre .ws-build-scope li::before { color: #6b1e2f; }
 .ws-build-scope h3 {
   margin: 0 0 10px;
   font-size: clamp(26px, 2.1vw, 32px);
@@ -47,8 +48,8 @@
 .ws-build-scope p { font-size: clamp(16px, 1.2vw, 18px); line-height: 1.52; margin: 0; text-wrap: pretty; }
 .ws-build .ws-switch button { min-height: 56px; }
 @media (max-width: 899px) {
-  .ws-build-scope, .ws-launch-example { grid-template-columns: minmax(0, 1fr); }
-  .ws-skyline { max-width: 480px; }
+  .ws-build-scope, .ws-project-example { grid-template-columns: minmax(0, 1fr); }
+  .ws-project-example svg { max-width: 480px; }
 }
 @media (max-width: 639px) {
   .ws-build .ws-sheet { padding: 16px; }

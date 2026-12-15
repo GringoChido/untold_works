@@ -409,15 +409,21 @@ for (const route of ['/work', '/about', '/contact', '/resume', '/data-studio', '
     const nav = page.match(/<nav aria-label="Primary"[\s\S]*?<\/nav>/)?.[0] ?? '';
     if (!/<a[^>]*aria-current="(page|true)"[^>]*href="\/websites"|<a[^>]*href="\/websites"[^>]*aria-current="(page|true)"/.test(nav)) fail(to + ': the menu must mark Websites as current');
   }
-  // On all five pages the customer can try a scenario and see the process and tools before the portfolio.
+  // Start with the scope of the work. Reserve industry scenarios and client proof for after the process and tools.
   for (const route of ['/websites', ...doors.map(([, , to]) => to)]) {
     const body = mainOf(html.get(route) ?? '');
-    const sequence = ['class="ws-sample ', 'id="process"', 'id="tools"', 'id="proof"', 'class="ws-questions"', 'id="case-next-title"'];
+    const exampleId = route === '/websites' ? 'bilingual' : route.split('/').pop() + '-example';
+    const sequence = ['class="ws-sample ', 'id="process"', 'id="tools"', 'id="' + exampleId + '"', 'id="proof"', 'class="ws-questions"', 'id="case-next-title"'];
     const offsets = sequence.map((token) => body.indexOf(token));
-    if (offsets.some((at, i) => at < 0 || (i > 0 && at <= offsets[i - 1]))) fail(route + ': expected example, process, tools, proof, questions and contact in order');
-    const beforeProof = body.slice(0, body.indexOf('id="proof"'));
+    if (offsets.some((at, i) => at < 0 || (i > 0 && at <= offsets[i - 1]))) fail(route + ': expected scope, process, tools, illustration, proof, questions and contact in order');
+    const beforeProof = body.slice(0, offsets[4]);
+    const scope = body.slice(offsets[0], offsets[1]);
+    if (!scope.includes('class="ws-build-scope"') || (scope.match(/<li>/g) ?? []).length !== 3) fail(route + ': each priority should explain three parts of the build');
+    const opening = decode(body.slice(0, offsets[3]));
+    if (/construction|hospital|franchise|industrial manufacturer|choose an industry|retail platform|festival|after a merger|billiard factory|lalah hathaway|coca-cola femsa/i.test(opening)) fail(route + ': lead with what clients can build across industries');
+    expectIn(decode(body.slice(offsets[3], offsets[4])), 'One example ·', route + ' illustrative scope');
     if (beforeProof.includes('href="/work/')) fail(route + ': project link before the service walkthrough');
-    if ((beforeProof.match(/aria-pressed="(true|false)"/g) ?? []).length !== 3 || !beforeProof.includes('aria-pressed="true"')) fail(route + ': expected three choices and a selected example');
+    if ((beforeProof.match(/aria-pressed="(true|false)"/g) ?? []).length !== 3 || !beforeProof.includes('aria-pressed="true"')) fail(route + ': expected three choices and a selected priority');
     if ((beforeProof.match(/class="ws-output"/g) ?? []).length !== 4) fail(route + ': each step needs a deliverable');
     if (!/Netlify|MailerLite|Shopify/.test(beforeProof.slice(offsets[2]))) fail(route + ': missing tools');
     if (!beforeProof.includes('href="mailto:')) fail(route + ': missing project inquiry link');
@@ -426,9 +432,9 @@ for (const route of ['/work', '/about', '/contact', '/resume', '/data-studio', '
   for (const title of ['Where are you starting from?', 'Where does AI help?', 'Design and development.', 'Answers with limits.', 'Search and AI discovery.']) expectIn(webText, title, '/websites');
   for (const [route, sections] of [
     ['/websites', ['Public website', 'Sales and partner portals', 'Back end and integrations']],
-    ['/websites/rebuild', ['Bring multiple brands together', 'Replace a retail platform', 'Modernize a corporate site']],
-    ['/websites/musicians', ['Touring artist', 'Label or management roster', 'Festival or concert series']],
-    ['/websites/your-team', ['Corporate and regional teams', 'Retail and franchise teams', 'Sales and dealer networks']],
+    ['/websites/rebuild', ['Reintroduce the brand', 'Unify the experience', 'Replace aging technology']],
+    ['/websites/musicians', ['Create a visual identity', 'Connect the catalog', 'Grow a direct audience']],
+    ['/websites/your-team', ['Publish independently', 'Protect the brand', 'Bring partners into the work']],
   ]) {
     const content = decode(mainOf(html.get(route) ?? ''));
     for (const section of sections) expectIn(content, section, route);
@@ -437,9 +443,6 @@ for (const route of ['/work', '/about', '/contact', '/resume', '/data-studio', '
   const launchBody = mainOf(html.get('/websites/launch') ?? '');
   const launch = decode(launchBody);
   for (const fact of ['Reposition the brand', 'Expand into new markets', 'Connect sales and service', 'private portals', 'custom back end', 'Ingenia', 'order screens are prototypes']) expectIn(launch, fact, '/websites/launch');
-  const example = launchBody.indexOf('id="launch-example"');
-  if (example < launchBody.indexOf('id="tools"') || example > launchBody.indexOf('id="proof"')) fail('/websites/launch: illustrative scope belongs after tools and before client work');
-  if (/construction|hospital|franchise|industrial manufacturer|choose an industry/i.test(decode(launchBody.slice(0, example)) + decode(grid))) fail('/websites/launch: lead with business goals across industries');
   if (/print shop|weekend classes|first website|supper club/i.test(launch)) fail('/websites/launch: keep the focus on full corporate builds');
   // December 9, 2026 (Joshua: "In English, Spanish or both. Needs to be Down the Page!"; "Needs to talk about more technical aspects... Creative is part of it!!!!";
   // the doors "need LIFE"): doors with a moving sketch each, everything it takes to run, the AI site, English and Spanish, then the cases.
@@ -447,11 +450,11 @@ for (const route of ['/work', '/about', '/contact', '/resume', '/data-studio', '
   if (doorsAt < 0 || hoodAt < doorsAt || aiAt < hoodAt || langAt < aiAt || casesAt < langAt) fail('/websites: the doors, under the hood, what makes it an AI site, English and Spanish, then the cases');
   if ((web.match(/<svg class="web-door-art"/g) ?? []).length !== 4) fail('/websites: every door opens on its moving sketch');
   const hood = web.match(/<section[^>]*id="under-the-hood"[\s\S]*?<\/section>/)?.[0] ?? '';
-  for (const title of ['Creative', 'Code and integrations', 'Hosting', 'Domains and email', 'Security', 'Commerce and payments', 'Sales and dealer portals', 'Maintenance']) if (!hood.includes('<h3>' + title + '</h3>')) fail('/websites under the hood: missing ' + title);
+  for (const title of ['Creative', 'Code and integrations', 'Hosting', 'Domains and email', 'Security', 'Commerce and payments', 'Sales and partner portals', 'Maintenance']) if (!hood.includes('<h3>' + title + '</h3>')) fail('/websites under the hood: missing ' + title);
   const evidence = mainOf(web).split('id="proof"')[1]?.split('class="ws-questions"')[0] ?? '';
   for (const to of ['/work/off-storis', '/work/lalah-hathaway', '/work/succabone-supper-club', '/data-studio#change-shipped']) if (!evidence.includes('href="' + to + '"')) fail('/websites: needs proof from ' + to);
   // December 9, 2026 (Joshua: sell bilingual EN/ES sites outright, "YES").
-  for (const phrase of ['In English, Spanish or both.', 'Oficinas regionales', 'Proveedores y contratistas']) expectIn(webText, phrase, '/websites');
+  for (const phrase of ['In English, Spanish or both.', 'Encuentra un equipo cerca de ti', 'hablar en español con el equipo local']) expectIn(webText, phrase, '/websites');
   const lang = web.match(/<section[^>]*id="bilingual"[\s\S]*?<\/section>/)?.[0] ?? '';
   expectIn(lang, 'lang="es"', '/websites Spanish example');
   for (const to of ['/work/c-l-bailey-portal-and-concierge', '/work/c-l-bailey-brand-bible']) if (!evidence.includes('href="' + to + '"')) fail('/websites English and Spanish: needs proof from ' + to);
@@ -459,7 +462,7 @@ for (const route of ['/work', '/about', '/contact', '/resume', '/data-studio', '
   const mu = html.get('/websites/musicians') ?? '';
   const muText = decode(mu);
   if (!/<h1[^>]*>Musicians<\/h1>/.test(mu)) fail('/websites/musicians: the h1 must be "Musicians"');
-  for (const phrase of ['touring artists, labels, management companies and festivals', 'How I help', 'What you get.', 'A site that feels like the record.', 'A list you own.', 'Films for the release.', 'A festival, online.', 'Tell me what you’re working on.']) expectIn(muText, phrase, '/websites/musicians');
+  for (const phrase of ['manage the catalog, reach fans directly', 'How I help', 'What you get.', 'A site that feels like the record.', 'A list you own.', 'Films for the release.', 'Live shows and ticketing.', 'The festival between festivals.', 'Tell me what you’re working on.']) expectIn(muText, phrase, '/websites/musicians');
   for (const to of ['/work/lalah-hathaway', '/work/robert-glasper-blue-note', '/work/black-radio-experience']) if (!mu.includes('data-card="' + to + '"')) fail('/websites/musicians: missing the card for ' + to);
   // December 9, 2026 (Joshua: "remove this Block from Home page"; "I dont sit with Sales in a Strategy!"): no websites band, no Sit with Sales, no handoff heading.
   if (/home-web|Built your website years ago\?/.test(home)) fail('home: the websites band was removed');

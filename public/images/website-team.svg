@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 600 315">
+  <defs>
+    <pattern id="lines" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(36)">
+      <path d="M2 0v13" stroke="#1f1f1b" stroke-width="6"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="315" fill="#d8b47f"/>
+  <rect x="200" width="200" height="315" fill="#6b1e2f"/>
+  <rect x="400" width="200" height="315" fill="#2a5c5f"/>
+  <circle cx="100" cy="114" r="59" fill="#1f1f1b"/>
+  <circle cx="300" cy="84" r="68" fill="#f2ebdd"/>
+  <circle cx="500" cy="114" r="59" fill="#c96e48"/>
+  <path d="M-32 315a132 132 0 0 1 264 0" fill="#2a5c5f"/>
+  <path d="M368 315a132 132 0 0 1 264 0" fill="#f2ebdd"/>
+  <path d="M368 315a132 132 0 0 1 264 0" fill="url(#lines)"/>
+  <path d="M146 315a154 154 0 0 1 308 0" fill="#c96e48"/>
+  <path d="M146 315a154 154 0 0 1 54-117.1V315m254 0a154 154 0 0 0-54-117.1V315" fill="#1f1f1b"/>
+  <path d="M200 315a100 100 0 0 1 200 0" fill="#d8b47f"/>
+  <path d="M247 315a53 53 0 0 1 106 0" fill="#6b1e2f"/>
+</svg>

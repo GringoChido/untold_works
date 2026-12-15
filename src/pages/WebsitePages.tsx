@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { WebsitePage } from './WebsitePage';
+import { RebuildExample, TeamExample } from './WebsiteExamples';
 import { LaunchExample, WebsiteBuilds } from './WebsiteBuilds';
 import { TeamOperations, RebuildOptions } from './WebsiteSamples';
 
@@ -7,20 +8,21 @@ export const WebsiteRebuild = () => (
   <WebsitePage
     path="/websites/rebuild"
     title="Rebuild"
-    problem="Your company has grown through new regions, acquisitions and product lines. The website still reflects the business you used to be."
-    help="I lead full website redesigns, brand consolidations and commerce migrations. I rebuild the public experience, content platform and integrations while the current business keeps running."
+    problem="Bring your website up to the scale of the business you’ve built."
+    help="I lead the redesign from brand strategy through migration. We can rethink the public site, store and private portals, rebuild the systems behind them and keep the parts your customers rely on."
     email={{
       subject: 'Website redesign and platform migration',
       action: 'Discuss a rebuild',
-      brief: 'Send the sites you’re bringing together, the platforms they run on and what’s changing in the business. Include any acquisition, rebrand, contract renewal or peak season that affects the timing.',
+      brief: 'Send your current site or a project brief. Tell me where the business is headed, what the site makes difficult today and what needs to keep working through the transition.',
     }}
     method={{
       title: 'A new site while the business stays open.',
       takeaway: {
         title: 'Rebuild planning checklist',
-        label: 'Copy the migration checklist',
+        label: 'Copy the rebuild checklist',
         lines: [
-          'List every brand, domain, language, store and portal in scope.',
+          'Define what people should understand or be able to do after the rebuild.',
+          'List the brands, domains, languages, stores and portals in scope.',
           'Identify who owns content, customer accounts and product data.',
           'Record search, sales and inquiry performance by business unit.',
           'Map URLs, media, downloads, integrations and access roles.',
@@ -28,16 +30,16 @@ export const WebsiteRebuild = () => (
           'Schedule post-launch checks with each department.',
         ],
       },
-      intro: 'The public redesign is one part of the move. We also have to account for the material your teams publish, the records your business runs on and the links customers already use.',
+      intro: 'I start by asking what a new site should make possible and what you’d miss if the old one disappeared. Those answers shape the design and the order in which we move.',
       steps: [
         {
           title: 'Audit the whole web presence.',
-          work: 'I inventory domains, regional sites, catalogs, media, languages, accounts and the tools behind them. We compare traffic and sales with what departments actually use. A technical library with modest traffic might support the whole dealer network.',
+          work: 'I inventory domains, regional sites, catalogs, media, languages, accounts and the tools behind them. I compare traffic and sales with what customers and staff say they depend on. That helps us catch valuable parts of the site the numbers alone could miss.',
           output: 'An inventory of what stays, moves or retires, a map of dependencies and performance figures to compare after launch.',
         },
         {
           title: 'Redesign for the business you have today.',
-          work: 'I lead workshops across divisions and rebuild the navigation, copy and visual identity. We prototype connected sections together, from market and project pages to a regional office, or from a collection and product comparison to checkout.',
+          work: 'I bring your teams together to rethink the navigation, voice and visual identity. I prototype the most important routes through the site. We watch people use the new design to find information, compare options and take action.',
           output: 'A working prototype, design system and content model that cover each major audience and page type.',
         },
         {
@@ -60,11 +62,18 @@ export const WebsiteRebuild = () => (
         ['Search visibility.', 'Google Search Console · Redirects', 'I map high-value landing pages, PDFs and multilingual content. We check that old links reach the appropriate replacement and watch for indexing changes after the move.'],
         ['Performance and accessibility.', 'PageSpeed Insights · Chrome', 'I test representative layouts on phones and desktops, including menus, filters, forms and checkout. We check how quickly pages respond, keyboard access, captions and error messages.'],
         ['Deployment and recovery.', 'GitHub · Netlify', 'For custom sites, I use previews and version history to separate development from the live site. We plan how to recover the front end and reconcile data changes separately.'],
-        ['Results by division.', 'Google Analytics 4 · CRM', 'I compare customer behavior, sales records and inquiry quality by brand, region and device. The team can distinguish a traffic change from a reporting gap.'],
+        ['Results you can compare.', 'Google Analytics 4 · CRM', 'I compare customer behavior, sales records and inquiry quality by brand, region and device. The team can distinguish a traffic change from a reporting gap.'],
       ],
     }}
+    example={<RebuildExample />}
     feature={{
       project: 'Billiard Factory',
+      image: {
+        src: '/images/bf-table-finder.webp',
+        alt: 'Billiard Factory’s table finder asks about the shopper’s room, style, finish and budget',
+        width: 1440,
+        height: 900,
+      },
       to: '/work/off-storis',
       headline: 'A new storefront and commerce platform.',
       copy: 'I directed the Billiard Factory storefront rebuild and move to Shopify Plus. Brady Stick and the web team built the storefront, integrated checkout and brought the catalog online. Guided shopping helps customers compare tables by room size, style, finish and budget.',
@@ -181,15 +190,15 @@ export const WebsiteTeam = () => (
   <WebsitePage
     path="/websites/your-team"
     title="Your team"
-    problem="Corporate owns the brand. Regional teams own their markets. Sales, recruiting and operations all need to use the same website."
-    help="I build the publishing system, private workspaces and training program that give each department control of its work. Your teams can run the site across locations, languages and campaigns."
+    problem="Run a growing website in-house and keep your brand consistent as more people contribute."
+    help="I design the site around the way your people work. I build the publishing system, private portals and review tools, then train your team to launch campaigns, manage access and measure results."
     email={{
       subject: 'Website operations, team portals and training',
-      action: 'Plan the handoff',
-      brief: 'Tell me which departments, locations and outside partners need access. Include your current platforms, who manages them and what you want your teams to be able to run independently.',
+      action: 'Talk about your team',
+      brief: 'Tell me what your people want to run themselves, where work gets held up and which systems you already use. A brief or a link to the current site is a good start.',
     }}
     method={{
-      title: 'A handoff for the whole organization.',
+      title: 'From the first design to the first release you run.',
       takeaway: {
         title: 'A brief for department leads',
         label: 'Copy the planning questions',
@@ -197,26 +206,26 @@ export const WebsiteTeam = () => (
           'Which parts of the site does your team own?',
           'Which records, files and tools do you need?',
           'Who can create, approve, publish and retire content?',
-          'Which decisions belong to corporate, regional teams or IT?',
+          'Which decisions can you make independently? When do you need another team?',
           'Who covers an absence or trains a new colleague?',
           'Which reports tell you the work is reaching customers?',
         ],
       },
-      intro: 'I design the way people will run the site while I’m building it. An editor in a branch office and a director approving work across the country need different views of the same system.',
+      intro: 'I design the editing experience alongside the public website. Your team gets to try both while we can still change how they work. By launch, the people taking over have already run a release together.',
       steps: [
         {
           title: 'Define who owns each part.',
-          work: 'I work with department heads, local editors and IT to map how the organization publishes, sells and supports customers. We list who owns each section, which decisions need approval and which teams need access to shared material.',
+          work: 'I follow work from the original brief through approval, publication and customer response. We list who owns each section, which decisions need approval and which teams need access to shared material.',
           output: 'A responsibility map covering departments, regions, agencies, approval limits and backup owners.',
         },
         {
           title: 'Build the workspaces and the rules.',
-          work: 'I set up role-based dashboards, templates, shared assets and review queues. A branch can publish an office profile using approved layouts. A product team can update a specification once and see where it appears across the site and dealer portal.',
+          work: 'I build the content management system, dashboards, shared library and private spaces. I connect them to the systems your people already use. We check which changes can go live directly and where the work should pause for review.',
           output: 'A configured content system, role-specific portals and a library of components your teams can reuse.',
         },
         {
           title: 'Train each group on its own work.',
-          work: 'Editors build sections, marketing reviews a campaign and sales checks the records it receives. We bring those groups together for a rehearsal that includes translation, accessibility, approvals, reporting and recovery from a bad release.',
+          work: 'We use your material in hands-on sessions for contributors, reviewers and administrators. Then we rehearse a full release together, including accessibility, translations, reporting and how to recover from a mistake.',
           output: 'Role-based workshops, documented procedures, AI review prompts and a practice environment for new staff.',
         },
         {
@@ -229,16 +238,23 @@ export const WebsiteTeam = () => (
     tools={{
       title: 'The tools each team needs.',
       items: [
-        ['Manage content across locations.', 'Content management · Shopify', 'I configure shared templates, local records, product collections and language versions around your platform. We check what each regional role can see, edit and publish.'],
-        ['Run private workspaces.', 'Sales portals · CRM connections', 'I connect the resource library, account assignments and approved campaign material. Sales leads can check coverage across territories while dealers see their own resources.'],
+        ['Manage the whole site.', 'Content management · Shopify', 'I build reusable page layouts, collections and language versions around your platform. We test creating a section, previewing its impact across the site and retiring it cleanly.'],
+        ['Run private workspaces.', 'Sales portals · CRM connections', 'I connect account records, shared resources and activity reports. We check how the information and tools available to each person change when their responsibilities change.'],
         ['Use AI with editorial oversight.', 'ChatGPT · Approved source material', 'I teach teams to draft from approved information, compare versions and mark missing facts. A named reviewer checks the source, brand voice and rights before anything goes live.'],
         ['Control releases.', 'GitHub · Netlify previews', 'For custom builds, reviewers can inspect changes on a preview link. Technical owners review code and manage releases while editors continue working in the content system.'],
-        ['Measure adoption and results.', 'Analytics · Sales reports', 'We define what each group reviews, from stale regional pages and missing translations to product searches, dealer inquiries and leads accepted by sales.'],
-        ['Keep the system current.', 'Training library · Access reviews', 'I document recurring jobs, approvals and escalation paths. We rehearse removing old permissions, onboarding a new region and recovering content before the handoff is complete.'],
+        ['Measure adoption and results.', 'Analytics · Sales reports', 'We define what each group reviews, from time spent waiting for approvals to content quality, account activity and leads accepted by sales.'],
+        ['Keep the system current.', 'Training library · Access reviews', 'I document recurring jobs, approvals and escalation paths. We rehearse changing permissions, adding a new team and recovering content before the handoff is complete.'],
       ],
     }}
+    example={<TeamExample />}
     feature={{
       project: 'Engine Room · Billiard Factory',
+      image: {
+        src: '/images/engine-room-studio-artwork-1200.webp',
+        alt: 'Billiard Factory’s Engine Room studio view shows a campaign offer and the team’s publishing checklist',
+        width: 1200,
+        height: 750,
+      },
       to: '/work/engine-room',
       headline: 'A shared system for campaign teams.',
       copy: 'I designed and built Engine Room with Claude Code so the marketing team can find the campaign brief, artwork, owner, approvals and dates together. I also designed and directed Content Factory, which the Billiard Factory team built. A person approves the posts.',
@@ -254,7 +270,7 @@ export const WebsiteTeam = () => (
         </div>
       </div>
     }
-    questions="Planning the handoff."
+    questions="Taking ownership."
   >
     <TeamOperations />
   </WebsitePage>

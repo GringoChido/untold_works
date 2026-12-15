@@ -58,54 +58,12 @@
   line-height: 1.46;
 }
 .ws-sheet p { margin: 0; text-wrap: pretty; }
-.ws-sheet .ws-imprint, .ws-check strong, .ws-path strong {
+.ws-sheet .ws-imprint {
   font-size: 12px; letter-spacing: .075em; text-transform: uppercase; font-weight: 800; line-height: 1.4;
 }
 .ws-imprint { display: flex; align-items: center; justify-content: space-between; width: 100%; border-bottom: 2px solid; padding-bottom: 12px; gap: 10px; }
 .ws-imprint::after { content: ""; width: 40px; height: 14px; flex: none; background: repeating-linear-gradient(115deg, var(--orange-text) 0 3px, transparent 3px 6px); }
 .ws-sheet h3 { margin: 0; font-size: clamp(32px, 9cqi, 56px); line-height: .99; font-stretch: 75%; font-weight: 850; letter-spacing: -.025em; text-wrap: balance; }
-.ws-sheet .ws-check { width: 100%; border-top: 1.5px dashed var(--ink); padding-top: 14px; }
-.ws-sheet .ws-check strong, .ws-sheet .ws-path strong { display: block; margin-bottom: 4px; color: var(--orange-text); }
-.ws-path { margin: 0; padding: 0 0 0 26px; list-style: none; }
-.ws-path li { position: relative; padding: 0 0 20px; }
-.ws-path li:last-child { padding-bottom: 0; }
-.ws-path li::before { content: ""; position: absolute; left: -26px; top: 2px; height: 12px; width: 12px; border: 3px solid var(--orange-text); border-radius: 50%; }
-.ws-path li:first-child::after { content: ""; position: absolute; left: -21px; top: 14px; height: calc(100% - 12px); width: 2px; background: var(--orange-text); }
-.ws-path li:last-child::before { background: var(--orange-text); }
-
-/* An illustrative record sleeve. All listening and booking copy is live text. */
-.ws-album { width: 75%; position: relative; align-self: center; }
-.ws-sleeve {
-  display: block;
-  position: relative;
-  width: 58%;
-  aspect-ratio: 1;
-  overflow: hidden;
-  background: #d8b47f;
-  color: var(--ink);
-  font-size: 10cqi;
-  font-weight: 900;
-  font-stretch: 62%;
-  letter-spacing: -.045em;
-  line-height: .82;
-  padding: 2.6cqi;
-}
-.ws-sleeve::after { content: ''; position: absolute; inset: 52% -16% -50%; border-radius: 50%; background: repeating-radial-gradient(ellipse at bottom, #6b1e2f 0 1.2cqi, #d8b47f 1.25cqi 2.1cqi); }
-.ws-record {
-  position: absolute;
-  width: 57%;
-  top: 1%;
-  right: 0;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--paper) 0 2%, #c96e48 2.5% 22%, transparent 22.5%),
-    conic-gradient(transparent, #f2ebdd36 12%, transparent 22% 55%, #f2ebdd47 65%, transparent 75%),
-    repeating-radial-gradient(#1f1f1b 0 2px, #32312b 2.5px 3.5px);
-}
-.ws-album--1 .ws-sleeve { background: #6b1e2f; color: #f2ebdd; }
-.ws-album--1 .ws-sleeve::after { background: repeating-linear-gradient(45deg, #c96e48 0 1.2cqi, transparent 1.25cqi 2.1cqi); }
-.ws-album--2 .ws-sleeve { background: #2a5c5f; color: #f2ebdd; }
-.ws-album--2 .ws-sleeve::after { background: repeating-radial-gradient(ellipse at top, #d8b47f 0 1.2cqi, transparent 1.25cqi 2.1cqi); }
 .web-service .ws-sample-choice h2 { animation: none; text-shadow: none; }
 @media (prefers-reduced-motion: no-preference) {
   .ws-sheet { animation: ws-slip .32s var(--ease-out-quart); }

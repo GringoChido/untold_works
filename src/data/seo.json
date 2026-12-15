@@ -469,14 +469,14 @@
  },
  "/websites/rebuild": {
   "title": "Website Redesigns and Platform Migrations | Joshua Semolik",
-  "description": "Consolidate multiple brands, redesign a corporate site or migrate a commerce platform. Plan the move across content, search, integrations and regional teams.",
+  "description": "Redesign your website around the business you’ve built. Refresh the brand, connect the customer experience and migrate content, accounts and integrations.",
   "type": "WebPage",
   "image": {
-   "src": "/images/bf-table-finder.webp",
-   "alt": "Billiard Factory’s table finder asks about the shopper’s room, style, finish and budget",
-   "width": 1440,
-   "height": 900,
-   "type": "image/webp"
+   "src": "/images/website-rebuild.svg",
+   "alt": "A sequence of arrows changes from an outline on a grid to a solid burgundy print",
+   "width": 1200,
+   "height": 630,
+   "type": "image/svg+xml"
   }
  },
  "/websites/launch": {
@@ -492,39 +492,39 @@
   }
  },
  "/websites/musicians": {
-  "title": "Artist, Label and Festival Websites | Joshua Semolik",
-  "description": "Websites for touring artists, record labels and festivals. Connect catalogs, film, ticketing, stores, press, archives and fan lists with team publishing tools.",
+  "title": "Music Websites, Creative Direction and Fan Platforms | Joshua Semolik",
+  "description": "Build a home for your music. Connect art direction, film and a searchable catalog with ticketing, merchandise, direct fan communication and publishing tools.",
   "type": "WebPage",
   "image": {
-   "src": "/images/lalah-made-in-chicago-live-1200.webp",
-   "alt": "Lalah Hathaway in a room lined with records on her Made in Chicago site, with links to listen and explore",
+   "src": "/images/website-music.svg",
+   "alt": "A vinyl record and an ochre sound wave on a burgundy background",
    "width": 1200,
-   "height": 800,
-   "type": "image/webp"
+   "height": 630,
+   "type": "image/svg+xml"
   }
  },
  "/websites/your-team": {
   "title": "Website Operations, Portals and Training | Joshua Semolik",
-  "description": "Give departments, regional teams and dealers the tools to run a website together. Explore publishing systems, private portals, permissions and team training.",
+  "description": "Give your team the tools to run your website in-house. Build a shared design system, publishing workflows and private portals with training for each role.",
   "type": "WebPage",
   "image": {
-   "src": "/images/engine-room-studio-artwork-1200.webp",
-   "alt": "Billiard Factory’s Engine Room studio view shows a campaign offer and the team’s publishing checklist",
+   "src": "/images/website-team.svg",
+   "alt": "Three figures in a geometric print with overlapping shoulders in teal, orange and gold",
    "width": 1200,
-   "height": 750,
-   "type": "image/webp"
+   "height": 630,
+   "type": "image/svg+xml"
   }
  },
  "/websites": {
-  "title": "Web Design, Rebuilds and Team Training | Joshua Semolik",
-  "description": "Website design, development and team training in English and Spanish. Explore corporate sites, sales portals, ecommerce, rebuilds and artist websites.",
+  "title": "Web Design, Development and Portals | Joshua Semolik",
+  "description": "Build or redesign a website in English and Spanish. Connect brand strategy, creative direction, ecommerce, private portals, custom software and team training.",
   "type": "CollectionPage",
   "image": {
-   "src": "/images/lalah-made-in-chicago-live-1200.webp",
-   "alt": "Lalah Hathaway’s Made in Chicago site",
+   "src": "/images/website-platform.svg",
+   "alt": "A series of arches in the Untold.works colors opens onto a path and a gold sun",
    "width": 1200,
-   "height": 800,
-   "type": "image/webp"
+   "height": 630,
+   "type": "image/svg+xml"
   }
  },
  "/campaign": {

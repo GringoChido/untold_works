@@ -43,12 +43,12 @@ More launches than shoot budget. How I help: Commercials, product photos and a s
 
 ### 03. Websites (https://untold.works/websites)
 
-A website should show the full scale of your organization and give the people behind it the tools to run it. How I help: I design and build websites in English, Spanish or both, from the public pages to private sales portals and the back end that connects them to your business. I use AI to prototype the design, organize content libraries and develop working software your teams can test before launch.
+A flagship website for your brand, with the tools to do business behind it. How I help: I lead the strategy, creative direction and development. I build the public site, online store, private sales and customer portals, and the custom back end that connects them to your business. I use AI to prototype designs, organize large content libraries and build working software your team can try before launch.
 
-- [Website Redesigns and Platform Migrations](https://untold.works/websites/rebuild): Consolidate multiple brands, redesign a corporate site or migrate a commerce platform. Plan the move across content, search, integrations and regional teams.
+- [Website Redesigns and Platform Migrations](https://untold.works/websites/rebuild): Redesign your website around the business you’ve built. Refresh the brand, connect the customer experience and migrate content, accounts and integrations.
 - [Website Strategy, Design and Development](https://untold.works/websites/launch): Launch a complete website with Untold.works. Bring brand strategy, creative direction, content, commerce, private portals and custom development together.
-- [Artist, Label and Festival Websites](https://untold.works/websites/musicians): Websites for touring artists, record labels and festivals. Connect catalogs, film, ticketing, stores, press, archives and fan lists with team publishing tools.
-- [Website Operations, Portals and Training](https://untold.works/websites/your-team): Give departments, regional teams and dealers the tools to run a website together. Explore publishing systems, private portals, permissions and team training.
+- [Music Websites, Creative Direction and Fan Platforms](https://untold.works/websites/musicians): Build a home for your music. Connect art direction, film and a searchable catalog with ticketing, merchandise, direct fan communication and publishing tools.
+- [Website Operations, Portals and Training](https://untold.works/websites/your-team): Give your team the tools to run your website in-house. Build a shared design system, publishing workflows and private portals with training for each role.
 - [Succabone Supper Club](https://untold.works/work/succabone-supper-club): A private-chef site and launch kit. Succabone Supper Club, 2026. Client: Succabone Supper Club; Scope: Creative direction, website and launch content; Delivered: 14 public pages · 8 articles · 28 prepared social pieces; Website: Live private-chef website (https://succabonesupperclub.com/). AI: AI-assisted image work and launch content. Reached: Concept, Studio, Websites.
 - [Lalah Hathaway](https://untold.works/work/lalah-hathaway): An album you explore like a room. Lalah Hathaway, 2026. Role: Creative development · Design · Build; Connected work: Artist website · Newsletter · Merchandise operations; Audience migration: Over 5,000 audience records reviewed; Status: Website live; public merch checkout awaiting launch (https://lalahhathaway.com). AI: Designed and built with AI. Reached: Concept, Websites.
 - [Shopify transition](https://untold.works/work/off-storis): A new storefront and checkout. Billiard Factory, 2026. Client: Billiard Factory; Shopify Plus: October 16, 2026 checkout launch documented; ERP: Xorosoft XoroERP, signed Sep 30, 2026; Status: Checkout launched; ERP transition continues. AI: AI-assisted catalog and search development. Reached: Websites, Systems.
@@ -105,7 +105,7 @@ Answer-first questions, as each page shows them.
 - Will it look fake? Not when every frame is directed. Each one starts from the real product and a written call on lens, light and place.
 - Will my product be accurate? We check every frame against your catalog photo and fix what drifts before anything moves.
 
-### Web Design, Rebuilds and Team Training (https://untold.works/websites)
+### Web Design, Development and Portals (https://untold.works/websites)
 
 - Can you take the whole build from strategy to launch? Yes. I lead discovery, creative direction, content production, design and development. The scope can include public sites, private sales and dealer portals, integrations, migration, training and ongoing support. We identify the work I’ll do directly and where your team or specialist partners will join.
 - How do we scope a website across business units? I start with the brands, divisions, audiences, languages and systems involved. We agree on what can be shared, what needs its own identity and who approves the work in each area. I use that map to define the phases, responsibilities and estimate.
@@ -132,7 +132,7 @@ Answer-first questions, as each page shows them.
 - Can you connect our CRM, ERP and hiring software? I review the available APIs, data exports, licenses and access with your IT team. We identify which system owns each record, what updates in each direction and who handles a failed update. I test the critical connections before committing the rollout to them.
 - What determines the timeline and investment? The main factors are the number of brands and markets, original content production, migration volume, custom portal features, integrations, languages and approvals. I break the proposal into phases with owners, deliverables and acceptance criteria so leadership can plan the rollout.
 
-### Artist, Label and Festival Websites (https://untold.works/websites/musicians)
+### Music Websites, Creative Direction and Fan Platforms (https://untold.works/websites/musicians)
 
 - Can one platform support an entire artist roster? Yes. A label or management company can maintain artist profiles, catalogs, collaborations, tour dates and press materials from one library. I design the shared structure and the parts that give each artist an individual identity.
 - Can you build and run a festival website across seasons? I plan the lineup, sponsor pages, passes, travel, schedules, accessibility information, press and on-site updates. After each edition, the program and approved performances can move into a searchable archive while the team prepares the next year.

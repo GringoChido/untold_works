@@ -42,13 +42,13 @@ Stops 02 (Studio) and 03 (Websites) sell a service outright. Every other stop op
 
 Stop 03 is where anyone who needs a site starts, and every visitor needs one.
 
-- **Audience:** organizations rebuilding an existing site, companies commissioning a new website, musicians and artists, and teams that want to run their own site. Launch leads with business goals and the scope of a complete build, from brand strategy through creative direction, portals and integrations. Keep industry examples brief, clearly illustrative and later on the page. Hiring teams read it as proof.
+- **Audience:** organizations rebuilding an existing site, companies commissioning a new website, musicians and artists, and teams that want to run their own site. Across Websites, lead with the goals a buyer can achieve and the scope of a complete build. Organize early choices around capabilities and ambitions, from creative direction through private portals and business systems. Keep industry examples brief, clearly illustrative and later on the page. Hiring teams read it as proof.
 - **Voice:** "I", like the rest of the site. "WordPress" appears only in the visitor's own words, never as a client claim.
 - **Pages:** On `/websites`, each “Where are you starting from?” card is one link to its audience page. Rebuild opens `/websites/rebuild`, Launch opens `/websites/launch`, Music opens `/websites/musicians` and Your team opens `/websites/your-team`. Each page carries the relevant project links, a worked example, questions and an email invitation. The main stop continues through Under the hood, AI, bilingual work and the project cards.
 - **Sells:** current sites built with AI, in English, Spanish or both. No start-small offer, no price on the page, no separate page for teaching AI. AI search is offered, never promised as rankings.
 - **Close:** "Tell me what you're working on."
-- **Order:** Each page shows the scope of a whole website or organization, the process and deliverables, tools and skills, then credited work. A single task can illustrate a wider scope, but should never define the service. Keep the interactive examples clearly distinct from client work.
-- **Data:** The starting cards, technical services and AI guidance live in `src/data/websites.ts`. The interactive examples live in `src/pages/WebsiteSamples.tsx`.
+- **Order:** Each page opens with the full offer and three interactive choices. Follow with process and deliverables, tools and skills, a clearly marked illustration, then credited work. Save specific industries and individual scenarios for the illustration or later.
+- **Data:** The starting cards, technical services and AI guidance live in `src/data/websites.ts`. The interactive choices live in `src/pages/WebsiteSamples.tsx` and `src/pages/WebsiteBuilds.tsx`. The later illustrations live in `src/pages/WebsiteExamples.tsx`, `src/pages/WebsiteBuilds.tsx` and the bilingual section of `src/pages/Websites.tsx`.
 
 ## Cards
 

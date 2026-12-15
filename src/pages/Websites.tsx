@@ -54,7 +54,7 @@ const hoodIcons: Record<string, ReactNode> = {
   domains: <><circle cx="24" cy="24" r="16" /><path d="M8 24h32M24 8c-8 9-8 23 0 32M24 8c8 9 8 23 0 32" /></>,
   security: <><rect x="10" y="22" width="28" height="20" /><path d="M16 22v-6a8 8 0 0 1 16 0v6M24 30v6" /></>,
   payments: <><rect x="6" y="12" width="36" height="24" /><path d="M6 20h36M12 30h8" /></>,
-  merch: <path d="M16 8 6 14l4 9 5-2v19h18V21l5 2 4-9-10-6c-1 4-4 6-8 6s-7-2-8-6Z" />,
+  merch: <><rect x="5" y="8" width="38" height="32" rx="3" /><path d="M5 16h38M28 24h9m-9 7h7M10 35a7 7 0 0 1 14 0" /><circle cx="17" cy="24" r="4" /></>,
   care: <path d="M30 8a10 10 0 0 0-9 14L8 35l5 5 13-13a10 10 0 0 0 14-9l-6 6-6-2-2-6Z" />,
 };
 
@@ -78,7 +78,7 @@ export const Websites = () => {
         <section className="web-section" aria-labelledby="web-doors-title">
           <div className="web-head">
             <h2 id="web-doors-title">Where are you starting from?</h2>
-            <p>Explore the scope, design process, technology and team behind each kind of website.</p>
+            <p>Choose the goal closest to yours. See what I’d build, how we’d work together and what your team could run after launch.</p>
           </div>
           <ul className="web-door-grid">
             {webDoors.map((door) => (
@@ -119,7 +119,7 @@ export const Websites = () => {
             },
             {
               title: 'Create a visual language that travels.',
-              work: 'I direct the design, writing, photography and film. We see how the identity holds up across the homepage, a project library, a product collection and a regional office. Your people try the navigation in a working preview on desktop and mobile.',
+              work: 'I direct the design, writing, photography and film. We try that creative direction on the pages where people first meet you, compare their options and decide to act. Your team can use the site on a phone and a desktop before we commit to the design.',
               output: 'Creative direction, a working prototype and a design system for your core page types.',
             },
             {
@@ -141,7 +141,7 @@ export const Websites = () => {
               <p className="ws-kicker">Tools and skills · Under the hood</p>
               <h2 id="web-hood-title">What keeps it running.</h2>
             </div>
-            <p>I map how the website connects to your business. A regional office can manage its own projects, a dealer can sign in for approved product files and a sales team can track inquiries in the CRM it already uses.</p>
+            <p>I work with your technical team to decide where custom development adds value, which platforms to keep and who will look after each connection when the site goes live.</p>
           </div>
           <ul className="web-hood-grid">
             {underTheHood.map((item) => (
@@ -157,7 +157,7 @@ export const Websites = () => {
         <section className="web-section" aria-labelledby="web-ai-title">
           <div className="web-head">
             <h2 id="web-ai-title">Where does AI help?</h2>
-            <p>I use AI in design and development, to organize extensive content libraries and to help visitors explore a catalog. We decide where firsthand knowledge and a human review are essential.</p>
+            <p>We decide where AI can help your people work faster, what information it can use and which decisions need a human review.</p>
           </div>
           <ul className="web-ai-grid">
             {aiSite.map((item) => (
@@ -172,17 +172,17 @@ export const Websites = () => {
         <section className="web-lang rb-band rb-band--teal" id="bilingual" aria-labelledby="web-lang-title">
           <div>
             <h2 className="ws-heading" id="web-lang-title">In English, Spanish or both.</h2>
-            <p className="ws-intro">I plan both languages across navigation, product libraries, regional offices, careers and support. Each version has its own address. Regional editors review terminology and visitors can switch languages without losing their place.</p>
+            <p className="ws-intro">I build both languages into search, navigation, forms and follow-up. Visitors can switch languages without losing their place. For a company entering a new market, I’d route inquiries to the local office with the visitor’s preferred language and service.</p>
           </div>
           <div className="web-lang-example">
-            <p className="ws-kicker">Example · Corporate navigation</p>
+            <p className="ws-kicker">One example · A bilingual expansion</p>
             <div>
-              <h3>Explore our work</h3>
-              <p>Markets · Projects · Regional offices · Careers · Trade partners</p>
+              <h3>Find a team near you</h3>
+              <p>Choose your region to explore services, see projects in your area and speak with the local team in English.</p>
             </div>
             <div lang="es">
-              <h3>Conoce nuestro trabajo</h3>
-              <p>Sectores · Proyectos · Oficinas regionales · Empleo · Proveedores y contratistas</p>
+              <h3>Encuentra un equipo cerca de ti</h3>
+              <p>Elige tu región para conocer nuestros servicios, ver proyectos en tu zona y hablar en español con el equipo local.</p>
             </div>
           </div>
         </section>
