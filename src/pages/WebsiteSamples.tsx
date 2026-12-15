@@ -6,15 +6,15 @@ type SampleProps = {
   title: string;
   prompt: string;
   label: string;
-  options: { name: string; sheet: ReactNode }[];
+  options: { name: string; sheet: ReactNode; scope?: ReactNode }[];
 };
 
 /** Each choice changes the worked example. The full project method remains in the page below. */
-function Sample({ plate, title, prompt, label, options }: SampleProps) {
+export function Sample({ plate, title, prompt, label, options }: SampleProps) {
   const [selection, setSelection] = useState(0);
   const active = options[selection];
   return (
-    <section className={`ws-sample ${plate}`} aria-labelledby="sample-title">
+    <section className={`ws-sample ${plate}${active.scope ? ' ws-build' : ''}`} aria-labelledby="sample-title">
       <div className="ws-sample-choice">
         <h2 id="sample-title">{title}</h2>
         <p>{prompt}</p>
@@ -29,211 +29,169 @@ function Sample({ plate, title, prompt, label, options }: SampleProps) {
       <div className="ws-sample-result" aria-live="polite" aria-atomic="true">
         <div key={active.name} className="ws-sheet">{active.sheet}</div>
       </div>
+      {active.scope}
     </section>
   );
 }
 
-const outcomes = [
+const platform = [
   {
-    name: 'Get a quote',
-    headline: '“Can you do this job?”',
-    first: 'A homeowner sends the job type, ZIP code and a way to reach them. The service area is visible before they type.',
-    next: 'The local estimator gets the request with its source. The homeowner sees who will reply and when.',
-    test: 'I send a test from a phone and have the estimator reply from the actual sales record.',
+    name: 'Public website',
+    title: 'A clear view of the company.',
+    pages: 'Company, divisions, markets, capabilities, project and product libraries, offices, careers and news.',
+    build: 'I connect pages through shared content. A visitor exploring healthcare can see relevant projects, meet the division leaders and find the offices that did the work.',
+    team: 'Marketing directs the brand. Regional editors contribute new work without having to rebuild the same page in three places.',
   },
   {
-    name: 'Book a visit',
-    headline: '“Is Saturday open?”',
-    first: 'A visitor picks a location, sees available times in the local time zone and chooses a slot.',
-    next: 'The appointment lands on the right calendar. Both sides get the time, address and a way to reschedule.',
-    test: 'I move the visit. The first time should open back up and the new one should show on both calendars.',
+    name: 'Sales and partner portals',
+    title: 'A private side to the business.',
+    pages: 'Sales libraries, proposal materials, dealer catalogs, training resources, partner onboarding and account dashboards.',
+    build: 'I build workspaces around what people need to find and share. A sales director can assemble a presentation from approved material. A dealer can download the latest campaign for their market.',
+    team: 'Each group signs in to the records, documents and tools its role allows. The public site can share approved content with both.',
   },
   {
-    name: 'Sell a product',
-    headline: '“Can you ship it here?”',
-    first: 'A shopper picks a size and finish, checks availability and sees delivery costs before paying.',
-    next: 'The warehouse receives the right variant and shipping method. The receipt gives the buyer an order number.',
-    test: 'I place a test order, check the inventory change and follow a cancellation through to the customer email.',
+    name: 'Back end and integrations',
+    title: 'The systems behind both.',
+    pages: 'The content database, search, account access, publishing approvals and connections to sales, inventory and hiring systems.',
+    build: 'I map where each record belongs. A product can draw specifications from a catalog, inventory from the ERP and editorial photography from the website. Your staff knows where to correct each one.',
+    team: 'IT can see what connects to what, how to spot a failed update and which team owns the source.',
   },
 ];
 
-export function CustomerPath() {
-  return <Sample plate="plate-ink" title="Follow the last click."
-    prompt="What do you want someone to do on your site? Pick the action and follow it from their screen to the person on your team."
-    label="Customer action"
-    options={outcomes.map(({ name, headline, first, next, test }) => ({
+export function WebsitePlatform() {
+  return <Sample plate="plate-ink" title="What’s in a complete build?"
+    prompt="Your customers, partners and people all use the website differently. Explore the three parts I design together."
+    label="Parts of a website build"
+    options={platform.map(({ name, title, pages, build, team }, index) => ({
+      name,
+      sheet: <>
+        <p className="ws-imprint">Build overview · 0{index + 1}</p>
+        <h3>{title}</h3>
+        <ol className="ws-path">
+          <li><strong>Scope</strong>{pages}</li>
+          <li><strong>How it works</strong>{build}</li>
+        </ol>
+        <p className="ws-check"><strong>Who runs it</strong>{team}</p>
+      </>,
+    }))} />;
+}
+
+const migrations = [
+  {
+    name: 'Bring multiple brands together',
+    title: 'From separate sites to a group portfolio.',
+    present: 'An acquisition brings several domains, competing service descriptions and years of regional search history.',
+    future: 'One corporate site explains the group. Distinct brands retain the identity and local pages their customers recognize. Offices share a directory, project library and publishing tools.',
+    move: 'Map domains and overlapping content, agree which names survive and migrate one brand at a time. Compare search visibility and inquiries by brand and region.',
+  },
+  {
+    name: 'Replace a retail platform',
+    title: 'A new storefront across every market.',
+    present: 'National promotions, local stock, product information and checkout have grown apart. Stores spend time correcting what customers saw online.',
+    future: 'A common storefront supports collections, product comparisons, regional availability, local services, fulfillment and account support.',
+    move: 'Reconcile catalog identifiers, variants, stock sources and order history. Rehearse store pickup, delivery and returns with operations before switching traffic.',
+  },
+  {
+    name: 'Modernize a corporate site',
+    title: 'A publishing system for every division.',
+    present: 'Corporate, recruiting and regional offices maintain separate copies of the same content across an aging website and several microsites.',
+    future: 'Shared layouts connect markets, offices, careers, people, projects and news. Local editors own regional stories. The central team controls brand standards and language versions.',
+    move: 'Map each content type to a new home, preserve approved documents and test the new editor with every department. Move the public pages once teams can manage them.',
+  },
+];
+
+export function RebuildOptions() {
+  return <Sample plate="plate-burgundy" title="What are you replacing?"
+    prompt="A merger, a new commerce platform and a corporate redesign call for different moves. Compare the scope of each rebuild."
+    label="Rebuild strategy"
+    options={migrations.map(({ name, title, present, future, move }) => ({
+      name,
+      sheet: <>
+        <p className="ws-imprint">Illustrative rebuild</p>
+        <h3>{title}</h3>
+        <p>{present}</p>
+        <p className="ws-check"><strong>The new site</strong>{future}</p>
+        <p className="ws-check"><strong>The transition</strong>{move}</p>
+      </>,
+    }))} />;
+}
+
+const music = [
+  {
+    name: 'Touring artist',
+    title: 'A home for the entire catalog.',
+    scope: 'Albums, credits, live sessions, films, tour dates, tickets, merchandise, press and booking share a permanent address. The look can change with each era.',
+    team: 'Management updates the calendar, the label supplies release links and the artist’s team controls the fan list, media library and store.',
+  },
+  {
+    name: 'Label or management roster',
+    title: 'Distinct artists. One shared catalog.',
+    scope: 'Every artist has a profile with their own visual direction, releases, videos, shows and press materials. A collaboration appears under each credited act and in the label catalog.',
+    team: 'The label sets release dates and territories. Managers can update their artists. Press and booking teams find approved biographies, images, credits and contacts.',
+  },
+  {
+    name: 'Festival or concert series',
+    title: 'The whole weekend, all year long.',
+    scope: 'Lineup, programming by stage, passes, travel, accessibility, sponsors and a mobile guide work together. After the last encore, performances and interviews become an archive people can return to.',
+    team: 'Programming owns the schedule. Production updates venue details. Marketing publishes announcements, partner features and the invitation to next year’s event.',
+  },
+];
+
+export function MusicPlatforms() {
+  return <Sample plate="plate-teal" title="Who is the site for?"
+    prompt="A touring act, a label roster and a festival each need their own identity and a different set of tools behind the scenes."
+    label="Music website"
+    options={music.map(({ name, title, scope, team }, index) => ({
       name,
       sheet: <>
         <p className="ws-imprint">Example · {name}</p>
-        <h3>{headline}</h3>
-        <ol className="ws-path">
-          <li><strong>On the site</strong>{first}</li>
-          <li><strong>Behind the scenes</strong>{next}</li>
-        </ol>
-        <p className="ws-check"><strong>My launch test</strong>{test}</p>
-      </>,
-    }))} />;
-}
-
-const symptoms = [
-  {
-    name: 'Search traffic fell',
-    question: 'Did the page move?',
-    clue: 'A search result for boiler service now opens the general homepage. The service still exists, two menus deep.',
-    fix: 'Redirect the old address straight to the matching service. Update the links and check the result in Search Console.',
-    scope: 'A pattern across whole sections calls for a new site map and a migration plan. One bad link needs one repair.',
-  },
-  {
-    name: 'Inquiries dried up',
-    question: 'Where did the lead go?',
-    clue: 'Form submissions look steady. The showroom says it hasn’t seen a new request since the territory assignments changed.',
-    fix: 'I send a test from each service area and trace the notification, sales record and assigned rep. Fix the routing first.',
-    scope: 'If people abandon the form before submitting, I watch them try it on a phone and redesign the step that stops them.',
-  },
-  {
-    name: 'Nobody can edit it',
-    question: 'What makes an edit risky?',
-    clue: 'Changing a single holiday schedule means finding the same hours on a dozen pages, in two languages.',
-    fix: 'I test whether one shared location record can feed the pages. An editor updates it once and previews both versions.',
-    scope: 'If the platform locks the hours into separate layouts, I’d rebuild the location template and migrate the records.',
-  },
-];
-
-export function RebuildCheck() {
-  return <Sample plate="plate-burgundy" title="How much needs rebuilding?"
-    prompt="A site can look dated and still do valuable work. Choose the problem you’re seeing. Here’s what I’d check before quoting a rebuild."
-    label="Site problem"
-    options={symptoms.map(({ name, question, clue, fix, scope }) => ({
-      name,
-      sheet: <>
-        <p className="ws-imprint">Example site review</p>
-        <h3>{question}</h3>
-        <p>{clue}</p>
-        <p className="ws-check"><strong>First move</strong>{fix}</p>
-        <p className="ws-check"><strong>How I’d scope it</strong>{scope}</p>
-      </>,
-    }))} />;
-}
-
-const shop = [
-  {
-    name: 'Custom invitations',
-    line: 'Your names, set by hand.',
-    action: 'Ask for an estimate',
-    copy: 'I’d show the paper and ink up close. Ask for quantity and the date the invitations need to go in the mail. Those answers change the quote.',
-    result: 'The printer gets a brief. The couple knows when to expect a price and how proofs work.',
-  },
-  {
-    name: 'Weekend classes',
-    line: 'One Saturday. Six prints.',
-    action: 'Reserve a seat',
-    copy: 'Show the print a beginner can make, the class time, what’s included and seats left. The button opens that session with the date selected.',
-    result: 'The sixth booking fills the class. Visitor seven can join a waiting list from the same post.',
-  },
-  {
-    name: 'Limited editions',
-    line: 'Forty pulls. One block.',
-    action: 'Choose a print',
-    copy: 'Show the print beside a familiar object for scale. Include sheet size, edition, framing, total cost and dispatch timing.',
-    result: 'A paid order reduces the edition count. The packing slip identifies the print and the buyer gets a receipt.',
-  },
-];
-
-export function LaunchOffer() {
-  return <Sample plate="plate-ochre" title="What are you selling first?"
-    prompt="Imagine a print shop opening its doors. Change the first offer and watch how the headline, the button and the work behind them change."
-    label="Print shop offer"
-    options={shop.map(({ name, line, action, copy, result }, index) => ({
-      name,
-      sheet: <>
-        <p className="ws-imprint">Sample launch · Print shop</p>
-        <div className={`ws-print ws-print--${index}`}>
-          <h3>{line}</h3>
-          <div className="ws-blockprint" aria-hidden="true" />
-        </div>
-        <p className="ws-button-copy"><strong>Button copy</strong> “{action}”</p>
-        <p>{copy}</p>
-        <p className="ws-check"><strong>After the click</strong>{result}</p>
-      </>,
-    }))} />;
-}
-
-const release = [
-  {
-    name: 'A fan',
-    headline: 'Hear the single.',
-    lead: 'A clip ends just before the solo. Give the listener the full track on their preferred service, then the live take and the credits.',
-    action: 'An invitation to hear the next session first, with a signup the artist’s team controls.',
-  },
-  {
-    name: 'A ticket buyer',
-    headline: 'Find a show.',
-    lead: 'Put city, venue, date and the official ticket link together. Flag a moved show where people check the time. Keep sold-out dates visible.',
-    action: 'A sold-out night points to a verified waitlist or the next date nearby. Give fans a way to request a city between tours.',
-  },
-  {
-    name: 'A booker',
-    headline: 'See the live set.',
-    lead: 'Start with an unbroken performance clip that shows the lineup on stage. Follow it with the current touring format, a short bio and credited photos.',
-    action: 'A direct booking contact with a prompt for venue, city and proposed date. The press kit has a link the promoter can forward.',
-  },
-];
-
-export function ArtistPaths() {
-  return <Sample plate="plate-teal" title="Who’s listening?"
-    prompt="Someone who heard ten seconds of a song and someone who can book a room for the band need different ways into the same record. Pick a visitor."
-    label="Artist site visitor"
-    options={release.map(({ name, headline, lead, action }, index) => ({
-      name,
-      sheet: <>
-        <p className="ws-imprint">Example artist site · {name}</p>
-        <div className="ws-album" aria-hidden="true">
+        <div className={`ws-album ws-album--${index}`} aria-hidden="true">
           <span className="ws-record" style={{ transform: `rotate(${index * 45}deg)` }} />
-          <span className="ws-sleeve">Night<br />Service</span>
+          <span className="ws-sleeve">{['Night', 'Record', 'Live'][index]}<br />{['Service', 'Label', 'Series'][index]}</span>
         </div>
-        <h3>{headline}</h3>
-        <p>{lead}</p>
-        <p className="ws-check"><strong>Where it leads</strong>{action}</p>
+        <h3>{title}</h3>
+        <p>{scope}</p>
+        <p className="ws-check"><strong>Behind the site</strong>{team}</p>
       </>,
     }))} />;
 }
 
-const reviews = [
+const teams = [
   {
-    name: 'Review the draft',
-    status: 'Needs revision',
-    line: 'Free delivery on every table this weekend.',
-    notes: '“Every table” includes products outside the offer. “This weekend” loses the cutoff time. A shopper outside the delivery area could read this as a promise.',
-    action: 'The editor sends it back with the approved terms. The page stays in preview.',
+    name: 'Corporate and regional teams',
+    title: 'A newsroom across offices.',
+    responsibilities: 'Corporate owns the brand, navigation and company announcements. Regional editors publish local projects, leadership changes and recruiting stories. Language reviewers approve translations.',
+    workspace: 'A shared content library, regional permissions, editorial calendar, review queue and previews for each language.',
+    handoff: 'Editors launch a new regional section, connect it to company pages and train a second office using the same guide.',
   },
   {
-    name: 'Check the correction',
-    status: 'Ready for testing',
-    line: 'Free delivery on oak dining tables to 78704 through Sunday at 5 p.m. Central.',
-    notes: 'The store manager confirms the terms. A second editor checks an eligible table, another product and an address outside the ZIP code.',
-    action: 'Publish when checkout agrees with the copy. Save the regular page and assign Sunday’s change before the sale begins.',
+    name: 'Retail and franchise teams',
+    title: 'Headquarters and stores in sync.',
+    responsibilities: 'Merchandising owns the catalog. Marketing directs the campaign. Operators manage local details, participation and staffing. Sales owns customer follow-up.',
+    workspace: 'A franchise portal with approved artwork, campaign schedules, store records, local landing pages and access to territory-specific reporting.',
+    handoff: 'A regional lead prepares the rollout, store managers verify their pages and sales confirms that inquiries reach the correct teams.',
   },
   {
-    name: 'End the offer',
-    status: 'After the cutoff',
-    line: 'Shop oak dining tables.',
-    notes: 'The backup editor restores the usual headline. An old email still takes shoppers to the collection, with the regular delivery terms in view.',
-    action: 'Check the public page and delivery charge again. Restoring a headline and ending a checkout rule are separate jobs.',
+    name: 'Sales and dealer networks',
+    title: 'One source for the sales force.',
+    responsibilities: 'Product teams own specifications. Marketing maintains photography, presentations and case studies. Sales directors decide what each partner can share.',
+    workspace: 'A private resource center with role-based libraries, account contacts, current product records, expiration dates and CRM connections.',
+    handoff: 'The product team releases a collection. Sales builds a presentation and a dealer checks their own portal. Everyone verifies that superseded material is out of circulation.',
   },
 ];
 
-export function PublishingPractice() {
-  return <Sample plate="plate-ink" title="Would you publish this?"
-    prompt="The store approved free delivery on oak dining tables to ZIP code 78704 through Sunday at 5 p.m. Central. Here’s a sample AI draft. Walk through the edit with me."
-    label="Offer review stage"
-    options={reviews.map(({ name, status, line, notes, action }, index) => ({
+export function TeamOperations() {
+  return <Sample plate="plate-ink" title="Who will run it?"
+    prompt="Explore how I’d divide responsibility across departments, give people the right tools and prepare them to manage the site together."
+    label="Team structure"
+    options={teams.map(({ name, title, responsibilities, workspace, handoff }) => ({
       name,
       sheet: <>
-        <p className="ws-imprint">Practice edit · {index === 0 ? 'AI draft' : 'Editor’s copy'}</p>
-        <h3 className={index === 0 ? 'ws-markup' : ''}>{line}</h3>
-        <strong className="ws-stamp">{status}</strong>
-        <p>{notes}</p>
-        <p className="ws-check"><strong>Next action</strong>{action}</p>
+        <p className="ws-imprint">Illustrative team structure</p>
+        <h3>{title}</h3>
+        <p>{responsibilities}</p>
+        <p className="ws-check"><strong>What I build</strong>{workspace}</p>
+        <p className="ws-check"><strong>How we rehearse the handoff</strong>{handoff}</p>
       </>,
     }))} />;
 }

@@ -392,9 +392,9 @@ for (const route of ['/work', '/about', '/contact', '/resume', '/data-studio', '
   const web = html.get('/websites') ?? '';
   const webText = decode(web);
   const doors = [
-    ['years-old', '“Our site is years old.”', '/websites/rebuild', ['/work/coca-cola-femsa', '/work/off-storis']],
-    ['starting', '“We’re just getting started.”', '/websites/launch', ['/work/succabone-supper-club', '/work/noxguard']],
-    ['music', '“I make music.”', '/websites/musicians', ['/work/lalah-hathaway', '/work/artist-sites']],
+    ['years-old', '“We’ve outgrown our website.”', '/websites/rebuild', ['/work/coca-cola-femsa', '/work/off-storis']],
+    ['starting', '“We need one site for all our divisions.”', '/websites/launch', ['/work/coca-cola-femsa', '/work/c-l-bailey-portal-and-concierge', '/work/off-storis']],
+    ['music', '“Our music lives in too many places.”', '/websites/musicians', ['/work/lalah-hathaway', '/work/artist-sites']],
     ['your-team', '“We want our team to run it.”', '/websites/your-team', ['/work/billiard-factory-and-c-l-bailey', '/work/engine-room']],
   ];
   const grid = web.match(/<ul class="web-door-grid">([\s\S]*?)<\/ul>/)?.[1] ?? '';
@@ -423,19 +423,31 @@ for (const route of ['/work', '/about', '/contact', '/resume', '/data-studio', '
     if (!beforeProof.includes('href="mailto:')) fail(route + ': missing project inquiry link');
     expectIn(beforeProof, 'class="ws-copy"', route + ' reusable resource');
   }
-  for (const title of ['Where are you starting from?', 'Where does AI help?', 'A working first draft.', 'Answers with limits.', 'Search and AI discovery.']) expectIn(webText, title, '/websites');
-  for (const fact of ['14-page site', 'four chef profiles', 'journal', '28 social pieces']) expectIn(decode(html.get('/websites/launch') ?? ''), fact, '/websites/launch');
+  for (const title of ['Where are you starting from?', 'Where does AI help?', 'Design and development.', 'Answers with limits.', 'Search and AI discovery.']) expectIn(webText, title, '/websites');
+  for (const [route, sections] of [
+    ['/websites', ['Public website', 'Sales and partner portals', 'Back end and integrations']],
+    ['/websites/rebuild', ['Bring multiple brands together', 'Replace a retail platform', 'Modernize a corporate site']],
+    ['/websites/musicians', ['Touring artist', 'Label or management roster', 'Festival or concert series']],
+    ['/websites/your-team', ['Corporate and regional teams', 'Retail and franchise teams', 'Sales and dealer networks']],
+  ]) {
+    const content = decode(mainOf(html.get(route) ?? ''));
+    for (const section of sections) expectIn(content, section, route);
+    if (/print shop|weekend classes|boiler service|shop oak dining tables|first website/i.test(content)) fail(route + ': missing the scope of the overall website');
+  }
+  const launch = decode(mainOf(html.get('/websites/launch') ?? ''));
+  for (const fact of ['National construction company', 'Retail franchise', 'Industrial manufacturer', 'Company and divisions', 'Markets and services', 'Project portfolio', 'Regions and offices', 'Careers and trade partners', 'Business development portal', 'custom back end', 'Ingenia', 'order screens are prototypes']) expectIn(launch, fact, '/websites/launch');
+  if (/print shop|weekend classes|first website|supper club/i.test(launch)) fail('/websites/launch: keep the focus on full corporate builds');
   // December 9, 2026 (Joshua: "In English, Spanish or both. Needs to be Down the Page!"; "Needs to talk about more technical aspects... Creative is part of it!!!!";
   // the doors "need LIFE"): doors with a moving sketch each, everything it takes to run, the AI site, English and Spanish, then the cases.
   const doorsAt = web.indexOf('id="web-doors-title"'), hoodAt = web.indexOf('id="web-hood-title"'), aiAt = web.indexOf('id="web-ai-title"'), langAt = web.indexOf('id="web-lang-title"'), casesAt = web.indexOf('Lead projects');
   if (doorsAt < 0 || hoodAt < doorsAt || aiAt < hoodAt || langAt < aiAt || casesAt < langAt) fail('/websites: the doors, under the hood, what makes it an AI site, English and Spanish, then the cases');
   if ((web.match(/<svg class="web-door-art"/g) ?? []).length !== 4) fail('/websites: every door opens on its moving sketch');
   const hood = web.match(/<section[^>]*id="under-the-hood"[\s\S]*?<\/section>/)?.[0] ?? '';
-  for (const title of ['Creative', 'Code', 'Hosting', 'Domains and email', 'Security', 'Payments', 'Merch and store setup', 'Maintenance']) if (!hood.includes('<h3>' + title + '</h3>')) fail('/websites under the hood: missing ' + title);
+  for (const title of ['Creative', 'Code and integrations', 'Hosting', 'Domains and email', 'Security', 'Commerce and payments', 'Sales and dealer portals', 'Maintenance']) if (!hood.includes('<h3>' + title + '</h3>')) fail('/websites under the hood: missing ' + title);
   const evidence = mainOf(web).split('id="proof"')[1]?.split('class="ws-questions"')[0] ?? '';
   for (const to of ['/work/off-storis', '/work/lalah-hathaway', '/work/succabone-supper-club', '/data-studio#change-shipped']) if (!evidence.includes('href="' + to + '"')) fail('/websites: needs proof from ' + to);
   // December 9, 2026 (Joshua: sell bilingual EN/ES sites outright, "YES").
-  for (const phrase of ['In English, Spanish or both.', '¿Hacen entregas en mi zona?']) expectIn(webText, phrase, '/websites');
+  for (const phrase of ['In English, Spanish or both.', 'Oficinas regionales', 'Proveedores y contratistas']) expectIn(webText, phrase, '/websites');
   const lang = web.match(/<section[^>]*id="bilingual"[\s\S]*?<\/section>/)?.[0] ?? '';
   expectIn(lang, 'lang="es"', '/websites Spanish example');
   for (const to of ['/work/c-l-bailey-portal-and-concierge', '/work/c-l-bailey-brand-bible']) if (!evidence.includes('href="' + to + '"')) fail('/websites English and Spanish: needs proof from ' + to);
@@ -443,7 +455,7 @@ for (const route of ['/work', '/about', '/contact', '/resume', '/data-studio', '
   const mu = html.get('/websites/musicians') ?? '';
   const muText = decode(mu);
   if (!/<h1[^>]*>Musicians<\/h1>/.test(mu)) fail('/websites/musicians: the h1 must be "Musicians"');
-  for (const phrase of ['Fans hear the song, then can’t find the rest of you.', 'How I help', 'What you get.', 'A site that feels like the record.', 'A list you own.', 'Films for the release.', 'A festival, online.', 'Tell me what you’re working on.']) expectIn(muText, phrase, '/websites/musicians');
+  for (const phrase of ['touring artists, labels, management companies and festivals', 'How I help', 'What you get.', 'A site that feels like the record.', 'A list you own.', 'Films for the release.', 'A festival, online.', 'Tell me what you’re working on.']) expectIn(muText, phrase, '/websites/musicians');
   for (const to of ['/work/lalah-hathaway', '/work/robert-glasper-blue-note', '/work/black-radio-experience']) if (!mu.includes('data-card="' + to + '"')) fail('/websites/musicians: missing the card for ' + to);
   // December 9, 2026 (Joshua: "remove this Block from Home page"; "I dont sit with Sales in a Strategy!"): no websites band, no Sit with Sales, no handoff heading.
   if (/home-web|Built your website years ago\?/.test(home)) fail('home: the websites band was removed');
@@ -661,7 +673,7 @@ for (const route of routes) if (!sitemap.includes('https://untold.works' + (rout
 // 8. Claims that stay out, approved media only, no WebGL.
 const banned = [
   /98%/, /4\.2[x×]/, /6 production AI/i, /15 hrs/i, /15 hours/i, /20% sales/i, /4,000 SKU/i, /\+35%/, /35% efficiency/i,
-  /8 direct reports/i, /30%/, /tripled/i, /31%/, /\$40K/i, /40K\/month/i, /ROAS/, /300% /, /royalt/i, /\bFDD\b/, /franchis/i, /Golden West/i,
+  /8 direct reports/i, /30%/, /tripled/i, /31%/, /\$40K/i, /40K\/month/i, /ROAS/, /300% /, /royalt/i, /\bFDD\b/, /Golden West/i,
   /Counter Cultures/i, /Spotify/i, /Emerald Cup/i, /Superfly/i, /30 years/i, /\bdead\b/i, /\bsmall\b/i, /about 70 dealers/i,
   /Sante Peptides/i, /Rivero Studio/i,
   // Hiring guardrails: nominations are not wins, executive education is not a degree, no job schema.
@@ -677,6 +689,11 @@ const walk = async (dir) => (await Promise.all((await readdir(dir)).map(async (e
 const approvedVideos = new Set(['bre-reel-friday-hip-hop.mp4', 'bre-reel-glasper-set.mp4', 'bre-reel-saturday-recap.mp4', 'home-loop.mp4', 'home-loop-mobile.mp4', 'gift-guide-social.mp4', 'bf-holiday-tv.mp4', 'bf-gift-list.mp4', 'cl-bailey-factory-event.mp4', 'cl-bailey-factory-event-mobile.mp4', 'bf-storefront.mp4', 'bf-storefront-mobile.mp4', 'glasper-r-r-now.mp4', 'glasper-r-r-now-mobile.mp4', 'robert-glasper-birthday.mp4', 'robert-glasper-birthday-mobile.mp4', 'black-radio-experience-recap.mp4', 'black-radio-experience-recap-mobile.mp4', 'savor-food.mp4', 'savor-food-mobile.mp4', 'photo-video/paperboy-final.mp4', 'custom-built.mp4', 'custom-built-mobile.mp4', 'content-factory-reel.mp4', 'studio-reel.mp4', 'studio-paperboy-tile.mp4', 'studio-times-square.mp4', 'studio-corner.mp4', 'studio-camera-reel.mp4', 'studio-succabone.mp4', 'bf-black-friday-tv.mp4', 'blue-note-london-opening-night.mp4'].map((name) => join(DIST, 'video', name)));
 const approvedMedia = new Set(['home-loop-poster.webp'].map((name) => join(DIST, 'video', name)));
 const approvedHtml = new Set([...routes.map((route) => pageFile(route)), join(DIST, '404.html')]);
+// Prospective retail franchise work belongs in the website offer, never in client credits.
+const offerRoutes = ['/websites', '/websites/launch', '/websites/your-team'];
+const franchiseOffers = new Set(offerRoutes.map(pageFile));
+const faq = JSON.parse(await readFile(join(ROOT, 'src/data/faq.json'), 'utf8'));
+const offerQuestions = new Set(offerRoutes.flatMap((path) => faq[path].map(([q, a]) => `- ${q} ${a}`)));
 for (const file of await walk(DIST)) {
   if (file.endsWith('.html') && !approvedHtml.has(file)) fail('unexpected HTML page in dist: ' + file.replace(DIST, 'dist'));
   if (/\.(mp4|webm|mov)$/i.test(file) && !approvedVideos.has(file)) fail('unapproved video file in dist: ' + file);
@@ -697,6 +714,12 @@ for (const file of await walk(DIST)) {
     continue;
   }
   const text = file.endsWith('.html') ? decode(raw) : raw;
+  const claims = franchiseOffers.has(file)
+    ? decode(mainOf(raw).split('id="proof"')[1]?.split('class="ws-questions"')[0] ?? '')
+    : file === join(DIST, 'llms.txt')
+      ? text.split('\n').filter((line) => !offerQuestions.has(line) && !line.includes('](https://untold.works/websites/launch)')).join('\n')
+      : text;
+  if (/franchis/i.test(claims)) fail('franchise claim outside the website offer in ' + file.replace(DIST, 'dist'));
   banned.forEach((pattern) => {
     const match = text.match(pattern);
     if (match) fail('banned phrase "' + match[0] + '" in ' + file.replace(DIST, 'dist'));

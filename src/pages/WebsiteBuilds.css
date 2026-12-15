@@ -1,0 +1,46 @@
+.ws-skyline { width: 100%; height: auto; display: block; }
+.ws-build .ws-sheet { padding: clamp(20px, 2.2vw, 34px); }
+.ws-build .ws-sheet h3 { font-size: clamp(30px, 8.6cqi, 46px); }
+.ws-build-scope {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(26px, 3vw, 48px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ws-build-scope li {
+  border-top: 2px solid;
+  padding-top: 14px;
+}
+.ws-build-scope li::before {
+  content: counter(list-item, decimal-leading-zero);
+  display: block;
+  margin-bottom: 12px;
+  color: #6b1e2f;
+  font-weight: 850;
+  font-size: 14px;
+  letter-spacing: .08em;
+}
+.ws-build-scope h3 {
+  margin: 0 0 10px;
+  font-size: clamp(26px, 2.1vw, 32px);
+  font-weight: 830;
+  font-stretch: 80%;
+  line-height: 1.05;
+  letter-spacing: -.015em;
+  text-wrap: balance;
+}
+.ws-build-scope p { font-size: clamp(16px, 1.2vw, 18px); line-height: 1.52; margin: 0; text-wrap: pretty; }
+.ws-build .ws-switch button { min-height: 56px; }
+@media (max-width: 1099px) {
+  .ws-build-scope { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 639px) {
+  .ws-build .ws-sheet { padding: 16px; }
+  .ws-build-scope { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .ws-build-scope li::before { float: left; line-height: 26px; margin: 0 10px 0 0; }
+  .ws-build-scope h3 { overflow: hidden; font-size: 25px; }
+  .ws-build .ws-switch button { padding-inline: 8px; min-height: 52px; }
+}

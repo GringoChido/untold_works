@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { CardGrid } from '../components/ProjectCard';
 import { entryFor } from '../data/categories';
 import { WebsitePage } from './WebsitePage';
-import { ArtistPaths } from './WebsiteSamples';
+import { MusicPlatforms } from './WebsiteSamples';
 
 const proof = ['/work/lalah-hathaway', '/work/robert-glasper-blue-note', '/work/black-radio-experience']
   .map((route) => entryFor(route)!.project);
@@ -11,57 +11,60 @@ export const Musicians = () => (
   <WebsitePage
     path="/websites/musicians"
     title="Musicians"
-    problem="Fans hear the song, then can’t find the rest of you."
-    help="I design the site around the sound of the record. A fan can hear the whole track, a promoter can see the band play and your team can reach those fans when the next dates go up."
+    problem="The records, tours, films and festival dates live in different places. Where can someone experience the whole body of work?"
+    help="I design and build websites for touring artists, labels, management companies and festivals. I bring the catalog, touring, ticketing, store and fan community together with the publishing tools behind them."
     email={{
-      subject: 'An artist website and release',
-      action: 'Send me a track',
-      brief: 'Send a song or a live performance, the next date that matters and what you want someone to do after the first listen. Tell me who’s involved on the label, booking and management side.',
+      subject: 'Artist, label or festival website',
+      action: 'Plan a music site',
+      brief: 'Send the artist, roster or festival you represent, the catalog or archive you have and the next dates on your calendar. Tell me who manages releases, touring, tickets, merchandise and the fan list.',
     }}
     method={{
-      title: 'One address for the life of a record.',
+      title: 'A site that grows with the music.',
       takeaway: {
-        title: 'The release-day link check',
-        label: 'Copy the release checklist',
+        title: 'Music website production brief',
+        label: 'Copy the production brief',
         lines: [
-          '1. Open the link in yesterday’s announcement.',
-          '2. Play the right version of the track on each service, signed out where possible.',
-          '3. Check the artwork, credits and video.',
-          '4. Follow the next show to the ticket seller.',
-          '5. Join the list and find the welcome email.',
+          'Which artists, releases, events and archives belong together?',
+          'Who clears the music, film, photography and credits?',
+          'Which systems manage tour dates, tickets, sales and mailing lists?',
+          'Who publishes for the artist, label, promoter and venue?',
+          'Which announcements, on-sales and tour dates drive the launch?',
+          'What stays available after a tour or festival ends?',
         ],
       },
-      intro: 'The QR code on a tour poster might get its first scan six months after the show. I give the record a permanent page and change what leads as the release unfolds.',
+      intro: 'A label may be planning several releases while an artist is touring and the festival team is preparing an announcement. I build around the work that lasts and the dates that change.',
       steps: [
         {
-          title: 'Listen before designing.',
-          work: 'Send the track, a rough cover and a performance you love. I look for a visual idea in the music. A live cut might open on a held shot of the band, with the credits set like liner notes. We try it on a phone with the sound off.',
-          output: 'A working first screen, a visual direction and a list of photos, footage and permissions we still need.',
+          title: 'Find the visual world and map the archive.',
+          work: 'I listen to the music and review covers, live footage, press, credits and photography with your creative team. We decide what gives the site its identity, what deserves a permanent home and which materials still need clearance.',
+          output: 'A creative direction, a map of the catalog and a production plan for original film, photographs and approved media.',
         },
         {
-          title: 'Build the announcement and the release together.',
-          work: 'We lead with the date, a cleared clip and a pre-save link if your distributor supplies one. I prepare the listening version alongside it. Management can check credits, territories, links and the image people see when they share it before the switch.',
-          output: 'Two previews, one public link and a release-day checklist with a name beside each change.',
+          title: 'Design for discovery and professional use.',
+          work: 'I prototype the routes between artists, records, performances, venues and tour dates. A listener can follow a guest credit to another record. A presenter can find a live set, current lineup, downloadable press kit and the right booking contact.',
+          output: 'An interactive site design with artist, release, event, archive and press layouts suited to your program.',
         },
         {
-          title: 'Give the people booking you something to send.',
-          work: 'A presenter needs to hear the lineup they can actually book, so I put a live performance up front. A writer needs a current bio and downloadable photos with names, captions and permissions. We separate booking, press and management inquiries.',
-          output: 'A shareable electronic press kit with a live clip, approved copy, photo credits and direct contacts.',
+          title: 'Connect the live business.',
+          work: 'I integrate tour calendars, ticket links, merchandise, mailing lists and artist or festival news. We check access for managers and promoters, test signups and purchases, and see how a venue change appears everywhere the show is listed.',
+          output: 'A working site and publishing tools connected to the providers your team uses for touring, commerce and fan communication.',
         },
         {
-          title: 'Keep the back catalog playing.',
-          work: 'When a new single takes the front page, the previous record keeps its films, players, credits and links. Your manager practices changing a show from the road. We check that a fan arriving from an old post can still get to the right music.',
-          output: 'A repeatable release page, a tour update guide and a check of listening, ticket and signup links.',
+          title: 'Rehearse the season and the handoff.',
+          work: 'We preview the announcement, on-sale, release and event-day versions. Your team rehearses updating the schedule from a phone. When the cycle ends, old links still reach the original records and performances while the next campaign takes the lead.',
+          output: 'A release calendar, an archive plan, role-specific guides and a report covering listening links, ticket referrals, store orders and fan signups where available.',
         },
       ],
     }}
     tools={{
       title: 'What you get.',
       items: [
-        ['A site that feels like the record.', 'Art direction + Claude Code', 'I build a phone preview from the artwork, typography and motion we choose. If the concept invites people to explore, I also give them a direct menu, keyboard access and a quieter version for reduced motion.'],
-        ['A list you own.', 'MailerLite', 'We give fans a reason to join, like first notice of hometown tickets. I check who opted in, test the confirmation and welcome email, and show your team how to export the list.'],
-        ['Films for the release.', 'Camera direction + editing', 'I can direct, shoot and edit a live take or work with footage you provide. We plan the full performance, vertical cuts, captions and credits together. Any AI artwork is a separate creative decision.'],
-        ['A festival, online.', 'Bandsintown + event schedules', 'For a tour, I can pull dates from the calendar your team already updates. For a festival I plan the switch from passes and travel to a phone schedule, venue map and last-minute set changes.'],
+        ['A site that feels like the record.', 'Art direction + Claude Code', 'I build a working preview from the artwork, type and motion we choose. Expressive pages also get direct navigation, keyboard access and a quieter version for reduced motion.'],
+        ['A connected catalog.', 'Content management + press library', 'I link artist profiles, credits, albums, performance films and press kits. A label can feature collaborations across the roster while managers maintain their own approved assets.'],
+        ['A list you own.', 'MailerLite', 'I review existing subscriber permissions, connect signup and welcome emails, and train the team on audience segments for artists, territories and events.'],
+        ['Merchandise and fulfillment.', 'Shopify or your existing store', 'I plan the shop around vinyl, limited editions and tour merchandise. We test variants, stock, fulfillment, order notifications and the view your staff uses to manage sales.'],
+        ['Films for the release.', 'Camera direction + editing', 'I can direct, shoot and edit original performances or work with supplied footage. We plan full films, short edits, captions and credits together. Any AI artwork is a separate creative decision.'],
+        ['A festival, online.', 'Bandsintown + event schedules', 'I can connect tour dates to an existing calendar. A festival site can shift from lineup announcements and passes to stage schedules, accessibility information, maps and live updates, then become the archive for that season.'],
       ],
     }}
     feature={{
@@ -84,8 +87,8 @@ export const Musicians = () => (
         <div className="mu-cards"><CardGrid projects={proof} /></div>
       </>
     }
-    questions="Before the release."
+    questions="Planning a music platform."
   >
-    <ArtistPaths />
+    <MusicPlatforms />
   </WebsitePage>
 );

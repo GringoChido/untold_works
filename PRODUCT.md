@@ -42,12 +42,12 @@ Stops 02 (Studio) and 03 (Websites) sell a service outright. Every other stop op
 
 Stop 03 is where anyone who needs a site starts, and every visitor needs one.
 
-- **Audience:** businesses with a site built years ago (often an old WordPress build), new businesses launching, musicians and artists, and teams that want to run their own site. Hiring teams read it as proof.
+- **Audience:** businesses rebuilding an existing site, companies commissioning a full corporate website, musicians and artists, and teams that want to run their own site. Launch leads with the entire web presence of a national construction company, followed by retail franchises and manufacturers. Sales portals and back-end systems support that full scope. Hiring teams read it as proof.
 - **Voice:** "I", like the rest of the site. "WordPress" appears only in the visitor's own words, never as a client claim.
 - **Pages:** On `/websites`, each “Where are you starting from?” card is one link to its audience page. Rebuild opens `/websites/rebuild`, Launch opens `/websites/launch`, Music opens `/websites/musicians` and Your team opens `/websites/your-team`. Each page carries the relevant project links, a worked example, questions and an email invitation. The main stop continues through Under the hood, AI, bilingual work and the project cards.
 - **Sells:** current sites built with AI, in English, Spanish or both. No start-small offer, no price on the page, no separate page for teaching AI. AI search is offered, never promised as rankings.
 - **Close:** "Tell me what you're working on."
-- **Order:** Each page shows an interactive example, the process and deliverables, tools and skills, then credited work. Cases come after the buyer can try the approach. Keep the examples clearly distinct from client work.
+- **Order:** Each page shows the scope of a whole website or organization, the process and deliverables, tools and skills, then credited work. A single task can illustrate a wider scope, but should never define the service. Keep the interactive examples clearly distinct from client work.
 - **Data:** The starting cards, technical services and AI guidance live in `src/data/websites.ts`. The interactive examples live in `src/pages/WebsiteSamples.tsx`.
 
 ## Cards
@@ -69,7 +69,7 @@ Authored, cinematic, exacting. Confident without inflation; warm and direct. The
 
 - Generic AI-made pages: gradient text, glass panels, decorative dashboard mockups, tool-logo walls, hero-metric blocks.
 - Repetitive gray blocks, endless identical cards, long undifferentiated galleries, walls of process text.
-- Invented metrics, ROI, revenue, budgets, headcount or direct-report counts; franchise language.
+- Invented metrics, ROI, revenue, budgets, headcount or direct-report counts. Retail franchises are a prospective audience for website services. Keep franchise claims out of project credits and employment history.
 - Scroll hijacking, WebGL, chatbots, long loading sequences, pinned sections, custom cursors.
 - Libre Caslon Text italic and IBM Plex Mono.
 

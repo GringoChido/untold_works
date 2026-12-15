@@ -58,7 +58,7 @@
   line-height: 1.46;
 }
 .ws-sheet p { margin: 0; text-wrap: pretty; }
-.ws-sheet .ws-imprint, .ws-check strong, .ws-path strong, .ws-button-copy strong {
+.ws-sheet .ws-imprint, .ws-check strong, .ws-path strong {
   font-size: 12px; letter-spacing: .075em; text-transform: uppercase; font-weight: 800; line-height: 1.4;
 }
 .ws-imprint { display: flex; align-items: center; justify-content: space-between; width: 100%; border-bottom: 2px solid; padding-bottom: 12px; gap: 10px; }
@@ -72,23 +72,6 @@
 .ws-path li::before { content: ""; position: absolute; left: -26px; top: 2px; height: 12px; width: 12px; border: 3px solid var(--orange-text); border-radius: 50%; }
 .ws-path li:first-child::after { content: ""; position: absolute; left: -21px; top: 14px; height: calc(100% - 12px); width: 2px; background: var(--orange-text); }
 .ws-path li:last-child::before { background: var(--orange-text); }
-
-/* Type and a two-ink block print for the three sample offers. */
-.ws-print { width: 100%; display: grid; grid-template-columns: 1.5fr 1fr; align-items: center; gap: 16px; }
-.ws-print h3 { font-size: clamp(32px, 11cqi, 62px); }
-.ws-blockprint {
-  aspect-ratio: 1;
-  position: relative;
-  border-radius: 50%;
-  background: repeating-radial-gradient(circle at center, #6b1e2f 0 1.15cqi, transparent 1.15cqi 2.1cqi);
-}
-.ws-blockprint::after { content: ''; position: absolute; inset: 16%; background: var(--orange); mix-blend-mode: multiply; transform: rotate(45deg); }
-.ws-print--1 .ws-blockprint { border-radius: 0; background: repeating-linear-gradient(45deg, #2a5c5f 0 1.35cqi, transparent 1.35cqi 2.35cqi); }
-.ws-print--1 .ws-blockprint::after { border-radius: 50%; inset: 6%; }
-.ws-print--2 .ws-blockprint { border-radius: 50% 50% 0 0; background: repeating-radial-gradient(circle at bottom, #1f1f1b 0 1.15cqi, transparent 1.15cqi 2.1cqi); }
-.ws-print--2 .ws-blockprint::after { border-radius: 50% 50% 0 0; inset: 25% 25% 0; transform: none; }
-.ws-button-copy { font-weight: 680; }
-.ws-button-copy strong { color: var(--orange-text); margin-right: 6px; }
 
 /* An illustrative record sleeve. All listening and booking copy is live text. */
 .ws-album { width: 75%; position: relative; align-self: center; }
@@ -119,8 +102,10 @@
     conic-gradient(transparent, #f2ebdd36 12%, transparent 22% 55%, #f2ebdd47 65%, transparent 75%),
     repeating-radial-gradient(#1f1f1b 0 2px, #32312b 2.5px 3.5px);
 }
-.ws-sheet .ws-markup { text-decoration: underline wavy var(--orange-text) 2px; text-underline-offset: 4px; line-height: 1.12; }
-.ws-stamp { color: var(--orange-text); border: 2px solid; padding: 4px 10px; font-size: 13px; text-transform: uppercase; letter-spacing: .07em; transform: rotate(-1deg); }
+.ws-album--1 .ws-sleeve { background: #6b1e2f; color: #f2ebdd; }
+.ws-album--1 .ws-sleeve::after { background: repeating-linear-gradient(45deg, #c96e48 0 1.2cqi, transparent 1.25cqi 2.1cqi); }
+.ws-album--2 .ws-sleeve { background: #2a5c5f; color: #f2ebdd; }
+.ws-album--2 .ws-sleeve::after { background: repeating-radial-gradient(ellipse at top, #d8b47f 0 1.2cqi, transparent 1.25cqi 2.1cqi); }
 .web-service .ws-sample-choice h2 { animation: none; text-shadow: none; }
 @media (prefers-reduced-motion: no-preference) {
   .ws-sheet { animation: ws-slip .32s var(--ease-out-quart); }

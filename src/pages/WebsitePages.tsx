@@ -1,74 +1,78 @@
 import { Link } from 'react-router-dom';
 import { WebsitePage } from './WebsitePage';
-import { LaunchOffer, PublishingPractice, RebuildCheck } from './WebsiteSamples';
+import { WebsiteBuilds } from './WebsiteBuilds';
+import { TeamOperations, RebuildOptions } from './WebsiteSamples';
 
 export const WebsiteRebuild = () => (
   <WebsitePage
     path="/websites/rebuild"
     title="Rebuild"
-    problem="The page that brings in the most calls is eight years old. How do you replace it without losing that business?"
-    help="I find the pages that bring you business, fix the parts that cost you inquiries and plan the move around your busiest days."
+    problem="Your company has grown through new regions, acquisitions and product lines. The website still reflects the business you used to be."
+    help="I lead full website redesigns, brand consolidations and commerce migrations. I rebuild the public experience, content platform and integrations while the current business keeps running."
     email={{
-      subject: 'Rebuilding my website',
-      action: 'Send me your site',
-      brief: 'Send the web address, a page that earns its keep and one thing customers still call you to explain. If the site has to be ready before your busy season, tell me when that starts.',
+      subject: 'Website redesign and platform migration',
+      action: 'Discuss a rebuild',
+      brief: 'Send the sites you’re bringing together, the platforms they run on and what’s changing in the business. Include any acquisition, rebrand, contract renewal or peak season that affects the timing.',
     }}
     method={{
-      title: 'A plan for the move.',
+      title: 'A new site while the business stays open.',
       takeaway: {
-        title: 'Test one old link before you move',
+        title: 'Rebuild planning checklist',
         label: 'Copy the migration checklist',
         lines: [
-          '1. Save the link from an old customer email.',
-          '2. Record what the visitor expects to find.',
-          '3. Match it to the exact page on the new site.',
-          '4. Test the original link after the switch.',
-          '5. Complete the task and verify the result with the person who receives it.',
+          'List every brand, domain, language, store and portal in scope.',
+          'Identify who owns content, customer accounts and product data.',
+          'Record search, sales and inquiry performance by business unit.',
+          'Map URLs, media, downloads, integrations and access roles.',
+          'Name who approves each release and who can reverse it.',
+          'Schedule post-launch checks with each department.',
         ],
       },
-      intro: 'Bring a recent inquiry and the link that started it. I’ll ask the person who answered what the customer already knew and what they still needed help with.',
+      intro: 'The public redesign is one part of the move. We also have to account for the material your teams publish, the records your business runs on and the links customers already use.',
       steps: [
         {
-          title: 'Find what pays its way.',
-          work: 'I look at the pages people arrive on, the searches that led them there and the calls, forms or orders that followed. A low-traffic parts guide can earn its place if every technician sends it to customers.',
-          output: 'A page inventory marked keep, rewrite, combine or retire, with the reason for each call.',
+          title: 'Audit the whole web presence.',
+          work: 'I inventory domains, regional sites, catalogs, media, languages, accounts and the tools behind them. We compare traffic and sales with what departments actually use. A technical library with modest traffic might support the whole dealer network.',
+          output: 'An inventory of what stays, moves or retires, a map of dependencies and performance figures to compare after launch.',
         },
         {
-          title: 'Rebuild the hardest page first.',
-          work: 'If a visitor needs a quote, we work on the service page where they decide to ask. I rewrite the offer, show the service area and build a mobile version. I ask someone new to try it without coaching.',
-          output: 'A working preview to try on your phone before we repeat the design across the site.',
+          title: 'Redesign for the business you have today.',
+          work: 'I lead workshops across divisions and rebuild the navigation, copy and visual identity. We prototype connected sections together, from market and project pages to a regional office, or from a collection and product comparison to checkout.',
+          output: 'A working prototype, design system and content model that cover each major audience and page type.',
         },
         {
-          title: 'Account for every old address.',
-          work: 'I map each changed address to the closest useful replacement. The printed QR code, the PDF a dealer saved and the Spanish link in a sales email all go on the test list. We agree who can switch back if a critical check fails.',
-          output: 'An old-to-new address map, a launch checklist and a fallback plan.',
+          title: 'Rehearse the migration.',
+          work: 'I build the new templates and back end, map old addresses to relevant destinations and run a trial import. The teams reconcile records and permissions, check search and translations, and test integrations against real business scenarios.',
+          output: 'A preview with migrated content, a redirect map, test results and a plan for changes made while the old site is live.',
         },
         {
-          title: 'Check the business on the other side.',
-          work: 'On launch day we follow a real link through a test inquiry or order. Afterward I compare search visits, errors and completed requests with the earlier site. If visits hold and requests drop, I start with the form and the devices people used.',
-          output: 'A before-and-after comparison and a list of the next fixes, in order.',
+          title: 'Release in stages and measure the change.',
+          work: 'We sequence the switch by region, brand or platform dependency. Each owner knows when to proceed or pause. We monitor broken links, search traffic, orders, qualified inquiries and publishing issues against the original baseline.',
+          output: 'A release and recovery plan, department training and a performance review broken down by business unit.',
         },
       ],
     }}
     tools={{
-      title: 'What I look for in the data.',
+      title: 'What moves with you.',
       items: [
-        ['Find the missing entrance.', 'Google Search Console', 'I compare queries and landing pages. A drop for a single service sends me to that address, its redirect and the page Google can read.'],
-        ['Separate clicks from leads.', 'Google Analytics 4 + your CRM', 'A tap on “Get a quote” is a sign of interest. I check the successful submission separately and look for the matching request on the sales side.'],
-        ['Test the phone experience.', 'PageSpeed Insights + Chrome', 'I check when the main image appears, how quickly controls respond and whether a late banner moves the button. Then I repeat the task on a phone.'],
-        ['Rehearse the switch.', 'GitHub + Netlify', 'For a custom build I use version history and a separate preview. Your team can test a release while the current site keeps taking inquiries.'],
+        ['Brand and content libraries.', 'Creative direction · Content management', 'I consolidate duplicated pages, plan new photography and copy, and organize content into reusable records. Each language and regional team has a clear publishing role.'],
+        ['Commerce and account data.', 'Shopify Plus · APIs · ERP', 'I plan the transition with your commerce and IT teams. We match products and variants, confirm what customer data can move and verify inventory, tax, fulfillment and returns before release.'],
+        ['Search visibility.', 'Google Search Console · Redirects', 'I map high-value landing pages, PDFs and multilingual content. We check that old links reach the appropriate replacement and watch for indexing changes after the move.'],
+        ['Performance and accessibility.', 'PageSpeed Insights · Chrome', 'I test representative layouts on phones and desktops, including menus, filters, forms and checkout. We check how quickly pages respond, keyboard access, captions and error messages.'],
+        ['Deployment and recovery.', 'GitHub · Netlify', 'For custom sites, I use previews and version history to separate development from the live site. We plan how to recover the front end and reconcile data changes separately.'],
+        ['Results by division.', 'Google Analytics 4 · CRM', 'I compare customer behavior, sales records and inquiry quality by brand, region and device. The team can distinguish a traffic change from a reporting gap.'],
       ],
     }}
     feature={{
       project: 'Billiard Factory',
       to: '/work/off-storis',
-      headline: 'Will it fit in my room?',
-      copy: 'A pool table shopper needs to know how much room is left for the shot. The new storefront uses room dimensions, style, finish and budget to narrow the choice. I directed the rebuild and move to Shopify Plus. Brady Stick and the Billiard Factory web team built it.',
+      headline: 'A new storefront and commerce platform.',
+      copy: 'I directed the Billiard Factory storefront rebuild and move to Shopify Plus. Brady Stick and the web team built the storefront, integrated checkout and brought the catalog online. Guided shopping helps customers compare tables by room size, style, finish and budget.',
       link: 'Explore the storefront',
     }}
     moreWork={
       <div className="ws-evidence">
-        <h3>When the navigation was the problem.</h3>
+        <h3>A corporate redesign across departments.</h3>
         <div>
           <p>For Coca-Cola FEMSA, journalists, shareholders and job seekers needed different routes through the same corporate material. I led the redesign for Ingenia, from audience workshops through launch and training the people who would publish the next update.</p>
           <Link className="pf-link" to="/work/coca-cola-femsa">See the Coca-Cola FEMSA redesign <span aria-hidden="true">→</span></Link>
@@ -77,7 +81,7 @@ export const WebsiteRebuild = () => (
     }
     questions="Before you switch."
   >
-    <RebuildCheck />
+    <RebuildOptions />
   </WebsitePage>
 );
 
@@ -85,78 +89,84 @@ export const WebsiteLaunch = () => (
   <WebsitePage
     path="/websites/launch"
     title="Launch"
-    problem="You can explain the business in person. What do you send someone who’s never met you?"
-    help="I shape the offer, write and design your first site, and make the launch content that brings people to the right page."
+    problem="Your company spans divisions, markets and regional offices. Can a buyer see the full scale of what you build?"
+    help="I design and build corporate websites for construction companies, retail franchises and manufacturers. The public site, private sales portals and custom back end are all part of the same build."
     email={{
-      subject: 'Launching my first website',
-      action: 'Plan a launch',
-      brief: 'Tell me what you’re opening, who you’d love to serve first and when you want to take orders. A voice note, a menu or a picture of what you make is enough to start.',
+      subject: 'Corporate website, portals and back-end development',
+      action: 'Scope a full build',
+      brief: 'Tell me which divisions and regions the site needs to cover, who will use the private portals and which systems you already run. A corporate overview, an RFP or a link to your current site is a good place to start.',
     }}
     method={{
-      title: 'From a conversation to opening day.',
+      title: 'How a national website comes together.',
+      intro: 'For a major contractor, I’d bring a regional president, a project executive, recruiting, marketing, business development and IT into the process. Each knows something a corporate sitemap alone will miss.',
       takeaway: {
-        title: 'Try this with a first customer',
-        label: 'Copy the interview questions',
+        title: 'Brief for a corporate website build',
+        label: 'Copy the project brief',
         lines: [
-          'Show them the first screen without explaining it. Ask these questions and write down their exact words.',
-          'What do you think you can get here?',
-          'What would you need to know before paying?',
-          'Where would you tap next?',
-          'What do you expect to happen when you do?',
+          'Which brands, divisions, markets and offices belong on the site?',
+          'What should an owner, candidate or partner be able to find?',
+          'What content, project records and media need to move?',
+          'What belongs in a private portal? Who should have access?',
+          'Which systems own customer, hiring and project data?',
+          'Who approves the launch in each region?',
         ],
       },
-      intro: 'You know what the first customer will ask. I’ll get those answers out of your head, onto the page and into the invitation you send out.',
       steps: [
         {
-          title: 'Make the first offer specific.',
-          work: 'Tell me about the last person who asked what you do. I turn that conversation into a headline, an example of the work and one clear action. We decide which promises you’re ready to make in public.',
-          output: 'A one-page brief with the audience, offer, evidence, main action and opening date.',
+          title: 'Map the company and its audiences.',
+          work: 'I review the existing sites, project lists, proposals and search data. We map how a healthcare owner evaluates the firm, how a superintendent finds a career and how a trade partner reaches the right office. Those decisions shape the navigation.',
+          output: 'A site map, content inventory, integration plan and agreed scope for every division.',
         },
         {
-          title: 'Give people something to recognize.',
-          work: 'I try the type, colors, words and images on a phone screen and a launch post side by side. A real sample, the process or the people doing the work can answer a buyer’s doubts before you have reviews.',
-          output: 'A visual direction, the opening copy and a working page you can show a prospective customer.',
+          title: 'Give the work a visual identity.',
+          work: 'I direct the photography, film, writing and design. We build the homepage, market pages, project profiles and regional pages together. A hospital expansion might open on the finished campus, then show how the team kept patient access open through construction.',
+          output: 'An interactive design prototype, a production plan for field crews and a reusable library of page layouts.',
         },
         {
-          title: 'Rehearse the first order.',
-          work: 'I connect the domain, build the pages and set up the booking, store or inquiry route. We try a good request, a missing detail and a sold-out or unavailable option. The person doing the work checks what comes through.',
-          output: 'A tested customer path, the confirmation message and instructions for handling the first response.',
+          title: 'Build the site and the systems behind it.',
+          work: 'I build the public pages, search, content management system and private portals. A project editor can connect a hospital to its market, region and team once. The website displays the approved story in each place. Business development can also find the proposal materials cleared for internal use.',
+          output: 'A working website, searchable project library, role-based portals and connections to the systems your teams use.',
         },
         {
-          title: 'Give the announcement somewhere to land.',
-          work: 'I plan the opening email, social pieces and follow-up around the same offer. Each link opens the page that delivers what the post promised. After launch, we use actual questions and completed bookings to choose the next edit.',
-          output: 'The agreed launch assets, a publishing calendar and a way to track which invitations bring people in.',
+          title: 'Launch across regions and train the teams.',
+          work: 'We migrate the content and rehearse the rollout with a regional team. Editors publish projects. Recruiting checks job listings. Sales traces inquiries to the CRM. IT checks access and recovery. I review redirects, mobile performance, keyboard navigation and analytics before the wider release.',
+          output: 'A launch plan by region, verified content and integrations, training for site owners and a schedule for post-launch reviews.',
         },
       ],
     }}
     tools={{
-      title: 'What belongs in your launch.',
+      title: 'What goes into the build.',
       items: [
-        ['Try the story on a phone.', 'ChatGPT + Claude Code', 'I use your notes to explore headlines, then code a preview you can tap through. You check the offer, tone and details against what you can deliver.'],
-        ['Show what people will get.', 'Photography, film + Higgsfield', 'I plan what needs to be photographed, what you already have and where AI can illustrate a concept. An actual product, space or person gets checked against the original.'],
-        ['Choose the right checkout.', 'Shopify or your booking tool', 'A product needs stock, shipping and a receipt. A class needs a seat count. If each job needs a quote, I build an inquiry that gives you enough detail to reply.'],
-        ['See what brought them in.', 'Business Profile + GA4', 'For a local business, I check that hours, services and booking links agree across Google and the site. Tagged launch links help separate email visits from social visits.'],
+        ['Corporate identity and content.', 'Creative direction · Photography · Film', 'I shape the company story and direct location shoots, leadership interviews and project films. Each project profile explains the challenge, the work your team performed and the outcome you can document.'],
+        ['A website your divisions can manage.', 'React · TypeScript · Content management', 'I build reusable components and linked records for markets, projects, people and locations. Regional editors can update local content while corporate controls shared brand elements and publication rules.'],
+        ['Private sales and partner portals.', 'Custom back end · Databases · Sign-in', 'I build the data model, search and permissions behind each workspace. Sales can assemble qualifications from approved projects and team bios. Dealers or trade partners see the documents and resources assigned to them.'],
+        ['Connections to your existing systems.', 'APIs · CRM · ERP · Recruiting', 'I work with IT to connect the systems that own the data. A new role can come from your hiring platform, an inquiry can reach the right CRM team and a distributor catalog can draw from approved product records.'],
+        ['AI for large content libraries.', 'AI-assisted search and editorial review', 'I can use AI to suggest market tags and draft profiles from approved project sheets. Your project leads verify scopes, roles and outcomes. Private proposal material stays out of public search.'],
+        ['Releases and reporting.', 'GitHub · Netlify · Google Analytics 4', 'I use versioned previews for regional sign-off. At launch we check important searches, contact requests by market, job applications where the hiring system reports them and the opportunities sales accepts.'],
       ],
     }}
     feature={{
-      project: 'Succabone Supper Club',
-      to: '/work/succabone-supper-club',
-      headline: 'Who’s cooking at your place?',
-      copy: 'A host meets the chefs and sends the date, location and guest count. The menu and quote come next. I designed and built the live 14-page site with four chef profiles and a journal. I worked with supplied photography, used AI for image work and prepared 28 social pieces for launch.',
-      link: 'See the site and launch kit',
+      project: 'Coca-Cola FEMSA · Corporate website',
+      to: '/work/coca-cola-femsa',
+      headline: 'One company. Many audiences.',
+      copy: 'As project lead for Ingenia, I led Coca-Cola FEMSA’s corporate website redesign. Our team worked with corporate communications, investor relations and sustainability to organize the site for shareholders, journalists and job seekers. I led the work from discovery through launch and training.',
+      link: 'Explore the corporate redesign',
     }}
     moreWork={
       <div className="ws-evidence">
-        <h3>What if your customer buys by the truckload?</h3>
+        <h3>What happens behind the public site?</h3>
         <div>
-          <p>For Noxguard, distributors and fleet buyers had to recognize the product in the warehouse and on the road. I delivered the rebrand, website and photo and video campaign with their team. The packaging and fleet designs in the case are concepts.</p>
-          <Link className="pf-link" to="/work/noxguard">See Noxguard <span aria-hidden="true">→</span></Link>
+          <p>At C.L. Bailey, buyers compare products in English and Spanish and find an authorized dealer. Dealers sign in to access product details, images and brand assets. The inventory and order screens are prototypes.</p>
+          <Link className="pf-link" to="/work/c-l-bailey-portal-and-concierge">Explore the C.L. Bailey dealer portal <span aria-hidden="true">→</span></Link>
+          <p>For Billiard Factory, I directed the storefront rebuild and move to Shopify Plus. Brady Stick and the web team built it. The wider program connects campaign pages to the sales team through GoHighLevel.</p>
+          <Link className="pf-link" to="/work/off-storis">See the Billiard Factory storefront <span aria-hidden="true">→</span></Link>
+          <Link className="pf-link" to="/work/landing-pages">Follow the campaign into sales <span aria-hidden="true">→</span></Link>
         </div>
       </div>
     }
-    questions="Getting ready to open."
+    questions="Planning a corporate launch."
   >
-    <LaunchOffer />
+    <WebsiteBuilds />
   </WebsitePage>
 );
 
@@ -164,67 +174,72 @@ export const WebsiteTeam = () => (
   <WebsitePage
     path="/websites/your-team"
     title="Your team"
-    problem="Friday’s promotion is ready. The one person who can update the homepage is on vacation."
-    help="I build reusable page layouts and train your team on real changes, from the first AI draft to approval, publishing and taking an offer down."
+    problem="Corporate owns the brand. Regional teams own their markets. Sales, recruiting and operations all need to use the same website."
+    help="I build the publishing system, private workspaces and training program that give each department control of its work. Your teams can run the site across locations, languages and campaigns."
     email={{
-      subject: 'Running our website in-house',
-      action: 'Discuss training',
-      brief: 'Send a page and tell me where the last edit got stuck. What does your team use today, and who would you like to handle the next update?',
+      subject: 'Website operations, team portals and training',
+      action: 'Plan the handoff',
+      brief: 'Tell me which departments, locations and outside partners need access. Include your current platforms, who manages them and what you want your teams to be able to run independently.',
     }}
     method={{
-      title: 'The second edit is the test.',
+      title: 'A handoff for the whole organization.',
       takeaway: {
-        title: 'A prompt for reviewing an offer',
-        label: 'Copy the AI prompt',
+        title: 'A brief for department leads',
+        label: 'Copy the planning questions',
         lines: [
-          'Compare the draft below with the approved terms. Flag changed prices, dates, time zones, locations, products and exclusions. Quote both versions for each difference. Mark missing details as unknown. Leave the draft unchanged.',
-          'Approved terms [paste public offer here]',
-          'Draft [paste customer copy here]',
+          'Which parts of the site does your team own?',
+          'Which records, files and tools do you need?',
+          'Who can create, approve, publish and retire content?',
+          'Which decisions belong to corporate, regional teams or IT?',
+          'Who covers an absence or trains a new colleague?',
+          'Which reports tell you the work is reaching customers?',
         ],
       },
-      intro: 'Bring the person who writes the offer and the person who approves it. We’ll use the last change that took too long and the next one on your calendar.',
+      intro: 'I design the way people will run the site while I’m building it. An editor in a branch office and a director approving work across the country need different views of the same system.',
       steps: [
         {
-          title: 'Watch one update happen.',
-          work: 'I follow the request from the first email to the live page. We look for the missing photo, the approval buried in a chat or a routine edit that requires someone with access to the whole site.',
-          output: 'A map of who drafts, who checks, who publishes and who covers an absence.',
+          title: 'Define who owns each part.',
+          work: 'I work with department heads, local editors and IT to map how the organization publishes, sells and supports customers. We list who owns each section, which decisions need approval and which teams need access to shared material.',
+          output: 'A responsibility map covering departments, regions, agencies, approval limits and backup owners.',
         },
         {
-          title: 'Turn a good page into a template.',
-          work: 'I build around the parts your editors should be able to change, like the offer, end time, image and destination. The type, cropping rules and phone layout stay consistent. We separate routine edits from changes to payments or code.',
-          output: 'A reusable layout, an approved example and a list of changes that need technical help.',
+          title: 'Build the workspaces and the rules.',
+          work: 'I set up role-based dashboards, templates, shared assets and review queues. A branch can publish an office profile using approved layouts. A product team can update a specification once and see where it appears across the site and dealer portal.',
+          output: 'A configured content system, role-specific portals and a library of components your teams can reuse.',
         },
         {
-          title: 'Practice publishing and recovery.',
-          work: 'I demonstrate one edit in preview. Your editor repeats it with a different offer, a colleague checks it on a phone and we deliberately undo the change. We also check connected forms and pricing rules.',
-          output: 'A publishing checklist, reusable prompts, a review step and illustrated recovery instructions for your platform.',
+          title: 'Train each group on its own work.',
+          work: 'Editors build sections, marketing reviews a campaign and sales checks the records it receives. We bring those groups together for a rehearsal that includes translation, accessibility, approvals, reporting and recovery from a bad release.',
+          output: 'Role-based workshops, documented procedures, AI review prompts and a practice environment for new staff.',
         },
         {
-          title: 'Hand the next one to a colleague.',
-          work: 'A second person works through the guide while I observe. Every question they have to ask me is a place to improve the instructions. We agree who handles software updates, backups and exceptions after training.',
-          output: 'A guide tested by your backup editor and a maintenance plan with names beside the tasks.',
+          title: 'Transfer ownership and plan support.',
+          work: 'Department leads run the next release themselves. I watch for decisions that still depend on one person, revise the guides and confirm who takes care of access changes, maintenance and technical incidents.',
+          output: 'An onboarding kit, a release calendar, support contacts and a schedule for reviewing access, content quality and results.',
         },
       ],
     }}
     tools={{
-      title: 'Who controls what?',
+      title: 'The tools each team needs.',
       items: [
-        ['Write from the approved offer.', 'ChatGPT', 'I teach editors to supply the source, an example in your voice and a list of facts that must stay exact. The draft comes back with missing details called out for review.'],
-        ['Give editors the right access.', 'Your CMS or Shopify', 'We check what each account can actually change. A person updating product descriptions needs a different set of controls from the person managing checkout.'],
-        ['Review the page together.', 'Netlify previews + GitHub', 'On custom sites, the team can open a preview link and review the change on a phone. The technical owner can inspect the revision and track approval before publishing.'],
-        ['Check what went live.', 'Browser + order or lead record', 'A reviewer opens the public link outside the editor, tries the button, finds the resulting record and checks the end date. Someone owns the follow-up even when the regular editor is away.'],
+        ['Manage content across locations.', 'Content management · Shopify', 'I configure shared templates, local records, product collections and language versions around your platform. We check what each regional role can see, edit and publish.'],
+        ['Run private workspaces.', 'Sales portals · CRM connections', 'I connect the resource library, account assignments and approved campaign material. Sales leads can check coverage across territories while dealers see their own resources.'],
+        ['Use AI with editorial oversight.', 'ChatGPT · Approved source material', 'I teach teams to draft from approved information, compare versions and mark missing facts. A named reviewer checks the source, brand voice and rights before anything goes live.'],
+        ['Control releases.', 'GitHub · Netlify previews', 'For custom builds, reviewers can inspect changes on a preview link. Technical owners review code and manage releases while editors continue working in the content system.'],
+        ['Measure adoption and results.', 'Analytics · Sales reports', 'We define what each group reviews, from stale regional pages and missing translations to product searches, dealer inquiries and leads accepted by sales.'],
+        ['Keep the system current.', 'Training library · Access reviews', 'I document recurring jobs, approvals and escalation paths. We rehearse removing old permissions, onboarding a new region and recovering content before the handoff is complete.'],
       ],
     }}
     feature={{
       project: 'Engine Room · Billiard Factory',
       to: '/work/engine-room',
-      headline: 'Which version is approved?',
+      headline: 'A shared system for campaign teams.',
       copy: 'I designed and built Engine Room with Claude Code so the marketing team can find the campaign brief, artwork, owner, approvals and dates together. I also designed and directed Content Factory, which the Billiard Factory team built. A person approves the posts.',
       link: 'Look inside Engine Room',
     }}
     moreWork={
       <div className="ws-evidence">
-        <h3>One layout the team could carry forward.</h3>
+        <h3>How the team carried the work forward.</h3>
         <div>
           <p>Untold.works supplied the Labor Day creative direction and page template. The Billiard Factory team wrote the search copy, built the page and adapted the layout for other campaigns.</p>
           <Link className="pf-link" to="/work/landing-pages">See the campaign pages <span aria-hidden="true">→</span></Link>
@@ -234,6 +249,6 @@ export const WebsiteTeam = () => (
     }
     questions="Planning the handoff."
   >
-    <PublishingPractice />
+    <TeamOperations />
   </WebsitePage>
 );

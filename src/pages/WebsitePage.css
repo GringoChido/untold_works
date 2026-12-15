@@ -124,6 +124,7 @@
   .web-feature:hover img { transform: scale(1.015); }
 }
 .ws-evidence { margin-top: clamp(40px, 4vw, 62px); }
+.ws-evidence a + p { margin-top: 20px; }
 .ws-evidence h3 { max-width: 22ch; font-size: clamp(32px, 3.4vw, 52px); text-wrap: balance; }
 .ws-proof :is(.ws-evidence, .web-trace) .pf-link { display: flex; width: fit-content; margin-top: 5px; text-underline-offset: 4px; }
 .ws-questions { margin-bottom: 10px; }

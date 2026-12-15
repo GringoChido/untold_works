@@ -472,9 +472,9 @@
     "index": "03",
     "name": "Websites",
     "line": "Your site was built for a different internet.",
-    "pageLine": "Someone finds you on their phone. Can they book, buy or get an answer before they put it down?",
-    "aiLine": "I use AI to build a working preview early. You can try it on your phone while the big decisions are still open.",
-    "lead": "I write, design and build your site in English, Spanish or both. I connect it to the calendar, store or inbox your team uses and test what happens after the click.",
+    "pageLine": "A website should show the full scale of your organization and give the people behind it the tools to run it.",
+    "aiLine": "I use AI to prototype the design, organize content libraries and develop working software your teams can test before launch.",
+    "lead": "I design and build websites in English, Spanish or both, from the public pages to private sales portals and the back end that connects them to your business.",
     "thread": "Shoppable guides for Black Friday, Cyber Week and Holiday.",
     "help": [
       {

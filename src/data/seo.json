@@ -468,8 +468,8 @@
   }
  },
  "/websites/rebuild": {
-  "title": "Website Redesigns and Rebuilds | Joshua Semolik",
-  "description": "Decide what to keep, repair or rebuild. See how Joshua Semolik plans a website move, protects useful links and checks search traffic, inquiries and checkout.",
+  "title": "Website Redesigns and Platform Migrations | Joshua Semolik",
+  "description": "Consolidate multiple brands, redesign a corporate site or migrate a commerce platform. Plan the move across content, search, integrations and regional teams.",
   "type": "WebPage",
   "image": {
    "src": "/images/bf-table-finder.webp",
@@ -480,20 +480,20 @@
   }
  },
  "/websites/launch": {
-  "title": "First Websites and New Business Launches | Joshua Semolik",
-  "description": "Launch a new business with a clear offer, an original look and a website ready for orders, bookings or quotes. Try three examples and see the launch process.",
+  "title": "Corporate Website Builds and Sales Portals | Joshua Semolik",
+  "description": "Full corporate website builds for national construction companies, retail franchises and manufacturers, with project portfolios, sales portals and custom back ends.",
   "type": "WebPage",
   "image": {
-   "src": "/images/succabone-homepage-1200.webp",
-   "alt": "Succabone Supper Club’s homepage pairs a chef tying an apron with an invitation to check availability",
+   "src": "/images/coca-cola-femsa-card-1200.webp",
+   "alt": "Coca-Cola FEMSA audience diagram connecting journalists, shareholders and job seekers to corporate navigation",
    "width": 1200,
-   "height": 777,
+   "height": 675,
    "type": "image/webp"
   }
  },
  "/websites/musicians": {
-  "title": "Websites for Musicians and Artists | Joshua Semolik",
-  "description": "Build an artist site around your record, live set and tour. Explore release pages, films, press kits, ticket links and a mailing list your team controls.",
+  "title": "Artist, Label and Festival Websites | Joshua Semolik",
+  "description": "Websites for touring artists, record labels and festivals. Connect catalogs, film, ticketing, stores, press, archives and fan lists with team publishing tools.",
   "type": "WebPage",
   "image": {
    "src": "/images/lalah-made-in-chicago-live-1200.webp",
@@ -504,8 +504,8 @@
   }
  },
  "/websites/your-team": {
-  "title": "Website Training for In-House Teams | Joshua Semolik",
-  "description": "Learn to write, review, publish and correct a website offer in-house. Try an AI editing exercise and see the templates and training your team takes away.",
+  "title": "Website Operations, Portals and Training | Joshua Semolik",
+  "description": "Give departments, regional teams and dealers the tools to run a website together. Explore publishing systems, private portals, permissions and team training.",
   "type": "WebPage",
   "image": {
    "src": "/images/engine-room-studio-artwork-1200.webp",
@@ -517,7 +517,7 @@
  },
  "/websites": {
   "title": "Web Design, Rebuilds and Team Training | Joshua Semolik",
-  "description": "Website design, development and training in English and Spanish. See how Joshua Semolik builds and tests bookings, orders and inquiries from the first click.",
+  "description": "Website design, development and team training in English and Spanish. Explore corporate sites, sales portals, ecommerce, rebuilds and artist websites.",
   "type": "CollectionPage",
   "image": {
    "src": "/images/lalah-made-in-chicago-live-1200.webp",

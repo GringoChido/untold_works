@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { CustomerPath } from './WebsiteSamples';
+import { WebsitePlatform } from './WebsiteSamples';
 import { WebsiteActions, WebsiteClose, WebsiteMethod } from './WebsitePage';
 import { Footer } from '../components/Footer';
 import { Header } from '../components/Header';
@@ -61,7 +61,7 @@ const hoodIcons: Record<string, ReactNode> = {
 const email = {
   subject: 'A website project',
   action: 'Talk about your site',
-  brief: 'Send your current link or a few lines about what you’re launching. Tell me what a customer should be able to do, where it gets difficult today and any date we need to work back from.',
+  brief: 'Send a project brief, RFP or links to your current sites. Tell me which parts of the business the website will serve, the systems it needs to connect and the milestones on your calendar.',
 };
 
 export const Websites = () => {
@@ -78,7 +78,7 @@ export const Websites = () => {
         <section className="web-section" aria-labelledby="web-doors-title">
           <div className="web-head">
             <h2 id="web-doors-title">Where are you starting from?</h2>
-            <p>Choose a starting point to try an example, see my process and take a checklist, brief or prompt back to your team.</p>
+            <p>Explore the scope, design process, technology and team behind each kind of website.</p>
           </div>
           <ul className="web-door-grid">
             {webDoors.map((door) => (
@@ -95,42 +95,42 @@ export const Websites = () => {
           </ul>
         </section>
 
-        <CustomerPath />
+        <WebsitePlatform />
 
         <WebsiteMethod
-          title="Bring me a question your customers ask."
-          intro="“Can we get it by Friday?” might need a delivery estimate, a stock check or a call to the shop. I start with the person who answers that question today."
+          title="From the brand to the back end."
+          intro="I work with leadership, creative, sales and IT to figure out what the website needs to express, what it needs to do and who will run it across the organization."
           takeaway={{
-            title: 'A five-line website brief',
-            label: 'Copy the brief',
+            title: 'A brief for your leadership team',
+            label: 'Copy the website brief',
             lines: [
-              'Our best customer is looking for ___.',
-              'They usually find us through ___.',
-              'Before they commit, they ask ___.',
-              'On the site they should be able to ___.',
-              'After that, ___ needs to receive ___.',
+              'Which brands, divisions, regions and audiences are in scope?',
+              'What should the site show about the company that’s missing today?',
+              'What should customers, staff and partners be able to do?',
+              'Which systems and records must stay connected?',
+              'Who will own the site and approve each phase?',
             ],
           }}
           steps={[
             {
-              title: 'Decide what the site has to do.',
-              work: 'We trace a recent call, order or booking back to the link that started it. If you’re opening, we walk through the first one you want to receive. I sketch the pages and the work that happens offscreen.',
-              output: 'A site map, a list of connections to your existing tools and a clear scope for launch.',
+              title: 'Define the scope across departments.',
+              work: 'I review your brand, sites, content, business systems and reporting with the teams that own them. Together we decide which properties should share a platform, which need distinct identities and where private access belongs.',
+              output: 'A site map, a list of audiences and integrations, and a phased plan for design, content production and development.',
             },
             {
-              title: 'Try the hardest decision on a phone.',
-              work: 'I write the words, choose the type and images, then build the part that needs to earn someone’s trust. For a custom order, that might mean showing the finish up close and explaining what changes the price before asking for an email.',
-              output: 'A working preview with your offer in it. You can put it in a customer’s hands and watch where they hesitate.',
+              title: 'Create a visual language that travels.',
+              work: 'I direct the design, writing, photography and film. We see how the identity holds up across the homepage, a project library, a product collection and a regional office. Your people try the navigation in a working preview on desktop and mobile.',
+              output: 'Creative direction, a working prototype and a design system for your core page types.',
             },
             {
-              title: 'Connect both sides of the screen.',
-              work: 'I build out the pages, connect the forms, checkout or calendar and try the awkward cases. Can a keyboard user correct a missing field? What happens when the last seat sells? Does the right person get the request?',
-              output: 'A site your team has tried, with the test results and remaining decisions in front of you before approval.',
+              title: 'Build both sides of the website.',
+              work: 'I develop the public experience, content management tools and private portals. I work with IT on data sources and access, and with department leads on search, publishing, sales and service. We test each audience’s experience before launch.',
+              output: 'A working site, back end and integrations that your teams can review with their own material.',
             },
             {
-              title: 'Check what happens after launch.',
-              work: 'I check live links, search visibility and completed actions. We compare the inquiries people sent with the ones your team could act on. If the wrong jobs keep coming in, we might need a clearer service area beside the form.',
-              output: 'Access to the accounts, a guide to common edits and a first review of what to improve.',
+              title: 'Launch and transfer ownership.',
+              work: 'I plan the release with regional and department leads. We check accessibility, search, content migration and reporting. I train editors and administrators, then review how the site supports qualified sales, recruiting, audience growth and customer service.',
+              output: 'A coordinated rollout, training materials and a review schedule tied to the goals of each team.',
             },
           ]}
         />
@@ -141,7 +141,7 @@ export const Websites = () => {
               <p className="ws-kicker">Tools and skills · Under the hood</p>
               <h2 id="web-hood-title">What keeps it running.</h2>
             </div>
-            <p>I choose the tools around the work. If your staff already manages stock in Shopify, that’s where a sale should land. If you update one menu a week, I want to see how the chef changes it.</p>
+            <p>I map how the website connects to your business. A regional office can manage its own projects, a dealer can sign in for approved product files and a sales team can track inquiries in the CRM it already uses.</p>
           </div>
           <ul className="web-hood-grid">
             {underTheHood.map((item) => (
@@ -157,7 +157,7 @@ export const Websites = () => {
         <section className="web-section" aria-labelledby="web-ai-title">
           <div className="web-head">
             <h2 id="web-ai-title">Where does AI help?</h2>
-            <p>If the answer is always the same, I’d put it on the page. If a buyer needs help choosing between dozens of products, we can try a conversation.</p>
+            <p>I use AI in design and development, to organize extensive content libraries and to help visitors explore a catalog. We decide where firsthand knowledge and a human review are essential.</p>
           </div>
           <ul className="web-ai-grid">
             {aiSite.map((item) => (
@@ -172,32 +172,34 @@ export const Websites = () => {
         <section className="web-lang rb-band rb-band--teal" id="bilingual" aria-labelledby="web-lang-title">
           <div>
             <h2 className="ws-heading" id="web-lang-title">In English, Spanish or both.</h2>
-            <p className="ws-intro">I write for both audiences. Each language gets its own address. People can switch languages and stay on the same product. I carry their choice through the form, any error messages and the reply.</p>
+            <p className="ws-intro">I plan both languages across navigation, product libraries, regional offices, careers and support. Each version has its own address. Regional editors review terminology and visitors can switch languages without losing their place.</p>
           </div>
           <div className="web-lang-example">
-            <p className="ws-kicker">Example · Checking delivery</p>
+            <p className="ws-kicker">Example · Corporate navigation</p>
             <div>
-              <h3>“Do you deliver to my ZIP code?”</h3>
-              <p>We received your request. Our delivery team will email you in English by tomorrow.</p>
+              <h3>Explore our work</h3>
+              <p>Markets · Projects · Regional offices · Careers · Trade partners</p>
             </div>
             <div lang="es">
-              <h3>“¿Hacen entregas en mi zona?”</h3>
-              <p>Recibimos tu solicitud. Nuestro equipo de entregas te responderá en español por correo electrónico a más tardar mañana.</p>
+              <h3>Conoce nuestro trabajo</h3>
+              <p>Sectores · Proyectos · Oficinas regionales · Empleo · Proveedores y contratistas</p>
             </div>
           </div>
         </section>
 
         <section id="proof" className="ws-proof" aria-labelledby="proof-title">
           <p className="ws-kicker">The work behind it · Billiard Factory</p>
-          <h2 className="ws-heading" id="proof-title">The order arrived. Which ad brought it in?</h2>
+          <h2 className="ws-heading" id="proof-title">Retail, from the storefront to sales.</h2>
           <div className="web-trace">
             <div>
-              <h3>What went missing</h3>
-              <p>In the commerce work I directed, checkout was dropping the campaign source. The team could see an order and still have a hard time connecting it to the campaign.</p>
+              <h3>The customer experience</h3>
+              <p>I directed the storefront rebuild and move to Shopify Plus. Brady Stick and the Billiard Factory web team built the shopping experience, brought the catalog online and integrated checkout.</p>
+              <Link to="/work/off-storis" className="pf-link">Explore the storefront <span aria-hidden="true">→</span></Link>
             </div>
             <div>
-              <h3>What changed</h3>
-              <p>The team carried the first and latest campaign sources through the cart to the order, respecting visitor opt-outs. That’s why I check the record on the other side of the sale.</p>
+              <h3>The operation behind it</h3>
+              <p>I built Engine Room to organize campaigns, creative assets, dates and approvals. Campaign pages connect inquiries to sales through GoHighLevel. The web team also carried the first and latest campaign sources into the order, respecting visitor opt-outs.</p>
+              <Link to="/work/engine-room" className="pf-link">See how the team runs campaigns <span aria-hidden="true">→</span></Link>
               <Link to="/data-studio#change-shipped" className="pf-link">See the checkout change <span aria-hidden="true">→</span></Link>
             </div>
           </div>
