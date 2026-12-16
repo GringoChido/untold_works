@@ -1733,6 +1733,25 @@
    2048
   ]
  },
+ "studio-blue-portrait.jpg": {
+  "base": "studio-blue-portrait",
+  "width": 1200,
+  "height": 1484,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "studio-brownstone-steps.jpg": {
+  "base": "studio-brownstone-steps",
+  "width": 568,
+  "height": 740,
+  "widths": [
+   480,
+   568
+  ]
+ },
  "studio-camera-reach.jpg": {
   "base": "studio-camera-reach",
   "width": 1280,
@@ -1753,6 +1772,15 @@
    800,
    1200,
    1280
+  ]
+ },
+ "studio-camera-rig.jpg": {
+  "base": "studio-camera-rig",
+  "width": 735,
+  "height": 1101,
+  "widths": [
+   480,
+   735
   ]
  },
  "studio-cards-catalog.jpg": {
@@ -1777,6 +1805,16 @@
    1200,
    1600,
    2048
+  ]
+ },
+ "studio-chef-detail.png": {
+  "base": "studio-chef-detail",
+  "width": 1080,
+  "height": 1619,
+  "widths": [
+   480,
+   800,
+   1080
   ]
  },
  "studio-fe-corner-poster.jpg": {
@@ -1931,6 +1969,24 @@
    1280
   ]
  },
+ "studio-live-performance.jpg": {
+  "base": "studio-live-performance",
+  "width": 736,
+  "height": 1104,
+  "widths": [
+   480,
+   736
+  ]
+ },
+ "studio-miniature-set.png": {
+  "base": "studio-miniature-set",
+  "width": 735,
+  "height": 891,
+  "widths": [
+   480,
+   735
+  ]
+ },
  "studio-month-06.jpg": {
   "base": "studio-month-06",
   "width": 614,
@@ -1990,6 +2046,24 @@
    704
   ]
  },
+ "studio-ochre-backdrop.jpg": {
+  "base": "studio-ochre-backdrop",
+  "width": 736,
+  "height": 1308,
+  "widths": [
+   480,
+   736
+  ]
+ },
+ "studio-orange-set.jpg": {
+  "base": "studio-orange-set",
+  "width": 736,
+  "height": 932,
+  "widths": [
+   480,
+   736
+  ]
+ },
  "studio-paperboy-tile-poster.jpg": {
   "base": "studio-paperboy-tile-poster",
   "width": 1080,
@@ -1998,6 +2072,15 @@
    480,
    800,
    1080
+  ]
+ },
+ "studio-red-staircase.jpg": {
+  "base": "studio-red-staircase",
+  "width": 564,
+  "height": 846,
+  "widths": [
+   480,
+   564
   ]
  },
  "studio-reel-poster.jpg": {
@@ -2011,76 +2094,41 @@
    1280
   ]
  },
- "studio-service-car-window.jpg": {
-  "base": "studio-service-car-window",
-  "width": 2016,
-  "height": 1344,
+ "studio-rude-love-thing.png": {
+  "base": "studio-rude-love-thing",
+  "width": 881,
+  "height": 1517,
   "widths": [
    480,
    800,
-   1200,
-   1600,
-   2016
+   881
   ]
  },
- "studio-service-court.jpg": {
-  "base": "studio-service-court",
-  "width": 2048,
-  "height": 1360,
+ "studio-skatepark.jpg": {
+  "base": "studio-skatepark",
+  "width": 735,
+  "height": 897,
   "widths": [
    480,
-   800,
-   1200,
-   1600,
-   2048
+   735
   ]
  },
- "studio-service-elevated.jpg": {
-  "base": "studio-service-elevated",
-  "width": 2336,
-  "height": 1744,
+ "studio-sofa-portrait.png": {
+  "base": "studio-sofa-portrait",
+  "width": 736,
+  "height": 920,
   "widths": [
    480,
-   800,
-   1200,
-   1600,
-   2336
+   736
   ]
  },
- "studio-service-headphones.jpg": {
-  "base": "studio-service-headphones",
-  "width": 2336,
-  "height": 1744,
+ "studio-striped-fish.png": {
+  "base": "studio-striped-fish",
+  "width": 750,
+  "height": 1124,
   "widths": [
    480,
-   800,
-   1200,
-   1600,
-   2336
-  ]
- },
- "studio-service-proofs.jpg": {
-  "base": "studio-service-proofs",
-  "width": 2048,
-  "height": 1360,
-  "widths": [
-   480,
-   800,
-   1200,
-   1600,
-   2048
-  ]
- },
- "studio-service-rooftop.jpg": {
-  "base": "studio-service-rooftop",
-  "width": 2336,
-  "height": 1744,
-  "widths": [
-   480,
-   800,
-   1200,
-   1600,
-   2336
+   750
   ]
  },
  "studio-succabone-poster.jpg": {
@@ -2103,6 +2151,15 @@
    1200,
    1600,
    2206
+  ]
+ },
+ "studio-yellow-beanie.jpg": {
+  "base": "studio-yellow-beanie",
+  "width": 684,
+  "height": 798,
+  "widths": [
+   480,
+   684
   ]
  },
  "succabone-cocktails.jpg": {

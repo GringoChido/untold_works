@@ -5,25 +5,58 @@ import { FaqSchema, faqFor } from './Faq';
 import { studioMethod, studioServices, type StudioPath } from '../data/studioServices';
 import { STUDIO_BRIEF_HREF } from '../site';
 
-type Concept = { src: string; alt: string };
+type StudioPhoto = { src: string; alt: string };
 
-const concepts = {
+const photography = {
   '/studio/commercial': {
-    card: { src: 'studio-service-car-window.jpg', alt: 'A woman in cream sunglasses leans out of a burgundy car as a yellow cab passes' },
-    hero: { src: 'studio-service-elevated.jpg', alt: 'A sprinter in a billowing orange jacket races beneath an elevated train' },
-    caption: 'Sports campaign',
+    card: { src: 'studio-blue-portrait.jpg', alt: 'A man in a pinstriped cap sits between two lights on a midnight blue set' },
+    opening: [
+      { src: 'studio-live-performance.jpg', alt: 'A camera operator films a performance in amber light' },
+      { src: 'studio-camera-rig.jpg', alt: 'A camera monitor shows a man in a tan jacket framed against a city street' },
+    ],
+    direction: {
+      title: 'What does the first second say?',
+      text: 'Open tight on a grin and the audience feels the joke before they hear it. Pull back to two friends, a sofa and a boombox and they start to wonder what’s about to play. We try both openings in the storyboard before the shoot.',
+      frames: [
+        { src: 'studio-yellow-beanie.jpg', alt: 'A woman in a yellow beanie grins with her cheeks resting in her hands' },
+        { src: 'studio-sofa-portrait.png', alt: 'Two men lounge on a leather sofa beside a silver boombox in an otherwise empty studio' },
+      ],
+    },
   },
   '/studio/catalog': {
-    card: { src: 'studio-service-court.jpg', alt: 'A player plants a worn cream and vermilion high-top on the court as a basketball blurs past' },
-    hero: { src: 'studio-service-headphones.jpg', alt: 'A musician listens with eyes closed, light catching the brushed metal of his headphones' },
-    caption: 'Audio campaign',
+    card: { src: 'studio-skatepark.jpg', alt: 'A skateboarder kicks a striped sneaker toward the lens above a concrete bowl' },
+    opening: [
+      { src: 'studio-rude-love-thing.png', alt: 'A green bottle with a vermilion label hangs in a string bag full of limes' },
+    ],
+    direction: {
+      title: 'How big? How does it feel?',
+      text: 'The first fish reaches from the cook’s chest to his knees. In the second frame, you can pick out individual scales under the chef’s fingers. We plan the wide shot for size and the close shot for texture, so buyers can judge both.',
+      frames: [
+        { src: 'studio-striped-fish.png', alt: 'A cook holds a striped fish that reaches from chest to knees against a dark apron' },
+        { src: 'studio-chef-detail.png', alt: 'A close view of a chef’s tattooed hand holding a silver fish against a white jacket' },
+      ],
+    },
   },
   '/studio/every-month': {
-    card: { src: 'studio-service-proofs.jpg', alt: 'Two creatives laughing as they pick frames from a contact sheet' },
-    hero: { src: 'studio-service-rooftop.jpg', alt: 'A rooftop film shoot at sunset, with a model’s vermilion dress billowing across the city skyline' },
-    caption: 'Fashion shoot',
+    card: { src: 'studio-miniature-set.png', alt: 'Oversized hands arrange a miniature film crew and a red sofa on a turquoise set' },
+    opening: [
+      { src: 'studio-ochre-backdrop.jpg', alt: 'A wooden chair, clay pot and studio light stand on a rug in front of a painted ochre backdrop' },
+      { src: 'studio-orange-set.jpg', alt: 'A softbox overlooks an orange set with plants, a framed print and a round rug' },
+    ],
+    direction: {
+      title: 'A signature you can carry forward.',
+      text: 'Look at where the red goes. On the stoop it’s a stripe on a sneaker. On the staircase it fills the frame. Keep the denim and the seated pose, then let one accent color take over the next installment.',
+      frames: [
+        { src: 'studio-brownstone-steps.jpg', alt: 'A woman in dark denim and red and white sneakers sits on a brownstone stoop' },
+        { src: 'studio-red-staircase.jpg', alt: 'A woman in denim overalls and white sneakers sits between bright red railings' },
+      ],
+    },
   },
-} satisfies Record<StudioPath, { card: Concept; hero: Concept; caption: string }>;
+} satisfies Record<StudioPath, {
+  card: StudioPhoto;
+  opening: StudioPhoto[];
+  direction: { title: string; text: string; frames: [StudioPhoto, StudioPhoto] };
+}>;
 
 export function StudioActions() {
   return <div className="ps-actions">
@@ -43,7 +76,7 @@ export function StudioOffers() {
       {(Object.keys(studioServices) as StudioPath[]).map((path, i) => {
         const service = studioServices[path];
         return <Link key={path} to={path} className={`ps-offer ${service.plate}`} data-tile={path}>
-          <Img {...concepts[path].card} className="ps-photo" sizes="(max-width: 760px) 94vw, (min-width: 1440px) 421px, 30vw" />
+          <Img {...photography[path].card} className="ps-photo" sizes="(max-width: 760px) 94vw, (min-width: 1440px) 421px, 30vw" />
           <span className="ps-offer-text">
             <span className="ps-offer-n">0{i + 1} · Studio</span>
             <strong>{service.name}</strong>
@@ -53,12 +86,12 @@ export function StudioOffers() {
         </Link>;
       })}
     </div>
-    <p className="ps-credit">Studio concepts made with AI</p>
   </section>;
 }
 
 export function StudioScope({ path }: { path: StudioPath }) {
   const { name, title, lead, question, options, plate } = studioServices[path];
+  const { opening } = photography[path];
   const [choice, setChoice] = useState(0);
   const [, heading, approach, delivery] = options[choice];
   return <>
@@ -69,10 +102,13 @@ export function StudioScope({ path }: { path: StudioPath }) {
         <p className="ps-lead">{lead}</p>
         <StudioActions />
       </div>
-      <figure>
-        <Img {...concepts[path].hero} className="ps-photo" eager fetchPriority="high" sizes="(max-width: 850px) 94vw, (min-width: 1440px) 644px, 45vw" />
-        <figcaption className="ps-credit">{concepts[path].caption} concept made with AI</figcaption>
-      </figure>
+      <div className="ps-opening" data-service={path}>
+        {opening.map((photo, index) => <Img key={photo.src} {...photo} className="ps-photo" eager
+          fetchPriority={index === 0 ? 'high' : 'auto'}
+          sizes={opening.length === 1
+            ? '(max-width: 850px) 94vw, (min-width: 1440px) 644px, 45vw'
+            : '(max-width: 850px) 47vw, (min-width: 1440px) 322px, 23vw'} />)}
+      </div>
     </header>
     <section className="ps-scope" aria-labelledby="ps-scope-title">
       <div>
@@ -90,6 +126,23 @@ export function StudioScope({ path }: { path: StudioPath }) {
       </div>
     </section>
   </>;
+}
+
+function StudioDirection({ path }: { path: StudioPath }) {
+  const { title, text, frames } = photography[path].direction;
+  return <figure className="ps-direction">
+    <figcaption>
+      <p className="ps-label">Visual references</p>
+      <h3>{title}</h3>
+      <p>{text}</p>
+    </figcaption>
+    <div className="ps-frames" data-service={path}>
+      {frames.map((photo, i) => <Img key={photo.src} {...photo} className="ps-photo"
+        sizes={path === '/studio/commercial' && i === 1
+          ? '(max-width: 850px) 55vw, (min-width: 1440px) 476px, 34vw'
+          : '(max-width: 850px) 44vw, (min-width: 1440px) 358px, 25vw'} />)}
+    </div>
+  </figure>;
 }
 
 export function StudioProduction({ path }: { path?: StudioPath }) {
@@ -117,6 +170,7 @@ export function StudioProduction({ path }: { path?: StudioPath }) {
         <p className="ps-label">{tool}</p>
         <h3>{skill}</h3><p>{detail}</p>
       </li>)}</ul>
+      {path && <StudioDirection path={path} />}
     </section>
   </>;
 }

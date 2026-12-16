@@ -6,7 +6,30 @@ import { join } from 'node:path';
 const root = join(import.meta.dirname, '..');
 const destination = join(root, 'public/images');
 const manifestPath = join(root, 'src/data/images.json');
+// Reference photos are separate from the credited projects. Only the two
+// social captures need framing to exclude the player controls and border.
+const studioReferences = [
+  'studio-ochre-backdrop.jpg',
+  'studio-orange-set.jpg',
+  'studio-blue-portrait.jpg',
+  'studio-camera-rig.jpg',
+  'studio-live-performance.jpg',
+  'studio-yellow-beanie.jpg',
+  'studio-skatepark.jpg',
+  'studio-brownstone-steps.jpg',
+  'studio-red-staircase.jpg',
+  'studio-striped-fish.png',
+  'studio-chef-detail.png',
+  'studio-miniature-set.png',
+  'studio-sofa-portrait.png',
+  'studio-rude-love-thing.png',
+];
+const framing = {
+  'studio-yellow-beanie.jpg': { left: 31, top: 27, width: 684, height: 798 },
+  'studio-brownstone-steps.jpg': { left: 84, top: 180, width: 568, height: 740 },
+};
 const images = [
+  ...studioReferences.map(name => ['assets/studio/references/' + name, name.slice(0, -4), name]),
   ['assets/succabone/homepage.jpg', 'succabone-homepage', 'succabone-homepage.jpg'],
   ['assets/succabone/journal.jpg', 'succabone-journal', 'succabone-journal.jpg'],
   ['assets/succabone/inquiry-current.jpg', 'succabone-inquiry-current', 'succabone-inquiry-current.jpg'],
@@ -161,13 +184,6 @@ const images = [
   ['assets/films/blue-note-london-opening-night-poster.jpg', 'blue-note-london-opening-night-poster', 'blue-note-london-opening-night-poster.jpg'],
   ['assets/campaigns/clb-ooh-trestle-street.png', 'clb-ooh-trestle-street', 'clb-ooh-trestle-street.png'],  // The Studio, December 2026: frames and stills from Joshua's own Higgsfield account (see assets/README.md), and
   // a black-and-white frame from the R+R=NOW release film he directed, shot and edited, and first frames of the Studio loops.
-  // Six original AI concepts, one per Studio card or service header.
-  ['assets/studio/studio-service-car-window.jpg', 'studio-service-car-window', 'studio-service-car-window.jpg'],
-  ['assets/studio/studio-service-court.jpg', 'studio-service-court', 'studio-service-court.jpg'],
-  ['assets/studio/studio-service-proofs.jpg', 'studio-service-proofs', 'studio-service-proofs.jpg'],
-  ['assets/studio/studio-service-elevated.jpg', 'studio-service-elevated', 'studio-service-elevated.jpg'],
-  ['assets/studio/studio-service-headphones.jpg', 'studio-service-headphones', 'studio-service-headphones.jpg'],
-  ['assets/studio/studio-service-rooftop.jpg', 'studio-service-rooftop', 'studio-service-rooftop.jpg'],
   ['assets/studio/studio-reel-poster.jpg', 'studio-reel-poster', 'studio-reel-poster.jpg'],
   ['assets/studio/studio-paperboy-tile-poster.jpg', 'studio-paperboy-tile-poster', 'studio-paperboy-tile-poster.jpg'],
   ['assets/studio/studio-times-square-poster.jpg', 'studio-times-square-poster', 'studio-times-square-poster.jpg'],
@@ -241,13 +257,17 @@ await sharp({ create: { width: 1200, height: 750, channels: 3, background: '#1D2
 const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
 for (const [file, base, manifestKey] of images) {
   const image = sharp(join(root, file));
-  const { width, height } = await image.metadata();
+  const crop = framing[manifestKey];
+  if (crop) image.extract(crop);
+  const { width, height } = crop ?? await image.metadata();
+  const reference = studioReferences.includes(manifestKey);
+  if (reference) image.keepIccProfile();
   if (!width || !height) throw new Error(`Missing image dimensions: ${file}`);
   const widths = [...new Set([480, 800, 1200, 1600, 2400, Math.min(width, 2400)].filter((value) => value <= width))].sort((a, b) => a - b);
   for (const target of widths) {
-    await sharp(join(root, file))
+    await image.clone()
       .resize({ width: target, withoutEnlargement: true })
-      .webp({ quality: 82, effort: 5 })
+      .webp(reference ? { quality: 86, effort: 6, smartSubsample: true } : { quality: 82, effort: 5 })
       .toFile(join(destination, `${base}-${target}.webp`));
   }
   // Source photos stay in assets/; remove older oversized web copies so they

@@ -291,25 +291,32 @@ const pictureHash = (url) => {
 const distance = (a, b) => a.bits.reduce((sum, bit, i) => sum + (bit === b.bits[i] ? 0 : 1), 0);
 const colourGap = (a, b) => Math.max(...a.colour.map((value, i) => Math.abs(value - b.colour[i])));
 
-// Studio concepts get exactly one placement, even across a tile and its destination.
+// Studio references get exactly one placement, even across a tile and its destination.
 // Include every card and poster. Group the responsive sizes within each element.
 const artwork = [];
 for (const [route, page] of html) {
   for (const element of elementsIn(page)) {
     const versions = new Map(urlsIn(element).filter(isPicture).map(url => [base(url), url]));
-    for (const [name, url] of versions) artwork.push({ route, name, url, concept: element.includes('class="ps-photo"') });
+    for (const [name, url] of versions) artwork.push({ route, name, url, reference: element.includes('class="ps-photo"') });
   }
 }
-const concepts = artwork.filter(image => image.concept);
-if (concepts.length !== 6) fail('Studio needs six individual concepts');
-for (const concept of concepts) {
-  const look = await pictureHash(concept.url);
-  if (!look) { fail('Cannot read Studio image ' + concept.url); continue; }
+const references = artwork.filter(image => image.reference);
+const studioPlacements = {
+  '/studio': ['blue-portrait', 'skatepark', 'miniature-set'],
+  '/studio/commercial': ['live-performance', 'camera-rig', 'yellow-beanie', 'sofa-portrait'],
+  '/studio/catalog': ['rude-love-thing', 'striped-fish', 'chef-detail'],
+  '/studio/every-month': ['ochre-backdrop', 'orange-set', 'brownstone-steps', 'red-staircase'],
+};
+if (references.length !== 14) fail('Studio needs fourteen individual references');
+if (artwork.some(image => image.name.startsWith('studio-service-'))) fail('A retired Studio concept is still in use');
+for (const reference of references) {
+  const look = await pictureHash(reference.url);
+  if (!look) { fail('Cannot read Studio image ' + reference.url); continue; }
   for (const other of artwork) {
-    if (other === concept) continue;
+    if (other === reference) continue;
     const match = await pictureHash(other.url);
-    if (other.name === concept.name || (match && distance(look, match) <= 12 && colourGap(look, match) <= 16)) {
-      fail(`Studio image ${concept.name} on ${concept.route} repeated as ${other.name} on ${other.route}`);
+    if (other.name === reference.name || (match && distance(look, match) <= 12 && colourGap(look, match) <= 16)) {
+      fail(`Studio image ${reference.name} on ${reference.route} repeated as ${other.name} on ${other.route}`);
     }
   }
 }
@@ -597,9 +604,15 @@ for (const route of ['/studio', ...Object.keys(studioServices)]) {
   if (offsets.some((at, i) => at < 0 || (i && at <= offsets[i - 1]))) fail(route + ': expected offer, process, tools, work, questions and brief in order');
   const beforeProof = body.slice(0, offsets[3]);
   const opening = body.slice(0, offsets[1]);
-  expectIn(opening, 'concept' + (route === '/studio' ? 's' : '') + ' made with AI', route);
-  const photos = opening.match(/<img\b[^>]*class="ps-photo"[^>]*>/g) ?? [];
-  if (photos.length !== (route === '/studio' ? 3 : 1) || photos.some(photo => !/src="[^"]+\.webp"/.test(photo) || !/alt="[^"]+"/.test(photo))) fail(route + ': expected a photographic still for each Studio offer');
+  const expected = studioPlacements[route];
+  const openingCount = route === '/studio' ? expected.length : expected.length - 2;
+  const photos = beforeProof.match(/<img\b[^>]*class="ps-photo"[^>]*>/g) ?? [];
+  if (photos.length !== expected.length || photos.some((photo, i) =>
+    !photo.includes('src="/images/studio-' + expected[i] + '-') || !/srcset="[^"]+\.webp /.test(photo) || !/alt="[^"]+"/.test(photo))) {
+    fail(route + ': check the Studio reference photos, their order, responsive sizes and descriptions');
+  }
+  if ((opening.match(/class="ps-photo"/g) ?? []).length !== openingCount) fail(route + ': incorrect opening photos');
+  if (route !== '/studio') expectIn(body.slice(offsets[2], offsets[3]), 'Visual references', route);
   if (/href="\/work\/|<video\b|C\.L\. Bailey|Succabone|Billiard Factory|Hathaway/i.test(beforeProof)) fail(route + ': examples and client work belong after skills');
   if ((beforeProof.match(/class="ps-output"/g) ?? []).length !== 4) fail(route + ': each production stage needs an output');
   for (const phrase of ['Tools and skills', 'Higgsfield', 'Start a brief']) expectIn(decode(beforeProof), phrase, route);
