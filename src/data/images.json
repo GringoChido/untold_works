@@ -2529,5 +2529,106 @@
    1600,
    1920
   ]
+ },
+ "web-scene-desktop.jpg": {
+  "base": "web-scene-desktop",
+  "width": 1000,
+  "height": 1108,
+  "widths": [
+   480,
+   800,
+   1000
+  ]
+ },
+ "web-scene-flight.jpg": {
+  "base": "web-scene-flight",
+  "width": 1125,
+  "height": 1500,
+  "widths": [
+   480,
+   800,
+   1125
+  ]
+ },
+ "web-scene-outdoors.jpg": {
+  "base": "web-scene-outdoors",
+  "width": 736,
+  "height": 841,
+  "widths": [
+   480,
+   736
+  ]
+ },
+ "web-scene-phone.jpg": {
+  "base": "web-scene-phone",
+  "width": 960,
+  "height": 1186,
+  "widths": [
+   480,
+   800,
+   960
+  ]
+ },
+ "web-scene-review.jpg": {
+  "base": "web-scene-review",
+  "width": 1200,
+  "height": 900,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "web-scene-tablet.jpg": {
+  "base": "web-scene-tablet",
+  "width": 736,
+  "height": 920,
+  "widths": [
+   480,
+   736
+  ]
+ },
+ "web-view-clb-identity.png": {
+  "base": "web-view-clb-identity",
+  "width": 1080,
+  "height": 810,
+  "widths": [
+   480,
+   800,
+   1080
+  ]
+ },
+ "web-view-color-of-noize.png": {
+  "base": "web-view-color-of-noize",
+  "width": 1440,
+  "height": 810,
+  "widths": [
+   480,
+   800,
+   1200,
+   1440
+  ]
+ },
+ "web-view-holiday-guide.png": {
+  "base": "web-view-holiday-guide",
+  "width": 1300,
+  "height": 816,
+  "widths": [
+   480,
+   800,
+   1200,
+   1300
+  ]
+ },
+ "web-view-succabone-chefs.png": {
+  "base": "web-view-succabone-chefs",
+  "width": 1320,
+  "height": 825,
+  "widths": [
+   480,
+   800,
+   1200,
+   1320
+  ]
  }
 }

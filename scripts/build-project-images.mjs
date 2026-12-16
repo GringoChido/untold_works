@@ -28,7 +28,22 @@ const framing = {
   'studio-yellow-beanie.jpg': { left: 31, top: 27, width: 684, height: 798 },
   'studio-brownstone-steps.jpg': { left: 84, top: 180, width: 568, height: 740 },
 };
+// Device photos and screen captures stay separate so the website can project
+// the real interface into each display without redrawing the client artwork.
+const deviceImages = [
+  'web-scene-tablet.jpg',
+  'web-scene-desktop.jpg',
+  'web-scene-flight.jpg',
+  'web-scene-review.jpg',
+  'web-scene-phone.jpg',
+  'web-scene-outdoors.jpg',
+  'web-view-clb-identity.png',
+  'web-view-color-of-noize.png',
+  'web-view-holiday-guide.png',
+  'web-view-succabone-chefs.png',
+];
 const images = [
+  ...deviceImages.map(name => ['assets/websites/devices/' + name, name.slice(0, -4), name]),
   ...studioReferences.map(name => ['assets/studio/references/' + name, name.slice(0, -4), name]),
   ['assets/succabone/homepage.jpg', 'succabone-homepage', 'succabone-homepage.jpg'],
   ['assets/succabone/journal.jpg', 'succabone-journal', 'succabone-journal.jpg'],
@@ -260,7 +275,7 @@ for (const [file, base, manifestKey] of images) {
   const crop = framing[manifestKey];
   if (crop) image.extract(crop);
   const { width, height } = crop ?? await image.metadata();
-  const reference = studioReferences.includes(manifestKey);
+  const reference = studioReferences.includes(manifestKey) || deviceImages.includes(manifestKey);
   if (reference) image.keepIccProfile();
   if (!width || !height) throw new Error(`Missing image dimensions: ${file}`);
   const widths = [...new Set([480, 800, 1200, 1600, 2400, Math.min(width, 2400)].filter((value) => value <= width))].sort((a, b) => a - b);

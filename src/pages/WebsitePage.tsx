@@ -16,11 +16,15 @@ type WebPath = '/websites' | typeof webDoors[number]['to'];
 type Email = { subject: string; action: string; brief: string };
 const emailLink = (subject: string) => `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}`;
 
-export function WebsiteActions({ email }: { email: Email }) {
+export function WebsiteActions({ email, showWork = false }: { email: Email; showWork?: boolean }) {
+  const processLink = <Link className="pf-link" to="#process">How I work <span aria-hidden="true">↓</span></Link>;
   return (
     <div className="ws-actions">
       <a className="pf-btn" href={emailLink(email.subject)}>{email.action} <span aria-hidden="true">↗</span></a>
-      <Link className="pf-link" to="#process">How I work <span aria-hidden="true">↓</span></Link>
+      {showWork ? <span className="ws-action-links">
+        {processLink}
+        <Link className="pf-link" to="#proof">See the work <span aria-hidden="true">↓</span></Link>
+      </span> : processLink}
     </div>
   );
 }

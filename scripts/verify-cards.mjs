@@ -489,6 +489,24 @@ for (const route of ['/work', '/about', '/contact', '/resume', '/data-studio', '
   const hood = web.match(/<section[^>]*id="under-the-hood"[\s\S]*?<\/section>/)?.[0] ?? '';
   for (const title of ['Creative', 'Code and integrations', 'Hosting', 'Domains and email', 'Security', 'Commerce and payments', 'Sales and partner portals', 'Maintenance']) if (!hood.includes('<h3>' + title + '</h3>')) fail('/websites under the hood: missing ' + title);
   const evidence = mainOf(web).split('id="proof"')[1]?.split('class="ws-questions"')[0] ?? '';
+  // Each supplied device in the proof section gets a distinct screen and its own case link.
+  const devices = {
+    tablet: ['web-view-clb-identity', '/work/c-l-bailey-brand-bible'],
+    phone: ['lalah-mic-mobile-room', '/work/lalah-hathaway'],
+    flight: ['web-view-holiday-guide', '/work/holiday-gift-guide'],
+    desktop: ['web-view-color-of-noize', '/work/artist-sites#derrick-hodge'],
+    review: ['marketing-engine-home-field-assets', '/work/engine-room'],
+    outdoors: ['web-view-succabone-chefs', '/work/succabone-supper-club'],
+  };
+  const gallery = evidence.match(/<ul class="wd-grid">([\s\S]*?)<\/ul>/)?.[1] ?? '';
+  const examples = gallery.match(/<li>[\s\S]*?<\/li>/g) ?? [];
+  if (examples.length !== Object.keys(devices).length) fail('/websites: expected six device examples');
+  for (const [device, [screen, project]] of Object.entries(devices)) {
+    const example = examples.find(item => item.includes('data-scene="' + device + '"')) ?? '';
+    const sources = [...example.matchAll(/<img\b[^>]*src="([^"]+)"/g)].map(match => base(match[1]));
+    if (sources.length !== 2 || sources[0] !== 'web-scene-' + device || sources[1] !== screen) fail('/websites: incorrect capture for ' + device);
+    for (const token of ['href="' + project + '"', 'aria-haspopup="dialog"', 'matrix3d(', 'polygon(']) expectIn(example, token, '/websites ' + device);
+  }
   for (const to of ['/work/off-storis', '/work/lalah-hathaway', '/work/succabone-supper-club', '/data-studio#change-shipped']) if (!evidence.includes('href="' + to + '"')) fail('/websites: needs proof from ' + to);
   // December 9, 2026 (Joshua: sell bilingual EN/ES sites outright, "YES").
   for (const phrase of ['In English, Spanish or both.', 'Encuentra un equipo cerca de ti', 'hablar en español con el equipo local']) expectIn(webText, phrase, '/websites');

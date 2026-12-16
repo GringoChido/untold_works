@@ -1,5 +1,6 @@
 /* Stop 03, Websites: four doors in the visitor's words, everything a site needs to run, what makes it an AI site, then English and Spanish. */
 .web-section { padding-top: clamp(36px, 4.5vw, 64px); }
+.ws-action-links { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 24px; }
 .web-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px clamp(24px, 4vw, 64px); align-items: end; padding-top: 18px; border-top: 2px solid var(--ink); }
 .web-head h2 { margin: 0; font-size: clamp(40px, 5.4vw, 80px); font-weight: 850; font-stretch: 78%; line-height: .92; letter-spacing: -.03em; text-wrap: balance; }
 .web-head p { margin: 0; max-width: 46ch; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.5; }

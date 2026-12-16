@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { WebsitePlatform } from './WebsiteSamples';
 import { WebsiteActions, WebsiteClose, WebsiteMethod } from './WebsitePage';
+import { WebsiteDevices } from '../components/WebsiteDevices';
 import { WebsiteScreens } from '../components/WebsiteScreens';
 import { Footer } from '../components/Footer';
 import { Header } from '../components/Header';
@@ -74,7 +75,7 @@ export const Websites = () => {
     <Layout className="web-service stop-page">
       <Header crumbs={[{ label: 'Work', to: '/work' }, { label: stop.name }]} />
       <main id="main" className="flex flex-col">
-        <StopHeader stop={stop}><WebsiteActions email={email} /></StopHeader>
+        <StopHeader stop={stop}><WebsiteActions email={email} showWork /></StopHeader>
 
         <section className="web-section" aria-labelledby="web-doors-title">
           <div className="web-head">
@@ -193,7 +194,8 @@ export const Websites = () => {
           </div>
         </section>
 
-        <section id="proof" className="ws-proof" aria-labelledby="proof-title">
+        <section id="proof" className="ws-proof" aria-labelledby="devices-title">
+          <WebsiteDevices />
           <p className="ws-kicker">The work behind it · Billiard Factory</p>
           <h2 className="ws-heading" id="proof-title">Retail, from the storefront to sales.</h2>
           <div className="web-trace">
