@@ -11,37 +11,6 @@
    2102
   ]
  },
- "bf-archive-barstool-2000.webp": {
-  "base": "bf-archive-barstool-2000",
-  "width": 1200,
-  "height": 807,
-  "widths": [
-   480,
-   800,
-   1200
-  ]
- },
- "bf-archive-billiard-2000.webp": {
-  "base": "bf-archive-billiard-2000",
-  "width": 1200,
-  "height": 807,
-  "widths": [
-   480,
-   800,
-   1200
-  ]
- },
- "bf-archive-shop-floor.jpg": {
-  "base": "bf-archive-shop-floor",
-  "width": 1400,
-  "height": 1056,
-  "widths": [
-   480,
-   800,
-   1200,
-   1400
-  ]
- },
  "bf-fall-light.webp": {
   "base": "bf-fall-light",
   "width": 1100,
@@ -868,6 +837,33 @@
    800,
    1200,
    1280
+  ]
+ },
+ "femsa-history-1991.jpg": {
+  "base": "femsa-history-1991",
+  "width": 568,
+  "height": 568,
+  "widths": [
+   480,
+   568
+  ]
+ },
+ "femsa-history-2012.jpg": {
+  "base": "femsa-history-2012",
+  "width": 568,
+  "height": 568,
+  "widths": [
+   480,
+   568
+  ]
+ },
+ "femsa-history-2013.jpg": {
+  "base": "femsa-history-2013",
+  "width": 568,
+  "height": 568,
+  "widths": [
+   480,
+   568
   ]
  },
  "financing-page.jpg": {

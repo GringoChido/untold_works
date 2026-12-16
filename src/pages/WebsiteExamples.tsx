@@ -9,17 +9,21 @@ export function RebuildExample() {
         <p>Imagine two firms joining forces. A buyer who searches for either name still needs to recognize the people and work they know. I’d give the new company a shared identity and bring both portfolios into one searchable library.</p>
         <p>I’d move the sites in stages, keeping familiar links useful and connecting each account to the right team. We’d track inquiries under both former names to see where customers still need help finding their way.</p>
       </div>
-      <figure className="ws-brand-archive">
-        <div>
-          <Img src="bf-archive-shop-floor.jpg" sizes="(max-width: 479px) 92vw, (max-width: 899px) 61vw, (min-width: 1440px) 440px, 31vw"
-            alt="Billiard Factory founder Larry Stick talking with two people under rows of billiard lamps" />
-          <Img src="bf-archive-billiard-2000.webp" sizes="(max-width: 479px) 46vw, (max-width: 899px) 31vw, (min-width: 1440px) 220px, 16vw"
-            alt="The Billiard Factory, Gameroom Furniture" />
-          <Img src="bf-archive-barstool-2000.webp" sizes="(max-width: 479px) 46vw, (max-width: 899px) 31vw, (min-width: 1440px) 220px, 16vw"
-            alt="The Barstool Factory, Gameroom Furniture" />
-        </div>
-        <figcaption><strong>Billiard Factory archive</strong> <span>1970s showroom · 2000 website logos</span></figcaption>
-      </figure>
+      <a className="ws-history" href="https://coca-colafemsa.com/en/about-us/history.html" target="_blank" rel="noopener noreferrer">
+        <ol>
+          {[
+            ['1991', 'Coca-Cola bottles in a red delivery crate'],
+            ['2012', 'A worker inspects cartons on the Santa Clara dairy line'],
+            ['2013', 'A driver opens a Coca-Cola FEMSA truck in Brazil'],
+          ].map(([year, alt]) => (
+            <li key={year}>
+              <Img src={`femsa-history-${year}.jpg`} sizes="(max-width: 899px) 32vw, (min-width: 1440px) 230px, 16vw" alt={alt} />
+              <b>{year}</b>
+            </li>
+          ))}
+        </ol>
+        <span>See Coca-Cola FEMSA’s timeline <span aria-hidden="true">↗</span></span>
+      </a>
     </aside>
   );
 }

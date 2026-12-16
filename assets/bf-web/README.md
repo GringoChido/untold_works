@@ -1,5 +1,3 @@
 Seasonal Billiard Factory website visuals supplied from the BF Web repository at commit ad90904 (October 3, 2026), under src/assets/img/home/fall/. These are AI-assisted product-room visualizations used by the live storefront, not documentary photographs of finished showroom installations. Retain source files here; responsive copies are generated into public/images by scripts/build-project-images.mjs.
 
 The bf-showroom photos come from bf-web-ux/src/assets/img/stores/ (san-antonio.jpg, scottsdale-az.jpg and las-vegas-nv.jpg). They are restored exterior images. The “Come play in” series on Your Team illustrates a local campaign concept.
-
-The Rebuild example uses three restored archive assets from bf-web-ux at 6370f7b57, as presented on https://billiardfactory.com/our-purpose. Under src/assets/img/, story/since-1975/shopfloor-talk-1400.jpg shows founder Larry Stick on the shop floor. The sister brands’ 2000 website marks come from about/archive/logo-2000-billiard.webp and about/archive/logo-2000-barstool.webp. The accompanying merger scenario is hypothetical.
