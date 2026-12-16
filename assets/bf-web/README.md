@@ -1,1 +1,3 @@
 Seasonal Billiard Factory website visuals supplied from the BF Web repository at commit ad90904 (October 3, 2026), under src/assets/img/home/fall/. These are AI-assisted product-room visualizations used by the live storefront, not documentary photographs of finished showroom installations. Retain source files here; responsive copies are generated into public/images by scripts/build-project-images.mjs.
+
+The bf-showroom photos come from bf-web-ux/src/assets/img/stores/ (san-antonio.jpg, scottsdale-az.jpg and las-vegas-nv.jpg). They are restored exterior images. The “Come play in” series on Your Team illustrates a local campaign concept.

@@ -75,6 +75,42 @@
    2400
   ]
  },
+ "bf-showroom-las-vegas-nv.jpg": {
+  "base": "bf-showroom-las-vegas-nv",
+  "width": 2000,
+  "height": 857,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ]
+ },
+ "bf-showroom-san-antonio.jpg": {
+  "base": "bf-showroom-san-antonio",
+  "width": 2000,
+  "height": 857,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ]
+ },
+ "bf-showroom-scottsdale-az.jpg": {
+  "base": "bf-showroom-scottsdale-az",
+  "width": 2000,
+  "height": 857,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2000
+  ]
+ },
  "bf-viking-room.jpg": {
   "base": "bf-viking-room",
   "width": 2400,

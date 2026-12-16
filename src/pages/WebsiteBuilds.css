@@ -18,6 +18,41 @@
 .ws-festival img { display: block; width: 100%; height: auto; }
 .ws-festival > span { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 10px; }
 .ws-festival:is(:hover, :focus-visible) > span { text-decoration: underline; text-underline-offset: 4px; }
+.ws-local-campaign { container-type: inline-size; display: grid; gap: 5px; }
+.ws-local-campaign > div {
+  position: relative;
+  aspect-ratio: 4.25;
+  background: #113a2e;
+  color: #fff9ea;
+}
+.ws-local-campaign img {
+  position: absolute;
+  right: 0;
+  width: 74%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 10%;
+}
+.ws-local-campaign span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  padding-left: 5%;
+  background: linear-gradient(90deg, #113a2e 26%, rgb(17 58 46 / 85%) 35%, transparent 58%);
+  font-size: 6.7cqi;
+  font-stretch: 80%;
+  font-weight: 840;
+  letter-spacing: -.025em;
+  line-height: 1;
+}
+.ws-local-campaign small {
+  margin-bottom: 1cqi;
+  font-size: max(10px, 2.2cqi);
+  font-weight: 720;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
 .ws-build .ws-sheet { padding: clamp(20px, 2.2vw, 34px); }
 .ws-build .ws-sheet h3 { font-size: clamp(30px, 8.6cqi, 46px); }
 .ws-build-scope {

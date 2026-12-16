@@ -57,21 +57,19 @@ export function TeamExample() {
         <p>For a national rollout, I’d connect the public website to a private portal for operators. The brand team would set the creative direction and terms. Local teams could choose where to participate and publish the right offer for each location.</p>
         <p>Before launch, a regional lead could see which locations were ready. After launch, the team could follow inquiries into the sales system, compare results and reuse the campaign structure across the network.</p>
       </div>
-      <svg viewBox="0 0 520 225" aria-hidden="true">
-        <rect width="520" height="225" fill="#d8b47f" />
-        <circle cx="265" cy="135" r="122" fill="#c96e48" />
-        <path d="M0 193h520v32H0z" fill="#1f1f1b" />
-        {['#2a5c5f', '#6b1e2f', '#1f1f1b'].map((color, i) => (
-          <g key={color} transform={`translate(${18 + i * 166} ${i === 1 ? 36 : 64})`}>
-            <rect width="152" height="157" fill="#f2ebdd" />
-            <path d="M8 8h136v31H8zm4 78h71v64H12zm80 0h48v80H92z" fill={color} />
-            <path d="M20 117l25-25m-12 38l34-34m33 26v13" stroke="#f2ebdd" strokeWidth="4" />
-            {Array.from({ length: 8 }, (_, j) => (
-              <path key={j} transform={`translate(${j * 19})`} d="M0 45h19v20a9.5 9.5 0 0 1-19 0Z" fill={j % 2 ? '#c96e48' : color} />
-            ))}
-          </g>
+      <div className="ws-local-campaign" role="img"
+        aria-label="Campaign concept with the line “Come play in” paired with Billiard Factory showrooms in San Antonio, Scottsdale and Las Vegas.">
+        {[
+          ['San Antonio', 'bf-showroom-san-antonio.jpg'],
+          ['Scottsdale', 'bf-showroom-scottsdale-az.jpg'],
+          ['Las Vegas', 'bf-showroom-las-vegas-nv.jpg'],
+        ].map(([city, src]) => (
+          <div key={city}>
+            <Img src={src} alt="" sizes="(max-width: 899px) 70vw, (min-width: 1440px) 390px, 27vw" />
+            <span><small>Come play in</small>{city}</span>
+          </div>
         ))}
-      </svg>
+      </div>
     </aside>
   );
 }
