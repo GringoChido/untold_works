@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { webDoors } from '../data/websites';
+import images from '../data/images.json';
 import { Img } from './Img';
 import './WebsiteDevices.css';
 
@@ -180,6 +181,17 @@ const rebuildExamples = [
   { device: rebuildDevices.commerce, label: 'Billiard Factory · Shopify Plus migration', to: '/work/off-storis' },
 ] as const;
 
+// Keep the viewer controls in place while the full capture downloads.
+function viewerSize(screen: string) {
+  const image = images[screen as keyof typeof images];
+  if (!image || !('width' in image)) return;
+  const { width, height } = image;
+  return {
+    width: `min(${width}px, 94vw, (94dvh - 64px) * ${width / height})`,
+    aspectRatio: `${width} / ${height}`,
+  };
+}
+
 export function BuildScreen({ index, rebuild = false }: { index: number; rebuild?: boolean }) {
   const item = (rebuild ? rebuildExamples : platformExamples)[index];
   const viewer = useRef<HTMLDialogElement>(null);
@@ -202,7 +214,7 @@ export function BuildScreen({ index, rebuild = false }: { index: number; rebuild
         {expanded && <Link to={item.to}>View project <span aria-hidden="true">→</span></Link>}
         <button type="button" onClick={() => viewer.current?.close()}>Close ✕</button>
       </div>
-      {expanded && <Img className="wd-capture" src={screen} alt={item.label} sizes="94vw" eager />}
+      {expanded && <Img className="wd-capture" src={screen} alt={item.label} style={viewerSize(screen)} sizes="94vw" eager />}
     </dialog>
   </>;
 }
