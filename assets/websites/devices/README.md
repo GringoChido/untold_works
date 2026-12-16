@@ -25,3 +25,13 @@ Each choice opens a separate project capture with a link to the work and credits
 | Reintroduce the brand | `web-scene-reading.jpg` · Joshua’s original `38cdbc6b0f022a0450b12600e5698ec5.jpg` | Second Son Productions site preview, Derrick Hodge’s profile. The expanded view opens `web-view-ssp-hodge.png`, captured from `secondson-site/artists/derrick-hodge.html` at `029ef5e`, 780 × 1040 at 2×. The card uses a single browser render, `web-scene-ssp-ipad.png`, with the display fitted to the original iPad and the photo framed from y=210 to y=1290. |
 | Unify the experience | `web-scene-street.png` · phone | [C.L. Bailey collections](https://clbailey.com/en/collections), 390 × 844 at 2×. |
 | Replace aging technology | `web-scene-oak.png` · laptop | Billiard Factory, Skylar product page. `bf-web/docs/readme/pdp.jpg` at `dabfcea91`, 1440 × 900. Joshua directed the rebuild. Brady Stick and the Billiard Factory web team built it. |
+
+## Launch · What’s driving the launch?
+
+Joshua supplied the three device settings as screenshots on December 16, 2026. Each card uses one browser render so its screens and hardware stay aligned during loading. The viewer opens the original browser captures and links to the project credits.
+
+| Priority | Setting | Project capture |
+| --- | --- | --- |
+| Reposition the brand | Phone · 9.44.33 a.m. | `web-view-succabone-invitation.png` · Succabone Supper Club, the invitation at `#menus` on the homepage. Local `colonial-supper-club` at `2482afd`, 390 × 757 at 2×. Project imagery includes supplied and AI-assisted work. See the case for direction and attribution. |
+| Expand into new markets | Tablet and phone · 9.43.59 a.m. | `web-view-clb-home-en.png` · C.L. Bailey [English homepage](https://clbailey.com/en), 834 × 1210. `web-view-clb-new-es.png` · [Spanish homepage](https://clbailey.com/es), Novedades selected, 390 × 784 at 2×. |
+| Connect sales and service | Laptop · 9.45.32 a.m. | `web-view-bf-trade.png` · Billiard Factory Designer Registration, 1366 × 900, from the local storefront build at `bf-web/_site/designer-registration.html`. Joshua directed the storefront rebuild. Brady Stick and the Billiard Factory web team built it. |

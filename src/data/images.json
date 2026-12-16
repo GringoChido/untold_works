@@ -2530,6 +2530,29 @@
    1920
   ]
  },
+ "web-scene-bf-trade.png": {
+  "base": "web-scene-bf-trade",
+  "width": 1760,
+  "height": 1584,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   1760
+  ]
+ },
+ "web-scene-clb-bilingual.png": {
+  "base": "web-scene-clb-bilingual",
+  "width": 1500,
+  "height": 1350,
+  "widths": [
+   480,
+   800,
+   1200,
+   1500
+  ]
+ },
  "web-scene-desktop.jpg": {
   "base": "web-scene-desktop",
   "width": 1000,
@@ -2611,6 +2634,17 @@
    1536
   ]
  },
+ "web-scene-succabone-phone.png": {
+  "base": "web-scene-succabone-phone",
+  "width": 1560,
+  "height": 1404,
+  "widths": [
+   480,
+   800,
+   1200,
+   1560
+  ]
+ },
  "web-scene-tablet.jpg": {
   "base": "web-scene-tablet",
   "width": 736,
@@ -2631,6 +2665,17 @@
    1440
   ]
  },
+ "web-view-bf-trade.png": {
+  "base": "web-view-bf-trade",
+  "width": 1366,
+  "height": 900,
+  "widths": [
+   480,
+   800,
+   1200,
+   1366
+  ]
+ },
  "web-view-clb-collections.png": {
   "base": "web-view-clb-collections",
   "width": 780,
@@ -2638,6 +2683,16 @@
   "widths": [
    480,
    780
+  ]
+ },
+ "web-view-clb-home-en.png": {
+  "base": "web-view-clb-home-en",
+  "width": 834,
+  "height": 1210,
+  "widths": [
+   480,
+   800,
+   834
   ]
  },
  "web-view-clb-identity.png": {
@@ -2648,6 +2703,15 @@
    480,
    800,
    1080
+  ]
+ },
+ "web-view-clb-new-es.png": {
+  "base": "web-view-clb-new-es",
+  "width": 780,
+  "height": 1568,
+  "widths": [
+   480,
+   780
   ]
  },
  "web-view-color-of-noize.png": {
@@ -2692,6 +2756,15 @@
    800,
    1200,
    1320
+  ]
+ },
+ "web-view-succabone-invitation.png": {
+  "base": "web-view-succabone-invitation",
+  "width": 780,
+  "height": 1514,
+  "widths": [
+   480,
+   780
   ]
  },
  "web-view-untold-studio.png": {

@@ -496,7 +496,14 @@ for (const route of ['/work', '/about', '/contact', '/resume', '/data-studio', '
   const launchBody = mainOf(html.get('/websites/launch') ?? '');
   const launch = decode(launchBody);
   for (const fact of ['Reposition the brand', 'Expand into new markets', 'Connect sales and service', 'private portals', 'custom back end', 'Ingenia', 'order screens are prototypes']) expectIn(launch, fact, '/websites/launch');
-  if (/print shop|weekend classes|first website|supper club/i.test(launch)) fail('/websites/launch: keep the focus on full corporate builds');
+  // Succabone belongs in the project caption. The offer still leads with corporate launches.
+  const launchArt = launchBody.split('class="ws-sample ')[1]?.split('id="process"')[0] ?? '';
+  const launchImages = [...launchArt.matchAll(/<img\b[^>]*src="([^"]+)"/g)];
+  if (launchImages.length !== 1 || base(launchImages[0][1]) !== 'web-scene-succabone-phone') fail('/websites/launch: show the Succabone phone for brand positioning');
+  expectIn(launchArt, 'aria-haspopup="dialog"', '/websites/launch screen viewer');
+  expectIn(launchArt, 'Succabone Supper Club', '/websites/launch brand example');
+  const launchCopy = decode(launchBody.replace(/<button\b[^>]*class="wd-example"[^>]*>[\s\S]*?<\/button>/g, ''));
+  if (/print shop|weekend classes|first website|supper club/i.test(launchCopy)) fail('/websites/launch: keep the focus on full corporate builds');
   // December 9, 2026 (Joshua: "In English, Spanish or both. Needs to be Down the Page!"; "Needs to talk about more technical aspects... Creative is part of it!!!!";
   // the doors "need LIFE"): doors with a distinct project screen each, everything it takes to run, the AI site, English and Spanish, then the cases.
   const doorsAt = web.indexOf('id="web-doors-title"'), hoodAt = web.indexOf('id="web-hood-title"'), aiAt = web.indexOf('id="web-ai-title"'), langAt = web.indexOf('id="web-lang-title"'), casesAt = web.indexOf('Lead projects');

@@ -1,4 +1,4 @@
-import metadata from '../data/seo.json';
+import { BuildScreen } from '../components/WebsiteDevices';
 import { Sample } from './WebsiteSamples';
 
 const goals = [
@@ -34,38 +34,6 @@ const goals = [
   },
 ] as const;
 
-const brand = metadata['/websites/launch'].image;
-
-function GoalPrint({ index }: { index: number }) {
-  if (index === 0) return <img className="ws-goal-print" src={brand.src} width={brand.width} height={brand.height} alt="" />;
-  return (
-    <svg className="ws-goal-print" viewBox="0 0 600 315" aria-hidden="true">
-      <rect width="600" height="315" fill="#2a5c5f" />
-      {index === 1 ? <>
-        <circle cx="87" cy="157" r="86" fill="#c96e48" />
-        <circle cx="513" cy="157" r="86" fill="#d8b47f" />
-        <circle cx="300" cy="157" r="145" fill="#6b1e2f" />
-        <g fill="none" stroke="#f2ebdd" strokeWidth="4">
-          {[145, 125, 84, 32].map(rx => <ellipse key={rx} cx="300" cy="157" rx={rx} ry="145" />)}
-          <path d="M156 157h288m-274-61h260m-260 122h260M203 50h194M203 264h194" />
-          <ellipse cx="300" cy="157" rx="296" ry="44" transform="rotate(-17 300 157)" />
-        </g>
-        <circle cx="468" cy="71" r="12" fill="#f2ebdd" />
-      </> : <>
-        <rect x="300" width="300" height="315" fill="#6b1e2f" />
-        {[0, 1, 2, 3, 4, 5].map(i => (
-          <path key={i} d={`M0 ${40 + 20 * i}h176c103 0 141 135 247 135h177`} stroke="#d8b47f" fill="none" strokeWidth="9" />
-        ))}
-        {[0, 1, 2, 3, 4, 5].map(i => (
-          <path key={i} d={`M0 ${175 + 20 * i}h176c103 0 141-135 247-135h177`} stroke="#f2ebdd" fill="none" strokeWidth="9" />
-        ))}
-        <circle cx="300" cy="158" r="63" fill="#1f1f1b" />
-        <circle cx="300" cy="158" r="39" fill="#c96e48" />
-      </>}
-    </svg>
-  );
-}
-
 export function WebsiteBuilds() {
   return <Sample
     plate="plate-ochre"
@@ -73,7 +41,7 @@ export function WebsiteBuilds() {
     prompt="Your priorities may overlap. Choose one to see how it shapes the design, the content and the tools your team will use."
     label="Launch priority"
     options={goals}
-    art={index => <GoalPrint index={index} />}
+    art={index => <BuildScreen index={index} group="launch" />}
   />;
 }
 

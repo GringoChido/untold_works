@@ -167,6 +167,7 @@ const platformExamples = [
 const rebuildExamples = [
   {
     preview: 'web-scene-ssp-ipad.png',
+    frame: 'iPad',
     screen: 'web-view-ssp-hodge.png',
     alt: 'Derrick Hodge’s artist profile on the Second Son Productions site preview',
     label: 'Second Son Productions · Preview',
@@ -175,6 +176,38 @@ const rebuildExamples = [
   { device: rebuildDevices.collections, label: 'C.L. Bailey · Mobile collections', to: '/work/c-l-bailey-portal-and-concierge' },
   { device: rebuildDevices.commerce, label: 'Billiard Factory · Shopify Plus migration', to: '/work/off-storis' },
 ] as const;
+
+const launchExamples = [
+  {
+    preview: 'web-scene-succabone-phone.png',
+    frame: 'Phone',
+    screen: 'web-view-succabone-invitation.png',
+    alt: 'Succabone Supper Club’s dinner invitation above a candlelit table',
+    label: 'Succabone Supper Club',
+    to: '/work/succabone-supper-club',
+  },
+  {
+    preview: 'web-scene-clb-bilingual.png',
+    frame: 'Tablet and phone',
+    screen: 'web-view-clb-home-en.png',
+    alt: 'C.L. Bailey’s English homepage and Spanish new arrivals',
+    englishAlt: 'C.L. Bailey’s pool table collection on the English homepage',
+    spanish: 'web-view-clb-new-es.png',
+    spanishAlt: 'Novedades de C.L. Bailey en la versión móvil en español',
+    label: 'C.L. Bailey · English & Spanish',
+    to: '/work/c-l-bailey-portal-and-concierge',
+  },
+  {
+    preview: 'web-scene-bf-trade.png',
+    frame: 'Laptop',
+    screen: 'web-view-bf-trade.png',
+    alt: 'Billiard Factory’s trade registration page for interior designers',
+    label: 'Billiard Factory · Trade access',
+    to: '/work/off-storis',
+  },
+] as const;
+
+const examples = { platform: platformExamples, rebuild: rebuildExamples, launch: launchExamples };
 
 // Keep the viewer controls in place while the full capture downloads.
 function viewerSize(screen: string) {
@@ -187,20 +220,22 @@ function viewerSize(screen: string) {
   };
 }
 
-export function BuildScreen({ index, rebuild = false }: { index: number; rebuild?: boolean }) {
-  const item = (rebuild ? rebuildExamples : platformExamples)[index];
+export function BuildScreen({ index, group = 'platform' }: { index: number; group?: keyof typeof examples }) {
+  const item = examples[group][index];
   const viewer = useRef<HTMLDialogElement>(null);
   const [expanded, setExpanded] = useState(false);
+  const [spanish, setSpanish] = useState(false);
   const sizes = '(max-width: 760px) 90vw, (min-width: 1440px) 610px, 46vw';
-  const screen = 'device' in item ? item.device.screen : item.screen;
+  const pair = 'spanish' in item ? item : null;
+  const screen = 'device' in item ? item.device.screen : pair && spanish ? pair.spanish : item.screen;
   const alt = 'preview' in item ? item.alt : item.label;
   return <>
     <button type="button" className="wd-example" aria-label={`View screen · ${item.label}`}
-      aria-haspopup="dialog" onClick={() => { setExpanded(true); viewer.current?.showModal(); }}>
+      aria-haspopup="dialog" onClick={() => { setSpanish(false); setExpanded(true); viewer.current?.showModal(); }}>
       {'preview' in item ? (
-        <Img className="wd-framed" src={item.preview} sizes={sizes} alt={`iPad showing ${alt}`} />
+        <Img className="wd-framed" src={item.preview} sizes={sizes} alt={`${item.frame} showing ${alt}`} />
       ) : (
-        <span className={rebuild ? 'wd-window wd-window--rebuild' : 'wd-window'}>
+        <span className={group === 'rebuild' ? 'wd-window wd-window--rebuild' : 'wd-window'}>
           {'device' in item
             ? <DevicePhoto device={item.device} sizes={sizes} />
             : <Img src={item.screen} sizes={sizes} alt={alt} />}
@@ -214,7 +249,17 @@ export function BuildScreen({ index, rebuild = false }: { index: number; rebuild
         {expanded && <Link to={item.to}>View project <span aria-hidden="true">→</span></Link>}
         <button type="button" onClick={() => viewer.current?.close()}>Close ✕</button>
       </div>
-      {expanded && <Img className="wd-capture" src={screen} alt={alt} style={viewerSize(screen)} sizes="94vw" eager />}
+      {expanded && (pair ? (
+        <div className="wd-pair">
+          <div className="wd-languages" role="group" aria-label="Choose a C.L. Bailey screen">
+            <button type="button" aria-pressed={!spanish} onClick={() => setSpanish(false)}>English · Tablet</button>
+            <button type="button" aria-pressed={spanish} onClick={() => setSpanish(true)}><span lang="es">Español</span> · Phone</button>
+          </div>
+          <div className="wd-selected" lang={spanish ? 'es' : 'en'}>
+            <Img key={screen} src={screen} alt={spanish ? pair.spanishAlt : pair.englishAlt} sizes="94vw" eager />
+          </div>
+        </div>
+      ) : <Img className="wd-capture" src={screen} alt={alt} style={viewerSize(screen)} sizes="94vw" eager />)}
     </dialog>
   </>;
 }
