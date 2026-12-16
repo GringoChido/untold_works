@@ -2563,6 +2563,18 @@
    1000
   ]
  },
+ "web-scene-elena-phone.png": {
+  "base": "web-scene-elena-phone",
+  "width": 1920,
+  "height": 1920,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   1920
+  ]
+ },
  "web-scene-flight.jpg": {
   "base": "web-scene-flight",
   "width": 1125,
@@ -2571,6 +2583,17 @@
    480,
    800,
    1125
+  ]
+ },
+ "web-scene-lalah-phone.png": {
+  "base": "web-scene-lalah-phone",
+  "width": 1408,
+  "height": 1408,
+  "widths": [
+   480,
+   800,
+   1200,
+   1408
   ]
  },
  "web-scene-oak.png": {
@@ -2601,6 +2624,16 @@
    480,
    800,
    960
+  ]
+ },
+ "web-scene-qmillion-phone.png": {
+  "base": "web-scene-qmillion-phone",
+  "width": 980,
+  "height": 980,
+  "widths": [
+   480,
+   800,
+   980
   ]
  },
  "web-scene-review.jpg": {
@@ -2725,6 +2758,15 @@
    1440
   ]
  },
+ "web-view-elena-artist.png": {
+  "base": "web-view-elena-artist",
+  "width": 780,
+  "height": 1688,
+  "widths": [
+   480,
+   780
+  ]
+ },
  "web-view-holiday-guide.png": {
   "base": "web-view-holiday-guide",
   "width": 1300,
@@ -2734,6 +2776,24 @@
    800,
    1200,
    1300
+  ]
+ },
+ "web-view-lalah-signup.png": {
+  "base": "web-view-lalah-signup",
+  "width": 780,
+  "height": 1600,
+  "widths": [
+   480,
+   780
+  ]
+ },
+ "web-view-qmillion-discography.png": {
+  "base": "web-view-qmillion-discography",
+  "width": 780,
+  "height": 1578,
+  "widths": [
+   480,
+   780
   ]
  },
  "web-view-ssp-hodge.png": {

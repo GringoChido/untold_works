@@ -35,3 +35,13 @@ Joshua supplied the three device settings as screenshots on December 16, 2026. E
 | Reposition the brand | Phone · 9.44.33 a.m. | `web-view-succabone-invitation.png` · Succabone Supper Club, the invitation at `#menus` on the homepage. Local `colonial-supper-club` at `2482afd`, 390 × 757 at 2×. Project imagery includes supplied and AI-assisted work. See the case for direction and attribution. |
 | Expand into new markets | Tablet and phone · 9.43.59 a.m. | `web-view-clb-home-en.png` · C.L. Bailey [English homepage](https://clbailey.com/en), 834 × 1210. `web-view-clb-new-es.png` · [Spanish homepage](https://clbailey.com/es), Novedades selected, 390 × 784 at 2×. |
 | Connect sales and service | Laptop · 9.45.32 a.m. | `web-view-bf-trade.png` · Billiard Factory Designer Registration, 1366 × 900, from the local storefront build at `bf-web/_site/designer-registration.html`. Joshua directed the storefront rebuild. Brady Stick and the Billiard Factory web team built it. |
+
+## Musicians · Where should the music take people?
+
+Joshua supplied three phone settings on December 16, 2026. Each square image is a browser render of the phone with the corresponding project on screen. The expanded view uses the underlying mobile capture at 2×. The project links retain the original credits and status.
+
+| Priority | Supplied setting | Mobile capture |
+| --- | --- | --- |
+| Create a visual identity | Iridescent case · 10.03.37 a.m. | [Elena Pinderhughes](https://elenapinderhughes.com/) · 390 × 844. Homepage with the portrait, wordmark and listening links visible. |
+| Connect the catalog | Street · 10.02.36 a.m. | [Qmillion discography](https://qmillion.netlify.app/discography) · 390 × 789. Black Radio, the mixing credit and the embedded player. |
+| Grow a direct audience | Mural · 10.02.18 a.m. | [Lalah Hathaway](https://lalahhathaway.com/socials/) · 390 × 800. Social links and the Stay in touch form. Optional cookies declined. No form was submitted. |

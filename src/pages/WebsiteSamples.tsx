@@ -134,7 +134,7 @@ export function MusicPlatforms() {
   return <Sample plate="plate-teal" title="Where should the music take people?"
     prompt="Start with the experience you want fans to have. See how the creative direction, catalog and business fit together."
     label="Music website priority"
-    art={index => <WebsitePrint path="/websites/musicians" index={index} />}
+    art={index => <BuildScreen index={index} group="music" />}
     options={[
       {
         name: 'Create a visual identity',
@@ -173,7 +173,7 @@ export function TeamOperations() {
   return <Sample plate="plate-ink" title="What should your team be able to do?"
     prompt="Choose a priority to see what I’d build into the website and what your people would learn to run themselves."
     label="Team priority"
-    art={index => <WebsitePrint path="/websites/your-team" index={index} />}
+    art={index => <WebsitePrint index={index} />}
     options={[
       {
         name: 'Publish independently',

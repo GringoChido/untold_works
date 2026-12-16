@@ -207,7 +207,34 @@ const launchExamples = [
   },
 ] as const;
 
-const examples = { platform: platformExamples, rebuild: rebuildExamples, launch: launchExamples };
+const musicExamples = [
+  {
+    preview: 'web-scene-elena-phone.png',
+    frame: 'Phone',
+    screen: 'web-view-elena-artist.png',
+    alt: 'Elena Pinderhughes’ artist homepage with her portrait, wordmark and listening links',
+    label: 'Elena Pinderhughes · Artist site',
+    to: '/work/artist-sites#elena-pinderhughes',
+  },
+  {
+    preview: 'web-scene-qmillion-phone.png',
+    frame: 'Phone',
+    screen: 'web-view-qmillion-discography.png',
+    alt: 'Qmillion’s mixing credit and the player for Black Radio by Robert Glasper Experiment',
+    label: 'Qmillion · Discography',
+    to: '/work/artist-sites#qmillion',
+  },
+  {
+    preview: 'web-scene-lalah-phone.png',
+    frame: 'Phone',
+    screen: 'web-view-lalah-signup.png',
+    alt: 'Lalah Hathaway’s social links and email signup for music and show announcements',
+    label: 'Lalah Hathaway · Fan signup',
+    to: '/work/lalah-hathaway',
+  },
+] as const;
+
+const examples = { platform: platformExamples, rebuild: rebuildExamples, launch: launchExamples, music: musicExamples };
 
 // Keep the viewer controls in place while the full capture downloads.
 function viewerSize(screen: string) {

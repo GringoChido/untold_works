@@ -532,6 +532,11 @@ for (const route of ['/work', '/about', '/contact', '/resume', '/data-studio', '
   // December 9, 2026 (Joshua: "Musicians YES"): a page of its own, linked from the music door on /websites and Home.
   const mu = html.get('/websites/musicians') ?? '';
   const muText = decode(mu);
+  const musicArt = mainOf(mu).split('class="ws-sample ')[1]?.split('id="process"')[0] ?? '';
+  const musicImages = [...musicArt.matchAll(/<img\b[^>]*src="([^"]+)"/g)];
+  if (musicImages.length !== 1 || base(musicImages[0][1]) !== 'web-scene-elena-phone') fail('/websites/musicians: show Elena’s artist site for visual identity');
+  expectIn(musicArt, 'aria-haspopup="dialog"', '/websites/musicians screen viewer');
+  expectIn(musicArt, 'Elena Pinderhughes · Artist site', '/websites/musicians visual identity');
   if (!/<h1[^>]*>Musicians<\/h1>/.test(mu)) fail('/websites/musicians: the h1 must be "Musicians"');
   for (const phrase of ['manage the catalog, reach fans directly', 'How I help', 'What you get.', 'A site that feels like the record.', 'A list you own.', 'Films for the release.', 'Live shows and ticketing.', 'The festival between festivals.', 'Tell me what you’re working on.']) expectIn(muText, phrase, '/websites/musicians');
   for (const to of ['/work/lalah-hathaway', '/work/robert-glasper-blue-note', '/work/black-radio-experience']) if (!mu.includes('data-card="' + to + '"')) fail('/websites/musicians: missing the card for ' + to);

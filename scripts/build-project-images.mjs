@@ -28,8 +28,8 @@ const framing = {
   'studio-yellow-beanie.jpg': { left: 31, top: 27, width: 684, height: 798 },
   'studio-brownstone-steps.jpg': { left: 84, top: 180, width: 568, height: 740 },
 };
-// Most devices use two layers. The Second Son iPad is pre-rendered so its
-// original placeholder cannot show through during a slow page load.
+// Pre-rendered scenes keep hands and hardware aligned while the viewer
+// loads the original interface capture separately.
 const deviceImages = [
   'web-scene-tablet.jpg',
   'web-scene-desktop.jpg',
@@ -55,6 +55,12 @@ const deviceImages = [
   'web-view-clb-home-en.png',
   'web-view-clb-new-es.png',
   'web-view-bf-trade.png',
+  'web-scene-elena-phone.png',
+  'web-scene-qmillion-phone.png',
+  'web-scene-lalah-phone.png',
+  'web-view-elena-artist.png',
+  'web-view-qmillion-discography.png',
+  'web-view-lalah-signup.png',
 ];
 const images = [
   ...deviceImages.map(name => ['assets/websites/devices/' + name, name.slice(0, -4), name]),
