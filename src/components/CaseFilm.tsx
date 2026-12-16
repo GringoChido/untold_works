@@ -1,3 +1,4 @@
+import { FilmLink } from './FilmLink';
 import { useEffect, useRef, useState } from 'react';
 
 export type CaseFilmProps = {
@@ -52,7 +53,7 @@ export const CaseFilm = ({ id, src, mobileSrc, poster, width, height, title, cap
       </video>
       <figcaption className="flex flex-wrap items-start justify-between gap-4 border-b border-current py-4">
         <span className="flex max-w-[850px] flex-col gap-2">
-          <span className="name text-[24px] leading-[1.1] tracking-[-0.03em]">{title}</span>
+          <span className="name text-[24px] leading-[1.1] tracking-[-0.03em]"><FilmLink src={src}>{title}</FilmLink></span>
           {caption && <span id={`${id}-caption`} className="text-[15px] leading-[1.5]">{caption}</span>}
           {failed && <span role="status" className="text-[15px] leading-[1.5]">{sourceHref ? 'Film unavailable. Use the source link to watch.' : 'Film could not load. Reload the page to try again.'}</span>}
         </span>

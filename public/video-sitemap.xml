@@ -1,71 +1,73 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
-  <url><loc>https://untold.works/work/paperboy</loc>
+  <url><loc>https://untold.works/films/factory-event</loc>
     <video:video>
-      <video:thumbnail_loc>https://untold.works/images/photo-video/paperboy-character.webp</video:thumbnail_loc>
-      <video:title>PaperBoy, final launch film</video:title>
-      <video:description>A 56-second AI-assisted launch film directed by Joshua Semolik: an arcade opening leads into a neighborhood delivery adventure.</video:description>
-      <video:content_loc>https://untold.works/video/photo-video/paperboy-final.mp4</video:content_loc>
-      <video:publication_date>2026-11-30T19:45:59Z</video:publication_date>
-      <video:duration>56</video:duration>
-    </video:video>
-  </url>
-  <url><loc>https://untold.works/work/robert-glasper-blue-note</loc>
-    <video:video>
-      <video:thumbnail_loc>https://untold.works/images/glasper-film-poster.jpg</video:thumbnail_loc>
-      <video:title>Robert Glasper, R+R=NOW release film (preview)</video:title>
-      <video:description>A silent 27-second preview of the R+R=NOW release film, which Joshua Semolik directed, shot and edited. The full film with sound is on YouTube.</video:description>
-      <video:content_loc>https://untold.works/video/glasper-r-r-now.mp4</video:content_loc>
-      <video:publication_date>2026-10-04T06:18:18Z</video:publication_date>
-      <video:duration>27</video:duration>
-    </video:video>
-  </url>
-  <url><loc>https://untold.works/work/product-films</loc>
-    <video:video>
-      <video:thumbnail_loc>https://untold.works/images/custom-built-workshop-1280.webp</video:thumbnail_loc>
-      <video:title>Custom Built, Billiard Factory product film</video:title>
-      <video:description>A 53-second AI-created film for Billiard Factory&apos;s Custom Built page: from the timber yard and the shop floor to a finished table, built to the customer&apos;s spec. It plays on the page between Spec it and Deliver it.</video:description>
-      <video:content_loc>https://untold.works/video/custom-built.mp4</video:content_loc>
-      <video:publication_date>2026-12-03T07:34:18Z</video:publication_date>
-      <video:duration>53</video:duration>
-    </video:video>
-  </url>
-  <url><loc>https://untold.works/work/c-l-bailey-factory-event</loc>
-    <video:video>
-      <video:thumbnail_loc>https://untold.works/images/cl-bailey-storefront-poster.jpg</video:thumbnail_loc>
-      <video:title>The Factory Event, C.L. Bailey campaign film</video:title>
-      <video:description>A 1:05 campaign film Joshua Semolik created with AI for C.L. Bailey&apos;s Factory Event: a city, a newspaper, a train and finally the game room. The outdoor and transit advertising scenes are creative visualizations, not booked placements.</video:description>
+      <video:thumbnail_loc>https://untold.works/images/film-factory-event.webp</video:thumbnail_loc>
+      <video:title>The Factory Event · C.L. Bailey</video:title>
+      <video:description>Watch Joshua Semolik’s 65-second C.L. Bailey film. A man keeps seeing the pool table he’s wanted for years, all the way from his morning paper to his living room.</video:description>
       <video:content_loc>https://untold.works/video/cl-bailey-factory-event.mp4</video:content_loc>
       <video:publication_date>2026-10-04T06:18:18Z</video:publication_date>
       <video:duration>65</video:duration>
     </video:video>
   </url>
-  <url><loc>https://untold.works/work/content-factory</loc>
+  <url><loc>https://untold.works/films/black-friday</loc>
     <video:video>
-      <video:thumbnail_loc>https://untold.works/images/content-factory-reel-poster-1080.webp</video:thumbnail_loc>
-      <video:title>One room, three evenings, a C.L. Bailey reel from Content Factory</video:title>
-      <video:description>A 16-second C.L. Bailey reel from Content Factory, approved by a person before it ran: the Viking table set for play, then dinner, then a gathering, in one room.</video:description>
-      <video:content_loc>https://untold.works/video/content-factory-reel.mp4</video:content_loc>
-      <video:publication_date>2026-12-03T07:34:18Z</video:publication_date>
-      <video:duration>16</video:duration>
-    </video:video>
-  </url>
-  <url><loc>https://untold.works/studio/every-month</loc>
-    <video:video>
-      <video:thumbnail_loc>https://untold.works/images/bf-black-friday-tv-title.webp</video:thumbnail_loc>
-      <video:title>Black Friday Gift Guide, 30-second spot</video:title>
-      <video:description>Billiard Factory&apos;s Black Friday Gift Guide as a 30-second spot, made with AI and directed by Joshua Semolik. A split-flap board counts up the savings, then the guide&apos;s gifts for grandparents, Dad, teenagers, the host and the whole family.</video:description>
+      <video:thumbnail_loc>https://untold.works/images/film-black-friday.webp</video:thumbnail_loc>
+      <video:title>Black Friday Gift Guide · Billiard Factory</video:title>
+      <video:description>Watch the 30-second Black Friday spot Joshua Semolik directed for Billiard Factory. A split-flap board counts up the savings before the family takes over.</video:description>
       <video:content_loc>https://untold.works/video/bf-black-friday-tv.mp4</video:content_loc>
       <video:publication_date>2026-12-10T05:27:50Z</video:publication_date>
       <video:duration>30</video:duration>
     </video:video>
+  </url>
+  <url><loc>https://untold.works/films/holiday-gift-guide</loc>
     <video:video>
-      <video:thumbnail_loc>https://untold.works/images/bf-holiday-tv-title.webp</video:thumbnail_loc>
-      <video:title>Holiday Gift Guide, 30-second streaming TV spot</video:title>
-      <video:description>Billiard Factory&apos;s Holiday Gift Guide cut for streaming TV, made with AI and directed by Joshua Semolik. It follows the guide&apos;s shopping lists, from a new cue for Dad to a game room rug for Mom.</video:description>
+      <video:thumbnail_loc>https://untold.works/images/film-holiday-gift-guide.webp</video:thumbnail_loc>
+      <video:title>Holiday Gift Guide · Billiard Factory</video:title>
+      <video:description>Watch Billiard Factory’s 30-second Holiday Gift Guide for streaming TV. Joshua Semolik takes the shopping list from stocking stuffers to a whole game room.</video:description>
       <video:content_loc>https://untold.works/video/bf-holiday-tv.mp4</video:content_loc>
       <video:publication_date>2026-11-10T17:22:36Z</video:publication_date>
       <video:duration>30</video:duration>
+    </video:video>
+  </url>
+  <url><loc>https://untold.works/films/robert-glasper</loc>
+    <video:video>
+      <video:thumbnail_loc>https://untold.works/images/film-robert-glasper.webp</video:thumbnail_loc>
+      <video:title>R+R=NOW · Robert Glasper · Blue Note</video:title>
+      <video:description>Watch the full 51-second R+R=NOW record release and tour film for Robert Glasper and Blue Note, directed, shot and edited by Joshua Semolik.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/xxGPdk9Yj_U</video:player_loc>
+      <video:publication_date>2024-10-20T18:11:13-07:00</video:publication_date>
+      <video:duration>51</video:duration>
+    </video:video>
+  </url>
+  <url><loc>https://untold.works/films/paperboy</loc>
+    <video:video>
+      <video:thumbnail_loc>https://untold.works/images/film-paperboy.webp</video:thumbnail_loc>
+      <video:title>PaperBoy · Big Al’s</video:title>
+      <video:description>Watch PaperBoy, the 56-second vertical launch film Joshua Semolik directed for Big Al’s. A coin drops in an arcade and the delivery route comes to life.</video:description>
+      <video:content_loc>https://untold.works/video/photo-video/paperboy-final.mp4</video:content_loc>
+      <video:publication_date>2026-11-30T19:45:59Z</video:publication_date>
+      <video:duration>56</video:duration>
+    </video:video>
+  </url>
+  <url><loc>https://untold.works/films/custom-built</loc>
+    <video:video>
+      <video:thumbnail_loc>https://untold.works/images/film-custom-built.webp</video:thumbnail_loc>
+      <video:title>Custom Built · Billiard Factory</video:title>
+      <video:description>Watch Custom Built, a 53-second product film by Joshua Semolik for Billiard Factory. Follow a pool table from rough timber to its final installation.</video:description>
+      <video:content_loc>https://untold.works/video/custom-built.mp4</video:content_loc>
+      <video:publication_date>2026-12-03T07:34:18Z</video:publication_date>
+      <video:duration>53</video:duration>
+    </video:video>
+  </url>
+  <url><loc>https://untold.works/films/one-room-three-evenings</loc>
+    <video:video>
+      <video:thumbnail_loc>https://untold.works/images/film-one-room-three-evenings.webp</video:thumbnail_loc>
+      <video:title>One room, three evenings · C.L. Bailey</video:title>
+      <video:description>Watch a 16-second C.L. Bailey reel from Content Factory. The Viking table stays in place as one room moves from a game of pool to dinner and friends.</video:description>
+      <video:content_loc>https://untold.works/video/content-factory-reel.mp4</video:content_loc>
+      <video:publication_date>2026-12-03T07:34:18Z</video:publication_date>
+      <video:duration>16</video:duration>
     </video:video>
   </url>
 </urlset>

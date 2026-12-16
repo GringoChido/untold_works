@@ -1,3 +1,4 @@
+import films from './data/films.json';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 
@@ -31,6 +32,7 @@ const BilliardFactoryEngagement = pageComponent('BilliardFactoryEngagement');
 const Savor = pageComponent('Savor');
 const HolidayGiftGuide = pageComponent('HolidayGiftGuide');
 const Succabone = pageComponent('Succabone');
+const FilmPage = pageComponent('FilmPage');
 const PhotoStudio = pageComponent('PhotoStudio');
 const PhotoStudioCommercial = pageComponent('PhotoStudioCommercial');
 const PhotoStudioCatalog = pageComponent('PhotoStudioCatalog');
@@ -146,6 +148,7 @@ export const App = () => (
         <Route path="/" element={<Home />} />
         <Route path="/work" element={<Work />} />
         <Route path="/concept" element={<Concept />} />
+        {films.map((film) => <Route key={film.id} path={film.watchPath} element={<FilmPage key={film.id} slug={film.id} />} />)}
         <Route path="/studio" element={<PhotoStudio />} />
         <Route path="/studio/commercial" element={<PhotoStudioCommercial />} />
         <Route path="/studio/catalog" element={<PhotoStudioCatalog />} />

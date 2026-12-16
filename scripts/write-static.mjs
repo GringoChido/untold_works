@@ -2,7 +2,7 @@
 import { mkdir, readFile, writeFile } from 'fs/promises';
 import sharp from 'sharp';
 import { join } from 'path';
-import { routes, stops } from './routes.mjs';
+import { films, routes, stops } from './routes.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const SITE = 'https://untold.works';
@@ -27,23 +27,27 @@ ${routes
 // Omit lastmod until actual per-page editorial dates are maintained. A build
 // date does not mean that every page's content changed.
 
-const films = JSON.parse(await readFile(join(ROOT, 'src/data/films.json'), 'utf-8'));
 const faq = JSON.parse(await readFile(join(ROOT, 'src/data/faq.json'), 'utf-8'));
 if (Object.keys(faq).some((route) => !routes.includes(route))) throw new Error('faq.json lists a page that is not a public route.');
-const filmPages = routes.filter((route) => films.some((film) => film.pages.includes(route)));
+if (new Set(films.map(f => f.watchPath)).size !== films.length) throw new Error('Each film needs its own watch page.');
 if (films.some((film) => film.pages.some((page) => !routes.includes(page)))) throw new Error('A film lists a page that is not a public route.');
 const videoSitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
-${filmPages.map((route) => `  <url><loc>${SITE}${route}</loc>
-${films.filter((film) => film.pages.includes(route)).map((film) => `    <video:video>
-      <video:thumbnail_loc>${SITE}${film.thumbnailUrl}</video:thumbnail_loc>
-      <video:title>${escapeXml(film.name)}</video:title>
-      <video:description>${escapeXml(film.description)}</video:description>
-      <video:content_loc>${SITE}${film.contentUrl}</video:content_loc>
-      <video:publication_date>${film.uploadDate}</video:publication_date>
-      <video:duration>${Number(film.duration.match(/(\d+)M/)?.[1] ?? 0) * 60 + Number(film.duration.match(/(\d+)S/)?.[1] ?? 0)}</video:duration>
-    </video:video>`).join('\n')}
-  </url>`).join('\n')}
+${films.map((film) => {
+  const meta = metadata[film.watchPath];
+  const media = film.full ?? film;
+  const duration = Number(media.duration.match(/(\d+)M/)?.[1] ?? 0) * 60 + Number(media.duration.match(/(\d+)S/)?.[1] ?? 0);
+  return `  <url><loc>${SITE}${film.watchPath}</loc>
+    <video:video>
+      <video:thumbnail_loc>${SITE}${meta.image.src}</video:thumbnail_loc>
+      <video:title>${escapeXml(film.title + ' · ' + film.client)}</video:title>
+      <video:description>${escapeXml(meta.description)}</video:description>
+      ${film.full ? `<video:player_loc>${escapeXml(media.embedUrl)}</video:player_loc>` : `<video:content_loc>${SITE}${media.contentUrl}</video:content_loc>`}
+      <video:publication_date>${media.uploadDate}</video:publication_date>
+      <video:duration>${duration}</video:duration>
+    </video:video>
+  </url>`;
+}).join('\n')}
 </urlset>
 `;
 
@@ -81,6 +85,10 @@ ${stops.map((stop) => `
 ${stop.pageLine ?? stop.line} How I help: ${stop.lead}${stop.aiLine ? ' ' + stop.aiLine : ''}
 ${routes.filter((route) => route.startsWith(`/${stop.slug}/`)).map((route) => `\n- [${metadata[route].title.split(' | ')[0]}](${SITE}${route}): ${metadata[route].description}`).join('')}
 ${stop.projects.map(describe).join('\n')}`).join('\n')}
+
+## Watch the films
+
+${films.map(film => `- [${film.title} · ${film.client}](${SITE}${film.watchPath}) · ${film.format}. ${metadata[film.watchPath].description} [${film.story}](${SITE}${(film.storyPath ?? film.pages[0]).split("#")[0]})`).join('\n')}
 
 ## Questions people ask
 

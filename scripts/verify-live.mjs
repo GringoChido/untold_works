@@ -41,6 +41,13 @@ for (const path of routes) {
       .flatMap(([, raw]) => JSON.parse(raw)['@graph'] ?? []);
     const page = nodes.find(n => n['@id'] === origin + path + '#webpage');
     assert(page?.name === seo[path].title && page.description === seo[path].description, path + ' page metadata');
+    const film = films.find(f => f.watchPath === path);
+    if (film) {
+      const video = nodes.find(n => n['@id'] === page.mainEntity?.['@id']);
+      assert(video?.['@type'] === 'VideoObject' && video.duration === (film.full ?? film).duration, path + ' main film');
+      assert.equal(video.thumbnailUrl, origin + seo[path].image.src);
+      assert(html.includes('src="' + (film.full?.embedUrl ?? film.contentUrl) + '"'), path + ' initial player');
+    }
     if (path !== '/') assert.equal(page.breadcrumb?.['@id'], origin + path + '#breadcrumbs', path);
   });
   if (path !== '/') {
@@ -60,6 +67,8 @@ for (const subset of ['latin', 'latin-ext', 'vietnamese']) {
     assert.match(res.headers.get('content-type') ?? '', /woff2/i, subset), { method: 'HEAD' });
 }
 for (const film of films) {
+  check(seo[film.watchPath].image.src, 200, res => assert.match(res.headers.get('content-type') ?? '', /image\/webp/));
+  if (!film.full) check('/captions/' + film.id + '.vtt', 200, res => assert.match(res.headers.get('content-type') ?? '', /text\/vtt/));
   check(film.contentUrl, 206, res => assert.match(res.headers.get('content-type') ?? '', /video\/mp4/, film.contentUrl),
     { headers: { Range: 'bytes=0-63' } });
 }

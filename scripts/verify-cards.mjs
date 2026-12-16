@@ -4,7 +4,7 @@ import { createHash } from 'crypto';
 import { readdir, readFile, stat } from 'fs/promises';
 import { basename, join, resolve } from 'path';
 import sharp from 'sharp';
-import { projects, routes, stopRoutes, stops } from './routes.mjs';
+import { films as watchFilms, projects, routes, stopRoutes, stops } from './routes.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const DIST = process.env.UNTOLD_DIST ? resolve(process.env.UNTOLD_DIST) : join(ROOT, 'dist');
@@ -257,7 +257,7 @@ for (const [name, pages] of bodyPages) {
 // The Studio, December 2026: the same picture under any name. Every image, poster and film in <main> is compared by
 // file content and, for images, by a 16 x 16 difference hash plus colour, so one frame saved under two names or sizes
 // still counts as one. Card art may also appear on its own project page; a Studio tile's art may also appear on the
-// page the tile opens (data-tile). Every other picture appears on one page, and every film plays on one page.
+// page the tile opens (data-tile). Every other picture appears on one page, with one extra viewing page allowed for the exact films below.
 const elementsIn = (fragment) => {
   const found = [];
   let rest = fragment;
@@ -338,6 +338,11 @@ for (const [, page] of html) {
   }
 }
 
+// Only the source movie may recur on its own watch page. Posters are still unique.
+for (const film of watchFilms) {
+  if (film.full) continue;
+  for (const route of [...film.pages, film.watchPath]) await allow(film.contentUrl, route);
+}
 const placements = [];
 for (const [route, page] of html) {
   const body = mainOf(page)

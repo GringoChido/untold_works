@@ -1,8 +1,10 @@
+import films from './data/films.json';
 import { useEffect, useState, type ComponentType } from 'react';
 
 // Load the first route before hydration, so its saved HTML stays intact. Later
 // navigation loads only the requested page without downloading the whole portfolio.
 const loaders = {
+  FilmPage: () => import('./pages/FilmPage').then((m) => m.FilmPage),
   PhotoStudio: () => import('./pages/PhotoStudio').then((m) => m.PhotoStudio),
   PhotoStudioCommercial: () => import('./pages/PhotoStudioPages').then((m) => m.PhotoStudioCommercial),
   PhotoStudioCatalog: () => import('./pages/PhotoStudioPages').then((m) => m.PhotoStudioCatalog),
@@ -51,6 +53,7 @@ export const loadPage = (name: PageName) => {
 };
 
 const routePages: Record<string, PageName> = {
+  ...Object.fromEntries(films.map((film) => [film.watchPath, 'FilmPage' as const])),
   '/': 'Home', '/work': 'Work', '/about': 'About', '/contact': 'Contact', '/resume': 'Resume', '/privacy': 'Privacy',
   '/concept': 'Concept', '/studio': 'PhotoStudio', '/websites': 'Websites', '/campaign': 'Category', '/systems': 'Systems', '/data-studio': 'MarketingIntelligence',
   '/websites/rebuild': 'WebsiteRebuild', '/websites/launch': 'WebsiteLaunch',

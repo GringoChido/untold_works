@@ -612,5 +612,91 @@
    "type": "image/png",
    "socialOnly": true
   }
+ },
+ "/films/factory-event": {
+  "title": "The Factory Event for C.L. Bailey | Untold.works",
+  "description": "Watch Joshua Semolik’s 65-second C.L. Bailey film. A man keeps seeing the pool table he’s wanted for years, all the way from his morning paper to his living room.",
+  "type": "WebPage",
+  "image": {
+   "src": "/images/film-factory-event.webp",
+   "alt": "A man opens the paper to a full-page ad for the C.L. Bailey Factory Event.",
+   "width": 1280,
+   "height": 720,
+   "type": "image/webp"
+  }
+ },
+ "/films/black-friday": {
+  "title": "Black Friday Gift Guide for Billiard Factory | Untold.works",
+  "description": "Watch the 30-second Black Friday spot Joshua Semolik directed for Billiard Factory. A split-flap board counts up the savings before the family takes over.",
+  "type": "WebPage",
+  "image": {
+   "src": "/images/film-black-friday.webp",
+   "alt": "A family lines up a shot around a blue pool table in front of the fireplace.",
+   "width": 1280,
+   "height": 720,
+   "type": "image/webp"
+  }
+ },
+ "/films/holiday-gift-guide": {
+  "title": "Holiday Gift Guide for Billiard Factory | Untold.works",
+  "description": "Watch Billiard Factory’s 30-second Holiday Gift Guide for streaming TV. Joshua Semolik takes the shopping list from stocking stuffers to a whole game room.",
+  "type": "WebPage",
+  "image": {
+   "src": "/images/film-holiday-gift-guide.webp",
+   "alt": "A family plays checkers beside the green gift guide panel.",
+   "width": 1280,
+   "height": 720,
+   "type": "image/webp"
+  }
+ },
+ "/films/robert-glasper": {
+  "title": "Robert Glasper’s R+R=NOW Release and Tour Film | Untold.works",
+  "description": "Watch the full 51-second R+R=NOW record release and tour film for Robert Glasper and Blue Note, directed, shot and edited by Joshua Semolik.",
+  "type": "WebPage",
+  "image": {
+   "src": "/images/film-robert-glasper.webp",
+   "alt": "Robert Glasper turns to his right at the keyboard under the stage lights.",
+   "width": 1280,
+   "height": 720,
+   "type": "image/webp"
+  }
+ },
+ "/films/paperboy": {
+  "title": "PaperBoy Launch Film for Big Al’s | Untold.works",
+  "description": "Watch PaperBoy, the 56-second vertical launch film Joshua Semolik directed for Big Al’s. A coin drops in an arcade and the delivery route comes to life.",
+  "type": "WebPage",
+  "image": {
+   "src": "/images/film-paperboy.webp",
+   "alt": "The rider in a yellow cap pedals toward the camera with green PaperBoy packs in a red basket.",
+   "width": 720,
+   "height": 1280,
+   "type": "image/webp",
+   "cropY": 0.12
+  }
+ },
+ "/films/custom-built": {
+  "title": "Custom Built Pool Tables by Billiard Factory | Untold.works",
+  "description": "Watch Custom Built, a 53-second product film by Joshua Semolik for Billiard Factory. Follow a pool table from rough timber to its final installation.",
+  "type": "WebPage",
+  "image": {
+   "src": "/images/film-custom-built.webp",
+   "alt": "A woodworker guides a router along the edge of a board as sawdust catches the light.",
+   "width": 1920,
+   "height": 1080,
+   "type": "image/webp"
+  }
+ },
+ "/films/one-room-three-evenings": {
+  "title": "One Room, Three Evenings for C.L. Bailey | Untold.works",
+  "description": "Watch a 16-second C.L. Bailey reel from Content Factory. The Viking table stays in place as one room moves from a game of pool to dinner and friends.",
+  "type": "WebPage",
+  "image": {
+   "src": "/images/film-one-room-three-evenings.webp",
+   "alt": "The Viking pool table set for a gathering in the same light-filled room.",
+   "width": 720,
+   "height": 1280,
+   "type": "image/webp",
+   "cropY": 0.46
+  }
  }
 }

@@ -1,0 +1,41 @@
+/* Use Studio's paper, ink and type. Only the screen and its billing change orientation. */
+.film-watch {
+  display: grid; grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr);
+  grid-template-areas: "screen heading" "screen credit"; grid-template-rows: 1fr auto;
+  column-gap: clamp(28px, 4vw, 64px); padding-block: clamp(28px, 4vw, 64px);
+  border-block: 1px solid var(--pf-rule);
+}
+.film-heading { grid-area: heading; align-self: center; }
+.film-page .lbl { font-size: 13px; line-height: 1.35; color: var(--orange-text); }
+.film-heading h1 {
+  margin: 16px 0; font-weight: 900; font-stretch: 62%; font-size: clamp(54px, 5.8vw, 86px);
+  line-height: .94; letter-spacing: -.024em; text-wrap: balance; text-shadow: var(--print-offset);
+}
+.film-runtime { font-size: 18px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.film-runtime span { padding-inline: .25em; }
+.film-screen { grid-area: screen; align-self: center; margin: 0; }
+.film-screen :is(video, iframe) { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #0b0b0a; border: 0; }
+.film-screen iframe { min-height: 200px; }
+.film-screen figcaption { text-align: right; }
+.film-credit { grid-area: credit; margin-top: 28px; border-top: 1px solid var(--pf-rule); padding-top: 18px; }
+.film-credit p { font-size: 17px; line-height: 1.45; max-width: 38ch; }
+.film-credit .pf-link { margin-top: 10px; }
+.film-watch--vertical { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.film-watch--vertical .film-screen { width: min(100%, 40svh); justify-self: center; }
+.film-watch--vertical video { aspect-ratio: 9 / 16; }
+.film-watch--vertical .film-heading h1 { font-size: clamp(66px, 8vw, 116px); }
+.film-watch--vertical .film-credit { align-self: start; }
+.film-watch--vertical .film-heading { align-self: end; }
+.film-watch--vertical { grid-template-rows: 1fr 1fr; }
+.film-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 8%; padding-block: clamp(36px, 5vw, 72px); }
+.film-notes p { margin-top: 14px; font-size: clamp(18px, 1.55vw, 23px); line-height: 1.5; max-width: 48ch; text-wrap: pretty; }
+.film-notes img { margin-top: 24px; width: 100%; height: auto; }
+.film-close { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--pf-rule); padding-block: 28px 64px; }
+@media (max-width: 900px) {
+  .film-watch { grid-template-columns: 1fr; grid-template-rows: auto auto auto; grid-template-areas: "heading" "screen" "credit"; row-gap: 22px; }
+  .film-watch .film-heading h1 { margin: 10px 0; font-size: clamp(44px, 10.6vw, 72px); }
+  .film-watch--vertical .film-screen { width: min(100%, 36svh); }
+  .film-credit { margin: 0; border: none; padding: 0; }
+  .film-credit p { max-width: 100%; }
+  .film-notes { grid-template-columns: 1fr; }
+}

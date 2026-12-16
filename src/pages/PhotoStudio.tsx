@@ -1,3 +1,4 @@
+import { FilmLink } from '../components/FilmLink';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { StudioActions, StudioOffers, StudioProduction, StudioQuestions } from '../components/StudioProduction';
@@ -80,7 +81,7 @@ export const PhotoStudio = () => {
               <Img src={film.frame} alt={film.alt} sizes="(max-width: 899px) 50vw, (max-width: 1099px) 33vw, 25vw" />
               <span className="ps-film-play" aria-hidden="true">▶ {film.length}</span>
             </button>
-            <strong>{film.title}</strong>
+            <strong><FilmLink src={'video' in film.play ? film.play.video : 'https://www.youtube-nocookie.com/embed/' + film.play.youtube}>{film.title}</FilmLink></strong>
             <span className="ps-film-meta">{film.client} · {film.length}</span>
             <Link className="ps-film-where" to={film.to}><em>The story</em>{film.where}{'\u00a0'}<span aria-hidden="true">→</span></Link>
           </div>)}

@@ -20,6 +20,7 @@ const decode = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/
 const attrs = (tag) => Object.fromEntries([...tag.matchAll(/([\w:-]+)="([^"]*)"/g)].map((m) => [m[1], decode(m[2])]));
 const pages = new Map();
 const assets = new Set();
+const watchVideos = new Map();
 const titles = new Set();
 const descriptions = new Set();
 
@@ -56,11 +57,20 @@ for (const route of routes) {
   const nodes = scripts.flatMap((s) => s['@graph'] ?? [s]);
   assert(['WebPage', 'CollectionPage', 'ProfilePage', 'ContactPage', 'AboutPage'].includes(seo[route].type), `${route}: page type ${seo[route].type} is not a schema.org page type`);
   for (const type of ['Person', 'Organization', 'WebSite', seo[route].type]) assert(nodes.some((n) => n['@type'] === type), `${route}: missing ${type}`);
+  const watch = films.find(f => f.watchPath === route);
+  for (const film of films.filter(f => f.pages.includes(route))) {
+    assert(html.includes('href="' + film.watchPath + '"'), route + ': missing watch link for ' + film.id);
+  }
   for (const video of nodes.filter((n) => n['@type'] === 'VideoObject')) {
-    for (const key of ['name', 'description', 'contentUrl', 'thumbnailUrl', 'uploadDate', 'duration']) assert(video[key], `${route}: VideoObject needs ${key}`);
+    for (const key of ['name', 'description', 'thumbnailUrl', 'uploadDate', 'duration']) assert(video[key], `${route}: VideoObject needs ${key}`);
     assert(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$/.test(video.uploadDate)
       && Number.isFinite(Date.parse(video.uploadDate)), `${route}: VideoObject uploadDate needs a time and timezone`);
-    const record = films.find(f => f.pages.includes(route) && origin + f.contentUrl === video.contentUrl);
+    const source = watch ?? films.find(f => f.pages.includes(route) && origin + f.contentUrl === video.contentUrl);
+    assert(source, route + ': video must have a source');
+    const record = watch?.full ?? source;
+    assert.equal(video.contentUrl, record.contentUrl && origin + record.contentUrl, route + ': film source');
+    assert.equal(video.embedUrl, record.embedUrl, route + ': embed URL');
+    assert.equal(video.duration, record.duration, route + ': film duration');
     assert.equal(video.uploadDate, record?.uploadDate, route + ': video publication time');
   }
   const studio = nodes.find((n) => n['@type'] === 'Organization');
@@ -72,6 +82,27 @@ for (const route of routes) {
   assert.deepEqual(webpage.video?.map((v) => v['@id']) ?? [],
     nodes.filter((n) => n['@type'] === 'VideoObject').map((v) => v['@id']), route + ': page video links');
   const image = seo[route].image;
+  if (watch) {
+    const [video, extra] = nodes.filter(n => n['@type'] === 'VideoObject');
+    assert(video && !extra && webpage.mainEntity?.['@id'] === video['@id'], route + ': one primary film');
+    assert.equal(video.mainEntityOfPage?.['@id'], webpage['@id'], route + ': film page');
+    assert.equal(video.url, origin + route);
+    assert.equal(video.thumbnailUrl, origin + image.src);
+    assert.equal(meta('og:type')[0]?.content, 'video.other');
+    const players = html.match(/<(?:video|iframe)\b[^>]*>/gi) ?? [];
+    assert.equal(players.length, 1, route + ': single player in initial HTML');
+    const player = attrs(players[0]);
+    assert(!('autoplay' in player), route + ': play on request');
+    if (watch.full) {
+      assert(players[0].startsWith('<iframe') && player.src === video.embedUrl && player.src.startsWith('https://www.youtube-nocookie.com/embed/'));
+    } else {
+      assert(players[0].startsWith('<video') && 'controls' in player && player.poster === image.src && origin + player.src === video.contentUrl);
+      const track = '/captions/' + watch.id + '.vtt';
+      assert(html.includes('src="' + track + '"') && (await readFile(join(dist, track), 'utf8')).startsWith('WEBVTT'));
+    }
+    assert(visibleText(html).includes(watch.credit) && visibleText(html).includes(watch.scenes), route + ': visible credits and scene notes');
+    watchVideos.set(video.url, video);
+  }
   if (!image.socialOnly) {
     const main = html.match(/<main[\s\S]*?<\/main>/)?.[0] ?? '';
     assert(main.includes(image.src), route + ': choose a sitemap image present on this page');
@@ -182,14 +213,18 @@ for (const [, url, body] of sitemap.matchAll(/<url>\s*<loc>(.*?)<\/loc>([\s\S]*?
 const videos = await readFile(join(dist, 'video-sitemap.xml'), 'utf8');
 const videoPages = [...videos.matchAll(/<url>\s*<loc>(.*?)<\/loc>([\s\S]*?)<\/url>/g)];
 assert.deepEqual(videoPages.map(([, url]) => url).sort(),
-  [...new Set(films.flatMap(f => f.pages.map(p => origin + p)))].sort(), 'Video sitemap pages');
+  films.map(f => origin + f.watchPath).sort(), 'Video sitemap covers only the dedicated pages');
 for (const [, url, body] of videoPages) {
-  const expected = films.filter(f => f.pages.includes(new URL(url).pathname));
-  assert.deepEqual([...body.matchAll(/<video:publication_date>(.*?)<\/video:publication_date>/g)].map(m => m[1]),
-    expected.map(f => f.uploadDate), url + ': publication dates must agree with the page');
-  for (const [tag, key] of [['content', 'contentUrl'], ['thumbnail', 'thumbnailUrl']]) {
-    const urls = [...body.matchAll(new RegExp('<video:' + tag + '_loc>(.*?)</video:' + tag + '_loc>', 'g'))];
-    assert.deepEqual(urls.map(m => decode(m[1])), expected.map(f => origin + f[key]), url + ': video ' + tag);
+  const video = watchVideos.get(url);
+  assert(video && directory.includes('](' + url + ')'), url + ': watch page and discovery link');
+  assert.equal(body.match(/<video:video>/g)?.length, 1);
+  const seconds = Number(video.duration.match(/(\d+)M/)?.[1] ?? 0) * 60 + Number(video.duration.match(/(\d+)S/)?.[1] ?? 0);
+  for (const [tag, value] of Object.entries({
+    title: video.name, description: video.description, publication_date: video.uploadDate, duration: String(seconds),
+    thumbnail_loc: video.thumbnailUrl, content_loc: video.contentUrl, player_loc: video.embedUrl,
+  })) {
+    const matches = [...body.matchAll(new RegExp('<video:' + tag + '>(.*?)</video:' + tag + '>', 'g'))];
+    assert.deepEqual(matches.map(m => decode(m[1].replaceAll('&apos;', "'"))), value ? [value] : [], url + ': video ' + tag);
   }
 }
 for (const match of videos.matchAll(/<video:(?:content|thumbnail)_loc>(.*?)<\/video:(?:content|thumbnail)_loc>/g)) await access(join(dist, new URL(match[1]).pathname));

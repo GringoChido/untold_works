@@ -11,6 +11,7 @@ const pages = [...stops.map((stop) => ({ to: stopPath(stop.slug), label: stop.na
 const navPaths = pages.map((page) => page.to);
 const currentOf = (pathname: string, to: string) => {
   if (pathname === to) return 'page';
+  if (to === '/studio' && pathname.startsWith('/films/')) return 'true';
   const home = entryFor(pathname)?.stop.slug;
   if (pathname.startsWith(to + '/') || (home && stopPath(home) === to)) return 'true';
   return undefined;

@@ -522,3 +522,6 @@
 .pf-site .stop-band .stop-section-label span:last-child { color: inherit; }
 .pf-site .stop-band :is(.pc-title, .pc-title a) { color: inherit; }
 
+
+.pf-site a.film-title-link { color: inherit; font: inherit; letter-spacing: inherit; text-decoration: none; }
+.pf-site a.film-title-link:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .14em; }

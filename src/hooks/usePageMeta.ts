@@ -92,7 +92,8 @@ export const usePageMeta = ({ title, description, path, noindex = false, service
     setMeta('property', 'og:title', pageTitle);
     setMeta('property', 'og:description', pageDescription);
     setMeta('property', 'og:url', url);
-    setMeta('property', 'og:type', 'website');
+    const watch = films.find((film) => film.watchPath === path);
+    setMeta('property', 'og:type', watch ? 'video.other' : 'website');
     setMeta('property', 'og:locale', 'en_US');
     const card = SITE_URL + ogCard(path);
     setMeta('property', 'og:image', card);
@@ -121,13 +122,17 @@ export const usePageMeta = ({ title, description, path, noindex = false, service
       document.head.appendChild(schema);
     }
     const isCase = path.startsWith('/work/') && !['/work/robert-glasper-blue-note', '/work/billiard-factory-and-c-l-bailey'].includes(path);
-    const pageFilms = films.filter((film) => film.pages.includes(path));
+    const pageFilms = watch ? [watch] : films.filter((film) => film.pages.includes(path));
+    // The local Glasper preview and the public full film are separate edits.
+    const videoId = (film: (typeof films)[number]) =>
+      SITE_URL + (film.full && !watch ? film.contentUrl : film.watchPath) + '#video';
     const page = { '@type': meta?.type ?? 'WebPage', '@id': `${url}#webpage`, url,
       name: pageTitle, description: pageDescription, inLanguage: 'en',
       isPartOf: { '@id': websiteId }, author: { '@id': personId }, publisher: { '@id': studioId },
       ...(path !== '/' && meta ? { breadcrumb: { '@id': `${url}#breadcrumbs` } } : {}),
       ...(Object.hasOwn(faq, path) ? { hasPart: { '@id': `${url}#faq` } } : {}),
-      ...(pageFilms.length ? { video: pageFilms.map((film) => ({ '@id': `${SITE_URL}${film.contentUrl}#video` })) } : {}),
+      ...(pageFilms.length ? { video: pageFilms.map((film) => ({ '@id': videoId(film) })) } : {}),
+      ...(watch ? { mainEntity: { '@id': videoId(watch) } } : {}),
       ...(!meta?.image.socialOnly ? { primaryImageOfPage: { '@type': 'ImageObject', url: SITE_URL + image.src, width: image.width, height: image.height, caption: image.alt } } : {}),
       ...(portfolio ? { mainEntity: {
         '@type': 'ItemList', numberOfItems: portfolio.length,
@@ -145,11 +150,21 @@ export const usePageMeta = ({ title, description, path, noindex = false, service
       ...(isCase ? { mainEntity: { '@type': 'CreativeWork', '@id': `${url}#case-study`, name: pageTitle.split(' | ')[0],
         genre: 'Portfolio case study', description: pageDescription, url, author: { '@id': personId } } } : {}),
     };
-    const videos = pageFilms.map((film) => ({
-      '@type': 'VideoObject', '@id': `${SITE_URL}${film.contentUrl}#video`, name: film.name, description: film.description,
-      contentUrl: SITE_URL + film.contentUrl, thumbnailUrl: SITE_URL + film.thumbnailUrl, uploadDate: film.uploadDate, duration: film.duration, encodingFormat: 'video/mp4',
-      ...(film.creator ? { creator: { '@id': personId } } : {}),
-    }));
+    const videos = pageFilms.map((film) => {
+      const full = watch && film.full;
+      const preview = !watch && film.full;
+      const filmMeta = metadata[film.watchPath];
+      return {
+        '@type': 'VideoObject', '@id': videoId(film),
+        name: preview ? film.name : film.title + ' · ' + film.client,
+        description: preview ? film.description : filmMeta.description,
+        thumbnailUrl: SITE_URL + (preview ? film.thumbnailUrl : filmMeta.image.src),
+        uploadDate: (full ?? film).uploadDate, duration: (full ?? film).duration,
+        ...(full ? { embedUrl: full.embedUrl } : { contentUrl: SITE_URL + film.contentUrl, encodingFormat: 'video/mp4' }),
+        ...(!preview ? { url: SITE_URL + film.watchPath, mainEntityOfPage: { '@id': SITE_URL + film.watchPath + '#webpage' } } : {}),
+        ...(film.creator ? { creator: { '@id': personId } } : {}),
+      };
+    });
     schema.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': [...identity, page, ...videos] }).replace(/</g, '\\u003c');
   }, [title, description, path, noindex, services, portfolio]);
 };

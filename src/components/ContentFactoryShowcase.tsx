@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+import { FilmLink } from './FilmLink';
 import { Img } from './Img';
 import { LabelRow } from './LabelRow';
 
@@ -18,7 +20,7 @@ const stories: Piece[] = [
   { src: 'content-factory-nine-or-twelve-story.png', alt: 'Story, Nine feet or twelve: the Tunbridge shuffleboard down the length of a pale room', when: 'Oct 21, 11:00 am', format: 'Story' },
 ];
 
-const Caption = ({ when, format }: { when: string; format: string }) => (
+const Caption = ({ when, format }: { when: string; format: ReactNode }) => (
   <figcaption className="lbl flex justify-between gap-3 border-b border-current py-3 text-[13px]"><span>{when}</span><span>{format}</span></figcaption>
 );
 
@@ -74,7 +76,7 @@ export const ContentFactoryMonth = () => (
           preload="none"
           aria-label="One room, three evenings: a C.L. Bailey reel"
         />
-        <Caption when="Oct 2, 1:30 pm" format="Reel" />
+        <Caption when="Oct 2, 1:30 pm" format={<FilmLink src="/video/content-factory-reel.mp4">Reel</FilmLink>} />
       </figure>
       {stories.map((story) => (
         <figure key={story.src} className="m-0 min-w-0">

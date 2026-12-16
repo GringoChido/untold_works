@@ -2,6 +2,7 @@
 import { readFileSync } from 'fs';
 import { join } from 'path';
 
+export const films = JSON.parse(readFileSync(join(import.meta.dirname, '..', 'src/data/films.json'), 'utf-8'));
 export const stops = JSON.parse(readFileSync(join(import.meta.dirname, '..', 'src/data/projects.json'), 'utf-8'));
 export const projects = stops.flatMap((stop) => stop.projects.map((project) => ({ ...project, home: stop.slug })));
 export const stopRoutes = stops.map((stop) => '/' + stop.slug);
@@ -16,6 +17,7 @@ export const routes = [...new Set([
   '/',
   ...stopRoutes,
   ...projectRoutes,
+  ...films.map((film) => film.watchPath),
   '/work/billiard-factory-and-c-l-bailey',
   '/work',
   '/studio/commercial',
