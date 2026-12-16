@@ -22,8 +22,8 @@ const howILead = [
   ] },
   { half: 'The build', items: [
     { title: 'Make with AI.', line: 'Images and films made with AI, finished by hand.' },
-    { title: 'Build with AI.', line: 'Sites and working tools I design and build myself.' },
-    { title: 'Bring the team onto it.', line: 'I teach my teams the same tools, so the standard stays with them.' },
+    { title: 'Design for the next launch.', line: 'I prototype websites with AI. Your team gets a design system they can build on.' },
+    { title: 'Put your team in charge.', line: 'I teach your team to publish a page, run a campaign and read the results.' },
   ] },
 ] as const;
 
@@ -36,7 +36,7 @@ const ChainGrid = () => (
         <li key={stop.slug} className="home-stop">
           <p className="home-stop-n">{stop.index}</p>
           <h3 className="home-stop-name"><Link to={stopPath(stop.slug)}>{stop.name}</Link></h3>
-          <p className="home-stop-line">{stop.line}</p>
+          <p className="home-stop-line">{stop.homeLine ?? stop.line}</p>
           {first && <Link className="home-stop-art" to={stopPath(stop.slug)} data-card-art={first.projectPage} aria-label={stop.name}><CardArt project={first} /></Link>}
           <p className="home-stop-label">How I help</p>
           <ul className="home-stop-help">

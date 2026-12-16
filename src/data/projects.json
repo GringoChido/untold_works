@@ -474,9 +474,10 @@
     "index": "03",
     "name": "Websites",
     "line": "Your site was built for a different internet.",
-    "pageLine": "A flagship website for your brand, with the tools to do business behind it.",
-    "aiLine": "I use AI to prototype designs, organize large content libraries and build working software your team can try before launch.",
-    "lead": "I lead the strategy, creative direction and development. I build the public site, online store, private sales and customer portals, and the custom back end that connects them to your business.",
+    "homeLine": "Your business grew. Your website didn’t.",
+    "pageLine": "A website that feels like your brand and grows with your business.",
+    "aiLine": "I use AI to put a working prototype in your hands early. We can walk through a purchase or a sales inquiry while the design is still easy to change.",
+    "lead": "I lead the strategy, creative direction and development of your public site, online store and private portals. I build the design system and custom back end so your team can launch a new product or enter a new market without starting over.",
     "thread": "Shoppable guides for Black Friday, Cyber Week and Holiday.",
     "help": [
       {

@@ -100,13 +100,13 @@ export const Websites = () => {
 
         <WebsiteMethod
           title="From the brand to the back end."
-          intro="I work with leadership, creative, sales and IT to figure out what the website needs to express, what it needs to do and who will run it across the organization."
+          intro="I bring marketing, sales, design and IT together around a customer decision. What does someone need to see before they buy? What happens inside your company when they do?"
           takeaway={{
             title: 'A brief for your leadership team',
             label: 'Copy the website brief',
             lines: [
               'Which brands, divisions, regions and audiences are in scope?',
-              'What should the site show about the company that’s missing today?',
+              'What will we need to launch next year that’s hard to do today?',
               'What should customers, staff and partners be able to do?',
               'Which systems and records must stay connected?',
               'Who will own the site and approve each phase?',
@@ -114,24 +114,24 @@ export const Websites = () => {
           }}
           steps={[
             {
-              title: 'Define the scope across departments.',
-              work: 'I review your brand, sites, content, business systems and reporting with the teams that own them. Together we decide which properties should share a platform, which need distinct identities and where private access belongs.',
+              title: 'Decide what belongs together.',
+              work: 'I map how buyers find you, compare options and get an answer. We look at where they lose time and where your teams repeat work. Then we decide what to share across brands, markets and departments.',
               output: 'A site map, a list of audiences and integrations, and a phased plan for design, content production and development.',
             },
             {
-              title: 'Create a visual language that travels.',
-              work: 'I direct the design, writing, photography and film. We try that creative direction on the pages where people first meet you, compare their options and decide to act. Your team can use the site on a phone and a desktop before we commit to the design.',
-              output: 'Creative direction, a working prototype and a design system for your core page types.',
+              title: 'Design for page 200.',
+              work: 'I design the homepage and a few of the toughest pages deeper in the site. Then your team builds a new page from those same parts. If the layout falls apart with a longer headline or a different photo, I fix the system.',
+              output: 'A working prototype, reusable page sections and a guide to type, imagery, spacing and motion.',
             },
             {
-              title: 'Build both sides of the website.',
-              work: 'I develop the public experience, content management tools and private portals. I work with IT on data sources and access, and with department leads on search, publishing, sales and service. We test each audience’s experience before launch.',
+              title: 'Connect the site to the business.',
+              work: 'I connect the public site, editing tools and private portals to the systems your teams use every day. We test how fast key pages load, where inquiries land and what people can see when they sign in.',
               output: 'A working site, back end and integrations that your teams can review with their own material.',
             },
             {
-              title: 'Launch and transfer ownership.',
-              work: 'I plan the release with regional and department leads. We check accessibility, search, content migration and reporting. I train editors and administrators, then review how the site supports qualified sales, recruiting, audience growth and customer service.',
-              output: 'A coordinated rollout, training materials and a review schedule tied to the goals of each team.',
+              title: 'Put your team at the controls.',
+              work: 'We check redirects, search, accessibility and reporting. Your editors publish a real page with me there to help. After launch, we look at how long it took to get that page live and what customers did when they got there.',
+              output: 'A launch plan, training, documentation and a schedule for reviewing results together.',
             },
           ]}
         />
@@ -142,7 +142,7 @@ export const Websites = () => {
               <p className="ws-kicker">Tools and skills · Under the hood</p>
               <h2 id="web-hood-title">What keeps it running.</h2>
             </div>
-            <p>I work with your technical team to decide where custom development adds value, which platforms to keep and who will look after each connection when the site goes live.</p>
+            <p>If your sales team switches CRMs next year, why rebuild your store? With composable architecture, I can connect your forms and portals to the new system and leave checkout alone.</p>
           </div>
           <ul className="web-hood-grid">
             {underTheHood.map((item) => (
@@ -158,16 +158,21 @@ export const Websites = () => {
         <section className="web-section" aria-labelledby="web-ai-title">
           <div className="web-head">
             <h2 id="web-ai-title">Where does AI help?</h2>
-            <p>We decide where AI can help your people work faster, what information it can use and which decisions need a human review.</p>
+            <p>We agree up front on what AI can see. I use it to test more ideas early, then check the design and code myself. Your team has the final word on the facts.</p>
           </div>
-          <ul className="web-ai-grid">
-            {aiSite.map((item) => (
-              <li key={item.title}>
-                <h3>{item.title}</h3>
-                <p>{item.line}</p>
-              </li>
-            ))}
-          </ul>
+          {aiSite.map(({ label, items }) => (
+            <div className="web-ai-group" key={label}>
+              <h3 className="ws-kicker">{label}</h3>
+              <ul className="web-ai-grid">
+                {items.map((item) => (
+                  <li key={item.title}>
+                    <h4>{item.title}</h4>
+                    <p>{item.line}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </section>
 
         <section className="web-lang rb-band rb-band--teal" id="bilingual" aria-labelledby="web-lang-title">

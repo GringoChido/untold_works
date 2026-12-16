@@ -54,11 +54,13 @@
 .web-door:focus-visible { outline: 3px solid var(--plate-ink); outline-offset: -8px; }
 .web-door:is(:hover, :focus-visible) .web-door-action { text-decoration: underline; text-underline-offset: 4px; }
 
-.web-ai-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px clamp(24px, 3vw, 48px); margin: clamp(24px, 3vw, 36px) 0 0; padding: 0; list-style: none; }
-@media (min-width: 901px) { .web-ai-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.web-ai-group { margin-top: clamp(32px, 3.6vw, 54px); }
+.web-ai-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px clamp(20px, 2.4vw, 40px); margin: 0; padding: 0; list-style: none; }
+@media (min-width: 650px) { .web-ai-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1101px) { .web-ai-grid:has(> li:nth-child(4)) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .web-ai-grid li { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding-top: 14px; border-top: 1px solid var(--pf-rule); }
-.web-ai-grid h3 { margin: 0; font-size: clamp(26px, 2.4vw, 36px); font-weight: 800; font-stretch: 85%; line-height: 1.02; letter-spacing: -.025em; }
-.web-ai-grid p { margin: 0; max-width: 60ch; font-size: 17px; line-height: 1.55; }
+.web-ai-grid h4 { margin: 0; text-wrap: balance; font-size: clamp(25px, 2vw, 32px); font-weight: 800; font-stretch: 85%; line-height: 1.02; letter-spacing: -.025em; }
+.web-ai-grid p { margin: 0; text-wrap: pretty; max-width: 60ch; font-size: 17px; line-height: 1.55; }
 .mu-cards { margin-top: clamp(24px, 3vw, 36px); }
 
 /* Under the hood: everything a site needs to run, on an ink band so it reads as the engine room of the page. */

@@ -55,7 +55,8 @@ export type Stop = {
   index: string;
   name: string;
   line: string;
-  /** Longer opening question on the service page. */
+  /** Optional homepage and service introductions when the Work index line differs. */
+  homeLine?: string;
   pageLine?: string;
   aiLine?: string;
   /** How I lead the work at this stop, in one line. */

@@ -53,18 +53,18 @@ export function Sample({ plate, title, prompt, label, imprint = label, art, opti
 
 export function WebsitePlatform() {
   return <Sample plate="plate-ink" title="What’s in a complete build?"
-    prompt="Explore the three parts of a website I design together, from the first impression to the systems your team uses every day."
+    prompt="Explore the public site, the tools your team uses and the connections that keep both up to date."
     label="Parts of a website build" imprint="Build overview"
     art={index => <WebsitePrint path="/websites" index={index} />}
     options={[
       {
         name: 'Public website',
-        title: 'Give people a reason to choose you.',
-        overview: 'Some people arrive ready to buy. Others are looking for a reason to put you on the shortlist. The design should make both decisions easier.',
+        title: 'Make the case on any page.',
+        overview: 'The page that wins you the work might be the one a buyer forwards to a colleague. What does it say about you when you’re not in the room?',
         scope: [
-          ['Brand and story', 'I shape the positioning, writing, photography and film around what makes you worth choosing. That gives people the same sense of the company wherever they first arrive.'],
-          ['Discovery', 'I design navigation, search and connected libraries of work around the questions people bring. They can follow an idea across your services, people and results.'],
-          ['Sales and service', 'I build the paths from comparison to conversation, purchase and support. We decide when people can finish online and when they need someone who knows their account.'],
+          ['Brand and story', 'I shape the words, typography, photography, illustration and film around what makes you worth choosing. A visitor should recognize you before they see the logo.'],
+          ['A design system', 'I build reusable sections for comparisons, customer stories and calls to action. Your team can put a campaign page together quickly and keep it true to the brand.'],
+          ['The buying decision', 'I design navigation and search around the questions buyers ask. They can compare options, see the work behind a claim and go straight to a purchase or a conversation.'],
         ],
       },
       {
@@ -79,10 +79,10 @@ export function WebsitePlatform() {
       },
       {
         name: 'Back end and integrations',
-        title: 'Make one change count everywhere.',
-        overview: 'When the same information lives in several systems, people spend time deciding which version to trust. I design the back end around who owns each fact.',
+        title: 'Change one part at a time.',
+        overview: 'Your store, publishing tools and sales software move at different speeds. I design the connections so you can change one and keep the rest.',
         scope: [
-          ['Shared content', 'I model how information fits together and build the editing tools. Your team can see where a change will appear on public pages, in other languages and behind a sign-in.'],
+          ['Shared content', 'I give each piece of information a home. Change a product detail once and preview where it appears on the public site, in the sales portal and in translation.'],
           ['Business systems', 'I work with IT to connect your CRM, commerce and operations software through their available APIs. We define what moves, in which direction and how often.'],
           ['Reliability', 'We test incomplete records, delayed updates and interruptions. I build reporting around the problems your team needs to spot and document how to correct them.'],
         ],

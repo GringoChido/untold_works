@@ -461,7 +461,12 @@ for (const route of ['/work', '/about', '/contact', '/resume', '/data-studio', '
     const captures = body.slice(offsets[4], offsets[5]).match(/<section class="ws-screens"[\s\S]*?<\/section>/)?.[0] ?? '';
     if ((captures.match(/data-tile="\/work\//g) ?? []).length !== 2 || (captures.match(/<img\b/g) ?? []).length !== 2 || (captures.match(/aria-haspopup="dialog"/g) ?? []).length !== 2) fail(route + ': two visible, expandable project captures belong in the proof section');
   }
-  for (const title of ['Where are you starting from?', 'Where does AI help?', 'Design and development.', 'Answers with limits.', 'Search and AI discovery.']) expectIn(webText, title, '/websites');
+  for (const title of ['Where are you starting from?', 'A design system', 'Where does AI help?']) expectIn(webText, title, '/websites');
+  const ai = web.match(/<section[^>]*aria-labelledby="web-ai-title"[\s\S]*?<\/section>/)?.[0] ?? '';
+  const groups = ai.match(/<div class="web-ai-group">[\s\S]*?<\/div>/g) ?? [];
+  const buildTopics = ['During the build', 'Planning and scope.', 'Design and UX.', 'Code and testing.', 'Content migration.'];
+  for (const topic of buildTopics) expectIn(decode(groups[0] ?? ''), topic, '/websites AI workflow');
+  for (const topic of ['On the live site', 'Answers with limits.', 'Search and AI discovery.']) expectIn(decode(groups[1] ?? ''), topic, '/websites AI features');
   for (const [route, sections] of [
     ['/websites', ['Public website', 'Sales and partner portals', 'Back end and integrations']],
     ['/websites/rebuild', ['Reintroduce the brand', 'Unify the experience', 'Replace aging technology']],
