@@ -9,23 +9,17 @@ export function RebuildExample() {
         <p>Imagine two firms joining forces. A buyer who searches for either name still needs to recognize the people and work they know. I’d give the new company a shared identity and bring both portfolios into one searchable library.</p>
         <p>I’d move the sites in stages, keeping familiar links useful and connecting each account to the right team. We’d track inquiries under both former names to see where customers still need help finding their way.</p>
       </div>
-      <svg viewBox="0 0 520 225" aria-hidden="true">
-        <rect width="520" height="225" fill="#2a5c5f" />
-        <path d="M260 0H520V225H260z" fill="#6b1e2f" />
-        <path d="M0 174L118 58l142 60L402 58l118 116v51H0Z" fill="#1f1f1b" />
-        {[0, 1].map(i => (
-          <g key={i} transform={i ? 'translate(520) scale(-1 1)' : undefined}>
-            {[42, 34, 26, 18, 10, 2].map(y => (
-              <path key={y} transform={`translate(0 ${y})`} d="M260 68Q184 10 58 38V167Q184 139 260 197Z" fill="#f2ebdd" stroke="#1f1f1b" strokeWidth="2" />
-            ))}
-            <path d="M259 70Q184 12 58 40V169Q184 141 259 199Z" fill={i ? '#c96e48' : '#d8b47f'} />
-          </g>
-        ))}
-        <circle cx="152" cy="94" r="46" fill="#6b1e2f" />
-        <path d="M305 145L366 47l70 98Z" fill="#2a5c5f" />
-        <path d="M259 70V199" stroke="#1f1f1b" strokeWidth="3" />
-        <path d="M245 16h30v106l-15-15-15 15Z" fill="#f2ebdd" />
-      </svg>
+      <figure className="ws-brand-archive">
+        <div>
+          <Img src="bf-archive-shop-floor.jpg" sizes="(max-width: 479px) 92vw, (max-width: 899px) 61vw, (min-width: 1440px) 440px, 31vw"
+            alt="Billiard Factory founder Larry Stick talking with two people under rows of billiard lamps" />
+          <Img src="bf-archive-billiard-2000.webp" sizes="(max-width: 479px) 46vw, (max-width: 899px) 31vw, (min-width: 1440px) 220px, 16vw"
+            alt="The Billiard Factory, Gameroom Furniture" />
+          <Img src="bf-archive-barstool-2000.webp" sizes="(max-width: 479px) 46vw, (max-width: 899px) 31vw, (min-width: 1440px) 220px, 16vw"
+            alt="The Barstool Factory, Gameroom Furniture" />
+        </div>
+        <figcaption><strong>Billiard Factory archive</strong> <span>1970s showroom · 2000 website logos</span></figcaption>
+      </figure>
     </aside>
   );
 }

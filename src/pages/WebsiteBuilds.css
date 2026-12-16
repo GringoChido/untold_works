@@ -12,7 +12,36 @@
 .ws-project-example p:not(.ws-kicker) { margin: 14px 0 0; max-width: 62ch; font-size: clamp(17px, 1.25vw, 19px); line-height: 1.5; text-wrap: pretty; }
 .ws-project-example + .ws-proof { margin-top: clamp(32px, 4vw, 60px); }
 @media (min-width: 900px) {
-  #musicians-example { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); }
+  #rebuild-example, #musicians-example { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); }
+}
+.ws-brand-archive { margin: 0; }
+.ws-brand-archive > div {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 5px;
+}
+.ws-brand-archive img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+.ws-brand-archive img:first-child { grid-row: span 2; height: auto; }
+.ws-brand-archive img + img { background: white; padding: 8%; }
+.ws-brand-archive figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+@media (max-width: 479px) {
+  .ws-brand-archive > div { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; }
+  .ws-brand-archive img:first-child { grid-area: 1 / 1 / 2 / 3; }
+  .ws-brand-archive img + img { height: auto; }
 }
 .ws-festival { display: block; color: inherit; font-size: 15px; font-weight: 700; text-decoration: none; }
 .ws-festival img { display: block; width: 100%; height: auto; }
