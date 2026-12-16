@@ -68,6 +68,7 @@ export const aiSite = [
         line: 'I can build an assistant around material you approve. We test it with real customer questions and conflicting information. When a question needs a person, the customer gets a way to reach one.',
       },
       {
+        id: 'search-and-ai',
         title: 'Search and AI discovery.',
         line: 'I turn the questions your sales team hears every week into useful pages. I link each answer to the work that backs it up and check that search engines can read what visitors see.',
       },

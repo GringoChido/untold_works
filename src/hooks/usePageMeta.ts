@@ -2,9 +2,11 @@ import { useEffect } from 'react';
 import { EMAIL, HEADLINE, LINKEDIN_URL, SITE_URL } from '../site';
 import pageMetadata from '../data/seo.json';
 import films from '../data/films.json';
+import faq from '../data/faq.json';
 
-type PageMeta = { title: string; description: string; type: string; image: { src: string; alt: string; width: number; height: number; type: string } };
+type PageMeta = { title: string; description: string; type: string; image: { socialOnly?: boolean; src: string; alt: string; width: number; height: number; type: string } };
 const metadata = pageMetadata as Record<string, PageMeta>;
+type PortfolioEntry = { name: string; projectPage: string };
 type ServiceEntity = { name: string; description: string; url: string };
 const personId = `${SITE_URL}/#joshua-semolik`;
 const studioId = `${SITE_URL}/#studio`;
@@ -40,7 +42,8 @@ const pageServices: Record<string, { name: string; serviceType: string; descript
     description: 'Ads, email, social, the site, the CRM and the store read side by side, with a target on every number and an owner on every decision, so every test shapes the next brief.' },
 };
 const serviceNode = (path: string) => ({ '@type': 'Service', '@id': `${SITE_URL}${path}#service`, ...pageServices[path],
-  url: SITE_URL + path, provider: { '@id': studioId }, availableLanguage: ['en', 'es'] });
+  url: SITE_URL + path, provider: { '@id': studioId },
+  availableChannel: { '@type': 'ServiceChannel', serviceUrl: SITE_URL + '/contact', availableLanguage: ['en', 'es'] } });
 /** The 1200 × 630 JPEG social card that scripts/write-static.mjs renders for each route. */
 export const ogCard = (path: string) => `/og/${path === '/' ? 'home' : path.slice(1).replace(/\//g, '--')}.jpg`;
 
@@ -75,7 +78,7 @@ const setMeta = (attr: 'name' | 'property', key: string, content: string) => {
   el.content = content;
 };
 
-export const usePageMeta = ({ title, description, path, noindex = false, services }: { title: string; description: string; path: string; noindex?: boolean; services?: readonly ServiceEntity[] }) => {
+export const usePageMeta = ({ title, description, path, noindex = false, services, portfolio }: { title: string; description: string; path: string; noindex?: boolean; services?: readonly ServiceEntity[]; portfolio?: readonly PortfolioEntry[] }) => {
   useEffect(() => {
     const url = `${SITE_URL}${path}`;
     const meta = metadata[path];
@@ -118,10 +121,20 @@ export const usePageMeta = ({ title, description, path, noindex = false, service
       document.head.appendChild(schema);
     }
     const isCase = path.startsWith('/work/') && !['/work/robert-glasper-blue-note', '/work/billiard-factory-and-c-l-bailey'].includes(path);
+    const pageFilms = films.filter((film) => film.pages.includes(path));
     const page = { '@type': meta?.type ?? 'WebPage', '@id': `${url}#webpage`, url,
       name: pageTitle, description: pageDescription, inLanguage: 'en',
       isPartOf: { '@id': websiteId }, author: { '@id': personId }, publisher: { '@id': studioId },
-      primaryImageOfPage: { '@type': 'ImageObject', url: SITE_URL + image.src, width: image.width, height: image.height, caption: image.alt },
+      ...(path !== '/' && meta ? { breadcrumb: { '@id': `${url}#breadcrumbs` } } : {}),
+      ...(Object.hasOwn(faq, path) ? { hasPart: { '@id': `${url}#faq` } } : {}),
+      ...(pageFilms.length ? { video: pageFilms.map((film) => ({ '@id': `${SITE_URL}${film.contentUrl}#video` })) } : {}),
+      ...(!meta?.image.socialOnly ? { primaryImageOfPage: { '@type': 'ImageObject', url: SITE_URL + image.src, width: image.width, height: image.height, caption: image.alt } } : {}),
+      ...(portfolio ? { mainEntity: {
+        '@type': 'ItemList', numberOfItems: portfolio.length,
+        itemListElement: portfolio.map(({ name, projectPage }, index) => ({
+          '@type': 'ListItem', position: index + 1, name, url: SITE_URL + projectPage,
+        })),
+      } } : {}),
       ...(services ? { mainEntity: services.map((service) => ({
         '@type': 'Service', name: service.name, description: service.description,
         url: SITE_URL + service.url, provider: { '@id': studioId },
@@ -132,11 +145,11 @@ export const usePageMeta = ({ title, description, path, noindex = false, service
       ...(isCase ? { mainEntity: { '@type': 'CreativeWork', '@id': `${url}#case-study`, name: pageTitle.split(' | ')[0],
         genre: 'Portfolio case study', description: pageDescription, url, author: { '@id': personId } } } : {}),
     };
-    const videos = films.filter((film) => film.pages.includes(path)).map((film) => ({
+    const videos = pageFilms.map((film) => ({
       '@type': 'VideoObject', '@id': `${SITE_URL}${film.contentUrl}#video`, name: film.name, description: film.description,
       contentUrl: SITE_URL + film.contentUrl, thumbnailUrl: SITE_URL + film.thumbnailUrl, uploadDate: film.uploadDate, duration: film.duration, encodingFormat: 'video/mp4',
       ...(film.creator ? { creator: { '@id': personId } } : {}),
     }));
     schema.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': [...identity, page, ...videos] }).replace(/</g, '\\u003c');
-  }, [title, description, path, noindex, services]);
+  }, [title, description, path, noindex, services, portfolio]);
 };

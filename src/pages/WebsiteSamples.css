@@ -44,6 +44,7 @@
 .ws-sample-result { position: relative; isolation: isolate; margin-right: 8px; }
 .ws-sample-result::before { content: ""; position: absolute; inset: 2px -5px -3px 4px; background: var(--plate-offset); transform: rotate(2.1deg); z-index: -1; }
 .plate-ochre .ws-sample-result::before { background: var(--ink); }
+.ws-sheet[hidden], .ws-build-scope[hidden] { display: none; }
 .ws-sheet {
   container-type: inline-size;
   position: relative;

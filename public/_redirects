@@ -115,9 +115,9 @@ http://untoldworks1.netlify.app/* https://untold.works/:splat 301!
 /portfolio/cl-bailey                     /work/billiard-factory-and-c-l-bailey 301
 /portfolio/lexington-billiards           /websites 301
 /portfolio/second-son-productions        /work/artist-sites#second-son-productions 301
-/portfolio                                 /                    301
+/portfolio                                 /work                301
 /network-systems                           /systems           301
-/seo-aeo                                   / 301
+/seo-aeo                                   /websites#search-and-ai 301
 /social-media                              /campaign           301
 /ads                                       /campaign           301
 /dashboard                                 /systems           301
@@ -162,7 +162,11 @@ http://untoldworks1.netlify.app/* https://untold.works/:splat 301!
 /art-of-prompting                          /studio/catalog#anatomy 301
 /story                                     /studio              301
 /how-we-help                               /contact             301
-/website-design-rebuilds                   /contact             301
+/website-design-rebuilds                   /websites/rebuild    301
+# Retired website strategy articles with current topic equivalents.
+/blog/your-website-is-not-a-brochure-its-a-business-system /websites 301
+/blog/your-website-is-not-a-brochure /websites 301
+/blog/bilingual-websites-why-translation-plugins-fail /websites#bilingual 301
 /site-map                                  /work                301
 /work/other-projects                       /work                301
 /work/robert-glasper-album-releases        /work/robert-glasper-blue-note#releases 301

@@ -93,7 +93,6 @@ export function StudioScope({ path }: { path: StudioPath }) {
   const { name, title, lead, question, options, plate } = studioServices[path];
   const { opening } = photography[path];
   const [choice, setChoice] = useState(0);
-  const [, heading, approach, delivery] = options[choice];
   return <>
     <header className="ps-service-head">
       <div>
@@ -114,15 +113,19 @@ export function StudioScope({ path }: { path: StudioPath }) {
       <div>
         <h2 id="ps-scope-title" className="ps-h2">{question}</h2>
         <div className="ps-options" role="group" aria-labelledby="ps-scope-title">
-          {options.map(([label], i) => <button type="button" key={label} aria-pressed={choice === i} onClick={() => setChoice(i)}>
+          {options.map(([label], i) => <button type="button" key={label} aria-pressed={choice === i} aria-controls={`studio-brief-${i}`} onClick={() => setChoice(i)}>
             {label}<span aria-hidden="true">→</span>
           </button>)}
         </div>
       </div>
       <div className={`ps-scope-note ${plate}`} aria-live="polite" aria-atomic="true">
-        <p className="ps-offer-n">Production brief · 0{choice + 1} / 03</p>
-        <h3>{heading}</h3><p>{approach}</p>
-        <p className="ps-delivery"><strong>What you get</strong> {delivery}</p>
+        {options.map(([label, heading, approach, delivery], i) => (
+          <div key={label} id={`studio-brief-${i}`} hidden={choice !== i}>
+            <p className="ps-offer-n">Production brief · 0{i + 1} / 03</p>
+            <h3>{heading}</h3><p>{approach}</p>
+            <p className="ps-delivery"><strong>What you get</strong> {delivery}</p>
+          </div>
+        ))}
       </div>
     </section>
   </>;

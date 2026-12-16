@@ -1,5 +1,5 @@
 // Writes public/sitemap.xml and public/llms.txt from the route list and projects.json. Nothing hand-typed, nothing invented.
-import { mkdir, readFile, stat, writeFile } from 'fs/promises';
+import { mkdir, readFile, writeFile } from 'fs/promises';
 import sharp from 'sharp';
 import { join } from 'path';
 import { routes, stops } from './routes.mjs';
@@ -17,8 +17,8 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 ${routes
   .map(
     (route) => `  <url>
-    <loc>${SITE}${route === '/' ? '/' : route}</loc>
-    <image:image><image:loc>${escapeXml(SITE + metadata[route].image.src)}</image:loc></image:image>
+    <loc>${SITE}${route}</loc>${metadata[route].image.socialOnly ? '' : `
+    <image:image><image:loc>${escapeXml(SITE + metadata[route].image.src)}</image:loc></image:image>`}
   </url>`,
   )
   .join('\n')}
@@ -50,7 +50,8 @@ ${films.filter((film) => film.pages.includes(route)).map((film) => `    <video:v
 const describe = (project) => {
   const facts = project.facts.map((f) => `${f.label}: ${f.value}${f.href && /^https?:/.test(f.href) ? ` (${f.href})` : ''}`).join('; ');
   const reached = stops.filter((stop) => project.stops.includes(stop.slug)).map((stop) => stop.name).join(', ');
-  return `- [${project.name}](${SITE}${project.projectPage}): ${project.line} ${project.client}${project.year ? `, ${project.year}` : ''}. ${facts}.${project.ai ? ` AI: ${project.ai}.` : ''} Reached: ${reached}.`;
+  const sentence = (text) => /[.!?]$/.test(text) ? text : text + '.';
+  return `- [${project.name}](${SITE}${project.projectPage}): ${project.line} ${project.client}${project.year ? `, ${project.year}` : ''}. ${sentence(facts)}${project.ai ? ' ' + sentence(project.ai) : ''} Reached: ${reached}.`;
 };
 
 const llms = `# Untold.works
@@ -71,10 +72,11 @@ This file is a supplementary content index. The linked pages are the primary sou
 - [About](${SITE}/about): Joshua's path from NBA Entertainment and broadcast production (two regional Emmy nominations) through global product launches, brand and growth roles and agency strategy to integrated marketing and applied AI. MIT Sloan Executive Education.
 - [Résumé](${SITE}/resume): Roles, dates and responsibilities.
 - [Contact](${SITE}/contact): Tell Joshua what you are working on, a project or a full-time leadership role. Email, phone, LinkedIn and résumé.
+- [Privacy](${SITE}/privacy) ${metadata['/privacy'].description}
 
 ## The chain
 ${stops.map((stop) => `
-### ${stop.index}. ${stop.name} (${SITE}/${stop.slug})
+### ${stop.index}. [${stop.name}](${SITE}/${stop.slug})
 
 ${stop.pageLine ?? stop.line} How I help: ${stop.lead}${stop.aiLine ? ' ' + stop.aiLine : ''}
 ${routes.filter((route) => route.startsWith(`/${stop.slug}/`)).map((route) => `\n- [${metadata[route].title.split(' | ')[0]}](${SITE}${route}): ${metadata[route].description}`).join('')}
@@ -84,7 +86,7 @@ ${stop.projects.map(describe).join('\n')}`).join('\n')}
 
 Answer-first questions, as each page shows them.
 ${Object.entries(faq).map(([route, questions]) => `
-### ${metadata[route].title.split(' | ')[0]} (${SITE}${route})
+### [${metadata[route].title.split(' | ')[0]}](${SITE}${route})
 
 ${questions.map(([question, answer]) => `- ${question} ${answer}`).join('\n')}`).join('\n')}
 
@@ -103,9 +105,21 @@ let cards = 0;
 for (const route of routes) {
   const source = join(ROOT, 'public', metadata[route].image.src);
   const target = join(ROOT, 'public/og', (route === '/' ? 'home' : route.slice(1).replace(/\//g, '--')) + '.jpg');
-  const fresh = await stat(target).then((t) => stat(source).then((s) => t.mtimeMs > s.mtimeMs)).catch(() => false);
-  if (fresh) continue;
-  await sharp(source).resize(1200, 630, { fit: 'cover', position: sharp.strategy.attention }).flatten({ background: '#f2ebdd' }).jpeg({ quality: 82, mozjpeg: true }).toFile(target);
+  // A different source or crop can be older than a previously generated card.
+  // Some tall originals need an explicit vertical crop to keep faces and headlines in frame.
+  const { width, height, cropY } = metadata[route].image;
+  const photo = sharp(source);
+  if (cropY !== undefined) {
+    const cropHeight = Math.round(width * 630 / 1200);
+    if (cropY < 0 || cropY > 1 || cropHeight > height) throw new Error('Invalid social crop for ' + route);
+    photo.extract({ left: 0, top: Math.round((height - cropHeight) * cropY), width, height: cropHeight });
+  }
+  const card = await photo.resize(1200, 630, { fit: 'cover', position: sharp.strategy.attention }).flatten({ background: '#f2ebdd' }).jpeg({ quality: 82, mozjpeg: true }).toBuffer();
+  const current = await readFile(target).catch((error) => {
+    if (error.code !== 'ENOENT') throw error;
+  });
+  if (current?.equals(card)) continue;
+  await writeFile(target, card);
   cards += 1;
 }
 await writeFile(join(ROOT, 'public/llms.txt'), llms);

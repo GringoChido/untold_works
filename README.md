@@ -33,7 +33,7 @@ Work in `/Users/joshuasemolik/Desktop/_PROJECTS/untold-works-live`. The latest S
 
 GitHub's production source is the `main` branch of `GringoChido/untold_works`. Keep this root checkout on `main`, pull before editing, and commit and push finished changes there. Netlify builds that branch and runs both the build/SEO checks and the acceptance checks before publishing. The public résumé and Tierra pitch PDFs are explicitly versioned so clean deployments include them.
 
-For a manual preview or deployment, build outside the synced folder with `npm run build:publish`, which also runs acceptance checks. Deploy only that freshly checked output, and commit the corresponding source to `main` so the next Git deployment cannot restore an older version. After a successful production deployment, `npm run search:notify` sends canonical URLs through IndexNow; this command is intentionally not part of the build. See `docs/site-review-2026-12-10.md` for the review and search-console status.
+For a manual preview or deployment, build outside the synced folder with `npm run build:publish`, which also runs acceptance checks. Deploy only that freshly checked output, and commit the corresponding source to `main` so the next Git deployment cannot restore an older version. After a successful production deployment, run `npm run verify:live` to check the public site. Once it passes, `npm run search:notify` sends canonical URLs through IndexNow; this command is intentionally not part of the build. See the [search readiness and release checks](docs/search-readiness-2026-12-16.md).
 
 ## Run
 
@@ -42,6 +42,7 @@ npm install
 npm run dev          # vite on http://localhost:3000
 npm run build        # type-check, write sitemap and llms.txt, build, prerender every route
 npm run verify       # check the prerendered build against the chain and the card rules
+npm run verify:live  # check live pages, redirects, discovery files and assets after deployment
 npm run verify:seo   # validate metadata, schema, links, assets and crawl structure
 npm run preview      # serve dist/ on http://localhost:4175
 ```

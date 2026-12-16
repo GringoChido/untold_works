@@ -8,6 +8,7 @@ import sharp from 'sharp';
 const root = join(import.meta.dirname, '..');
 const dist = process.env.UNTOLD_DIST ? resolve(process.env.UNTOLD_DIST) : join(root, 'dist');
 const origin = 'https://untold.works';
+const films = JSON.parse(await readFile(join(root, 'src/data/films.json'), 'utf8'));
 const seo = JSON.parse(await readFile(join(root, 'src/data/seo.json'), 'utf8'));
 const faq = JSON.parse(await readFile(join(root, 'src/data/faq.json'), 'utf8'));
 // Pages that sell a service name it as their main entity, so search and AI answer engines can tie the service to its page.
@@ -24,6 +25,7 @@ const descriptions = new Set();
 
 for (const route of routes) {
   const html = await readFile(join(dist, route === '/' ? 'index.html' : route + '.html'), 'utf8');
+  assert(!/fonts\.(googleapis|gstatic)\.com/.test(html), route + ': use the local typeface');
   const title = decode(html.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? '');
   const metas = [...html.matchAll(/<meta\s[^>]*>/g)].map((m) => attrs(m[0]));
   const meta = (key) => metas.filter((m) => m.name === key || m.property === key);
@@ -63,14 +65,34 @@ for (const route of routes) {
   const offers = studio.hasOfferCatalog?.itemListElement ?? [];
   assert(offers.length === 6 && offers.every((offer) => routes.includes(new URL(offer.itemOffered.url).pathname) && offer.itemOffered.name), `${route}: Untold.works must list its six services, each on a published page`);
   const webpage = nodes.find((n) => n['@type'] === seo[route].type);
+  assert.equal(webpage['@id'], origin + route + '#webpage', route + ': page identifier');
+  assert.deepEqual(webpage.video?.map((v) => v['@id']) ?? [],
+    nodes.filter((n) => n['@type'] === 'VideoObject').map((v) => v['@id']), route + ': page video links');
+  const image = seo[route].image;
+  if (!image.socialOnly) {
+    const main = html.match(/<main[\s\S]*?<\/main>/)?.[0] ?? '';
+    assert(main.includes(image.src), route + ': choose a sitemap image present on this page');
+    assert.equal(webpage.primaryImageOfPage?.url, origin + image.src, route + ': primary image');
+    const info = await sharp(join(dist, image.src)).metadata();
+    assert.deepEqual([info.width, info.height], [image.width, image.height], route + ': image dimensions');
+  }
+  if (route === '/work') {
+    const links = [...html.matchAll(/data-card="([^"]+)"/g)].map(m => origin + m[1]);
+    const list = webpage.mainEntity;
+    assert(links.length && list['@type'] === 'ItemList' && list.numberOfItems === links.length);
+    assert.deepEqual(list.itemListElement.map(item => item.url), links, 'Work list must follow the displayed project order');
+  }
   if (servicePages.includes(route)) {
     const service = webpage.mainEntity;
+    assert.equal(service?.availableChannel?.serviceUrl, origin + '/contact', route + ': service enquiry URL');
     assert(service?.['@type'] === 'Service' && service.name && service.serviceType && service.description && service.url === origin + route, `${route}: service page must name its Service`);
   }
   const questions = faq[route] ?? [];
   const faqPages = nodes.filter((n) => n['@type'] === 'FAQPage');
   assert.equal(faqPages.length, questions.length ? 1 : 0, `${route}: FAQPage data must match the page's questions`);
   if (questions.length) {
+    assert.equal(webpage.hasPart?.['@id'], faqPages[0]['@id'], route + ': question section link');
+    assert.equal(faqPages[0].isPartOf?.['@id'], webpage['@id'], route + ': FAQ parent');
     const shown = visibleText(html);
     assert.deepEqual(faqPages[0].mainEntity.map((q) => [q.name, q.acceptedAnswer.text]), questions, `${route}: FAQPage data must equal src/data/faq.json`);
     for (const [question, answer] of questions) assert(shown.includes(squash(question)) && shown.includes(squash(answer)), `${route}: question not shown on the page: ${question}`);
@@ -81,6 +103,7 @@ for (const route of routes) {
   if (route !== '/') {
     const breadcrumb = nodes.find((n) => n['@type'] === 'BreadcrumbList');
     assert(breadcrumb?.itemListElement.length >= 2, `${route}: breadcrumbs`);
+    assert.equal(webpage.breadcrumb?.['@id'], breadcrumb['@id'], route + ': breadcrumb link');
     breadcrumb.itemListElement.forEach((item, index) => {
       assert.equal(item.position, index + 1); assert(item.name); assert(item.item.startsWith(origin + '/'));
     });
@@ -132,10 +155,38 @@ for (const file of await readdir(dist, { recursive: true })) {
   assert(!/ \d+(\.[^./]+)?$/.test(basename(file)), `Numbered duplicate in the build: ${file}. Build outside the synced folder with npm run build:publish.`);
   if (file.endsWith('.html')) assert(allowed.has(file), `Unexpected indexable HTML: ${file}`);
 }
+for (const subset of ['latin', 'latin-ext', 'vietnamese']) {
+  const bytes = await readFile(join(dist, 'fonts/archivo/archivo-v25-' + subset + '.woff2'));
+  assert.equal(bytes.subarray(0, 4).toString(), 'wOF2', subset + ' Archivo font file');
+}
+await access(join(dist, 'fonts/archivo/OFL.txt'));
+const robots = await readFile(join(dist, 'robots.txt'), 'utf8');
+assert.match(robots, /User-agent:\s*\*\s+Allow:\s*\/(?:\s|$)/i);
+assert(!/^Disallow:\s*\//mi.test(robots), 'Check crawl restrictions before releasing');
+assert.deepEqual([...robots.matchAll(/^Sitemap:\s*(\S+)/gmi)].map(m => m[1]).sort(),
+  [origin + '/sitemap.xml', origin + '/video-sitemap.xml'], 'Advertise both sitemaps');
+const directory = await readFile(join(dist, 'llms.txt'), 'utf8');
+const listed = new Set([...directory.matchAll(/\]\((https:\/\/untold\.works\/[^)]*)\)/g)].map(m => m[1]));
+assert.deepEqual(listed, new Set(routes.map(r => origin + r)), 'llms.txt must link to the canonical pages');
 const sitemap = await readFile(join(dist, 'sitemap.xml'), 'utf8');
 assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]).sort(), routes.map((r) => origin + r).sort());
 assert(!sitemap.includes('<lastmod>'), 'Do not invent page modification dates');
+for (const [, url, body] of sitemap.matchAll(/<url>\s*<loc>(.*?)<\/loc>([\s\S]*?)<\/url>/g)) {
+  const { image } = seo[new URL(url).pathname];
+  assert.deepEqual([...body.matchAll(/<image:loc>(.*?)<\/image:loc>/g)].map(m => decode(m[1])),
+    image.socialOnly ? [] : [origin + image.src], url + ': image sitemap');
+}
 const videos = await readFile(join(dist, 'video-sitemap.xml'), 'utf8');
+const videoPages = [...videos.matchAll(/<url>\s*<loc>(.*?)<\/loc>([\s\S]*?)<\/url>/g)];
+assert.deepEqual(videoPages.map(([, url]) => url).sort(),
+  [...new Set(films.flatMap(f => f.pages.map(p => origin + p)))].sort(), 'Video sitemap pages');
+for (const [, url, body] of videoPages) {
+  const expected = films.filter(f => f.pages.includes(new URL(url).pathname));
+  for (const [tag, key] of [['content', 'contentUrl'], ['thumbnail', 'thumbnailUrl']]) {
+    const urls = [...body.matchAll(new RegExp('<video:' + tag + '_loc>(.*?)</video:' + tag + '_loc>', 'g'))];
+    assert.deepEqual(urls.map(m => decode(m[1])), expected.map(f => origin + f[key]), url + ': video ' + tag);
+  }
+}
 for (const match of videos.matchAll(/<video:(?:content|thumbnail)_loc>(.*?)<\/video:(?:content|thumbnail)_loc>/g)) await access(join(dist, new URL(match[1]).pathname));
 assert.equal((videos.match(/<video:video>/g) ?? []).length, (videos.match(/<video:publication_date>\d{4}-\d{2}-\d{2}<\/video:publication_date>/g) ?? []).length, 'Every film in the video sitemap needs its publication date');
 const redirects = await readFile(join(dist, '_redirects'), 'utf8');
@@ -143,7 +194,8 @@ for (const line of redirects.split('\n').filter((line) => line.trim() && !line.s
   const [from, to, status] = line.trim().split(/\s+/);
   if (status?.endsWith('!')) assert(from.replace(/\/$/, '') !== to.replace(/\/$/, ''), `Forced redirect loop after Netlify slash normalization: ${line}`);
   if (to.startsWith('/')) {
-    const destination = new URL(to, origin).pathname;
+    const { pathname: destination, hash } = new URL(to, origin);
+    if (hash) assert(pages.get(destination)?.ids.has(decodeURIComponent(hash.slice(1))), 'Missing redirect fragment: ' + line);
     assert(routes.includes(destination) || destination === '/llms.txt', `Redirect target is not a published page: ${line}`);
   }
 }

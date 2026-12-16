@@ -20,7 +20,6 @@ type SampleProps = {
 
 export function Sample({ plate, title, prompt, label, imprint = label, art, options }: SampleProps) {
   const [selection, setSelection] = useState(0);
-  const active = options[selection];
   return (
     <section className={`ws-sample ${plate} ws-build`} aria-labelledby="sample-title">
       <div className="ws-sample-choice">
@@ -28,25 +27,30 @@ export function Sample({ plate, title, prompt, label, imprint = label, art, opti
         <p>{prompt}</p>
         <div className="ws-switch" role="group" aria-label={label}>
           {options.map(({ name }, index) => (
-            <button key={name} type="button" aria-pressed={index === selection} onClick={() => setSelection(index)}>
+            <button key={name} type="button" aria-pressed={index === selection}
+              aria-controls={`sample-sheet-${index} sample-scope-${index}`} onClick={() => setSelection(index)}>
               {name}<span aria-hidden="true">→</span>
             </button>
           ))}
         </div>
       </div>
       <div className="ws-sample-result" aria-live="polite" aria-atomic="true">
-        <div key={active.name} className="ws-sheet">
-          <p className="ws-imprint">{imprint} · 0{selection + 1}</p>
-          {art(selection)}
-          <h3>{active.title}</h3>
-          <p>{active.overview}</p>
-        </div>
-      </div>
-      <ol className="ws-build-scope" aria-label={active.name}>
-        {active.scope.map(([heading, detail]) => (
-          <li key={heading}><h3>{heading}</h3><p>{detail}</p></li>
+        {options.map((option, index) => (
+          <div key={option.name} className="ws-sheet" id={`sample-sheet-${index}`} hidden={selection !== index}>
+            <p className="ws-imprint">{imprint} · 0{index + 1}</p>
+            {selection === index && art(index)}
+            <h3>{option.title}</h3>
+            <p>{option.overview}</p>
+          </div>
         ))}
-      </ol>
+      </div>
+      {options.map((option, index) => (
+        <ol key={option.name} className="ws-build-scope" id={`sample-scope-${index}`} hidden={selection !== index} aria-label={option.name}>
+          {option.scope.map(([heading, detail]) => (
+            <li key={heading}><h3>{heading}</h3><p>{detail}</p></li>
+          ))}
+        </ol>
+      ))}
     </section>
   );
 }

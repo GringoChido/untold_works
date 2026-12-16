@@ -463,7 +463,12 @@ for (const route of ['/work', '/about', '/contact', '/resume', '/data-studio', '
     if (offsets.some((at, i) => at < 0 || (i > 0 && at <= offsets[i - 1]))) fail(route + ': expected scope, process, tools, illustration, proof, questions and contact in order');
     const beforeProof = body.slice(0, offsets[4]);
     const scope = body.slice(offsets[0], offsets[1]);
-    if (!scope.includes('class="ws-build-scope"') || (scope.match(/<li>/g) ?? []).length !== 3) fail(route + ': each priority should explain three parts of the build');
+    const lists = [...scope.matchAll(/<ol class="ws-build-scope"([^>]*)>([\s\S]*?)<\/ol>/g)];
+    if (lists.length !== 3 || lists.some(([, attrs, content], index) =>
+      attrs.includes('hidden') !== (index !== 0) || (content.match(/<li>/g) ?? []).length !== 3 ||
+      !scope.includes(`aria-controls="sample-sheet-${index} sample-scope-${index}"`))) {
+      fail(route + ': prerender three build details per priority and show just the first priority initially');
+    }
     // Allow only the short, verified project credits on the starting photos.
     const opening = decode(body.slice(0, offsets[3]).replace(/<span class="wd-credit" aria-hidden="true">[^<]+<\/span>/g, ''));
     if (/construction|hospital|franchise|industrial manufacturer|choose an industry|retail platform|festival|after a merger|billiard factory|lalah hathaway|coca-cola femsa/i.test(opening)) fail(route + ': lead with what clients can build across industries');
@@ -648,6 +653,7 @@ for (const [route, [label, question, tool, ...proof]] of Object.entries(studioSe
   expectIn(decode(body.split('id="tools"')[1]?.split('id="proof"')[0] ?? ''), tool, route);
   for (const phrase of proof) expectIn(evidence, phrase, route);
   if ((body.match(/aria-pressed="(?:true|false)"/g) ?? []).length < 3) fail(route + ': missing production choices');
+  if ((body.match(/class="ps-offer-n"/g) ?? []).length !== 3) fail(route + ': prerender all three production briefs');
 }
 for (const route of ['/studio', ...Object.keys(studioServices)]) {
   const body = mainOf(html.get(route) ?? '');

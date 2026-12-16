@@ -8,7 +8,8 @@
    "alt": "Untold.works portfolio of Joshua Semolik, Director of Integrated Marketing, Creative Direction and Applied AI",
    "width": 1200,
    "height": 630,
-   "type": "image/png"
+   "type": "image/png",
+   "socialOnly": true
   }
  },
  "/work/noxguard": {
@@ -100,11 +101,12 @@
   "description": "Content Factory is an AI-assisted publishing workflow for Billiard Factory and C.L. Bailey, designed around a daily post and story cadence.",
   "type": "WebPage",
   "image": {
-   "src": "/images/joshua-semolik-portfolio-og.png",
-   "alt": "Untold.works portfolio of Joshua Semolik",
-   "width": 1200,
-   "height": 630,
-   "type": "image/png"
+   "src": "/images/content-factory-library-1080.webp",
+   "alt": "The Norwich pool table in a brick library in a Content Factory campaign post",
+   "width": 1080,
+   "height": 1350,
+   "type": "image/webp",
+   "cropY": 0.44
   }
  },
  "/work/off-storis": {
@@ -112,11 +114,11 @@
   "description": "Joshua directed Billiard Factory’s move to a new storefront and headless Shopify Plus. Brady Stick and the Billiard Factory web team built it; checkout went live October 16, 2026.",
   "type": "WebPage",
   "image": {
-   "src": "/images/joshua-semolik-portfolio-og.png",
-   "alt": "Untold.works portfolio of Joshua Semolik, Director of Integrated Marketing, Creative Direction and Applied AI",
-   "width": 1200,
-   "height": 630,
-   "type": "image/png"
+   "src": "/images/bf-shopify/catalog.webp",
+   "alt": "Billiard Factory’s Pool Tables catalog, with size and style categories above the product grid",
+   "width": 2082,
+   "height": 1868,
+   "type": "image/webp"
   }
  },
  "/work/omi-lead-intake": {
@@ -124,10 +126,10 @@
   "description": "Lead intake and routing for OMI Growth, connected to its CRM so each new inquiry reaches the right owner with its source attached.",
   "type": "WebPage",
   "image": {
-   "src": "/images/omi-1200.webp",
-   "alt": "OMI Mexico expansion artwork",
-   "width": 1200,
-   "height": 750,
+   "src": "/images/omi-brand-film-ride-1600.webp",
+   "alt": "A blue touring trike emerging from darkness under a single overhead light",
+   "width": 1600,
+   "height": 900,
    "type": "image/webp"
   }
  },
@@ -172,10 +174,10 @@
   "description": "A fall campaign with one invitation, “This year, everyone comes to you,” carried from AI-made rooms and film into a working lead page.",
   "type": "WebPage",
   "image": {
-   "src": "/images/hf-shuffleboard-1000.webp",
-   "alt": "Two friends playing shuffleboard in a loft, an AI-made Home Field image",
-   "width": 1000,
-   "height": 1241,
+   "src": "/images/home-field-pool-hall-1920.webp",
+   "alt": "Two women playing pool beneath a stained-glass lamp, with a jukebox behind them",
+   "width": 1920,
+   "height": 1080,
    "type": "image/webp"
   }
  },
@@ -196,11 +198,11 @@
   "description": "An AI-created campaign film, a library of advertising concepts and an interactive landing page for the October 2026 C.L. Bailey Factory Event.",
   "type": "WebPage",
   "image": {
-   "src": "/images/cl-bailey-factory-event-still-1200.webp",
-   "alt": "An AI-created city billboard scene from the C.L. Bailey Factory Event campaign film",
-   "width": 1200,
-   "height": 675,
-   "type": "image/webp"
+   "src": "/images/cl-bailey-factory-event-poster.jpg",
+   "alt": "A frame from the C.L. Bailey Factory Event film",
+   "width": 1920,
+   "height": 1080,
+   "type": "image/jpeg"
   }
  },
  "/work/preferred-customer-event": {
@@ -256,10 +258,10 @@
   "description": "Three product-led films for Billiard Factory, placed where shoppers can move from seeing a product to exploring it.",
   "type": "WebPage",
   "image": {
-   "src": "/images/custom-built-workshop-1200.webp",
-   "alt": "A finished X-base table in the workshop, from the Custom Built film",
-   "width": 1200,
-   "height": 675,
+   "src": "/images/custom-built-workshop-1280.webp",
+   "alt": "The workshop in the Custom Built product film",
+   "width": 1280,
+   "height": 720,
    "type": "image/webp"
   }
  },
@@ -268,11 +270,11 @@
   "description": "One creative direction across Billiard Factory and C.L. Bailey: product design, campaigns, film, storefront, buying guides and Data Studio. Head of Brand & Concept.",
   "type": "WebPage",
   "image": {
-   "src": "/images/bf-storefront-poster.jpg",
-   "alt": "Frame from the Billiard Factory storefront film showing the entrance and exterior sign",
-   "width": 1280,
-   "height": 464,
-   "type": "image/jpeg"
+   "src": "/images/bf-fall-tunbridge-1600.webp",
+   "alt": "A Tunbridge pool table with a matching bench in a sunlit plaster room, autumn branches on the console behind",
+   "width": 1600,
+   "height": 893,
+   "type": "image/webp"
   }
  },
  "/work/robert-glasper-blue-note": {
@@ -320,7 +322,8 @@
    "alt": "Untold.works portfolio of Joshua Semolik, Director of Integrated Marketing, Creative Direction and Applied AI",
    "width": 1200,
    "height": 630,
-   "type": "image/png"
+   "type": "image/png",
+   "socialOnly": true
   }
  },
  "/resume": {
@@ -332,7 +335,8 @@
    "alt": "Joshua Semolik smiling with his hand on his chin against a white background",
    "width": 1200,
    "height": 1500,
-   "type": "image/webp"
+   "type": "image/webp",
+   "socialOnly": true
   }
  },
  "/work/coca-cola-femsa": {
@@ -368,19 +372,21 @@
    "alt": "Untold.works portfolio of Joshua Semolik, Director of Integrated Marketing, Creative Direction and Applied AI",
    "width": 1200,
    "height": 630,
-   "type": "image/png"
+   "type": "image/png",
+   "socialOnly": true
   }
  },
  "/work": {
   "title": "Work | Joshua Semolik, Creative Direction & Integrated Marketing",
   "description": "Every project, filed by where it started: Concept, Studio, Websites, Campaign, Systems and Results, with Joshua’s role in each and who built what.",
-  "type": "WebPage",
+  "type": "CollectionPage",
   "image": {
    "src": "/images/joshua-semolik-portfolio-og.png",
    "alt": "Untold.works portfolio of Joshua Semolik, Director of Integrated Marketing, Creative Direction and Applied AI",
    "width": 1200,
    "height": 630,
-   "type": "image/png"
+   "type": "image/png",
+   "socialOnly": true
   }
  },
  "/work/succabone-supper-club": {
@@ -399,11 +405,12 @@
   "title": "Holiday Gift Guide: Integrated Campaign | Untold.works",
   "description": "Joshua Semolik directed Billiard Factory's Holiday Gift Guide: eight recipient stories, three editions, AI imagery, social, email, showroom screens and streaming TV.",
   "image": {
-   "src": "/images/bf-holiday-tv-title.webp",
-   "alt": "Billiard Factory Holiday Gift Guide streaming TV creative",
-   "width": 1440,
-   "height": 810,
-   "type": "image/webp"
+   "src": "/images/holiday-doors-post.webp",
+   "alt": "Eight people, eight doors: a set dining table with a bench under a modern chandelier, Holiday Gift Guide social creative",
+   "width": 864,
+   "height": 1080,
+   "type": "image/webp",
+   "cropY": 1
   },
   "type": "WebPage"
  },
@@ -412,10 +419,10 @@
   "description": "Lots of ideas, no clear picture of where you stand? Brand strategy, rebrands and concepts that start from your goal and your numbers, explored with AI.",
   "type": "CollectionPage",
   "image": {
-   "src": "/images/spring-gallery-skylar-live-1200.webp",
-   "alt": "The shoppable Skylar Pit Lane room on billiardfactory.com",
-   "width": 1200,
-   "height": 682,
+   "src": "/images/tierra-pitch-in-the-room-1600.webp",
+   "alt": "A pitch slide titled In the room: Cascabel on a pool table rail, Brasa leaning on a white wall, and Cauce held by a woman beside a table",
+   "width": 1600,
+   "height": 900,
    "type": "image/webp"
   }
  },
@@ -460,11 +467,12 @@
   "description": "Plan a season of photography, films and channel versions. Connect campaign direction, production, approvals and delivery across your marketing calendar.",
   "type": "WebPage",
   "image": {
-   "src": "/images/bf-holiday-tv-gift-board.webp",
-   "alt": "The Holiday Gift Guide TV spot's gift board, one gift for each person on the list",
-   "width": 1280,
-   "height": 720,
-   "type": "image/webp"
+   "src": "/images/studio-month-09-1433.webp",
+   "alt": "Two friends laughing on a subway bench under a C.L. Bailey Factory Event poster",
+   "width": 1433,
+   "height": 1792,
+   "type": "image/webp",
+   "cropY": 0.32
   }
  },
  "/websites/rebuild": {
@@ -472,11 +480,12 @@
   "description": "Redesign your website around the business you’ve built. Refresh the brand, connect the customer experience and migrate content, accounts and integrations.",
   "type": "WebPage",
   "image": {
-   "src": "/images/website-rebuild.svg",
-   "alt": "A sequence of arrows changes from an outline on a grid to a solid burgundy print",
-   "width": 1200,
-   "height": 630,
-   "type": "image/svg+xml"
+   "src": "/images/bf-table-finder.webp",
+   "alt": "Billiard Factory’s table finder asks about the shopper’s room, style, finish and budget",
+   "width": 1440,
+   "height": 900,
+   "type": "image/webp",
+   "cropY": 0
   }
  },
  "/websites/launch": {
@@ -484,11 +493,11 @@
   "description": "Launch a complete website with Untold.works. Bring brand strategy, creative direction, content, commerce, private portals and custom development together.",
   "type": "WebPage",
   "image": {
-   "src": "/images/website-launch.svg",
-   "alt": "An abstract Untold.works print in burgundy, teal and orange for website strategy, design and development",
-   "width": 1200,
-   "height": 630,
-   "type": "image/svg+xml"
+   "src": "/images/blue-note-build-opening-1600.webp",
+   "alt": "The audience facing the stage on opening night at Blue Note Los Angeles",
+   "width": 1600,
+   "height": 1068,
+   "type": "image/webp"
   }
  },
  "/websites/musicians": {
@@ -496,11 +505,12 @@
   "description": "Build a home for your music. Connect art direction, film and a searchable catalog with ticketing, merchandise, direct fan communication and publishing tools.",
   "type": "WebPage",
   "image": {
-   "src": "/images/website-music.svg",
-   "alt": "A vinyl record and an ochre sound wave on a burgundy background",
-   "width": 1200,
-   "height": 630,
-   "type": "image/svg+xml"
+   "src": "/images/bre-festival-lineup-1600.webp",
+   "alt": "Blue Note Jazz Festival’s three-day Black Radio Experience lineup with artist in residence Robert Glasper",
+   "width": 1600,
+   "height": 977,
+   "type": "image/webp",
+   "cropY": 0
   }
  },
  "/websites/your-team": {
@@ -508,11 +518,12 @@
   "description": "Give your team the tools to run your website in-house. Build a shared design system, publishing workflows and private portals with training for each role.",
   "type": "WebPage",
   "image": {
-   "src": "/images/website-team.svg",
-   "alt": "Three figures in a geometric print with overlapping shoulders in teal, orange and gold",
-   "width": 1200,
-   "height": 630,
-   "type": "image/svg+xml"
+   "src": "/images/labor-day-page-960.webp",
+   "alt": "Billiard Factory’s Labor Day Sale page with the offer and two shopping options",
+   "width": 960,
+   "height": 600,
+   "type": "image/webp",
+   "cropY": 0
   }
  },
  "/websites": {
@@ -520,11 +531,12 @@
   "description": "I design and build websites, stores and private portals that grow with your business. Get a design system your team can use in English, Spanish or both.",
   "type": "CollectionPage",
   "image": {
-   "src": "/images/website-platform.svg",
-   "alt": "A series of arches in the Untold.works colors opens onto a path and a gold sun",
-   "width": 1200,
-   "height": 630,
-   "type": "image/svg+xml"
+   "src": "/images/web-view-untold-studio-1400.webp",
+   "alt": "The Untold.works Studio website with commercial, product and ongoing production services",
+   "width": 1400,
+   "height": 1050,
+   "type": "image/webp",
+   "cropY": 1
   }
  },
  "/campaign": {
@@ -532,10 +544,10 @@
   "description": "Ads getting clicks, not customers? Social, creators, email, paid and streaming TV run as one plan, with AI imagery and film, and every inquiry reaches a person.",
   "type": "CollectionPage",
   "image": {
-   "src": "/images/bf-holiday-tv-title.webp",
-   "alt": "Holiday Gift Guide streaming TV spot title card",
-   "width": 1440,
-   "height": 810,
+   "src": "/images/factory-event-bodega-1280.webp",
+   "alt": "The man from the Factory Event film walking past a corner market on a sunny city block",
+   "width": 1280,
+   "height": 720,
    "type": "image/webp"
   }
  },
@@ -544,10 +556,10 @@
   "description": "Every launch starting from scratch? Systems your team can run again: campaign planning, AI-drafted posts a person approves, an AI concierge and CRM lead routing.",
   "type": "CollectionPage",
   "image": {
-   "src": "/images/clbailey-concierge-1200.webp",
-   "alt": "The clbailey.com home page with the AI showroom concierge open",
-   "width": 1200,
-   "height": 645,
+   "src": "/images/tekniplex-request-form-1600.webp",
+   "alt": "Hands typing on a laptop showing the TekniPlex Digital Business Card request form",
+   "width": 1600,
+   "height": 889,
    "type": "image/webp"
   }
  },
@@ -556,11 +568,12 @@
   "description": "An arcade classic reimagined for Big Al’s: concept, creative direction and an AI-assisted 0:56 launch film by Joshua Semolik, from reference to character.",
   "type": "WebPage",
   "image": {
-   "src": "/images/photo-video/paperboy-ride-1600.webp",
-   "alt": "PaperBoy in a yellow cap riding a red bicycle through golden evening light",
-   "width": 1080,
-   "height": 1920,
-   "type": "image/webp"
+   "src": "/images/photo-video/paperboy-created-arcade.webp",
+   "alt": "Created arcade setting with Big Al’s neon, a Paperboy machine and the lead character entering the scene",
+   "width": 941,
+   "height": 1672,
+   "type": "image/webp",
+   "cropY": 0.32
   }
  },
  "/work/buying-guides": {
@@ -596,7 +609,8 @@
    "alt": "Untold.works portfolio of Joshua Semolik, Director of Integrated Marketing, Creative Direction and Applied AI",
    "width": 1200,
    "height": 630,
-   "type": "image/png"
+   "type": "image/png",
+   "socialOnly": true
   }
  }
 }

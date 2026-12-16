@@ -12,6 +12,7 @@
     "images": "node scripts/build-images.mjs",
     "images:projects": "node scripts/build-project-images.mjs",
     "verify": "node scripts/verify-cards.mjs",
+    "verify:live": "node scripts/verify-live.mjs",
     "verify:seo": "node scripts/verify-seo.mjs",
     "resume:pdf": "node scripts/build-resume-pdf.mjs",
     "search:notify": "node scripts/notify-search.mjs --submit"

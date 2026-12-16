@@ -9,9 +9,12 @@ import { usePageMeta } from '../hooks/usePageMeta';
 import './ConnectedOffer.css';
 import './WorkIndex.css';
 
+const groups = stops.map((stop) => ({ stop, projects: [...leads(stop), ...records(stop)] }));
+const portfolio = groups.flatMap(({ projects }) => projects);
+
 /** The chain as an index: each stop, then every project as a linked name with one line, leads first. The picture cards live on the stop pages. */
 export const Work = () => {
-  usePageMeta({ ...metadata['/work'], path: '/work' });
+  usePageMeta({ ...metadata['/work'], path: '/work', portfolio });
   return <Layout className="offer-site wk-page"><Header crumbs={[{ label: 'Work' }]} /><main id="main">
     <header className="wk-head">
       <h1>Work</h1>
@@ -27,8 +30,7 @@ export const Work = () => {
       <span className="wk-six-arrow" aria-hidden="true">→</span>
     </Link>
 
-    {stops.map((stop) => {
-      const all = [...leads(stop), ...records(stop)];
+    {groups.map(({ stop, projects: all }) => {
       return <section key={stop.slug} id={stop.slug} className="wk-stop" aria-labelledby={`wk-${stop.slug}-title`}>
         <header className="wk-stop-head">
           <div><p className="wk-stop-n">{stop.index}</p><h2 id={`wk-${stop.slug}-title`}><Link to={stopPath(stop.slug)}>{stop.name}</Link></h2></div>

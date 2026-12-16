@@ -131,7 +131,7 @@ export const Websites = () => {
               <h3 className="ws-kicker">{label}</h3>
               <ul className="web-ai-grid">
                 {items.map((item) => (
-                  <li key={item.title}>
+                  <li key={item.title} id={'id' in item ? item.id : undefined}>
                     <h4>{item.title}</h4>
                     <p>{item.line}</p>
                   </li>

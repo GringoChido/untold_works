@@ -10,6 +10,7 @@ export const faqFor = (path: string) => answers[path] ?? [];
 export const FaqSchema = ({ path }: { path: string }) => (
   <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
     '@context': 'https://schema.org', '@type': 'FAQPage', '@id': `${SITE_URL}${path}#faq`,
+    url: SITE_URL + path, inLanguage: 'en', isPartOf: { '@id': `${SITE_URL}${path}#webpage` },
     mainEntity: faqFor(path).map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })),
   }).replace(/</g, '\\u003c') }} />
 );
