@@ -12,6 +12,12 @@ Review dated December 16, 2026. Use the route inventory for current counts. Keep
 - WebPage nodes reference their breadcrumb, FAQ and video nodes where applicable. The service channel points to Contact and describes support in English and Spanish. The published pages are in English. The Work collection identifies its 31 projects in their displayed order.
 - Archivo v25 is served locally with the [original license](../public/fonts/archivo/OFL.txt). The Latin subset is preloaded, and extended characters load as needed. Keep the versioned filenames and preload in sync.
 
+## Film publication times
+
+Use the timestamp of the earliest retained production release that serves the actual MP4 on this site. The December audit checked each file against Netlify’s published deployment history and verified the MP4 byte signature. Publication times in this revision use UTC, to the second. The video sitemap and VideoObject data share one source. This replaces the repository dates used in the December 9 audit. Keep these times stable on subsequent releases.
+
+A project or service page can be indexed in ordinary search even when Google classifies its video as supporting content. The [video structured data documentation](https://developers.google.com/search/docs/appearance/structured-data/video) explains timestamp formatting. Dedicated viewing pages are a separate editorial decision.
+
 ## Publish and check
 
 1. Start from a clean checkout on the production branch. Follow the build and deployment instructions in the [README](../README.md). Run `npm run build:publish` for the local publish folder, or `npm run build && npm run verify` for an ordinary clean build. This regenerates the two XML files, text index, redirects and share cards. Commit generated tracked files with the source.

@@ -6,7 +6,7 @@
     "contentUrl": "/video/cl-bailey-factory-event.mp4",
     "thumbnailUrl": "/images/cl-bailey-storefront-poster.jpg",
     "duration": "PT1M5S",
-    "uploadDate": "2026-10-04",
+    "uploadDate": "2026-10-04T06:18:18Z",
     "creator": true,
     "pages": [
       "/work/c-l-bailey-factory-event"
@@ -19,7 +19,7 @@
     "contentUrl": "/video/bf-black-friday-tv.mp4",
     "thumbnailUrl": "/images/bf-black-friday-tv-title.webp",
     "duration": "PT30S",
-    "uploadDate": "2026-12-08",
+    "uploadDate": "2026-12-10T05:27:50Z",
     "creator": true,
     "pages": [
       "/studio/every-month"
@@ -32,7 +32,7 @@
     "contentUrl": "/video/bf-holiday-tv.mp4",
     "thumbnailUrl": "/images/bf-holiday-tv-title.webp",
     "duration": "PT30S",
-    "uploadDate": "2026-11-10",
+    "uploadDate": "2026-11-10T17:22:36Z",
     "creator": true,
     "pages": [
       "/studio/every-month"
@@ -45,7 +45,7 @@
     "contentUrl": "/video/glasper-r-r-now.mp4",
     "thumbnailUrl": "/images/glasper-film-poster.jpg",
     "duration": "PT27S",
-    "uploadDate": "2026-10-04",
+    "uploadDate": "2026-10-04T06:18:18Z",
     "creator": true,
     "pages": [
       "/work/robert-glasper-blue-note"
@@ -58,7 +58,7 @@
     "contentUrl": "/video/photo-video/paperboy-final.mp4",
     "thumbnailUrl": "/images/photo-video/paperboy-character.webp",
     "duration": "PT56S",
-    "uploadDate": "2026-12-01",
+    "uploadDate": "2026-11-30T19:45:59Z",
     "creator": true,
     "pages": [
       "/work/paperboy"
@@ -71,7 +71,7 @@
     "contentUrl": "/video/custom-built.mp4",
     "thumbnailUrl": "/images/custom-built-workshop-1280.webp",
     "duration": "PT53S",
-    "uploadDate": "2026-12-02",
+    "uploadDate": "2026-12-03T07:34:18Z",
     "creator": true,
     "pages": [
       "/work/product-films"
@@ -84,7 +84,7 @@
     "contentUrl": "/video/content-factory-reel.mp4",
     "thumbnailUrl": "/images/content-factory-reel-poster-1080.webp",
     "duration": "PT16S",
-    "uploadDate": "2026-12-02",
+    "uploadDate": "2026-12-03T07:34:18Z",
     "creator": false,
     "pages": [
       "/work/content-factory"

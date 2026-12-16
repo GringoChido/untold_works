@@ -58,7 +58,10 @@ for (const route of routes) {
   for (const type of ['Person', 'Organization', 'WebSite', seo[route].type]) assert(nodes.some((n) => n['@type'] === type), `${route}: missing ${type}`);
   for (const video of nodes.filter((n) => n['@type'] === 'VideoObject')) {
     for (const key of ['name', 'description', 'contentUrl', 'thumbnailUrl', 'uploadDate', 'duration']) assert(video[key], `${route}: VideoObject needs ${key}`);
-    assert(/^\d{4}-\d{2}-\d{2}$/.test(video.uploadDate), `${route}: VideoObject uploadDate must be an ISO date`);
+    assert(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$/.test(video.uploadDate)
+      && Number.isFinite(Date.parse(video.uploadDate)), `${route}: VideoObject uploadDate needs a time and timezone`);
+    const record = films.find(f => f.pages.includes(route) && origin + f.contentUrl === video.contentUrl);
+    assert.equal(video.uploadDate, record?.uploadDate, route + ': video publication time');
   }
   const studio = nodes.find((n) => n['@type'] === 'Organization');
   assert(studio.logo?.url && studio.alternateName && studio.description, `${route}: Untold.works needs its logo, alternate name and description`);
@@ -182,13 +185,14 @@ assert.deepEqual(videoPages.map(([, url]) => url).sort(),
   [...new Set(films.flatMap(f => f.pages.map(p => origin + p)))].sort(), 'Video sitemap pages');
 for (const [, url, body] of videoPages) {
   const expected = films.filter(f => f.pages.includes(new URL(url).pathname));
+  assert.deepEqual([...body.matchAll(/<video:publication_date>(.*?)<\/video:publication_date>/g)].map(m => m[1]),
+    expected.map(f => f.uploadDate), url + ': publication dates must agree with the page');
   for (const [tag, key] of [['content', 'contentUrl'], ['thumbnail', 'thumbnailUrl']]) {
     const urls = [...body.matchAll(new RegExp('<video:' + tag + '_loc>(.*?)</video:' + tag + '_loc>', 'g'))];
     assert.deepEqual(urls.map(m => decode(m[1])), expected.map(f => origin + f[key]), url + ': video ' + tag);
   }
 }
 for (const match of videos.matchAll(/<video:(?:content|thumbnail)_loc>(.*?)<\/video:(?:content|thumbnail)_loc>/g)) await access(join(dist, new URL(match[1]).pathname));
-assert.equal((videos.match(/<video:video>/g) ?? []).length, (videos.match(/<video:publication_date>\d{4}-\d{2}-\d{2}<\/video:publication_date>/g) ?? []).length, 'Every film in the video sitemap needs its publication date');
 const redirects = await readFile(join(dist, '_redirects'), 'utf8');
 for (const line of redirects.split('\n').filter((line) => line.trim() && !line.startsWith('#'))) {
   const [from, to, status] = line.trim().split(/\s+/);
