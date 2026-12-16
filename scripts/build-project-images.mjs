@@ -42,6 +42,12 @@ const deviceImages = [
   'web-view-holiday-guide.png',
   'web-view-succabone-chefs.png',
   'web-view-untold-studio.png',
+  'web-scene-reading.jpg',
+  'web-scene-street.png',
+  'web-scene-oak.png',
+  'web-view-ssp-portrait.png',
+  'web-view-clb-collections.png',
+  'web-view-bf-skylar.jpg',
 ];
 const images = [
   ...deviceImages.map(name => ['assets/websites/devices/' + name, name.slice(0, -4), name]),

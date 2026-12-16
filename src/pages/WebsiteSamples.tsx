@@ -95,7 +95,7 @@ export function RebuildOptions() {
   return <Sample plate="plate-burgundy" title="What needs to change?"
     prompt="A redesign can change how people see you, how they use the site and what your team can build next. Explore each priority."
     label="Rebuild priority"
-    art={index => <WebsitePrint path="/websites/rebuild" index={index} />}
+    art={index => <BuildScreen index={index} rebuild />}
     options={[
       {
         name: 'Reintroduce the brand',

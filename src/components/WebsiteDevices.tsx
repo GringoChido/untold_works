@@ -8,6 +8,7 @@ type StartingPoint = typeof webDoors[number]['id'];
 type Point = [number, number];
 type Device = {
   scene: string;
+  format?: 'jpg' | 'png';
   screen: string;
   title: string;
   alt: string;
@@ -76,6 +77,39 @@ const devices: Record<StartingPoint | 'artist' | 'guide', Device> = {
   },
 };
 
+const rebuildDevices = {
+  brand: {
+    scene: 'reading', screen: 'web-view-ssp-portrait.png',
+    title: 'Second Son Productions',
+    alt: 'The Second Son Productions preview on an iPad held above a mustard chair',
+    size: [1200, 1800],
+    corners: [[404, 345], [906, 473], [756, 1156], [284, 1007]],
+    mask: [
+      [403, 354], [406, 348], [412, 346], [418, 347], [897, 470], [903, 474],
+      [905, 482], [757, 1147], [753, 1152], [746, 1153], [291, 1011], [285, 1005], [285, 997],
+    ],
+  },
+  collections: {
+    scene: 'street', format: 'png', screen: 'web-view-clb-collections.png',
+    title: 'C.L. Bailey',
+    alt: 'The C.L. Bailey collections page on a phone held beside a teal railing',
+    size: [1536, 1024],
+    corners: [[619, 13], [1045, 56], [909, 1004], [486, 945]],
+    mask: [
+      [614, 49], [618, 35], [626, 25], [637, 19], [650, 17], [1012, 53], [1025, 57],
+      [1034, 65], [1040, 76], [1041, 90], [913, 969], [909, 981], [901, 991],
+      [891, 997], [876, 1000], [520, 950], [507, 946], [497, 938], [491, 927], [490, 913],
+    ],
+  },
+  commerce: {
+    scene: 'oak', format: 'png', screen: 'web-view-bf-skylar.jpg',
+    title: 'Billiard Factory',
+    alt: 'The Skylar pool table product page on a laptop beside wood and cloth samples',
+    size: [1536, 1024],
+    corners: [[202, 133], [1263, 132], [1283, 784], [218, 822]],
+  },
+} satisfies Record<string, Device>;
+
 // Project a photo-sized rectangle onto a quadrilateral. The perspective
 // distance is the container width, so the same matrix fits at any size.
 function project({ size: [width, height], corners, mask = corners }: Device) {
@@ -103,10 +137,10 @@ function project({ size: [width, height], corners, mask = corners }: Device) {
 }
 
 function DevicePhoto({ device, sizes }: { device: Device; sizes: string }) {
-  const { scene, screen, size: [width, height], alt } = device;
+  const { scene, format = 'jpg', screen, size: [width, height], alt } = device;
   const { clipPath, style } = project(device);
   return <span className="wd-scene" data-scene={scene} style={{ aspectRatio: width / height }}>
-    <Img src={`web-scene-${scene}.jpg`} sizes={sizes} alt="" />
+    <Img src={`web-scene-${scene}.${format}`} sizes={sizes} alt="" />
     <span className="wd-glass" style={{ clipPath }}>
       <Img src={screen} alt={alt} style={style} sizes={sizes} />
     </span>
@@ -122,7 +156,7 @@ export function WebsiteDevice({ id }: { id: StartingPoint }) {
 }
 
 // In the same order as the three WebsitePlatform choices.
-const examples = [
+const platformExamples = [
   {
     device: devices.artist,
     label: 'Derrick Hodge · Artist site preview',
@@ -140,8 +174,14 @@ const examples = [
   },
 ] as const;
 
-export function BuildScreen({ index }: { index: number }) {
-  const item = examples[index];
+const rebuildExamples = [
+  { device: rebuildDevices.brand, label: 'Second Son Productions · Site preview', to: '/work/artist-sites#second-son-productions' },
+  { device: rebuildDevices.collections, label: 'C.L. Bailey · Mobile collections', to: '/work/c-l-bailey-portal-and-concierge' },
+  { device: rebuildDevices.commerce, label: 'Billiard Factory · Shopify Plus migration', to: '/work/off-storis' },
+] as const;
+
+export function BuildScreen({ index, rebuild = false }: { index: number; rebuild?: boolean }) {
+  const item = (rebuild ? rebuildExamples : platformExamples)[index];
   const viewer = useRef<HTMLDialogElement>(null);
   const [expanded, setExpanded] = useState(false);
   const sizes = '(max-width: 760px) 90vw, (min-width: 1440px) 610px, 46vw';
@@ -149,7 +189,7 @@ export function BuildScreen({ index }: { index: number }) {
   return <>
     <button type="button" className="wd-example" aria-label={`View screen · ${item.label}`}
       aria-haspopup="dialog" onClick={() => { setExpanded(true); viewer.current?.showModal(); }}>
-      <span className="wd-window">
+      <span className={rebuild ? 'wd-window wd-window--rebuild' : 'wd-window'}>
         {'device' in item
           ? <DevicePhoto device={item.device} sizes={sizes} />
           : <Img src={item.screen} sizes={sizes} alt={item.label} />}

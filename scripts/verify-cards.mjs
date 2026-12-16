@@ -505,6 +505,10 @@ for (const route of ['/work', '/about', '/contact', '/resume', '/data-studio', '
   checkDevice(build, 'desktop', 'web-view-color-of-noize');
   expectIn(build, 'Derrick Hodge · Artist site preview', '/websites public site');
   expectIn(build, 'aria-haspopup="dialog"', '/websites build example');
+  const rebuild = mainOf(html.get('/websites/rebuild') ?? '').split('class="ws-sample ')[1]?.split('id="process"')[0] ?? '';
+  checkDevice(rebuild, 'reading', 'web-view-ssp-portrait');
+  expectIn(rebuild, 'Second Son Productions · Site preview', '/websites/rebuild brand preview');
+  expectIn(rebuild, 'aria-haspopup="dialog"', '/websites/rebuild screen viewer');
   const hood = web.match(/<section[^>]*id="under-the-hood"[\s\S]*?<\/section>/)?.[0] ?? '';
   for (const title of ['Creative', 'Code and integrations', 'Hosting', 'Domains and email', 'Security', 'Commerce and payments', 'Sales and partner portals', 'Maintenance']) if (!hood.includes('<h3>' + title + '</h3>')) fail('/websites under the hood: missing ' + title);
   const evidence = mainOf(web).split('id="proof"')[1]?.split('class="ws-questions"')[0] ?? '';

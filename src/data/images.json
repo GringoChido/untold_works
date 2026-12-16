@@ -2550,6 +2550,17 @@
    1125
   ]
  },
+ "web-scene-oak.png": {
+  "base": "web-scene-oak",
+  "width": 1536,
+  "height": 1024,
+  "widths": [
+   480,
+   800,
+   1200,
+   1536
+  ]
+ },
  "web-scene-outdoors.jpg": {
   "base": "web-scene-outdoors",
   "width": 736,
@@ -2569,6 +2580,16 @@
    960
   ]
  },
+ "web-scene-reading.jpg": {
+  "base": "web-scene-reading",
+  "width": 1200,
+  "height": 1800,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
  "web-scene-review.jpg": {
   "base": "web-scene-review",
   "width": 1200,
@@ -2579,6 +2600,17 @@
    1200
   ]
  },
+ "web-scene-street.png": {
+  "base": "web-scene-street",
+  "width": 1536,
+  "height": 1024,
+  "widths": [
+   480,
+   800,
+   1200,
+   1536
+  ]
+ },
  "web-scene-tablet.jpg": {
   "base": "web-scene-tablet",
   "width": 736,
@@ -2586,6 +2618,26 @@
   "widths": [
    480,
    736
+  ]
+ },
+ "web-view-bf-skylar.jpg": {
+  "base": "web-view-bf-skylar",
+  "width": 1440,
+  "height": 900,
+  "widths": [
+   480,
+   800,
+   1200,
+   1440
+  ]
+ },
+ "web-view-clb-collections.png": {
+  "base": "web-view-clb-collections",
+  "width": 780,
+  "height": 1688,
+  "widths": [
+   480,
+   780
   ]
  },
  "web-view-clb-identity.png": {
@@ -2618,6 +2670,16 @@
    800,
    1200,
    1300
+  ]
+ },
+ "web-view-ssp-portrait.png": {
+  "base": "web-view-ssp-portrait",
+  "width": 834,
+  "height": 1112,
+  "widths": [
+   480,
+   800,
+   834
   ]
  },
  "web-view-succabone-chefs.png": {

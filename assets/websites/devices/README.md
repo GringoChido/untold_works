@@ -15,3 +15,13 @@ Joshua supplied six device photos on December 15, 2026. They illustrate how the 
 | Outdoors · Launch | bf0112b2dc2261dbe6851dfe40679cf2 | Succabone Supper Club, chef directory. Local `colonial-supper-club`, chef section, 1320 × 825. |
 
 The five PNGs are browser captures of project pages. The other two screens use the existing website assets. The device photos are separate from the interface evidence. No generated UI or new project attribution is involved.
+
+## Rebuild · What needs to change?
+
+Each choice opens a separate project capture with a link to the work and credits. The iPad uses Joshua’s supplied photo. The phone and laptop settings were generated using [these prompts](rebuild-prompts.md). All three screens come from the actual projects.
+
+| Priority | Setting | Screen source |
+| --- | --- | --- |
+| Reintroduce the brand | `web-scene-reading.jpg` · Joshua’s original `38cdbc6b0f022a0450b12600e5698ec5.jpg` | Second Son Productions, site preview. Browser capture of the local `secondson-site` homepage at `029ef5e`, 834 × 1112. |
+| Unify the experience | `web-scene-street.png` · phone | [C.L. Bailey collections](https://clbailey.com/en/collections), 390 × 844 at 2×. |
+| Replace aging technology | `web-scene-oak.png` · laptop | Billiard Factory, Skylar product page. `bf-web/docs/readme/pdp.jpg` at `dabfcea91`, 1440 × 900. Joshua directed the rebuild. Brady Stick and the Billiard Factory web team built it. |
