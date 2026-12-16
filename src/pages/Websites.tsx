@@ -1,8 +1,8 @@
-import type { CSSProperties, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { WebsitePlatform } from './WebsiteSamples';
 import { WebsiteActions, WebsiteClose, WebsiteMethod } from './WebsitePage';
-import { WebsiteDevices } from '../components/WebsiteDevices';
+import { WebsiteDevice } from '../components/WebsiteDevices';
 import { WebsiteScreens } from '../components/WebsiteScreens';
 import { Footer } from '../components/Footer';
 import { Header } from '../components/Header';
@@ -13,41 +13,6 @@ import { stopBySlug } from '../data/categories';
 import metadata from '../data/seo.json';
 import { aiSite, underTheHood, webDoors } from '../data/websites';
 import { usePageMeta } from '../hooks/usePageMeta';
-
-const frame = (children: ReactNode) => (
-  <svg className="web-door-art" viewBox="0 0 240 132" aria-hidden="true">
-    <rect className="wd-frame" x="1.5" y="1.5" width="237" height="129" />
-    <path className="wd-line" d="M1.5 20h237" />
-    <circle className="wd-dot" cx="12" cy="11" r="3" /><circle className="wd-dot" cx="22" cy="11" r="3" /><circle className="wd-dot" cx="32" cy="11" r="3" />
-    {children}
-  </svg>
-);
-
-/** A moving sketch of each door's site: the old one wiped clean, one built block by block, one that plays, one the team edits. */
-const doorArt: Record<string, ReactNode> = {
-  'years-old': frame(<>
-    <g className="wd-old"><path className="wd-dash" d="M14 34h90M14 46h70M14 58h84M14 82h40v34H14zM64 82h40v34H64z" /></g>
-    <g className="wd-new"><rect className="wd-fill" x="128" y="32" width="98" height="38" /><rect className="wd-accent" x="128" y="78" width="46" height="40" /><rect className="wd-fill" x="180" y="78" width="46" height="40" /></g>
-    <rect className="wd-wipe wd-accent" x="116" y="20" width="4" height="111" />
-  </>),
-  starting: frame(<>
-    <rect className="wd-build wd-fill" x="14" y="32" width="212" height="34" style={{ '--i': 0 } as CSSProperties} />
-    <rect className="wd-build wd-accent" x="14" y="74" width="66" height="44" style={{ '--i': 1 } as CSSProperties} />
-    <rect className="wd-build wd-fill" x="87" y="74" width="66" height="44" style={{ '--i': 2 } as CSSProperties} />
-    <rect className="wd-build wd-fill" x="160" y="74" width="66" height="44" style={{ '--i': 3 } as CSSProperties} />
-  </>),
-  music: frame(<>
-    <circle className="wd-accent" cx="44" cy="76" r="24" /><path className="wd-play" d="M38 64v24l20-12Z" />
-    {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((i) => <rect key={i} className="wd-bar wd-fill" x={84 + i * 12} y="52" width="7" height="48" style={{ '--i': i } as CSSProperties} />)}
-    <path className="wd-line" d="M84 116h140" />
-  </>),
-  'your-team': frame(<>
-    <rect className="wd-fill" x="14" y="32" width="212" height="30" />
-    <rect className="wd-fill" x="14" y="70" width="100" height="48" />
-    <rect className="wd-type wd-accent" x="122" y="70" width="104" height="48" />
-    <path className="wd-cursor" d="M150 84l0 30 8-8 6 14 6-3-6-14 11 0Z" />
-  </>),
-};
 
 const hoodIcons: Record<string, ReactNode> = {
   creative: <><circle cx="24" cy="24" r="16" /><circle cx="18" cy="19" r="3" /><circle cx="29" cy="17" r="3" /><circle cx="33" cy="27" r="3" /><path d="M20 40c4-4 2-9 8-9" /></>,
@@ -86,7 +51,7 @@ export const Websites = () => {
             {webDoors.map((door) => (
               <li key={door.id} id={door.id}>
                 <Link to={door.to} className={`web-door ${door.plate}`} aria-labelledby={`${door.id}-quote ${door.id}-action`}>
-                  {doorArt[door.id]}
+                  <WebsiteDevice id={door.id} />
                   <p className="web-door-n">{door.n}</p>
                   <h3 id={`${door.id}-quote`}>{door.quote}</h3>
                   <p className="web-door-line">{door.line}</p>
@@ -194,8 +159,7 @@ export const Websites = () => {
           </div>
         </section>
 
-        <section id="proof" className="ws-proof" aria-labelledby="devices-title">
-          <WebsiteDevices />
+        <section id="proof" className="ws-proof" aria-labelledby="proof-title">
           <p className="ws-kicker">The work behind it · Billiard Factory</p>
           <h2 className="ws-heading" id="proof-title">Retail, from the storefront to sales.</h2>
           <div className="web-trace">

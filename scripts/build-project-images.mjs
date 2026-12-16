@@ -37,6 +37,7 @@ const deviceImages = [
   'web-scene-review.jpg',
   'web-scene-phone.jpg',
   'web-scene-outdoors.jpg',
+  'web-view-bf-finishes.jpg',
   'web-view-clb-identity.png',
   'web-view-color-of-noize.png',
   'web-view-holiday-guide.png',

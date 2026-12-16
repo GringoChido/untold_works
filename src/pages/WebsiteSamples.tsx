@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react';
+import { BuildScreen } from '../components/WebsiteDevices';
 import { WebsitePrint } from './WebsitePrint';
 import './WebsiteSamples.css';
 import './WebsiteBuilds.css';
@@ -55,7 +56,7 @@ export function WebsitePlatform() {
   return <Sample plate="plate-ink" title="What’s in a complete build?"
     prompt="Explore the public site, the tools your team uses and the connections that keep both up to date."
     label="Parts of a website build" imprint="Build overview"
-    art={index => <WebsitePrint path="/websites" index={index} />}
+    art={index => <BuildScreen index={index} />}
     options={[
       {
         name: 'Public website',

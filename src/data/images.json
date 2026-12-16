@@ -2588,6 +2588,17 @@
    736
   ]
  },
+ "web-view-bf-finishes.jpg": {
+  "base": "web-view-bf-finishes",
+  "width": 1440,
+  "height": 900,
+  "widths": [
+   480,
+   800,
+   1200,
+   1440
+  ]
+ },
  "web-view-clb-identity.png": {
   "base": "web-view-clb-identity",
   "width": 1080,

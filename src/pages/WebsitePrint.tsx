@@ -1,6 +1,6 @@
 import metadata from '../data/seo.json';
 
-type Path = '/websites' | '/websites/rebuild' | '/websites/musicians' | '/websites/your-team';
+type Path = '/websites/rebuild' | '/websites/musicians' | '/websites/your-team';
 
 const paper = '#f2ebdd', ink = '#1f1f1b', teal = '#2a5c5f', ochre = '#d8b47f', orange = '#c96e48', wine = '#6b1e2f';
 
@@ -18,27 +18,6 @@ export function WebsitePrint({ path, index }: { path: Path; index: number }) {
 
 function PrintDetails({ path, second }: { path: Path; second: boolean }) {
   switch (path) {
-    case '/websites':
-      return second ? <>
-        <rect x="300" width="300" height="315" fill={orange} />
-        {[ink, ochre, wine, paper, ink].map((color, i) => (
-          <rect key={i} x={62 + i * 44} y={23 + i * 23} width={476 - i * 88} height={269 - i * 46} fill={color} />
-        ))}
-        <circle cx="300" cy="150" r="21" fill={orange} /><path d="M300 155l15 36h-30Z" fill={orange} />
-      </> : <>
-        {[42, 119, 196, 273].map((y, i) => (
-          <g key={y}>
-            <path d={`M0 ${y}h600`} stroke={paper} strokeWidth="4" />
-            {[96, 300, 504].map((x, j) => (
-              <g key={x} transform={`translate(${x} ${y})`}>
-                <path d="M0-77V0" stroke={paper} strokeWidth="4" />
-                <circle r="32" fill={[orange, ochre, teal][(i + j) % 3]} />
-                <circle r="16" fill={ink} />
-              </g>
-            ))}
-          </g>
-        ))}
-      </>;
     case '/websites/rebuild':
       return second ? <>
         {[paper, ochre, orange, wine, ink].map((color, i) => (

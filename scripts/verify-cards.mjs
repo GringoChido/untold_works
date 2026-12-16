@@ -427,6 +427,17 @@ for (const route of ['/work', '/about', '/contact', '/resume', '/data-studio', '
     ['music', '“Our music lives in too many places.”', '/websites/musicians', ['/work/lalah-hathaway', '/work/artist-sites']],
     ['your-team', '“We want our team to run it.”', '/websites/your-team', ['/work/billiard-factory-and-c-l-bailey', '/work/engine-room']],
   ];
+  const cardMedia = {
+    'years-old': ['tablet', 'web-view-bf-finishes', 'Billiard Factory'],
+    starting: ['outdoors', 'web-view-succabone-chefs', 'Succabone Supper Club'],
+    music: ['phone', 'lalah-mic-mobile-room', 'Lalah Hathaway'],
+    'your-team': ['review', 'marketing-engine-home-field-assets', 'Engine Room'],
+  };
+  function checkDevice(markup, scene, screen) {
+    const sources = [...markup.matchAll(/<img\b[^>]*src="([^"]+)"/g)].map(match => base(match[1]));
+    if (sources.length !== 2 || sources[0] !== 'web-scene-' + scene || sources[1] !== screen) fail('/websites: incorrect capture for ' + scene);
+    for (const token of ['data-scene="' + scene + '"', 'matrix3d(', 'polygon(']) expectIn(markup, token, '/websites ' + scene);
+  }
   const grid = web.match(/<ul class="web-door-grid">([\s\S]*?)<\/ul>/)?.[1] ?? '';
   if ((grid.match(/<a\b/g) ?? []).length !== doors.length) fail('/websites: one link per starting point');
   for (const [id, quote, to, cases] of doors) {
@@ -434,6 +445,10 @@ for (const route of ['/work', '/about', '/contact', '/resume', '/data-studio', '
     if (!/^<a\b[^>]*>[\s\S]*<\/a>$/.test(card) || !card.includes('href="' + to + '"')) fail('/websites: the whole ' + id + ' card must link to ' + to);
     expectIn(decode(card), quote, '/websites ' + id);
     expectIn(card, 'class="web-door-art"', '/websites ' + id);
+    const [scene, screen, project] = cardMedia[id];
+    checkDevice(card, scene, screen);
+    expectIn(card, 'class="wd-credit" aria-hidden="true">' + project + '</span>', '/websites ' + id);
+    if (/<button\b|<svg\b/.test(card)) fail('/websites: preserve a single link and photo on ' + id);
     const page = html.get(to) ?? '';
     for (const project of cases) expectIn(mainOf(page), 'href="' + project + '"', to);
     const nav = page.match(/<nav aria-label="Primary"[\s\S]*?<\/nav>/)?.[0] ?? '';
@@ -449,7 +464,8 @@ for (const route of ['/work', '/about', '/contact', '/resume', '/data-studio', '
     const beforeProof = body.slice(0, offsets[4]);
     const scope = body.slice(offsets[0], offsets[1]);
     if (!scope.includes('class="ws-build-scope"') || (scope.match(/<li>/g) ?? []).length !== 3) fail(route + ': each priority should explain three parts of the build');
-    const opening = decode(body.slice(0, offsets[3]));
+    // Allow only the short, verified project credits on the starting photos.
+    const opening = decode(body.slice(0, offsets[3]).replace(/<span class="wd-credit" aria-hidden="true">[^<]+<\/span>/g, ''));
     if (/construction|hospital|franchise|industrial manufacturer|choose an industry|retail platform|festival|after a merger|billiard factory|lalah hathaway|coca-cola femsa/i.test(opening)) fail(route + ': lead with what clients can build across industries');
     expectIn(decode(body.slice(offsets[3], offsets[4])), 'One example ·', route + ' illustrative scope');
     if (beforeProof.includes('href="/work/')) fail(route + ': project link before the service walkthrough');
@@ -482,31 +498,18 @@ for (const route of ['/work', '/about', '/contact', '/resume', '/data-studio', '
   for (const fact of ['Reposition the brand', 'Expand into new markets', 'Connect sales and service', 'private portals', 'custom back end', 'Ingenia', 'order screens are prototypes']) expectIn(launch, fact, '/websites/launch');
   if (/print shop|weekend classes|first website|supper club/i.test(launch)) fail('/websites/launch: keep the focus on full corporate builds');
   // December 9, 2026 (Joshua: "In English, Spanish or both. Needs to be Down the Page!"; "Needs to talk about more technical aspects... Creative is part of it!!!!";
-  // the doors "need LIFE"): doors with a moving sketch each, everything it takes to run, the AI site, English and Spanish, then the cases.
+  // the doors "need LIFE"): doors with a distinct project screen each, everything it takes to run, the AI site, English and Spanish, then the cases.
   const doorsAt = web.indexOf('id="web-doors-title"'), hoodAt = web.indexOf('id="web-hood-title"'), aiAt = web.indexOf('id="web-ai-title"'), langAt = web.indexOf('id="web-lang-title"'), casesAt = web.indexOf('Lead projects');
   if (doorsAt < 0 || hoodAt < doorsAt || aiAt < hoodAt || langAt < aiAt || casesAt < langAt) fail('/websites: the doors, under the hood, what makes it an AI site, English and Spanish, then the cases');
-  if ((web.match(/<svg class="web-door-art"/g) ?? []).length !== 4) fail('/websites: every door opens on its moving sketch');
+  const build = mainOf(web).split('class="ws-sample ')[1]?.split('id="process"')[0] ?? '';
+  checkDevice(build, 'desktop', 'web-view-color-of-noize');
+  expectIn(build, 'Derrick Hodge · Artist site preview', '/websites public site');
+  expectIn(build, 'aria-haspopup="dialog"', '/websites build example');
   const hood = web.match(/<section[^>]*id="under-the-hood"[\s\S]*?<\/section>/)?.[0] ?? '';
   for (const title of ['Creative', 'Code and integrations', 'Hosting', 'Domains and email', 'Security', 'Commerce and payments', 'Sales and partner portals', 'Maintenance']) if (!hood.includes('<h3>' + title + '</h3>')) fail('/websites under the hood: missing ' + title);
   const evidence = mainOf(web).split('id="proof"')[1]?.split('class="ws-questions"')[0] ?? '';
-  // Each supplied device in the proof section gets a distinct screen and its own case link.
-  const devices = {
-    tablet: ['web-view-clb-identity', '/work/c-l-bailey-brand-bible'],
-    phone: ['lalah-mic-mobile-room', '/work/lalah-hathaway'],
-    flight: ['web-view-holiday-guide', '/work/holiday-gift-guide'],
-    desktop: ['web-view-color-of-noize', '/work/artist-sites#derrick-hodge'],
-    review: ['marketing-engine-home-field-assets', '/work/engine-room'],
-    outdoors: ['web-view-succabone-chefs', '/work/succabone-supper-club'],
-  };
-  const gallery = evidence.match(/<ul class="wd-grid">([\s\S]*?)<\/ul>/)?.[1] ?? '';
-  const examples = gallery.match(/<li>[\s\S]*?<\/li>/g) ?? [];
-  if (examples.length !== Object.keys(devices).length) fail('/websites: expected six device examples');
-  for (const [device, [screen, project]] of Object.entries(devices)) {
-    const example = examples.find(item => item.includes('data-scene="' + device + '"')) ?? '';
-    const sources = [...example.matchAll(/<img\b[^>]*src="([^"]+)"/g)].map(match => base(match[1]));
-    if (sources.length !== 2 || sources[0] !== 'web-scene-' + device || sources[1] !== screen) fail('/websites: incorrect capture for ' + device);
-    for (const token of ['href="' + project + '"', 'aria-haspopup="dialog"', 'matrix3d(', 'polygon(']) expectIn(example, token, '/websites ' + device);
-  }
+  if (/wd-grid|wd-projects|devices-title|The work, on screen|Six projects · Device mockups/i.test(web)) fail('/websites: no separate device gallery');
+  if (!evidence.includes('aria-labelledby="proof-title"') || !evidence.includes('Retail, from the storefront to sales.')) fail('/websites: lead proof with the storefront rebuild');
   for (const to of ['/work/off-storis', '/work/lalah-hathaway', '/work/succabone-supper-club', '/data-studio#change-shipped']) if (!evidence.includes('href="' + to + '"')) fail('/websites: needs proof from ' + to);
   // December 9, 2026 (Joshua: sell bilingual EN/ES sites outright, "YES").
   for (const phrase of ['In English, Spanish or both.', 'Encuentra un equipo cerca de ti', 'hablar en español con el equipo local']) expectIn(webText, phrase, '/websites');

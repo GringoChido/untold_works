@@ -11,7 +11,7 @@
 @media (min-width: 1101px) { .web-door-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .web-door-grid > li { display: grid; scroll-margin-top: 24px; }
 .web-door {
-  position: relative; display: flex; flex-direction: column; gap: 14px; padding: clamp(20px, 2vw, 28px); background: var(--plate); color: var(--plate-ink); text-decoration: none;
+  position: relative; display: flex; flex-direction: column; gap: 14px; --door-pad: clamp(20px, 2vw, 28px); padding: var(--door-pad); background: var(--plate); color: var(--plate-ink); text-decoration: none;
   box-shadow: 10px 10px 0 var(--plate-offset); transition: transform .35s var(--ease-out-quart), box-shadow .35s var(--ease-out-quart);
 }
 /* Include the printed offset in the hit area, even as the card lifts. */
@@ -19,40 +19,16 @@
 .web-door:hover { transform: translate(-4px, -4px); box-shadow: 14px 14px 0 var(--plate-offset); }
 .web-door:hover::after { inset: 0 -14px -14px 0; }
 
-/* December 9, 2026 (Joshua: "It needs LIFE its FLAT!"): each door opens on a moving sketch of its site. */
-.web-door-art { display: block; width: 100%; height: auto; margin-bottom: 6px; overflow: visible; }
-.web-door-art .wd-frame, .web-door-art .wd-line, .web-door-art .wd-dash { fill: none; stroke: currentColor; stroke-width: 3; }
-.web-door-art .wd-dash { stroke-dasharray: 6 6; opacity: .55; }
-.web-door-art .wd-dot, .web-door-art .wd-fill { fill: currentColor; }
-.web-door-art .wd-fill { opacity: .9; }
-.web-door-art .wd-accent { fill: var(--plate-offset); }
-.web-door-art .wd-play { fill: var(--plate); }
-.web-door-art .wd-cursor { fill: var(--plate); stroke: currentColor; stroke-width: 3; stroke-linejoin: round; }
 @media (prefers-reduced-motion: no-preference) {
-  .wd-wipe { animation: wd-wipe 5s var(--ease-out-quart) infinite; }
-  .wd-new { animation: wd-new 5s var(--ease-out-quart) infinite; }
-  .wd-old { animation: wd-old 5s var(--ease-out-quart) infinite; }
-  .wd-build { transform-box: fill-box; transform-origin: 0 100%; animation: wd-build 4.8s var(--ease-out-expo) infinite; animation-delay: calc(var(--i) * .25s); }
-  .wd-bar { transform-box: fill-box; transform-origin: 50% 100%; animation: wd-bar 1.1s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -.17s); }
-  .wd-type { transform-box: fill-box; transform-origin: 0 50%; animation: wd-type 4s var(--ease-out-quart) infinite; }
-  .wd-cursor { animation: wd-cursor 4s var(--ease-out-quart) infinite; }
-  .web-door:hover .wd-bar { animation-duration: .5s; }
   .web-door-action > span { transition: transform .35s var(--ease-out-quart); }
   :is(.web-door, .web-feature):is(:hover, :focus-visible) .web-door-action > span { transform: translateX(4px); }
 }
-@keyframes wd-wipe { 0%, 12% { transform: translateX(-104px); } 48%, 100% { transform: translateX(0); } }
-@keyframes wd-old { 0%, 12% { opacity: 1; } 40%, 100% { opacity: .15; } }
-@keyframes wd-new { 0%, 20% { opacity: 0; } 50%, 100% { opacity: 1; } }
-@keyframes wd-build { 0% { transform: scale(0, 0); } 30%, 88% { transform: scale(1, 1); } 100% { transform: scale(1, 0); } }
-@keyframes wd-bar { from { transform: scaleY(.2); } to { transform: scaleY(1); } }
-@keyframes wd-type { 0%, 20% { transform: scaleX(0); } 55%, 100% { transform: scaleX(1); } }
-@keyframes wd-cursor { 0% { transform: translate(-60px, -30px); } 25%, 100% { transform: translate(0, 0); } }
 .web-door-n { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
 .web-door h3 { margin: 0; color: inherit; font-size: clamp(26px, 2.2vw, 34px); font-weight: 850; font-stretch: 80%; line-height: 1; letter-spacing: -.02em; text-shadow: none; text-wrap: balance; }
 .web-door-line { margin: 0; font-size: 16px; line-height: 1.5; }
 .web-door-action { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 14px; border-top: 1px solid currentColor; font-size: 16px; font-weight: 750; line-height: 1.3; }
 .web-door-action > span { font-size: 24px; line-height: 1; }
-.web-door:focus-visible { outline: 3px solid var(--plate-ink); outline-offset: -8px; }
+.web-door:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .web-door:is(:hover, :focus-visible) .web-door-action { text-decoration: underline; text-underline-offset: 4px; }
 
 .web-ai-group { margin-top: clamp(32px, 3.6vw, 54px); }
@@ -93,9 +69,7 @@
   .web-hood-grid p { grid-column: 1 / -1; }
 }
 @media (max-width: 600px) {
-  .web-door { display: grid; grid-template-columns: minmax(0, 1fr) 30%; align-items: center; gap: 10px 14px; }
-  .web-door-art { grid-area: 1 / 2 / 3 / 3; margin: 0; }
+  .web-door { gap: 11px; }
   .web-door h3 { font-size: clamp(25px, 7.7vw, 36px); }
-  .web-door-line, .web-door-action { grid-column: 1 / -1; }
   .web-door-action { padding-top: 12px; }
 }
