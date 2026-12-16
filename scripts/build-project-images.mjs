@@ -61,6 +61,12 @@ const deviceImages = [
   'web-view-elena-artist.png',
   'web-view-qmillion-discography.png',
   'web-view-lalah-signup.png',
+  'web-scene-engine-publishing.png',
+  'web-scene-clb-standards.png',
+  'web-scene-clb-partners.png',
+  'web-view-clb-palette.png',
+  'web-view-clb-dealer-photos.png',
+  'web-view-clb-dealer-logos.png',
 ];
 const images = [
   ...deviceImages.map(name => ['assets/websites/devices/' + name, name.slice(0, -4), name]),
@@ -83,6 +89,7 @@ const images = [
   ['assets/music/black-radio-experience-stage-clean.png', 'black-radio-experience-stage-clean', 'black-radio-experience-stage-clean.png'],
   ['assets/music/bre-site-desktop.jpg', 'bre-site-desktop', 'bre-site-desktop.jpg'],
   ['assets/music/bre-site-phone.jpg', 'bre-site-phone', 'bre-site-phone.jpg'],
+  ['assets/music/bre-festival-lineup.png', 'bre-festival-lineup'],
   ['assets/music/robtober-2026-poster-clean.png', 'robtober-2026-poster-clean', 'robtober-2026-poster-clean.png'],
   ['assets/music/chief-adjuah-live.jpg', 'chief-adjuah-live', 'chief-adjuah-live.jpg'],
   ['assets/music/glasper-london-portrait.jpg', 'glasper-london-portrait', 'glasper-london-portrait.jpg'],
@@ -295,7 +302,7 @@ for (const [file, base, manifestKey] of images) {
   const crop = framing[manifestKey];
   if (crop) image.extract(crop);
   const { width, height } = crop ?? await image.metadata();
-  const reference = studioReferences.includes(manifestKey) || deviceImages.includes(manifestKey);
+  const reference = studioReferences.includes(manifestKey) || deviceImages.includes(manifestKey) || base === 'bre-festival-lineup';
   if (reference) image.keepIccProfile();
   if (!width || !height) throw new Error(`Missing image dimensions: ${file}`);
   const widths = [...new Set([480, 800, 1200, 1600, 2400, Math.min(width, 2400)].filter((value) => value <= width))].sort((a, b) => a - b);

@@ -1,3 +1,5 @@
+import { Img } from '../components/Img';
+
 export function RebuildExample() {
   return (
     <aside className="ws-project-example" id="rebuild-example" aria-labelledby="rebuild-example-title">
@@ -37,29 +39,11 @@ export function MusicExample() {
         <p>I’d build a site that changes with the season. When the lineup drops, fans could sample the music and buy passes. On opening day, the same site would put stage times, maps, accessible routes and schedule changes first.</p>
         <p>After the last set, a performance film could take a visitor back to the lineup, into an artist’s catalog and onto the list for next year. The team could plan the next edition without taking a decade of performances offline.</p>
       </div>
-      <svg viewBox="0 0 520 225" aria-hidden="true">
-        <rect width="520" height="225" fill="#1f1f1b" />
-        <circle cx="260" cy="116" r="99" fill="#c96e48" />
-        {[0, 1].map(i => (
-          <g key={i} transform={i ? 'translate(520) scale(-1 1)' : undefined}>
-            <path d="M0 13H135V225H0Z" fill="#2a5c5f" />
-            <path d="M65 13L318 200H194Z" fill="#f2ebdd" />
-            <path d="M148 13L246 200H96Z" fill="#d8b47f" />
-            <circle cx="65" cy="13" r="12" fill="#c96e48" />
-            <circle cx="148" cy="13" r="12" fill="#c96e48" />
-          </g>
-        ))}
-        <g fill="#6b1e2f">
-          <path d="M196 205v-46h44v46m42 0v-46h44v46M250 205l3-66h14l5 66" />
-          <circle cx="260" cy="131" r="10" />
-          <path d="M232 121l28 29 32-29" fill="none" stroke="#6b1e2f" strokeWidth="8" />
-        </g>
-        {Array.from({ length: 24 }, (_, i) => (
-          <g key={i} transform={`translate(${i * 23} ${[184, 172, 186, 179, 192][i % 5]})`}>
-            <circle r="9" fill="#1f1f1b" /><rect x="-13" y="7" width="26" height="51" rx="8" fill="#1f1f1b" />
-          </g>
-        ))}
-      </svg>
+      <a className="ws-festival" href="https://www.bluenotejazz.com/black-radio-experience/experiences/" target="_blank" rel="noopener noreferrer">
+        <Img src="bre-festival-lineup.png" sizes="(max-width: 899px) 92vw, (min-width: 1440px) 680px, 48vw"
+          alt="Blue Note Jazz Festival’s three-day Black Radio Experience lineup with artist in residence Robert Glasper" />
+        <span>Explore the Black Radio Experience <span aria-hidden="true">↗</span></span>
+      </a>
     </aside>
   );
 }

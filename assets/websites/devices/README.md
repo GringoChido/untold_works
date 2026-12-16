@@ -45,3 +45,13 @@ Joshua supplied three phone settings on December 16, 2026. Each square image is 
 | Create a visual identity | Iridescent case · 10.03.37 a.m. | [Elena Pinderhughes](https://elenapinderhughes.com/) · 390 × 844. Homepage with the portrait, wordmark and listening links visible. |
 | Connect the catalog | Street · 10.02.36 a.m. | [Qmillion discography](https://qmillion.netlify.app/discography) · 390 × 789. Black Radio, the mixing credit and the embedded player. |
 | Grow a direct audience | Mural · 10.02.18 a.m. | [Lalah Hathaway](https://lalahhathaway.com/socials/) · 390 × 800. Social links and the Stay in touch form. Optional cookies declined. No form was submitted. |
+
+## Your Team · What should your team be able to do?
+
+Joshua supplied the three device settings on December 16, 2026. Each card uses a single browser render. Opening it displays the project capture at its own aspect ratio.
+
+| Priority | Supplied setting | Project capture |
+| --- | --- | --- |
+| Publish independently | Monitor · 10.08.35 a.m. | Engine Room, Home Field organic schedule. The previously unused view in `assets/platforms/marketing-engine-home-field-social.png` shows story and post scheduling. See the source notes in that directory. |
+| Protect the brand | Yellow iMac · 10.12.52 a.m. | C.L. Bailey’s color standards, the palette section of `clbailey-brand-bible/portal` at `df2182b`, 1470 × 984. |
+| Bring partners into the work | Tablet and phone · 10.08.50 a.m. | C.L. Bailey’s DownloadsPanel from `clbailey-site` at `cf1fcaa`. Tablet product gallery at 1024 × 759 and mobile logo downloads at 390 × 786, both at 2×. Rendered locally using the project component, catalog and styles. No dealer account, prices or order data appear. |

@@ -51,11 +51,13 @@
   /* Keep the controls still when switching from the tablet to the taller phone. */
   width: clamp(min(94vw, 300px), (94dvh - 112px) * .69, min(94vw, 834px));
 }
-.wd-languages { display: grid; grid-template-columns: 1fr 1fr; }
-.wd-languages button { min-height: 46px; padding: 6px; font-size: 14px; font-weight: 700; border: 1px solid var(--paper); }
-.wd-languages button[aria-pressed="true"] { background: var(--paper); color: var(--ink); }
-.wd-languages button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.wd-views { display: grid; grid-template-columns: 1fr 1fr; }
+.wd-views button { min-height: 46px; padding: 6px; font-size: 14px; font-weight: 700; border: 1px solid var(--paper); }
+.wd-views button[aria-pressed="true"] { background: var(--paper); color: var(--ink); }
+.wd-views button:hover { text-decoration: underline; text-underline-offset: 3px; }
 .wd-selected { height: min(94dvh - 112px, 186vw, 1210px); }
+.wd-pair--wide { width: min(94vw, 1024px); }
+.wd-pair--wide .wd-selected { height: min(94dvh - 112px, max(70vw, 480px), 759px); }
 .wd-selected img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .wd-viewer :focus-visible { outline-color: #efa178; outline-offset: -3px; }
 body:has(.wd-viewer[open]) { overflow: hidden; }

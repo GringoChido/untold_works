@@ -537,6 +537,14 @@ for (const route of ['/work', '/about', '/contact', '/resume', '/data-studio', '
   if (musicImages.length !== 1 || base(musicImages[0][1]) !== 'web-scene-elena-phone') fail('/websites/musicians: show Elena’s artist site for visual identity');
   expectIn(musicArt, 'aria-haspopup="dialog"', '/websites/musicians screen viewer');
   expectIn(musicArt, 'Elena Pinderhughes · Artist site', '/websites/musicians visual identity');
+  const festival = mu.match(/<aside[^>]*id="musicians-example"[^>]*>[\s\S]*?<\/aside>/)?.[0] ?? '';
+  expectIn(festival, 'bre-festival-lineup-', '/websites/musicians lineup');
+  expectIn(festival, 'href="https://www.bluenotejazz.com/black-radio-experience/experiences/"', '/websites/musicians festival link');
+  const teamArt = mainOf(html.get('/websites/your-team') ?? '').split('class="ws-sample ')[1]?.split('id="process"')[0] ?? '';
+  const teamImages = [...teamArt.matchAll(/<img\b[^>]*src="([^"]+)"/g)];
+  if (teamImages.length !== 1 || base(teamImages[0][1]) !== 'web-scene-engine-publishing') fail('/websites/your-team: show the publishing schedule on the monitor');
+  expectIn(teamArt, 'aria-haspopup="dialog"', '/websites/your-team screen viewer');
+  expectIn(teamArt, 'Engine Room · Publishing schedule', '/websites/your-team first example');
   if (!/<h1[^>]*>Musicians<\/h1>/.test(mu)) fail('/websites/musicians: the h1 must be "Musicians"');
   for (const phrase of ['manage the catalog, reach fans directly', 'How I help', 'What you get.', 'A site that feels like the record.', 'A list you own.', 'Films for the release.', 'Live shows and ticketing.', 'The festival between festivals.', 'Tell me what you’re working on.']) expectIn(muText, phrase, '/websites/musicians');
   for (const to of ['/work/lalah-hathaway', '/work/robert-glasper-blue-note', '/work/black-radio-experience']) if (!mu.includes('data-card="' + to + '"')) fail('/websites/musicians: missing the card for ' + to);

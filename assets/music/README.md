@@ -59,3 +59,7 @@ Joshua supplied two additional images on October 3, 2026. Byte-identical source 
 The Robtober project now leads with 2026 / Season 8, October 1–November 1. Joshua confirmed the current year; the season and dates are printed in the supplied artwork. His five years of residency content remain distinct from the poster designer credit, which is unverified. The earlier Robtober image is retained as a residency archive image.
 
 `2026-event-cleanup-prompts.json` records source paths, exact prompts, selected Higgsfield jobs, original-source repair regions, and the unselected initial attempts. Full upscaler outputs are retained alongside the accepted files for traceability.
+
+## Black Radio Experience lineup
+
+Joshua supplied `bre-festival-lineup.png` on December 16, 2026 at 10.18.30 a.m. The Musicians page uses this screenshot of the three-day lineup as a link to [Blue Note’s Experiences page](https://www.bluenotejazz.com/black-radio-experience/experiences/). The image and destination show different parts of the festival site.

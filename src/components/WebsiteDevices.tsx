@@ -189,11 +189,11 @@ const launchExamples = [
   {
     preview: 'web-scene-clb-bilingual.png',
     frame: 'Tablet and phone',
-    screen: 'web-view-clb-home-en.png',
     alt: 'C.L. Bailey’s English homepage and Spanish new arrivals',
-    englishAlt: 'C.L. Bailey’s pool table collection on the English homepage',
-    spanish: 'web-view-clb-new-es.png',
-    spanishAlt: 'Novedades de C.L. Bailey en la versión móvil en español',
+    views: [
+      { label: 'English · Tablet', lang: 'en', screen: 'web-view-clb-home-en.png', alt: 'C.L. Bailey’s pool table collection on the English homepage' },
+      { label: <><span lang="es">Español</span> · Phone</>, lang: 'es', screen: 'web-view-clb-new-es.png', alt: 'Novedades de C.L. Bailey en la versión móvil en español' },
+    ],
     label: 'C.L. Bailey · English & Spanish',
     to: '/work/c-l-bailey-portal-and-concierge',
   },
@@ -234,7 +234,37 @@ const musicExamples = [
   },
 ] as const;
 
-const examples = { platform: platformExamples, rebuild: rebuildExamples, launch: launchExamples, music: musicExamples };
+const teamExamples = [
+  {
+    preview: 'web-scene-engine-publishing.png',
+    frame: 'Desktop monitor',
+    screen: 'marketing-engine-home-field-social.png',
+    alt: 'Scheduled Home Field posts and stories in Billiard Factory’s Engine Room',
+    label: 'Engine Room · Publishing schedule',
+    to: '/work/engine-room',
+  },
+  {
+    preview: 'web-scene-clb-standards.png',
+    frame: 'Yellow iMac',
+    screen: 'web-view-clb-palette.png',
+    alt: 'C.L. Bailey’s brand palette with color values and guidance on where to use each shade',
+    label: 'C.L. Bailey · Brand standards',
+    to: '/work/c-l-bailey-brand-bible',
+  },
+  {
+    preview: 'web-scene-clb-partners.png',
+    frame: 'Tablet and phone',
+    alt: 'C.L. Bailey’s downloadable product photos and logos for dealers',
+    views: [
+      { label: 'Product photos', lang: 'en', screen: 'web-view-clb-dealer-photos.png', alt: 'Product photography available to dealers for the Orbis, Harlow and Mercer pool tables' },
+      { label: 'Brand logos', lang: 'en', screen: 'web-view-clb-dealer-logos.png', alt: 'Mobile dealer downloads for C.L. Bailey logos and the nameplate' },
+    ],
+    label: 'C.L. Bailey · Dealer downloads',
+    to: '/work/c-l-bailey-portal-and-concierge',
+  },
+] as const;
+
+const examples = { platform: platformExamples, rebuild: rebuildExamples, launch: launchExamples, music: musicExamples, team: teamExamples };
 
 // Keep the viewer controls in place while the full capture downloads.
 function viewerSize(screen: string) {
@@ -251,14 +281,15 @@ export function BuildScreen({ index, group = 'platform' }: { index: number; grou
   const item = examples[group][index];
   const viewer = useRef<HTMLDialogElement>(null);
   const [expanded, setExpanded] = useState(false);
-  const [spanish, setSpanish] = useState(false);
+  const [selected, setSelected] = useState(0);
   const sizes = '(max-width: 760px) 90vw, (min-width: 1440px) 610px, 46vw';
-  const pair = 'spanish' in item ? item : null;
-  const screen = 'device' in item ? item.device.screen : pair && spanish ? pair.spanish : item.screen;
+  const views = 'views' in item ? item.views : null;
+  const view = views?.[selected];
+  const screen = 'device' in item ? item.device.screen : 'views' in item ? item.views[selected].screen : item.screen;
   const alt = 'preview' in item ? item.alt : item.label;
   return <>
     <button type="button" className="wd-example" aria-label={`View screen · ${item.label}`}
-      aria-haspopup="dialog" onClick={() => { setSpanish(false); setExpanded(true); viewer.current?.showModal(); }}>
+      aria-haspopup="dialog" onClick={() => { setSelected(0); setExpanded(true); viewer.current?.showModal(); }}>
       {'preview' in item ? (
         <Img className="wd-framed" src={item.preview} sizes={sizes} alt={`${item.frame} showing ${alt}`} />
       ) : (
@@ -276,14 +307,15 @@ export function BuildScreen({ index, group = 'platform' }: { index: number; grou
         {expanded && <Link to={item.to}>View project <span aria-hidden="true">→</span></Link>}
         <button type="button" onClick={() => viewer.current?.close()}>Close ✕</button>
       </div>
-      {expanded && (pair ? (
-        <div className="wd-pair">
-          <div className="wd-languages" role="group" aria-label="Choose a C.L. Bailey screen">
-            <button type="button" aria-pressed={!spanish} onClick={() => setSpanish(false)}>English · Tablet</button>
-            <button type="button" aria-pressed={spanish} onClick={() => setSpanish(true)}><span lang="es">Español</span> · Phone</button>
+      {expanded && (views && view ? (
+        <div className={group === 'team' ? 'wd-pair wd-pair--wide' : 'wd-pair'}>
+          <div className="wd-views" role="group" aria-label={`Choose a screen · ${item.label}`}>
+            {views.map(({ label, screen }, i) => (
+              <button key={screen} type="button" aria-pressed={selected === i} onClick={() => setSelected(i)}>{label}</button>
+            ))}
           </div>
-          <div className="wd-selected" lang={spanish ? 'es' : 'en'}>
-            <Img key={screen} src={screen} alt={spanish ? pair.spanishAlt : pair.englishAlt} sizes="94vw" eager />
+          <div className="wd-selected" lang={view.lang}>
+            <Img key={screen} src={screen} alt={view.alt} sizes="94vw" eager />
           </div>
         </div>
       ) : <Img className="wd-capture" src={screen} alt={alt} style={viewerSize(screen)} sizes="94vw" eager />)}

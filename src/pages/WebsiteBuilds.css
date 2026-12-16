@@ -1,4 +1,4 @@
-.ws-project-example svg, .ws-goal-print { width: 100%; height: auto; display: block; }
+.ws-project-example svg { width: 100%; height: auto; display: block; }
 .ws-project-example {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
@@ -11,6 +11,13 @@
 .ws-project-example h2 { margin: 0; font-size: clamp(32px, 3.2vw, 50px); font-weight: 840; font-stretch: 80%; line-height: 1.03; letter-spacing: -.025em; text-wrap: balance; }
 .ws-project-example p:not(.ws-kicker) { margin: 14px 0 0; max-width: 62ch; font-size: clamp(17px, 1.25vw, 19px); line-height: 1.5; text-wrap: pretty; }
 .ws-project-example + .ws-proof { margin-top: clamp(32px, 4vw, 60px); }
+@media (min-width: 900px) {
+  #musicians-example { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); }
+}
+.ws-festival { display: block; color: inherit; font-size: 15px; font-weight: 700; text-decoration: none; }
+.ws-festival img { display: block; width: 100%; height: auto; }
+.ws-festival > span { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 10px; }
+.ws-festival:is(:hover, :focus-visible) > span { text-decoration: underline; text-underline-offset: 4px; }
 .ws-build .ws-sheet { padding: clamp(20px, 2.2vw, 34px); }
 .ws-build .ws-sheet h3 { font-size: clamp(30px, 8.6cqi, 46px); }
 .ws-build-scope {

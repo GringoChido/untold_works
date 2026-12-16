@@ -255,6 +255,18 @@
    1600
   ]
  },
+ "bre-festival-lineup.png": {
+  "base": "bre-festival-lineup",
+  "width": 2872,
+  "height": 1754,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2400
+  ]
+ },
  "bre-site-desktop.jpg": {
   "base": "bre-site-desktop",
   "width": 1440,
@@ -2553,6 +2565,30 @@
    1500
   ]
  },
+ "web-scene-clb-partners.png": {
+  "base": "web-scene-clb-partners",
+  "width": 2106,
+  "height": 1620,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2106
+  ]
+ },
+ "web-scene-clb-standards.png": {
+  "base": "web-scene-clb-standards",
+  "width": 2080,
+  "height": 1600,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2080
+  ]
+ },
  "web-scene-desktop.jpg": {
   "base": "web-scene-desktop",
   "width": 1000,
@@ -2573,6 +2609,18 @@
    1200,
    1600,
    1920
+  ]
+ },
+ "web-scene-engine-publishing.png": {
+  "base": "web-scene-engine-publishing",
+  "width": 1768,
+  "height": 1360,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   1768
   ]
  },
  "web-scene-flight.jpg": {
@@ -2718,6 +2766,27 @@
    780
   ]
  },
+ "web-view-clb-dealer-logos.png": {
+  "base": "web-view-clb-dealer-logos",
+  "width": 780,
+  "height": 1572,
+  "widths": [
+   480,
+   780
+  ]
+ },
+ "web-view-clb-dealer-photos.png": {
+  "base": "web-view-clb-dealer-photos",
+  "width": 2048,
+  "height": 1518,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2048
+  ]
+ },
  "web-view-clb-home-en.png": {
   "base": "web-view-clb-home-en",
   "width": 834,
@@ -2745,6 +2814,17 @@
   "widths": [
    480,
    780
+  ]
+ },
+ "web-view-clb-palette.png": {
+  "base": "web-view-clb-palette",
+  "width": 1470,
+  "height": 984,
+  "widths": [
+   480,
+   800,
+   1200,
+   1470
   ]
  },
  "web-view-color-of-noize.png": {

@@ -1,6 +1,5 @@
 import { useState, type ReactNode } from 'react';
 import { BuildScreen } from '../components/WebsiteDevices';
-import { WebsitePrint } from './WebsitePrint';
 import './WebsiteSamples.css';
 import './WebsiteBuilds.css';
 
@@ -173,7 +172,7 @@ export function TeamOperations() {
   return <Sample plate="plate-ink" title="What should your team be able to do?"
     prompt="Choose a priority to see what I’d build into the website and what your people would learn to run themselves."
     label="Team priority"
-    art={index => <WebsitePrint index={index} />}
+    art={index => <BuildScreen index={index} group="team" />}
     options={[
       {
         name: 'Publish independently',
