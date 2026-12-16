@@ -146,6 +146,36 @@
    2400
   ]
  },
+ "blue-note-build-opening.jpg": {
+  "base": "blue-note-build-opening",
+  "width": 3500,
+  "height": 2336,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   2400
+  ]
+ },
+ "blue-note-build-plan.png": {
+  "base": "blue-note-build-plan",
+  "width": 504,
+  "height": 522,
+  "widths": [
+   480,
+   504
+  ]
+ },
+ "blue-note-build-stage.png": {
+  "base": "blue-note-build-stage",
+  "width": 720,
+  "height": 480,
+  "widths": [
+   480,
+   720
+  ]
+ },
  "blue-note-la-band.jpg": {
   "base": "blue-note-la-band",
   "width": 3500,

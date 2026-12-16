@@ -1,4 +1,3 @@
-.ws-project-example svg { width: 100%; height: auto; display: block; }
 .ws-project-example {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
@@ -12,7 +11,50 @@
 .ws-project-example p:not(.ws-kicker) { margin: 14px 0 0; max-width: 62ch; font-size: clamp(17px, 1.25vw, 19px); line-height: 1.5; text-wrap: pretty; }
 .ws-project-example + .ws-proof { margin-top: clamp(32px, 4vw, 60px); }
 @media (min-width: 900px) {
-  #rebuild-example, #musicians-example { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); }
+  #rebuild-example, #launch-example, #musicians-example { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); }
+}
+.ws-venue { margin: 0; container-type: inline-size; }
+.ws-venue > div {
+  display: grid;
+  grid-template-columns: .8fr 1fr 1.35fr;
+  gap: 4px;
+}
+.ws-venue a {
+  position: relative;
+  min-width: 0;
+  color: #fff9ea;
+  text-decoration: none;
+  background: #173c49;
+}
+.ws-venue img {
+  display: block;
+  width: 100%;
+  height: 46cqi;
+  object-fit: cover;
+}
+.ws-venue a:first-child img { filter: invert(1); mix-blend-mode: screen; }
+.ws-venue a:nth-child(2) img { object-position: 54% center; }
+.ws-venue a:last-child img { object-position: 40% center; }
+.ws-venue b {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10cqi 2cqi 2cqi;
+  background: linear-gradient(transparent, rgb(11 10 15 / 85%) 73%);
+  font-weight: 840;
+  font-stretch: 80%;
+  font-size: clamp(15px, 4.6cqi, 30px);
+  line-height: 1.05;
+  letter-spacing: -.02em;
+}
+.ws-venue a:is(:hover, :focus-visible) b { text-decoration: underline; text-underline-offset: .13em; }
+.ws-venue figcaption { margin-top: 10px; font-size: 13px; line-height: 1.5; }
+.ws-venue figcaption strong { display: block; margin-bottom: 2px; font-size: 15px; }
+.ws-venue figcaption span { display: inline-block; }
+@container (min-width: 460px) {
+  .ws-venue figcaption span + span::before { content: '· '; }
 }
 .ws-history ol {
   container-type: inline-size;
@@ -121,7 +163,6 @@
 .ws-build .ws-switch button { min-height: 56px; }
 @media (max-width: 899px) {
   .ws-build-scope, .ws-project-example { grid-template-columns: minmax(0, 1fr); }
-  .ws-project-example svg { max-width: 480px; }
 }
 @media (max-width: 639px) {
   .ws-build .ws-sheet { padding: 16px; }

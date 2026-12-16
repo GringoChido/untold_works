@@ -1,3 +1,4 @@
+import { Img } from '../components/Img';
 import { BuildScreen } from '../components/WebsiteDevices';
 import { Sample } from './WebsiteSamples';
 
@@ -54,34 +55,29 @@ export function LaunchExample() {
         <p>For a construction company, I’d connect the project portfolio to the firm’s services, offices, people and careers. A prospective client could explore similar work, while a candidate could meet the team behind it.</p>
         <p>Inside a private portal, the sales team could use the same approved photos and project details in a proposal, then add staffing and pricing information for that client alone.</p>
       </div>
-      <svg className="ws-skyline" viewBox="0 0 520 225" aria-hidden="true">
-        <defs>
-          <pattern id="ws-windows" width="15" height="14" patternUnits="userSpaceOnUse">
-            <rect x="2" y="2" width="9" height="9" fill="#f2ebdd" />
-          </pattern>
-          <pattern id="ws-beams" width="26" height="14" patternUnits="userSpaceOnUse">
-            <path d="M0 1l13 12L26 1" stroke="currentColor" fill="none" strokeWidth="2.5" />
-          </pattern>
-          <pattern id="ws-ribs" width="6" height="6" patternUnits="userSpaceOnUse">
-            <path d="M2 0v6" stroke="#f2ebdd" strokeWidth="2" />
-          </pattern>
-        </defs>
-        <rect width="520" height="225" fill="#d8b47f" />
-        <circle cx="388" cy="105" r="88" fill="#c96e48" />
-        <path fill="#2a5c5f" d="M0 225V106h38V85h30v43h42v-24h28v32h66v-16h54V96h39v18h28V88h28v46h73V88h32v22h24V97h38v128Z" />
-        <g fill="currentColor">
-          <path d="M216 220V5h10v215M67 32h333l18 14H67z" fill="url(#ws-beams)" stroke="currentColor" strokeWidth="3" />
-          <path d="M89 32 221 5l115 27m27 14v45m-5 0h10l-5 9z" fill="none" stroke="currentColor" strokeWidth="2.5" />
-          <path d="M75 46h52v16H75zM226 46h19v17h-19zM0 225v-56l113-22v78zm28-67V86h94v72z" />
-          <path d="M32 89h87v72H32z" fill="url(#ws-windows)" />
-          <path d="M120 225V77l73-19 52 20v147z" />
-          <path d="M124 80l68-17v153h-68z" fill="url(#ws-ribs)" />
-          <path d="M245 225v-78l63-23 145 26v75z" fill="#6b1e2f" />
-          {[0, 1, 2, 3].map(i => <path key={i} transform={`translate(0 ${i * 22})`} d="M237 147l71-26 153 28v7l-153-27-71 25z" fill="#f2ebdd" />)}
-          <path d="M278 225V100h5v125m26 0V99h5v126m30 0V106h5v119m30 0V113h5v112m30 0V119h5v106m30 0V125h5v100" />
-          <path d="M0 225v-10h520v10M460 225v-51h60v51" />
-        </g>
-      </svg>
+      <figure className="ws-venue">
+        <div>
+          <a href="https://planning.lacity.gov/dcpapi2/meetings/document/78884#page=2" title="View the proposed floor plan (PDF, page 2)" target="_blank" rel="noopener noreferrer">
+            <Img src="blue-note-build-plan.png" sizes="(max-width: 899px) 30vw, 200px"
+              alt="Proposed floor plan showing the main seating around the Blue Note stage" />
+            <b>Plan <span aria-hidden="true">↗</span></b>
+          </a>
+          <a href="https://modaainc.com/commercial-construction-projects/blue-note/" target="_blank" rel="noopener noreferrer">
+            <Img src="blue-note-build-stage.png" sizes="(max-width: 899px) 67vw, (min-width: 1440px) 460px, 33vw"
+              alt="The finished stage framed by blue curtains, with tables set for the audience" />
+            <b>Build <span aria-hidden="true">↗</span></b>
+          </a>
+          <a href="https://www.bluenotejazz.com/la/tm-event/robert-glasper-grand-opening-celebration/" target="_blank" rel="noopener noreferrer">
+            <Img src="blue-note-build-opening.jpg" sizes="(max-width: 899px) 67vw, (min-width: 1440px) 460px, 33vw"
+              alt="The same room full of people facing the warmly lit stage on opening night" />
+            <b>Opening night <span aria-hidden="true">↗</span></b>
+          </a>
+        </div>
+        <figcaption>
+          <strong>Blue Note Los Angeles</strong>
+          <span>Plan via LA City Planning · Build by MODAA</span> <span>Opening photo by Todd Cooper</span>
+        </figcaption>
+      </figure>
     </aside>
   );
 }
