@@ -13,7 +13,6 @@
 .wd-glass::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, rgb(255 246 223 / 9%), transparent 45%, rgb(26 19 12 / 10%)); }
 .wd-scene:is([data-scene="tablet"], [data-scene="outdoors"]) .wd-glass { filter: brightness(.91) sepia(.1); }
 .wd-scene[data-scene="tablet"] { transform: translateY(5%); }
-.wd-scene[data-scene="tablet"] .wd-glass img { object-fit: cover; }
 .wd-scene[data-scene="outdoors"] { align-self: start; }
 .wd-scene[data-scene="phone"] { width: 131%; transform: translateY(5%); }
 .wd-scene[data-scene="review"] { width: 120%; transform: translateY(-4%); }

@@ -20,9 +20,9 @@ type Device = {
 // visible glass where a notch, rounded bezel or person crosses the display.
 const devices: Record<StartingPoint | 'artist' | 'guide', Device> = {
   'years-old': {
-    scene: 'tablet', screen: 'web-view-bf-finishes.jpg',
-    title: 'Billiard Factory',
-    alt: 'A tablet on an orange chair shows the wood finish selector from the rebuilt Billiard Factory storefront',
+    scene: 'tablet', screen: 'web-view-untold-studio.png',
+    title: 'Untold.works · Studio',
+    alt: 'A tablet on an orange chair shows the Untold.works Studio page and its three production services',
     size: [736, 920],
     corners: [[49, 326], [560, 164], [702, 458], [187, 626]],
     mask: [[54, 326], [59, 323], [552, 166], [559, 166], [564, 170], [699, 448], [699, 454], [695, 459], [194, 623], [187, 623], [184, 619], [52, 334], [52, 329]],

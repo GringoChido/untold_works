@@ -428,7 +428,7 @@ for (const route of ['/work', '/about', '/contact', '/resume', '/data-studio', '
     ['your-team', '“We want our team to run it.”', '/websites/your-team', ['/work/billiard-factory-and-c-l-bailey', '/work/engine-room']],
   ];
   const cardMedia = {
-    'years-old': ['tablet', 'web-view-bf-finishes', 'Billiard Factory'],
+    'years-old': ['tablet', 'web-view-untold-studio', 'Untold.works · Studio'],
     starting: ['outdoors', 'web-view-succabone-chefs', 'Succabone Supper Club'],
     music: ['phone', 'lalah-mic-mobile-room', 'Lalah Hathaway'],
     'your-team': ['review', 'marketing-engine-home-field-assets', 'Engine Room'],
