@@ -79,17 +79,6 @@ const devices: Record<StartingPoint | 'artist' | 'guide', Device> = {
 };
 
 const rebuildDevices = {
-  brand: {
-    scene: 'reading', screen: 'web-view-ssp-portrait.png',
-    title: 'Second Son Productions',
-    alt: 'The Second Son Productions preview on an iPad held above a mustard chair',
-    size: [1200, 1800],
-    corners: [[404, 345], [906, 473], [756, 1156], [284, 1007]],
-    mask: [
-      [403, 354], [406, 348], [412, 346], [418, 347], [897, 470], [903, 474],
-      [905, 482], [757, 1147], [753, 1152], [746, 1153], [291, 1011], [285, 1005], [285, 997],
-    ],
-  },
   collections: {
     scene: 'street', format: 'png', screen: 'web-view-clb-collections.png',
     title: 'C.L. Bailey',
@@ -176,7 +165,13 @@ const platformExamples = [
 ] as const;
 
 const rebuildExamples = [
-  { device: rebuildDevices.brand, label: 'Second Son Productions · Site preview', to: '/work/artist-sites#second-son-productions' },
+  {
+    preview: 'web-scene-ssp-ipad.png',
+    screen: 'web-view-ssp-hodge.png',
+    alt: 'Derrick Hodge’s artist profile on the Second Son Productions site preview',
+    label: 'Second Son Productions · Preview',
+    to: '/work/artist-sites#second-son-productions',
+  },
   { device: rebuildDevices.collections, label: 'C.L. Bailey · Mobile collections', to: '/work/c-l-bailey-portal-and-concierge' },
   { device: rebuildDevices.commerce, label: 'Billiard Factory · Shopify Plus migration', to: '/work/off-storis' },
 ] as const;
@@ -198,14 +193,19 @@ export function BuildScreen({ index, rebuild = false }: { index: number; rebuild
   const [expanded, setExpanded] = useState(false);
   const sizes = '(max-width: 760px) 90vw, (min-width: 1440px) 610px, 46vw';
   const screen = 'device' in item ? item.device.screen : item.screen;
+  const alt = 'preview' in item ? item.alt : item.label;
   return <>
     <button type="button" className="wd-example" aria-label={`View screen · ${item.label}`}
       aria-haspopup="dialog" onClick={() => { setExpanded(true); viewer.current?.showModal(); }}>
-      <span className={rebuild ? 'wd-window wd-window--rebuild' : 'wd-window'}>
-        {'device' in item
-          ? <DevicePhoto device={item.device} sizes={sizes} />
-          : <Img src={item.screen} sizes={sizes} alt={item.label} />}
-      </span>
+      {'preview' in item ? (
+        <Img className="wd-framed" src={item.preview} sizes={sizes} alt={`iPad showing ${alt}`} />
+      ) : (
+        <span className={rebuild ? 'wd-window wd-window--rebuild' : 'wd-window'}>
+          {'device' in item
+            ? <DevicePhoto device={item.device} sizes={sizes} />
+            : <Img src={item.screen} sizes={sizes} alt={alt} />}
+        </span>
+      )}
       <span className="wd-label">{item.label}<span aria-hidden="true">⤢</span></span>
     </button>
     <dialog className="wd-viewer" aria-label={item.label} ref={viewer} onClose={event => { if (!event.currentTarget.open) setExpanded(false); }}
@@ -214,7 +214,7 @@ export function BuildScreen({ index, rebuild = false }: { index: number; rebuild
         {expanded && <Link to={item.to}>View project <span aria-hidden="true">→</span></Link>}
         <button type="button" onClick={() => viewer.current?.close()}>Close ✕</button>
       </div>
-      {expanded && <Img className="wd-capture" src={screen} alt={item.label} style={viewerSize(screen)} sizes="94vw" eager />}
+      {expanded && <Img className="wd-capture" src={screen} alt={alt} style={viewerSize(screen)} sizes="94vw" eager />}
     </dialog>
   </>;
 }

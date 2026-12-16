@@ -32,7 +32,7 @@
 .wd-scene[data-scene="flight"] { transform: translate(-8%, -1%); width: 119%; }
 .wd-window--rebuild { aspect-ratio: 4 / 3; }
 .wd-window--rebuild .wd-scene { width: 112.5%; }
-.wd-window--rebuild .wd-scene[data-scene="reading"] { width: 100%; transform: translateY(8.5%); }
+.wd-framed { display: block; width: 100%; height: auto; }
 .wd-window--rebuild .wd-glass { filter: brightness(.96) sepia(.06); }
 .wd-label {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;

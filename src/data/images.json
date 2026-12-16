@@ -2580,20 +2580,20 @@
    960
   ]
  },
- "web-scene-reading.jpg": {
-  "base": "web-scene-reading",
+ "web-scene-review.jpg": {
+  "base": "web-scene-review",
   "width": 1200,
-  "height": 1800,
+  "height": 900,
   "widths": [
    480,
    800,
    1200
   ]
  },
- "web-scene-review.jpg": {
-  "base": "web-scene-review",
+ "web-scene-ssp-ipad.png": {
+  "base": "web-scene-ssp-ipad",
   "width": 1200,
-  "height": 900,
+  "height": 1080,
   "widths": [
    480,
    800,
@@ -2672,14 +2672,15 @@
    1300
   ]
  },
- "web-view-ssp-portrait.png": {
-  "base": "web-view-ssp-portrait",
-  "width": 834,
-  "height": 1112,
+ "web-view-ssp-hodge.png": {
+  "base": "web-view-ssp-hodge",
+  "width": 1560,
+  "height": 2080,
   "widths": [
    480,
    800,
-   834
+   1200,
+   1560
   ]
  },
  "web-view-succabone-chefs.png": {

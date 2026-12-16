@@ -506,8 +506,10 @@ for (const route of ['/work', '/about', '/contact', '/resume', '/data-studio', '
   expectIn(build, 'Derrick Hodge · Artist site preview', '/websites public site');
   expectIn(build, 'aria-haspopup="dialog"', '/websites build example');
   const rebuild = mainOf(html.get('/websites/rebuild') ?? '').split('class="ws-sample ')[1]?.split('id="process"')[0] ?? '';
-  checkDevice(rebuild, 'reading', 'web-view-ssp-portrait');
-  expectIn(rebuild, 'Second Son Productions · Site preview', '/websites/rebuild brand preview');
+  const tablet = [...rebuild.matchAll(/<img\b[^>]*src="([^"]+)"/g)];
+  if (tablet.length !== 1 || base(tablet[0][1]) !== 'web-scene-ssp-ipad') fail('/websites/rebuild: show the finished Second Son tablet as one image');
+  expectIn(rebuild, 'Derrick Hodge', '/websites/rebuild artist profile');
+  expectIn(rebuild, 'Second Son Productions · Preview', '/websites/rebuild brand preview');
   expectIn(rebuild, 'aria-haspopup="dialog"', '/websites/rebuild screen viewer');
   const hood = web.match(/<section[^>]*id="under-the-hood"[\s\S]*?<\/section>/)?.[0] ?? '';
   for (const title of ['Creative', 'Code and integrations', 'Hosting', 'Domains and email', 'Security', 'Commerce and payments', 'Sales and partner portals', 'Maintenance']) if (!hood.includes('<h3>' + title + '</h3>')) fail('/websites under the hood: missing ' + title);

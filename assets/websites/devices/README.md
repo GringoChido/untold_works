@@ -22,6 +22,6 @@ Each choice opens a separate project capture with a link to the work and credits
 
 | Priority | Setting | Screen source |
 | --- | --- | --- |
-| Reintroduce the brand | `web-scene-reading.jpg` · Joshua’s original `38cdbc6b0f022a0450b12600e5698ec5.jpg` | Second Son Productions, site preview. Browser capture of the local `secondson-site` homepage at `029ef5e`, 834 × 1112. |
+| Reintroduce the brand | `web-scene-reading.jpg` · Joshua’s original `38cdbc6b0f022a0450b12600e5698ec5.jpg` | Second Son Productions site preview, Derrick Hodge’s profile. The expanded view opens `web-view-ssp-hodge.png`, captured from `secondson-site/artists/derrick-hodge.html` at `029ef5e`, 780 × 1040 at 2×. The card uses a single browser render, `web-scene-ssp-ipad.png`, with the display fitted to the original iPad and the photo framed from y=210 to y=1290. |
 | Unify the experience | `web-scene-street.png` · phone | [C.L. Bailey collections](https://clbailey.com/en/collections), 390 × 844 at 2×. |
 | Replace aging technology | `web-scene-oak.png` · laptop | Billiard Factory, Skylar product page. `bf-web/docs/readme/pdp.jpg` at `dabfcea91`, 1440 × 900. Joshua directed the rebuild. Brady Stick and the Billiard Factory web team built it. |
