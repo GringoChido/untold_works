@@ -553,15 +553,16 @@
   }
  },
  "/systems": {
-  "title": "Systems: Planning, Publishing and Sales Tools | Joshua Semolik",
-  "description": "Every launch starting from scratch? Systems your team can run again: campaign planning, AI-drafted posts a person approves, an AI concierge and CRM lead routing.",
+  "title": "Brand and Marketing Systems | Joshua Semolik | Untold.works",
+  "description": "Joshua Semolik helps teams carry a brand from brief to sale with campaign approvals, publishing tools, dealer portals and follow-up for sales inquiries.",
   "type": "CollectionPage",
   "image": {
-   "src": "/images/tekniplex-request-form-1600.webp",
-   "alt": "Hands typing on a laptop showing the TekniPlex Digital Business Card request form",
-   "width": 1600,
-   "height": 889,
-   "type": "image/webp"
+   "src": "/images/systems-story/glasper-robtober-1440.webp",
+   "alt": "Robert Glasper leans over the keys under a single spotlight during Robtober at Blue Note New York",
+   "width": 1440,
+   "height": 2160,
+   "type": "image/webp",
+   "cropY": 0.19
   }
  },
  "/work/paperboy": {

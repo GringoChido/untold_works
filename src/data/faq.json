@@ -79,10 +79,11 @@
   ["How will we know it worked?", "We pick a measure before launch. It might be passes sold, appointments booked or orders placed. We check what we can trace back to the campaign, flag gaps and use what we learn to make the next decision."]
  ],
  "/systems": [
-  ["What does a marketing system do?", "It turns a campaign into something your team can run again: one brief with owners and dates, posts a person approves, and every inquiry routed to Sales."],
-  ["Can AI run our social posts?", "AI drafts a post and a story from your product references. A person checks each one against the real product, then it publishes on schedule."],
-  ["Can an AI concierge answer buyers without inventing prices?", "Yes. On C.L. Bailey’s bilingual site, the AI concierge answers product and room-fit questions without inventing prices or lead times, then finds the buyer a dealer."],
-  ["Can you connect our website forms to our CRM?", "Yes. For OMI Growth, each form submission becomes a CRM record Sales can assign, with its source attached."]
+  ["Do we have to change the tools we already use?", "We start with your current tools. Sometimes giving a shared file an owner or changing a form is enough. If a tool gets in the way, I’ll show you where and what it would take to fix it."],
+  ["What if we don’t have a Brand Bible?", "Bring a piece of work that feels right and one that missed. We’ll work out why, check it against what customers expect and write down the decisions your team needs most."],
+  ["How do you work with our IT team?", "I bring them in before we choose a tool. Together we agree on where the information lives, who can see it and how to test the connection before a customer uses it."],
+  ["Can our team run this without you?", "That’s the goal. Someone on your team runs a real job from start to finish. We document how to update it, who approves changes and what to do when something breaks."],
+  ["Where would you start?", "Pick a recent problem that cost you a sale, a day or a customer’s trust. Bring the people who touched it. We’ll trace what happened and choose one change we can test."]
  ],
  "/data-studio": [
   ["How do I know which marketing is working?", "Put the ads, email, social, site, CRM and store side by side, with a target on every number. Data Studio does that for Billiard Factory, so the team sees what’s working and who acts next."],

@@ -771,22 +771,37 @@ expectIn(glasper, 'href="/work/black-radio-experience"', 'Glasper chapter pointe
   if ((section('releases').match(/class="gl-vinyl--/g) ?? []).length !== 4) fail('Glasper: Releases must show the four records');
 }
 if (projects.find((project) => project.projectPage === '/work/robert-glasper-blue-note')?.card.src !== 'glasper-r-r-now-selfie.jpg') fail('music card: Glasper must show the R+R=NOW frame Joshua picked');
-// December 9, 2026 (Joshua: "/systems ... looks FLAT! ... give it more LIFE and Creativity and Depth"; "do that to all the pages you think need
-// that design"): Systems wires five problems to five systems, prints each system on its own colour band with its card and shows the line they
-// run as at Billiard Factory; Campaign connects client goals to eight projects; Engine Room's chapters print on bands.
+// Keep five client questions tied to five distinct projects and preserve the links between stops.
 {
   const sectionIn = (page, id) => page.match(new RegExp('<section id="' + id + '"[\\s\\S]*?</section>'))?.[0] ?? '';
   const boardRows = (page, list) => (page.match(new RegExp('class="' + list + '"[\\s\\S]*?</ol>'))?.[0].match(/<li/g) ?? []).length;
   const systemsPage = await pageHtml('/systems');
   const chapters = { 'engine-room': '/work/engine-room', 'content-factory': '/work/content-factory', 'c-l-bailey-portal': '/work/c-l-bailey-portal-and-concierge', omi: '/work/omi-lead-intake', tekniplex: '/work/tekniplex' };
-  const systemBands = Object.entries(chapters).map(([id, route]) => {
-    const chapter = sectionIn(systemsPage, id);
-    if (!chapter.includes('data-card="' + route + '"')) fail('/systems: the ' + id + ' chapter must show its card');
-    return chapter.match(/^<section[^>]*rb-band--([a-z]+)/)?.[1];
-  });
-  if (systemBands.some((band) => !band) || new Set(systemBands).size !== 5) fail('/systems: each of the five systems needs its own colour band: ' + systemBands.join(', '));
-  if (boardRows(systemsPage, 'pb-rows') !== 5) fail('/systems: the problem board must wire five problems to five systems');
-  if (boardRows(systemsPage, 'sy-loop-line') !== 5) fail('/systems: the Billiard Factory line must show its five stages');
+  const syMain = mainOf(systemsPage);
+  const syIds = ['work','brand','decisions','process','results','questions','brief'];
+  const positions = syIds.map(id => syMain.indexOf('<section id="' + id + '"'));
+  if (positions.some((pos, i) => pos < 0 || (i && pos <= positions[i - 1]))) fail('/systems: missing or reordered story sections');
+  const syWork = syMain.slice(positions[0], positions[1]);
+  if (cardsOn(syWork).length !== 5 || new Set(cardsOn(syMain)).size !== 5) fail('/systems: expected exactly five case links');
+  for (const [id, route] of Object.entries(chapters)) {
+    const chapter = sectionIn(syWork, id);
+    if (cardsOn(chapter).join() !== route || !chapter.includes('href="' + route + '"') || !chapter.includes('?</h3>')) fail('/systems: missing question or project for ' + id);
+  }
+  const brand = sectionIn(syMain,'brand');
+  if ((brand.match(/<button/g) ?? []).length !== 3 || !brand.includes('href="/work/noxguard"')) fail('/systems: expected three Noxguard applications');
+  if ((sectionIn(syMain, 'process').match(/<details/g) ?? []).length !== 6 || !sectionIn(syMain,'brief').includes('href="mailto:')) fail('/systems: check process and contact');
+  if (boardRows(syMain,'sy-loop-line') !== 5 || !sectionIn(syMain,'results').includes('href="/data-studio"')) fail('/systems: missing handoff or results link');
+  const syArt = artwork.filter(item => item.route === '/systems' && item.url.startsWith('/images/systems-story/'));
+  if (syArt.length !== 9 || new Set(syArt.map(item => item.name)).size !== 9) fail('/systems: expected nine distinct archive visuals');
+  for (const photo of syArt) {
+    const look = await pictureHash(photo.url);
+    if (!look) { fail('/systems: unreadable image ' + photo.url); continue; }
+    for (const other of artwork) {
+      if (photo === other) continue;
+      const match = await pictureHash(other.url);
+      if (other.url === photo.url || (match && distance(look,match) <= 12 && colourGap(look,match) <= 16)) fail('/systems: ' + photo.name + ' repeats ' + other.url + ' on ' + other.route);
+    }
+  }
   const campaignPage = await pageHtml('/campaign');
   // The first four examples cover different businesses. Only projects filed
   // under Campaign carry data-card here, including five in the full index.

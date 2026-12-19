@@ -36,8 +36,8 @@ const pageServices: Record<string, { name: string; serviceType: string; descript
     description: metadata['/websites/your-team'].description },
   '/campaign': { name: 'Integrated campaigns', serviceType: 'Marketing campaigns',
     description: metadata['/campaign'].description },
-  '/systems': { name: 'Marketing systems built with AI', serviceType: 'Marketing operations',
-    description: 'Systems that turn a campaign into something a team can run again: campaign planning and approvals, AI-drafted posts a person approves, an AI concierge for buyers and lead routing to the CRM.' },
+  '/systems': { name: 'Brand and marketing systems', serviceType: 'Marketing operations',
+    description: metadata['/systems'].description },
   '/data-studio': { name: 'Marketing and sales results', serviceType: 'Marketing analytics',
     description: 'Ads, email, social, the site, the CRM and the store read side by side, with a target on every number and an owner on every decision, so every test shapes the next brief.' },
 };

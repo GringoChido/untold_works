@@ -74,7 +74,7 @@ What would make someone choose you? How I help: I work with your team to find th
 
 ### 05. [Systems](https://untold.works/systems)
 
-Every launch starts from scratch. How I help: Systems that turn a campaign into something the team can run again. Engine Room was designed and built with AI.
+What happens to your brand when the work changes hands? How I help: I build the tools and routines that help your team tell the same story, from the first ad to the call that closes the sale. AI can help a buyer compare two tables. The dealer still makes the offer.
 
 - [C.L. Bailey portal and concierge](https://untold.works/work/c-l-bailey-portal-and-concierge): A digital showroom and a dealer portal. C.L. Bailey, 2026. Client: C.L. Bailey; Dealer portal: Authenticated assets; ops screens demo; Site: Bilingual, AI concierge, dealer locator; Public site: Live ↗ (https://clbailey.com). AI showroom concierge. Reached: Websites, Systems.
 - [Engine Room](https://untold.works/work/engine-room): Briefs, assets and approvals in one place. Billiard Factory, 2026. Client: Billiard Factory; Role: Platform design, build and campaign direction; Connects: Briefs, assets, review, schedules and channels; Built with: Claude Code. Built with Claude Code. Reached: Systems.
@@ -192,12 +192,13 @@ Answer-first questions, as each page shows them.
 - Where does AI help? I use it to test ideas early and, when it fits the brief, to make images and film. We agree on what needs a real shoot and what we can create with AI before production starts.
 - How will we know it worked? We pick a measure before launch. It might be passes sold, appointments booked or orders placed. We check what we can trace back to the campaign, flag gaps and use what we learn to make the next decision.
 
-### [Systems: Planning, Publishing and Sales Tools](https://untold.works/systems)
+### [Brand and Marketing Systems](https://untold.works/systems)
 
-- What does a marketing system do? It turns a campaign into something your team can run again: one brief with owners and dates, posts a person approves, and every inquiry routed to Sales.
-- Can AI run our social posts? AI drafts a post and a story from your product references. A person checks each one against the real product, then it publishes on schedule.
-- Can an AI concierge answer buyers without inventing prices? Yes. On C.L. Bailey’s bilingual site, the AI concierge answers product and room-fit questions without inventing prices or lead times, then finds the buyer a dealer.
-- Can you connect our website forms to our CRM? Yes. For OMI Growth, each form submission becomes a CRM record Sales can assign, with its source attached.
+- Do we have to change the tools we already use? We start with your current tools. Sometimes giving a shared file an owner or changing a form is enough. If a tool gets in the way, I’ll show you where and what it would take to fix it.
+- What if we don’t have a Brand Bible? Bring a piece of work that feels right and one that missed. We’ll work out why, check it against what customers expect and write down the decisions your team needs most.
+- How do you work with our IT team? I bring them in before we choose a tool. Together we agree on where the information lives, who can see it and how to test the connection before a customer uses it.
+- Can our team run this without you? That’s the goal. Someone on your team runs a real job from start to finish. We document how to update it, who approves changes and what to do when something breaks.
+- Where would you start? Pick a recent problem that cost you a sale, a day or a customer’s trust. Bring the people who touched it. We’ll trace what happened and choose one change we can test.
 
 ### [Results: Marketing Analytics and Sales in One View](https://untold.works/data-studio)
 

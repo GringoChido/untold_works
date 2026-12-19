@@ -1250,9 +1250,10 @@
     "index": "05",
     "name": "Systems",
     "line": "Every launch starts from scratch.",
-    "aiLine": "Engine Room was designed and built with AI.",
-    "lead": "Systems that turn a campaign into something the team can run again.",
-    "thread": "Each guide edition runs as an Engine Room campaign.",
+    "pageLine": "What happens to your brand when the work changes hands?",
+    "aiLine": "AI can help a buyer compare two tables. The dealer still makes the offer.",
+    "lead": "I build the tools and routines that help your team tell the same story, from the first ad to the call that closes the sale.",
+    "thread": "The next brief starts with what customers actually did.",
     "help": [
       {
         "label": "Approval tools built with AI",
