@@ -158,7 +158,7 @@ export const App = () => (
         <Route path="/websites/launch" element={<WebsiteLaunch />} />
         <Route path="/websites/musicians" element={<Musicians />} />
         <Route path="/websites/your-team" element={<WebsiteTeam />} />
-        <Route path="/campaign" element={<Category slug="campaign" />} />
+        <Route path="/campaign" element={<Category />} />
         <Route path="/systems" element={<Systems />} />
         <Route path="/data-studio" element={<MarketingIntelligence />} />
         <Route path="/work/landing-pages" element={<LandingPages />} />

@@ -61,7 +61,7 @@ Your homepage tells your story. Does page 200? How I help: I lead the strategy
 
 ### 04. [Campaign](https://untold.works/campaign)
 
-Your ads get clicks, not customers. How I help: Social, creators, paid and streaming TV run as one plan, and every inquiry reaches a person. Campaign images and films are made with AI and finished by hand.
+What would make someone choose you? How I help: I work with your team to find that reason in your brand’s story. Then I lead the campaign, from the creative idea and media plan to the way your team follows up. We decide what to shoot and where AI can help before production starts.
 
 - [C.L. Bailey Factory Event](https://untold.works/work/c-l-bailey-factory-event): A campaign film and event page. C.L. Bailey, 2026. Planned: Oct 16 to 31, 2026; Offer: 10% off C.L. Bailey and Velocity; Lanes: The Table Is Open · The Long Game · On The Floor; Creative: AI film, campaign artwork and landing page. Film made with AI. Reached: Studio, Websites, Campaign, Systems.
 - [Holiday Gift Guide](https://untold.works/work/holiday-gift-guide): Three shoppable editions and a TV spot. Billiard Factory, 2026. Client: Billiard Factory; Editions: Black Friday · Cyber Week · Holiday; Role: Campaign concept, creative direction, AI imagery, social and streaming TV. Imagery and TV spot made with AI. Reached: Concept, Studio, Websites, Campaign, Systems, Results.
@@ -184,12 +184,13 @@ Answer-first questions, as each page shows them.
 - What happens when someone leaves or a new region opens? I document account ownership, onboarding, access removal, assignments and backup coverage. We rehearse transferring a section to another team and launching a new location using your shared layouts and approval rules.
 - What support do you provide after handoff? We agree on who handles updates, backups, integrations and incident response. I can provide continued support or work alongside your IT group. The plan separates day-to-day publishing from technical changes and identifies the right contact for each.
 
-### [Integrated Campaigns: Social, Email, Paid and TV](https://untold.works/campaign)
+### [Integrated Campaigns & Creative Direction](https://untold.works/campaign)
 
-- What is an integrated campaign? One plan across social, creators, email, paid and streaming TV, so every channel tells the same story and every inquiry reaches a person.
-- Can AI make our campaign images and TV spot? Yes. Campaign images and films are made with AI and finished by hand. The Holiday Gift Guide’s streaming TV spot was made with AI.
-- How do clicks become customers? Each campaign sends people to a landing page wired to the sales CRM, so every inquiry reaches a person who follows up.
-- How do we know a campaign worked? Results reads campaign response next to recorded sales, so the next brief starts from evidence, not a hunch.
+- What do you need from us to get started? The date, a rough budget and what you want someone to do. Bring your brand guidelines, past campaigns and anything your customers have told you. If the brief is still taking shape, we can write it together.
+- Can you work with our team or agency? Yes. I can lead the campaign or join your team for the idea, creative direction or launch. We agree on who makes the work, who approves it and who follows up.
+- Who buys the media? I plan where the story runs, what each placement needs and how we’ll judge it. We agree up front on who manages the spend, whether that’s your team or a media partner.
+- Where does AI help? I use it to test ideas early and, when it fits the brief, to make images and film. We agree on what needs a real shoot and what we can create with AI before production starts.
+- How will we know it worked? We pick a measure before launch. It might be passes sold, appointments booked or orders placed. We check what we can trace back to the campaign, flag gaps and use what we learn to make the next decision.
 
 ### [Systems: Planning, Publishing and Sales Tools](https://untold.works/systems)
 

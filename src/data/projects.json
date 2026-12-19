@@ -865,8 +865,9 @@
     "index": "04",
     "name": "Campaign",
     "line": "Your ads get clicks, not customers.",
-    "aiLine": "Campaign images and films are made with AI and finished by hand.",
-    "lead": "Social, creators, paid and streaming TV run as one plan, and every inquiry reaches a person.",
+    "pageLine": "What would make someone choose you?",
+    "aiLine": "We decide what to shoot and where AI can help before production starts.",
+    "lead": "I work with your team to find that reason in your brand’s story. Then I lead the campaign, from the creative idea and media plan to the way your team follows up.",
     "thread": "Social, email, showroom screens and a streaming TV spot.",
     "help": [
       {

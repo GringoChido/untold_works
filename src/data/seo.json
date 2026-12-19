@@ -541,14 +541,14 @@
   }
  },
  "/campaign": {
-  "title": "Integrated Campaigns: Social, Email, Paid and TV | Joshua Semolik",
-  "description": "Ads getting clicks, not customers? Social, creators, email, paid and streaming TV run as one plan, with AI imagery and film, and every inquiry reaches a person.",
+  "title": "Integrated Campaigns & Creative Direction | Joshua Semolik",
+  "description": "Joshua Semolik leads campaigns for product launches, brand repositioning and sales growth. Explore the brief, creative direction, media plan and follow-up.",
   "type": "CollectionPage",
   "image": {
-   "src": "/images/factory-event-bodega-1280.webp",
-   "alt": "The man from the Factory Event film walking past a corner market on a sunny city block",
-   "width": 1280,
-   "height": 720,
+   "src": "/images/campaign-story/bailey-1200.webp",
+   "alt": "A yellow taxi passes the 10% off C.L. Bailey Factory Event wall ad in an outdoor campaign mockup",
+   "width": 1200,
+   "height": 678,
    "type": "image/webp"
   }
  },

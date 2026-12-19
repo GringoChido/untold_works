@@ -35,7 +35,7 @@ const pageServices: Record<string, { name: string; serviceType: string; descript
   '/websites/your-team': { name: 'Website operations and team portals', serviceType: 'Publishing systems, portal development and team training',
     description: metadata['/websites/your-team'].description },
   '/campaign': { name: 'Integrated campaigns', serviceType: 'Marketing campaigns',
-    description: 'Social, creators, email, paid and streaming TV run as one plan, with images and films made with AI and finished by hand, and every inquiry reaching a person.' },
+    description: metadata['/campaign'].description },
   '/systems': { name: 'Marketing systems built with AI', serviceType: 'Marketing operations',
     description: 'Systems that turn a campaign into something a team can run again: campaign planning and approvals, AI-drafted posts a person approves, an AI concierge for buyers and lead routing to the CRM.' },
   '/data-studio': { name: 'Marketing and sales results', serviceType: 'Marketing analytics',

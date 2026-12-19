@@ -252,7 +252,11 @@ for (const [route, page] of html) {
     .replace(/<img\b[^>]*src="\/images\/collaborators\/[^>]*>/g, '');
   for (const names of imagesIn(body)) for (const name of names) bodyPages.set(name, (bodyPages.get(name) ?? new Set()).add(route));
 }
+// The selected Campaign still is the exact watch-page poster for PaperBoy.
+const riderPoster = '/images/film-paperboy.webp';
+const riderPages = ['/campaign', '/films/paperboy'];
 for (const [name, pages] of bodyPages) {
+  if (name === base(riderPoster) && pages.size === 2 && riderPages.every(path => pages.has(path))) continue;
   const own = owner.get(name) ?? tileOwner.get(name);
   const elsewhere = own ? [...pages].filter((route) => route !== own) : pages.size > 1 ? [...pages] : [];
   if (elsewhere.length) fail(own ? `repeat: ${own}'s card art ${name} also appears on ${elsewhere.join(', ')}` : `repeat: image ${name} appears on ${elsewhere.join(', ')}`);
@@ -342,7 +346,8 @@ for (const [, page] of html) {
   }
 }
 
-// Only the source movie may recur on its own watch page. Posters are still unique.
+// Limit the shared poster to the film and its Campaign placement.
+for (const route of riderPages) await allow(riderPoster, route);
 for (const film of watchFilms) {
   if (film.full) continue;
   for (const route of [...film.pages, film.watchPath]) await allow(film.contentUrl, route);
@@ -768,7 +773,7 @@ expectIn(glasper, 'href="/work/black-radio-experience"', 'Glasper chapter pointe
 if (projects.find((project) => project.projectPage === '/work/robert-glasper-blue-note')?.card.src !== 'glasper-r-r-now-selfie.jpg') fail('music card: Glasper must show the R+R=NOW frame Joshua picked');
 // December 9, 2026 (Joshua: "/systems ... looks FLAT! ... give it more LIFE and Creativity and Depth"; "do that to all the pages you think need
 // that design"): Systems wires five problems to five systems, prints each system on its own colour band with its card and shows the line they
-// run as at Billiard Factory; Campaign opens on its problem board with its cards on bands; Engine Room's chapters print on bands.
+// run as at Billiard Factory; Campaign connects client goals to eight projects; Engine Room's chapters print on bands.
 {
   const sectionIn = (page, id) => page.match(new RegExp('<section id="' + id + '"[\\s\\S]*?</section>'))?.[0] ?? '';
   const boardRows = (page, list) => (page.match(new RegExp('class="' + list + '"[\\s\\S]*?</ol>'))?.[0].match(/<li/g) ?? []).length;
@@ -783,8 +788,35 @@ if (projects.find((project) => project.projectPage === '/work/robert-glasper-blu
   if (boardRows(systemsPage, 'pb-rows') !== 5) fail('/systems: the problem board must wire five problems to five systems');
   if (boardRows(systemsPage, 'sy-loop-line') !== 5) fail('/systems: the Billiard Factory line must show its five stages');
   const campaignPage = await pageHtml('/campaign');
-  if (boardRows(campaignPage, 'pb-rows') !== 4) fail('/campaign: the problem board must wire its four lead projects');
-  if ((campaignPage.match(/class="stop-band rb-band/g) ?? []).length !== 2) fail('/campaign: lead projects and records must each sit on a colour band');
+  // The first four examples cover different businesses. Only projects filed
+  // under Campaign carry data-card here, including five in the full index.
+  const campaignMain = mainOf(campaignPage);
+  const order = ['decisions', 'process', 'results', 'questions', 'brief'];
+  const sections = order.map(id => sectionIn(campaignPage, id));
+  if (sections.some((section, i) => !section || (i && campaignMain.indexOf(section) <= campaignMain.indexOf(sections[i - 1])))) fail('/campaign: missing or reordered story sections');
+  const [choices, index] = sections[0].split('<details class="cp-index">');
+  if ((choices.match(/<article class="cp-choice"/g) ?? []).length !== 4) fail('/campaign: expected four different business needs');
+  for (const name of ['savor', 'home-field', 'artist-sites#elena-pinderhughes', 'omi-lead-intake']) expectIn(choices, 'href="/work/' + name + '"', '/campaign example');
+  if (cardsOn(choices).join() !== '/work/home-field' || cardsOn(index ?? '').length !== 5 || cardsOn(campaignMain).length !== 8 || new Set(cardsOn(campaignMain)).size !== 8) fail('/campaign: check the eight project placements');
+  if (!index?.includes('/work/black-radio-experience') || /Black Radio|festival|Blue Note/i.test(campaignMain.replace(index ?? '', ''))) fail('/campaign: keep the festival within the project index');
+  if ((sections[1].match(/<details\b/g) ?? []).length !== 6 || !sections[2].includes('href="/data-studio"') || !sections[4].includes('href="mailto:')) fail('/campaign: missing process, results or campaign invitation');
+  const hero = campaignMain.split('<section id="decisions"')[0];
+  for (const slug of ['succabone-supper-club','c-l-bailey-factory-event','noxguard']) expectIn(hero, 'href="/work/' + slug + '"', '/campaign opening');
+  if ((choices.match(/<img\b/g) ?? []).length !== 4 || !sections[1].includes('/work/paperboy') || (sections[2].match(/<img\b/g) ?? []).length !== 2 || !sections[2].includes('/work/holiday-gift-guide') || !sections[4].includes('/work/succabone-supper-club')) fail('/campaign: check the campaign art and its project links');
+  expectIn(sections[1], 'src="' + riderPoster + '"', '/campaign: selected PaperBoy rider');
+  expectIn(await pageHtml('/films/paperboy'), 'poster="' + riderPoster + '"', '/films/paperboy: rider poster');
+  const campaignPhotos = artwork.filter(item => item.route === '/campaign' && (item.url.startsWith('/images/campaign-story/') || item.url === riderPoster));
+  if (campaignPhotos.length !== 11 || new Set(campaignPhotos.map(item => item.name)).size !== 11) fail('/campaign: expected eleven different visuals from project archives');
+  for (const photo of campaignPhotos) {
+    const look = await pictureHash(photo.url);
+    if (!look) { fail('/campaign: unreadable photo ' + photo.url); continue; }
+    for (const other of artwork) {
+      if (photo === other) continue;
+      if (photo.url === riderPoster && other.url === riderPoster && other.route === '/films/paperboy') continue;
+      const match = await pictureHash(other.url);
+      if (other.url === photo.url || (match && distance(look, match) <= 12 && colourGap(look, match) <= 16)) fail('/campaign: ' + photo.name + ' repeats ' + other.url + ' on ' + other.route);
+    }
+  }
   const engineRoom = await pageHtml('/work/engine-room');
   const engineBands = (engineRoom.match(/<section[^>]*rb-band--[a-z]+/g) ?? []).map((tag) => tag.match(/rb-band--([a-z]+)/)[1]);
   if (new Set(engineBands).size < 4) fail('/work/engine-room: its four chapters need their own colour bands: ' + engineBands.join(', '));
@@ -908,4 +940,4 @@ if (failures.length) {
   console.error('\n' + failures.length + ' problem(s):\n' + failures.map((failure) => '  ✗ ' + failure).join('\n'));
   process.exit(1);
 }
-console.log(`✓ Six stops in order with one menu on ${html.size} pages; ${projects.length} projects each filed once and listed on /work; card art unique and mockup-free; no image twice on a page or on two pages; home, Data Studio, Studio and case facts verified; no banned claims, no unapproved media, no WebGL`);
+console.log(`✓ Six stops in order with one menu on ${html.size} pages; ${projects.length} projects each filed once and listed on /work; card art unique and mockup-free; unique artwork with verified tile, film and PaperBoy poster placements; home, Data Studio, Studio and case facts verified; no banned claims, no unapproved media, no WebGL`);

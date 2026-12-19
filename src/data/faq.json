@@ -72,10 +72,11 @@
   ["What support do you provide after handoff?", "We agree on who handles updates, backups, integrations and incident response. I can provide continued support or work alongside your IT group. The plan separates day-to-day publishing from technical changes and identifies the right contact for each."]
  ],
  "/campaign": [
-  ["What is an integrated campaign?", "One plan across social, creators, email, paid and streaming TV, so every channel tells the same story and every inquiry reaches a person."],
-  ["Can AI make our campaign images and TV spot?", "Yes. Campaign images and films are made with AI and finished by hand. The Holiday Gift Guide’s streaming TV spot was made with AI."],
-  ["How do clicks become customers?", "Each campaign sends people to a landing page wired to the sales CRM, so every inquiry reaches a person who follows up."],
-  ["How do we know a campaign worked?", "Results reads campaign response next to recorded sales, so the next brief starts from evidence, not a hunch."]
+  ["What do you need from us to get started?", "The date, a rough budget and what you want someone to do. Bring your brand guidelines, past campaigns and anything your customers have told you. If the brief is still taking shape, we can write it together."],
+  ["Can you work with our team or agency?", "Yes. I can lead the campaign or join your team for the idea, creative direction or launch. We agree on who makes the work, who approves it and who follows up."],
+  ["Who buys the media?", "I plan where the story runs, what each placement needs and how we’ll judge it. We agree up front on who manages the spend, whether that’s your team or a media partner."],
+  ["Where does AI help?", "I use it to test ideas early and, when it fits the brief, to make images and film. We agree on what needs a real shoot and what we can create with AI before production starts."],
+  ["How will we know it worked?", "We pick a measure before launch. It might be passes sold, appointments booked or orders placed. We check what we can trace back to the campaign, flag gaps and use what we learn to make the next decision."]
  ],
  "/systems": [
   ["What does a marketing system do?", "It turns a campaign into something your team can run again: one brief with owners and dates, posts a person approves, and every inquiry routed to Sales."],
