@@ -141,7 +141,7 @@ export const Websites = () => {
             <p>We agree on what AI can see. I use it to test ideas early, then review the design and code myself. You sign off on the facts.</p>
           </div>
           <figure>
-            <img src="/images/websites/on-the-line.webp" width="1360" height="1813" alt="A woman in a laundromat holds out a red telephone receiver." loading="lazy" decoding="async" />
+            <img src="/images/websites/mobile-and-payphones.jpg" width="600" height="625" alt="A smiling man in a suit holds a brick-sized mobile phone to his ear beside a row of street payphones." loading="lazy" decoding="async" />
             <figcaption>“Can I talk to someone?” <span>That’s one of the first questions I test.</span></figcaption>
           </figure>
           {aiSite.map(({ label, items }) => (

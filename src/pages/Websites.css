@@ -116,7 +116,7 @@
 @media(min-width:761px) and (max-width:1050px){
  .web-checkout{grid-template-columns:1fr 1fr;gap:30px}
  .web-ai-story{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);column-gap:30px}
- .web-ai-story img{aspect-ratio:2/3}
+ .web-ai-story img{aspect-ratio:2/3;object-position:56% 50%}
 }
 @media(min-width:761px) and (max-width:900px){
  .web-ai-story figure{grid-row:2}

@@ -531,8 +531,8 @@ for (const route of ['/work', '/about', '/contact', '/resume', '/data-studio', '
   expectIn(checkout, 'Which campaign brought in the order?', '/websites checkout');
   expectIn(checkout, 'href="/data-studio#change-shipped"', '/websites checkout');
   if ((web.match(/href="\/data-studio#change-shipped"/g) ?? []).length !== 1) fail('/websites: show the checkout example once');
-  for (const [section, image] of [[checkout, 'addison-cart-story'], [web, 'front-row'], [ai, 'on-the-line']]) {
-    expectIn(section, 'src="/images/websites/' + image + '.webp"', '/websites photography');
+  for (const [section, image] of [[checkout, 'addison-cart-story.webp'], [web, 'front-row.webp'], [ai, 'mobile-and-payphones.jpg']]) {
+    expectIn(section, 'src="/images/websites/' + image + '"', '/websites photography');
   }
   const neighbours = web.match(/<nav class="stop-nav"[\s\S]*?<\/nav>/)?.[0] ?? '';
   for (const [rel, route] of [['prev', '/studio'], ['next', '/campaign']]) {
