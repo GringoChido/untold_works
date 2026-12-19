@@ -9,7 +9,7 @@ const VERSION = '2026-12-09b';
 
 type LoopProps = { src: string; poster: string; width: number; height: number; label: string; eager?: boolean; className?: string; control?: boolean };
 
-/** A muted loop that plays while it is on screen, with a pause control. Reduced motion keeps the poster. */
+/** A muted loop that plays while it is on screen, with a pause control. Reduced motion starts on the poster. The opening reel can still be played on request. */
 export const StudioLoop = ({ src, poster, width, height, label, eager = false, className = '', control = true }: LoopProps) => {
   const video = useRef<HTMLVideoElement>(null);
   const userPaused = useRef(false);
@@ -48,7 +48,7 @@ export const StudioLoop = ({ src, poster, width, height, label, eager = false, c
         onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}>
         <source src={`${src}?v=${VERSION}`} type="video/mp4" />
       </video>
-      {control && !still && <button type="button" className="ps-loop-toggle" onClick={toggle} aria-label={playing ? `Pause: ${label}` : `Play: ${label}`}>
+      {control && (eager || !still) && <button type="button" className="ps-loop-toggle" onClick={toggle} aria-label={playing ? `Pause: ${label}` : `Play: ${label}`}>
         {playing ? <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor" /></svg> : <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor" /></svg>}
         <span>{playing ? 'Pause' : 'Play'}</span>
       </button>}

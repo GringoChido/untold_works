@@ -22,19 +22,19 @@ type StudioService = Production & {
 
 export const studioMethod: Production = {
   process: 'From brief to release.',
-  intro: 'What do you want people to notice, remember or do? That answer guides the concept, the production and the cut you approve for each channel.',
+  intro: 'You’ll see the idea before we shoot and the first cut while there’s still time to change it.',
   steps: [
-    ['Set the brief', 'We bring brand, creative and media leads together. What should people remember, where will they see it and what should they do next?', 'A creative brief, channel plan and list of deliverables.'],
-    ['Choose the idea', 'We develop the concept, write the story and test the look. We decide which moments need a camera, which suit AI and what you already have that we can use.', 'A treatment, reference frames and production plan for approval.'],
-    ['Make the work', 'We direct the shoot or build the scenes from approved references. Your team sees the key frames and first edit while we can still change the story.', 'Selected images, a working cut and a record of revisions.'],
-    ['Finish for each channel', 'We review the work at the size people will see it. We check the offer, credits, captions, color and sound, then prepare each version for its destination.', 'Approved masters, channel versions and a delivery list your team can check.'],
+    ['Find the story.', 'What do customers say about you that never makes it into your advertising?', 'A brief we agree on.'],
+    ['Pick the opening.', 'I’ll show you a few ways into the story. We’ll choose the one that makes you want to see what happens next.', 'A treatment, sample frames and a production plan.'],
+    ['Bring it to life.', 'I direct the shoot and shape the edit. We review the pictures and the cut together.', 'A photo selection or a first cut for feedback.'],
+    ['Follow the story.', 'A six-second ad opens differently from a film on your site. We check each version where people will see it.', 'Final files sized and labeled for each channel.'],
   ],
   toolsTitle: 'What goes into the frame.',
   tools: [
-    ['Creative direction', 'Writing · Storyboards · Art direction', 'We turn the brand idea into decisions about casting, location, composition, type and pace. A treatment gives everyone a common picture of the work before production.'],
-    ['Photography and film', 'Camera · Lighting · Sound', 'For a performance, a place or a moment that needs to be documented, we plan the lenses, light, coverage and sound around what will actually happen.'],
-    ['AI production', 'Higgsfield · Reference images', 'We develop settings, lighting and motion from approved material. We compare each take to the references, correct details and decide when to return to the camera.'],
-    ['Post-production', 'Adobe Premiere · Color · Audio', 'We edit for story and timing, shape the sound and check the grade across shots. We rebuild framing and titles for wide screens, vertical placements and viewing without sound.'],
+    ['Creative direction', 'Writing · Storyboards · Art direction', 'Before we book a location, we work out who’s in the room, what they’re doing and exactly when your brand comes into the story.'],
+    ['Photography and film', 'Camera · Lighting · Sound', 'We plan the light, lenses and sound around the people or products we’re there to capture.'],
+    ['AI production', 'Higgsfield · Reference images', 'We test scenes against approved references and flag anything that needs a real photograph, from a surface finish to a product in motion.'],
+    ['Post-production', 'Adobe Premiere · Color · Audio', 'We shape the pace, mix the sound, match color and check captions on the smallest screen in the plan.'],
   ],
 };
 

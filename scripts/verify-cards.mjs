@@ -656,8 +656,25 @@ for (const [route, page] of html) if (/I build (?:and direct )?Data Studio/.test
 
 // The Studio, December 2026: stop 02 sells photo and film to brands, in its own voice and with its own close.
 const studioLanding = html.get('/studio') ?? '';
-expectIn(decode(studioLanding), 'How we help', '/studio');
-expectIn(studioLanding, '/video/studio-reel.mp4', '/studio');
+const studioStory = mainOf(studioLanding);
+const beats = ['reel', 'problems', 'succabone', 'photography', 'process', 'camera', 'tools', 'proof', 'films'].map(id => studioStory.indexOf('id="' + id + '"'));
+if (beats.some((at, i) => at < 0 || (i && at <= beats[i - 1]))) fail('/studio: expected opening reel, offers, spot, study, process, camera, skills and work');
+expectIn(studioStory.slice(0, beats[1]), '/video/studio-story.mp4', '/studio');
+for (const phrase of ['Let’s talk about your idea', 'Succabone Supper Club', 'Creative direction and AI production', 'An art direction study made with AI', 'You don’t need a finished brief.']) expectIn(decode(studioStory), phrase, '/studio');
+if ((studioStory.match(/<video\b/g) ?? []).length !== 1) fail('/studio: one reel and on-demand films only');
+if ((studioStory.match(/<button[^>]*class="ps-film-art"/g) ?? []).length !== 11) fail('/studio: keep all eleven films');
+expectIn(studioStory.slice(beats[8]), 'Studio%20pilot', '/studio pilot inquiry');
+const studioFrames = artwork.filter(image => image.route === '/studio' && image.url.startsWith('/images/studio-story/'));
+if (studioFrames.length !== 6) fail('/studio: expected the reel, conga, three photographs and one set image');
+for (const frame of studioFrames) {
+  const look = await pictureHash(frame.url);
+  if (!look) { fail('Missing Studio image ' + frame.url); continue; }
+  for (const other of artwork) {
+    if (other === frame) continue;
+    const match = await pictureHash(other.url);
+    if (match && distance(look, match) <= 12 && colourGap(look, match) <= 16) fail('/studio: repeated frame ' + frame.url + ' and ' + other.url);
+  }
+}
 for (const id of ['problems', 'films', 'camera']) expectIn(studioLanding, 'id="' + id + '"', '/studio');
 // The films list names every film Joshua made in films.json and links to the page where it plays.
 const filmList = JSON.parse(await readFile(join(ROOT, 'src/data/films.json'), 'utf8'));
@@ -697,12 +714,13 @@ for (const route of ['/studio', ...Object.keys(studioServices)]) {
   }
   if ((opening.match(/class="ps-photo"/g) ?? []).length !== openingCount) fail(route + ': incorrect opening photos');
   if (route !== '/studio') expectIn(body.slice(offsets[2], offsets[3]), 'Visual references', route);
-  if (/href="\/work\/|<video\b|C\.L\. Bailey|Succabone|Billiard Factory|Hathaway/i.test(beforeProof)) fail(route + ': examples and client work belong after skills');
+  if (route !== '/studio' && /href="\/work\/|<video\b|C\.L\. Bailey|Succabone|Billiard Factory|Hathaway/i.test(beforeProof)) fail(route + ': examples and client work belong after skills');
   if ((beforeProof.match(/class="ps-output"/g) ?? []).length !== 4) fail(route + ': each production stage needs an output');
-  for (const phrase of ['Tools and skills', 'Higgsfield', 'Start a brief']) expectIn(decode(beforeProof), phrase, route);
+  for (const phrase of ['Tools and skills', 'Higgsfield', route === '/studio' ? 'Let’s talk about your idea' : 'Start a brief']) expectIn(decode(beforeProof), phrase, route);
   const close = body.slice(offsets[5]);
-  for (const phrase of ['Studio%20brief', 'Studio%20pilot']) expectIn(close, phrase, route);
-  if (close.indexOf('Studio%20pilot') < close.indexOf('Studio%20brief')) fail(route + ': the brief should come first');
+  const contactOrder = route === '/studio' ? ['Studio%20idea', 'Studio%20brief'] : ['Studio%20brief', 'Studio%20pilot'];
+  for (const phrase of contactOrder) expectIn(close, phrase, route);
+  if (close.indexOf(contactOrder[1]) < close.indexOf(contactOrder[0])) fail(route + ': check the order of contact links');
   if (/can’t afford a shoot|What it replaces|Start with one product photo/i.test(decode(body))) fail(route + ': old limited offer');
 }
 expectIn(html.get('/studio/catalog') ?? '', 'id="correction"', '/studio/catalog');
@@ -841,7 +859,7 @@ const walk = async (dir) => (await Promise.all((await readdir(dir)).map(async (e
 // Films selected from Joshua's supplied and verified sources, plus the 16:9 home loop cut from them and from his NorCal, OMI and Color of Noize films,
 // and the Studio's loops: the reels, the PaperBoy tile and the Succabone spot cut from finished films only (PaperBoy from its
 // final edit), and two Factory Event takes from his Higgsfield account that are in no finished film (checked frame by frame).
-const approvedVideos = new Set(['bre-reel-friday-hip-hop.mp4', 'bre-reel-glasper-set.mp4', 'bre-reel-saturday-recap.mp4', 'home-loop.mp4', 'home-loop-mobile.mp4', 'gift-guide-social.mp4', 'bf-holiday-tv.mp4', 'bf-gift-list.mp4', 'cl-bailey-factory-event.mp4', 'cl-bailey-factory-event-mobile.mp4', 'bf-storefront.mp4', 'bf-storefront-mobile.mp4', 'glasper-r-r-now.mp4', 'glasper-r-r-now-mobile.mp4', 'robert-glasper-birthday.mp4', 'robert-glasper-birthday-mobile.mp4', 'black-radio-experience-recap.mp4', 'black-radio-experience-recap-mobile.mp4', 'savor-food.mp4', 'savor-food-mobile.mp4', 'photo-video/paperboy-final.mp4', 'custom-built.mp4', 'custom-built-mobile.mp4', 'content-factory-reel.mp4', 'studio-reel.mp4', 'studio-paperboy-tile.mp4', 'studio-times-square.mp4', 'studio-corner.mp4', 'studio-camera-reel.mp4', 'studio-succabone.mp4', 'bf-black-friday-tv.mp4', 'blue-note-london-opening-night.mp4'].map((name) => join(DIST, 'video', name)));
+const approvedVideos = new Set(['bre-reel-friday-hip-hop.mp4', 'bre-reel-glasper-set.mp4', 'bre-reel-saturday-recap.mp4', 'home-loop.mp4', 'home-loop-mobile.mp4', 'gift-guide-social.mp4', 'bf-holiday-tv.mp4', 'bf-gift-list.mp4', 'cl-bailey-factory-event.mp4', 'cl-bailey-factory-event-mobile.mp4', 'bf-storefront.mp4', 'bf-storefront-mobile.mp4', 'glasper-r-r-now.mp4', 'glasper-r-r-now-mobile.mp4', 'robert-glasper-birthday.mp4', 'robert-glasper-birthday-mobile.mp4', 'black-radio-experience-recap.mp4', 'black-radio-experience-recap-mobile.mp4', 'savor-food.mp4', 'savor-food-mobile.mp4', 'photo-video/paperboy-final.mp4', 'custom-built.mp4', 'custom-built-mobile.mp4', 'content-factory-reel.mp4', 'studio-reel.mp4', 'studio-story.mp4', 'studio-paperboy-tile.mp4', 'studio-times-square.mp4', 'studio-corner.mp4', 'studio-camera-reel.mp4', 'studio-succabone.mp4', 'bf-black-friday-tv.mp4', 'blue-note-london-opening-night.mp4'].map((name) => join(DIST, 'video', name)));
 const approvedMedia = new Set(['home-loop-poster.webp'].map((name) => join(DIST, 'video', name)));
 const approvedHtml = new Set([...routes.map((route) => pageFile(route)), join(DIST, '404.html')]);
 // Prospective retail franchise work belongs in the website offer, never in client credits.

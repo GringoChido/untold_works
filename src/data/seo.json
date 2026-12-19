@@ -429,11 +429,11 @@
  },
  "/studio": {
   "title": "Creative Direction, Photography and Film | Untold.works",
-  "description": "Commission a commercial, a product image library or an ongoing production program. Explore creative direction, camera work, AI production and editing.",
+  "description": "See how Joshua Semolik brings a brand’s story to life through commercials, product photography and ongoing campaigns. Watch the Studio reel and explore the films.",
   "type": "CollectionPage",
   "image": {
-   "src": "/images/studio-reel-poster-1280.webp",
-   "alt": "PaperBoy and C.L. Bailey holiday takes from the Studio reel, made with AI",
+   "src": "/images/studio-story/reel.webp",
+   "alt": "Musicians sharing a laugh during the R+R=NOW session in the Studio reel",
    "width": 1280,
    "height": 720,
    "type": "image/webp"

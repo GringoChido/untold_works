@@ -1,19 +1,20 @@
 import { FilmLink } from '../components/FilmLink';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { StudioActions, StudioOffers, StudioProduction, StudioQuestions } from '../components/StudioProduction';
+import { StudioOffers, StudioProduction, StudioQuestions } from '../components/StudioProduction';
 import { Footer } from '../components/Footer';
 import { Header } from '../components/Header';
 import { Img } from '../components/Img';
 import { Layout } from '../components/Layout';
-import { Billing, StudioClose, StudioLoop } from '../components/PhotoStudioParts';
-import { StopCards, StopHeader, StopNav } from '../components/Stop';
+import { StudioOpening, StudioSpot, StudioStudy, StudioInvitation } from '../components/StudioStory';
+import { StopCards, StopNav } from '../components/Stop';
 import { ThroughLine } from '../components/ThroughLine';
 import { stopBySlug } from '../data/categories';
 import metadata from '../data/seo.json';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { STUDIO_BRIEF_HREF } from '../site';
 import './PhotoStudio.css';
+import './StudioStory.css';
 
 type Play = { video: string; width: number; height: number } | { youtube: string };
 type Film = { title: string; client: string; length: string; to: string; where: string; frame: string; alt: string; play: Play };
@@ -33,7 +34,8 @@ const films: Film[] = [
   { title: 'Holiday Gift Guide', client: 'Billiard Factory', length: '0:30', to: '/studio/every-month', where: 'Every launch', frame: 'studio-film-holiday.jpg', alt: 'A red ribbon and bow on a cream box, the film’s opening frame' , play: { video: '/video/bf-holiday-tv.mp4', width: 1280, height: 720 } },
 ];
 
-/** Stop 02, the Studio: photo and film made with AI, for brands. The Studio speaks as "we". */
+const supperClub = films.find(film => film.client === 'Succabone Supper Club')!;
+
 export const PhotoStudio = () => {
   const stop = stopBySlug('studio');
   usePageMeta({ ...metadata['/studio'], path: '/studio' });
@@ -43,29 +45,16 @@ export const PhotoStudio = () => {
 
   return <Layout className="ps-page ps-landing stop-page"><Header crumbs={[{ label: 'Work', to: '/work' }, { label: 'Studio' }]} />
     <main id="main" className="ps-main">
-      <StopHeader stop={stop} label="How we help"><StudioActions /></StopHeader>
+      <StudioOpening stop={stop} />
       <StudioOffers />
-      <StudioProduction />
+      <StudioSpot onPlay={() => setPlaying(supperClub)} />
+      <StudioStudy />
+      <StudioProduction cameraLine={stop.aiLine} />
 
-      <section id="proof" className="ps-proof" aria-labelledby="ps-title">
-        <div className="ps-section-head">
-          <h2 className="ps-h2" id="ps-title">The studio reel.</h2>
-          <p>Four films made with AI. Look for the moment each product enters the story, from the pack in a bicycle basket to a pool table taking shape piece by piece.</p>
-        </div>
-        <StudioLoop className="ps-camera-reel" src="/video/studio-reel.mp4" poster="/images/studio-reel-poster-1280.webp" width={1280} height={720}
-          label="A silent reel of shots from four AI films, PaperBoy, The Factory Event, Custom Built and Shoot Pool, Not People!" />
-        <Billing rows={[
-          ['Big Al’s', <Link to="/work/paperboy">PaperBoy</Link>],
-          ['C.L. Bailey', <Link to="/work/c-l-bailey-factory-event">The Factory Event</Link>],
-          ['Billiard Factory', <><Link to="/work/product-films">Custom Built</Link> and <Link to="/work/home-field">Shoot Pool, Not People!</Link></>],
-          ['Production', 'AI imagery and motion. See each project for individual credits.'],
-        ]} />
-      </section>
-
-      <section className="ps-work" aria-labelledby="ps-work-title">
+      <section id="proof" className="ps-work" aria-labelledby="ps-work-title">
         <div className="ps-section-head">
           <h2 id="ps-work-title" className="ps-h2">Selected work.</h2>
-          <p>We Were Here and the Glasper release films were shot with a camera.</p>
+          <p>What we set out to do, the choices we made and how the work turned out.</p>
         </div>
         <StopCards stop={stop} />
       </section>
@@ -105,22 +94,8 @@ export const PhotoStudio = () => {
         </dialog>
       </section>
 
-      <section id="camera" className="ps-camera" aria-labelledby="ps-camera-title">
-        <div className="ps-section-head">
-          <h2 id="ps-camera-title" className="ps-h2">Behind the camera.</h2>
-          <p>For NorCal, the story was in the fields and the people who worked them. For Robert Glasper, it was in the exchanges between musicians as they played.</p>
-        </div>
-        <StudioLoop className="ps-camera-reel" src="/video/studio-camera-reel.mp4" poster="/images/studio-camera-reel-poster-1280.webp" width={1280} height={720}
-          label="A silent reel from two films shot with a camera: a grower with a farm tool on his shoulder in a dry field, R+R=NOW players on sax and keys, the NorCal team against the San Francisco skyline, and growers working among tall plants" />
-        <Billing rows={[
-          ['We Were Here', <>NorCal Cannabis Company. Directed by Joshua Semolik. <Link to="/work/we-were-here">See the film</Link></>],
-          ['R+R=NOW', <>Robert Glasper, Blue Note. Directed, shot and edited by Joshua Semolik with Second Son Productions. <Link to="/work/robert-glasper-blue-note#release-films">See the film</Link></>],
-          ['Made', 'Shot with a camera, before AI'],
-        ]} />
-      </section>
-
       <StudioQuestions path="/studio" />
-      <StudioClose />
+      <StudioInvitation />
 
       <section className="ps-stop" aria-label="The Studio in the chain">
         <ThroughLine stop={stop} />

@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { CameraChoice } from './StudioStory';
 import { Img } from './Img';
 import { FaqSchema, faqFor } from './Faq';
 import { studioMethod, studioServices, type StudioPath } from '../data/studioServices';
-import { STUDIO_BRIEF_HREF } from '../site';
+import { STUDIO_BRIEF_HREF, STUDIO_PILOT_HREF } from '../site';
 
 type StudioPhoto = { src: string; alt: string };
 
@@ -66,21 +67,28 @@ export function StudioActions() {
   </div>;
 }
 
+const briefs = {
+  '/studio/commercial': ['“We need people to remember us.”', 'Give people a scene they’ll tell a friend about. We’ll build the commercial and its shorter cuts around that moment.'],
+  '/studio/catalog': ['“It looks so much better in person.”', 'Let people see the grain, judge the scale and picture what it would feel like to own it.'],
+  '/studio/every-month': ['“Every launch feels like starting over.”', 'Set a look your audience will recognize, then give them a fresh story each time you show up.'],
+} satisfies Record<StudioPath, [string, string]>;
+
 export function StudioOffers() {
   return <section id="problems" className="ps-offers" aria-labelledby="ps-offers-title">
     <div className="ps-section-head">
-      <h2 id="ps-offers-title" className="ps-h2">What we make.</h2>
-      <p>Commission a film, build a library of images or bring us in for a full season of work. We can lead the production or join your creative team.</p>
+      <h2 id="ps-offers-title" className="ps-h2">What are you trying to make happen?</h2>
+      <p>Bring me the problem. I can lead the production from the first idea or join your creative team with a brief in hand.</p>
     </div>
     <div className="ps-offer-grid">
       {(Object.keys(studioServices) as StudioPath[]).map((path, i) => {
         const service = studioServices[path];
+        const [problem, benefit] = briefs[path];
         return <Link key={path} to={path} className={`ps-offer ${service.plate}`} data-tile={path}>
           <Img {...photography[path].card} className="ps-photo" sizes="(max-width: 760px) 94vw, (min-width: 1440px) 421px, 30vw" />
           <span className="ps-offer-text">
-            <span className="ps-offer-n">0{i + 1} · Studio</span>
-            <strong>{service.name}</strong>
-            <span className="ps-offer-line">{service.line}</span>
+            <span className="ps-offer-n">0{i + 1} · {service.name}</span>
+            <strong>{problem}</strong>
+            <span className="ps-offer-line">{benefit}</span>
             <span className="ps-offer-go">Explore {service.name.toLowerCase()} <span aria-hidden="true">→</span></span>
           </span>
         </Link>;
@@ -148,7 +156,7 @@ function StudioDirection({ path }: { path: StudioPath }) {
   </figure>;
 }
 
-export function StudioProduction({ path }: { path?: StudioPath }) {
+export function StudioProduction({ path, cameraLine }: { path?: StudioPath; cameraLine?: string }) {
   const { process, intro, steps, toolsTitle, tools } = path ? studioServices[path] : studioMethod;
   return <>
     <section className="ps-how" id="process" aria-labelledby="ps-how-title">
@@ -166,13 +174,17 @@ export function StudioProduction({ path }: { path?: StudioPath }) {
         </li>)}
       </ol>
     </section>
+    {!path && <CameraChoice line={cameraLine} />}
     <section className="ps-skills" id="tools" aria-labelledby="ps-tools-title">
       <p className="ps-label">Tools and skills</p>
       <h2 className="ps-h2" id="ps-tools-title">{toolsTitle}</h2>
-      <ul>{tools.map(([skill, tool, detail]) => <li key={skill}>
+      {!path ? <div className="story-kit">{tools.map(([skill, tool, detail]) => <details key={skill}>
+        <summary>{skill}</summary>
+        <p className="ps-label">{tool}</p><p>{detail}</p>
+      </details>)}</div> : <ul>{tools.map(([skill, tool, detail]) => <li key={skill}>
         <p className="ps-label">{tool}</p>
         <h3>{skill}</h3><p>{detail}</p>
-      </li>)}</ul>
+      </li>)}</ul>}
       {path && <StudioDirection path={path} />}
     </section>
   </>;
@@ -187,6 +199,7 @@ export function StudioQuestions({ path }: { path: StudioPath | '/studio' }) {
         <p>{answer}</p>
         {path === '/studio' && index === 0 && <Link className="ps-link" to="/studio/catalog#anatomy">See one frame taken apart →</Link>}
         {path === '/studio' && index === 1 && <Link className="ps-link" to="/studio/catalog#correction">See the correction pass →</Link>}
+        {path === '/studio' && index === 3 && <a className="ps-link" href={STUDIO_PILOT_HREF}>Discuss a pilot ↗</a>}
       </details>)}
     </div>
     <FaqSchema path={path} />
