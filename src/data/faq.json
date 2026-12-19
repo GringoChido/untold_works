@@ -1,11 +1,9 @@
 {
  "/concept": [
-  ["Why not start with the creative?", "Because the creative has a job. First we agree what it has to move, and how we’ll know. Then we make it."],
-  ["What if we already have a brand?", "Then we start from it. What’s working stays. What isn’t gets fixed."],
-  ["Do we need to know AI already?", "No. We use it on your real work together, and your team picks it up as we go."],
-  ["What do we bring?", "Your goal, what you’ve tried, the people who’ll carry it and access to the tools you use today. A few lines in an email is enough to start."],
-  ["Do we need all those tools?", "No. We start with what you have. The map shows what’s worth adding, and in what order."],
-  ["What happens after?", "The idea goes to work: the site, the films, the campaign, each built so its results can be read. It ends in Results, where your team sees what’s working."]
+  ["Can we start with just the story?", "Yes. We can work through the positioning, brand story and creative brief together. Your team can take it from there, or I can direct the work with them."],
+  ["We already have an agency. Where do you fit?", "I can lead discovery, develop the creative direction and brief your agency, or join a project they’re already leading. We agree on who owns which decisions up front."],
+  ["What if we’re starting from scratch?", "Tell me what you saw that made you start the company. We’ll talk to the people you’re building it for and try the story on them while there’s still time to change it."],
+  ["What should I bring?", "Something that still feels like you. Something you’ve outgrown. And a sense of what you’d like the business to do next."]
  ],
  "/studio": [
   ["How do you decide what to shoot and what to make with AI?", "We use the camera when the person, place, performance or product detail needs to be documented. AI can help us develop a setting, test ideas or produce a planned sequence. We agree on the approach for each asset before production."],

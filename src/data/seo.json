@@ -415,15 +415,16 @@
   "type": "WebPage"
  },
  "/concept": {
-  "title": "Concept: Brand Strategy, Rebrands and Concepts | Joshua Semolik",
-  "description": "Lots of ideas, no clear picture of where you stand? Brand strategy, rebrands and concepts that start from your goal and your numbers, explored with AI.",
+  "title": "Brand Storytelling, Strategy & Creative Direction | Joshua Semolik",
+  "description": "Work with Joshua Semolik to find the story behind your brand, test a creative direction and decide what to make first across film, photography, websites and campaigns.",
   "type": "CollectionPage",
   "image": {
-   "src": "/images/tierra-pitch-in-the-room-1600.webp",
-   "alt": "A pitch slide titled In the room: Cascabel on a pool table rail, Brasa leaning on a white wall, and Cauce held by a woman beside a table",
-   "width": 1600,
-   "height": 900,
-   "type": "image/webp"
+   "src": "/images/concept/yellow-car.jpg",
+   "alt": "A woman in blue and yellow stripes looks over her sunglasses from the window of a yellow car.",
+   "width": 1200,
+   "height": 835,
+   "type": "image/jpeg",
+   "cropY": 0.36
   }
  },
  "/studio": {

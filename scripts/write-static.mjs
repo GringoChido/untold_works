@@ -82,7 +82,7 @@ This file is a supplementary content index. The linked pages are the primary sou
 ${stops.map((stop) => `
 ### ${stop.index}. [${stop.name}](${SITE}/${stop.slug})
 
-${stop.pageLine ?? stop.line} How I help: ${stop.lead}${stop.aiLine ? ' ' + stop.aiLine : ''}
+${stop.slug === 'concept' ? metadata['/concept'].description : `${stop.pageLine ?? stop.line} How I help: ${stop.lead}${stop.aiLine ? ' ' + stop.aiLine : ''}`}
 ${routes.filter((route) => route.startsWith(`/${stop.slug}/`)).map((route) => `\n- [${metadata[route].title.split(' | ')[0]}](${SITE}${route}): ${metadata[route].description}`).join('')}
 ${stop.projects.map(describe).join('\n')}`).join('\n')}
 

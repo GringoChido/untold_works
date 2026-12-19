@@ -14,8 +14,8 @@ const websiteId = `${SITE_URL}/#website`;
 
 /** What each service page offers, in the pages' own words, so search and AI answer engines can name the service and its page. */
 const pageServices: Record<string, { name: string; serviceType: string; description: string }> = {
-  '/concept': { name: 'Brand strategy and concepts', serviceType: 'Brand strategy',
-    description: 'Untold.works learns what a brand already has and where it wants to go, then sets the goal every piece of work answers to: discovery, analysis, brand, rebrand and team onboarding, explored with AI.' },
+  '/concept': { name: 'Brand storytelling and creative direction', serviceType: 'Brand strategy',
+    description: metadata['/concept'].description },
   '/studio': { name: 'Creative direction, photography and film', serviceType: 'Creative production',
     description: metadata['/studio'].description },
   '/studio/commercial': { name: 'Commercials and campaign films', serviceType: 'Commercial film production',

@@ -1,397 +1,705 @@
-import './ConnectedOffer.css';
 import './Concept.css';
-import type { CSSProperties, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { CaseNext } from '../components/CaseNext';
 import { FaqSchema, faqFor } from '../components/Faq';
 import { Footer } from '../components/Footer';
 import { Header } from '../components/Header';
-import { Img } from '../components/Img';
-import { Layout } from '../components/Layout';
-import { StopCards, StopHeader, StopNav } from '../components/Stop';
-import { ThroughLine } from '../components/ThroughLine';
-import { stopBySlug, stopPath } from '../data/categories';
+import { stopBySlug } from '../data/categories';
 import metadata from '../data/seo.json';
-import { CONTACT_HREF } from '../site';
-import { useLive, useReveal } from '../hooks/useReveal';
+import { EMAIL } from '../site';
 import { usePageMeta } from '../hooks/usePageMeta';
 
-const pages = metadata as Record<string, { title: string; description: string }>;
+const path = '/concept';
+const stop = stopBySlug('concept');
+const brandEmail = `mailto:${EMAIL}?subject=${encodeURIComponent('Let’s talk about our brand')}`;
+// The Brand Bible is linked in the featured example. Keep the other projects
+// accessible on their home stop without adding another gallery.
+const otherProjects = stop.projects.filter((p) => p.projectPage !== '/work/c-l-bailey-brand-bible');
 
-const Move = ({ n, id, verb, title, body, link, children }: { n: string; id: string; verb: string; title: string; body: ReactNode; link?: { to: string; label: string }; children: ReactNode }) => (
-  <section className="cx-move" id={id} aria-labelledby={`${id}-title`}>
-    <div className="cx-move-text">
-      <p className="cx-move-n" aria-hidden="true">{n}</p>
-      <h3 id={`${id}-title`}><span className="cx-verb">{verb}</span> {title}</h3>
-      {body}
-      {link && <Link className="cx-link" to={link.to}>{link.label} <span aria-hidden="true">→</span></Link>}
-    </div>
-    <div className="cx-move-art" data-reveal>{children}</div>
-  </section>
-);
-
-type Kept = 'recorded' | 'platform' | 'missing';
-const keptLabel: Record<Kept, string> = { recorded: 'Recorded', platform: 'Platform only', missing: 'Missing' };
-/** An invented brand's touchpoints, the way the first audit lays them out. */
-const inventory: readonly { touch: string; keeps: string; kept: Kept }[] = [
-  { touch: 'Store', keeps: 'Orders and checkouts', kept: 'recorded' },
-  { touch: 'Showroom', keeps: 'Walk-ins and sales, on paper', kept: 'missing' },
-  { touch: 'Inquiry form', keeps: 'Name, product, time', kept: 'recorded' },
-  { touch: 'CRM', keeps: 'Owner, first reply, outcome', kept: 'missing' },
-  { touch: 'Email', keeps: 'Sends, clicks, sign-ups', kept: 'platform' },
-  { touch: 'Ads', keeps: 'Spend and conversions', kept: 'platform' },
-  { touch: 'Social', keeps: 'Reach by post and theme', kept: 'platform' },
-  { touch: 'Site', keeps: 'Visits, not where buyers came from', kept: 'platform' },
-  { touch: 'Targets', keeps: 'What “working” means', kept: 'missing' },
-];
-
-const Inventory = () => {
-  const ref = useLive<HTMLDivElement>();
-  return (
-    <div className="cx-inv" ref={ref}>
-      <p className="cx-inv-head"><span>What you already have</span><span>Illustrative · every row invented</span></p>
-      <table>
-        <thead><tr><th scope="col">Touchpoint</th><th scope="col">What it keeps</th><th scope="col">Read today</th></tr></thead>
-        <tbody>
-          {inventory.map((row, i) => (
-            <tr key={row.touch} style={{ '--i': i } as CSSProperties}>
-              <th scope="row">{row.touch}</th>
-              <td>{row.keeps}</td>
-              <td><span className={`cx-kept cx-kept--${row.kept}`}>{keptLabel[row.kept]}</span></td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <p className="cx-inv-close">Most brands already have half the picture. This tells you which half.</p>
-    </div>
-  );
-};
-
-const glyph = { width: 64, height: 64, viewBox: '0 0 64 64', fill: 'none', stroke: 'currentColor', strokeWidth: 3, 'aria-hidden': true } as const;
-
-/** Where a first conversation starts, in the visitor's words, each with the work that shows it. */
-const starts = [
-  {
-    id: 'discovery', n: '01 · Discovery', plate: 'plate-ochre', quote: '“Something’s off. We can’t say what.”',
-    line: 'We dig in together: your customers, your numbers, what’s been tried and what hasn’t. AI runs the first pass. People decide what’s true.',
-    proof: ['How we collect', '#collect'],
-    art: <svg {...glyph}><circle cx="27" cy="27" r="15" /><path d="m38 38 16 16" /><circle cx="22" cy="24" r="2.5" fill="currentColor" stroke="none" /><circle cx="31" cy="30" r="2.5" fill="currentColor" stroke="none" /></svg>,
-  },
-  {
-    id: 'analysis', n: '02 · Analysis', plate: 'plate-teal', quote: '“We have the data. Now what?”',
-    line: 'I read the numbers with your team and turn them into one clear brief, so the next idea starts from evidence, not a hunch.',
-    proof: ['Data Studio', '/data-studio'],
-    art: <svg {...glyph}><path d="M8 56h48" /><path d="M14 56V40M26 56V28M38 56V34M50 56V14" strokeWidth="7" /></svg>,
-  },
-  {
-    id: 'exploring-ai', n: '03 · Exploring AI', plate: 'plate-ink', quote: '“Where does AI actually fit for us?”',
-    line: 'We try it on your real work: research, concepts, images and first drafts. You see what it’s great at, and where your people matter most.',
-    proof: ['Tierra cue line, designed with AI', '/work/tierra-cue-line'],
-    art: <svg {...glyph}><path d="M32 6c2 14 8 20 22 22-14 2-20 8-22 22-2-14-8-20-22-22 14-2 20-8 22-22Z" /><path d="M52 44v12M46 50h12" /></svg>,
-  },
-  {
-    id: 'brand', n: '04 · Brand', plate: 'plate-orange', quote: '“We need a brand that looks like us.”',
-    line: 'A voice, a look and the rules that hold them together, shown on the real thing before anyone signs off.',
-    proof: ['Brand Hub', '/work/brand-hub'],
-    art: <svg {...glyph}><rect x="8" y="8" width="48" height="48" /><path d="M20 44V20h10a7 7 0 0 1 0 14H20M30 34l12 10" /></svg>,
-  },
-  {
-    id: 'rebrand', n: '05 · Rebrand', plate: 'plate-burgundy', quote: '“We’ve outgrown how we look.”',
-    line: 'Keep what’s working, fix what isn’t, and roll the new look out everywhere at once.',
-    proof: ['Noxguard', '/work/noxguard'],
-    art: <svg {...glyph}><rect x="6" y="20" width="22" height="22" strokeDasharray="4 4" /><path d="M32 31h14M40 24l7 7-7 7" /><path d="M48 18h10v26H48z" fill="currentColor" stroke="none" /></svg>,
-  },
-  {
-    id: 'onboarding', n: '06 · Onboarding', plate: 'plate-sage', quote: '“We need our team to run with it.”',
-    line: 'Rules, templates and hands-on time with the AI tools, so the idea keeps going without me in the room.',
-    proof: ['C.L. Bailey Brand Bible', '/work/c-l-bailey-brand-bible'],
-    art: <svg {...glyph}><circle cx="20" cy="20" r="7" /><circle cx="44" cy="20" r="7" /><path d="M8 46c0-8 5-13 12-13s12 5 12 13M32 46c0-8 5-13 12-13s12 5 12 13" /><path d="m22 56 6 5 12-12" /></svg>,
-  },
-] as const;
-
-/** Where the work ends, Data Studio, by area: each view and the question it answers. */
-const endViews = [
-  { area: 'Leadership', views: [['Home', 'Are we on target, and what changed?'], ['All KPIs', 'Which numbers are on target?'], ['Why', 'What moved the numbers, and what’s worth trying?'], ['Notes', 'What should we decide, and who owns it?']] },
-  { area: 'Marketing', views: [['Ads', 'What is the spend bringing back?'], ['TV', 'Where is it running, and who responded?'], ['Email', 'Who’s warm, and what do they get next?'], ['Social', 'Which posts reach people, and why?']] },
-  { area: 'Sales', views: [['Today', 'What needs action right now?'], ['Leads', 'Who should we call next?'], ['Sales', 'What sold, in store and online?'], ['Customers', 'Who buys, and how did they find us?']] },
-  { area: 'Experience', views: [['Traffic', 'How do people arrive?'], ['Behaviour', 'Where does the site lose them?'], ['Chat', 'What are people asking, and did anyone answer?']] },
-] as const;
-
-/** What each stop leaves behind for Data Studio to read. */
-const leaves = [
-  ['01', 'Concept', 'The goal, the numbers and a map of what you have.'],
-  ['02', 'Studio', 'Films, photos and posts, tagged by campaign and theme.'],
-  ['03', 'Websites', 'Pages, forms and a store that record where each buyer came from.'],
-  ['04', 'Campaign', 'Launches with names and dates.'],
-  ['05', 'Systems', 'Owners, reply times and follow-ups that run on their own.'],
-  ['06', 'Results', 'What’s working, and the next brief.'],
-] as const;
-
-/** The questions I ask first, worked backwards from what Data Studio has to read. */
-const asks = [
-  ['What does a great year look like, in numbers?', 'Home · All KPIs'],
-  ['Who are your best customers, and how did they find you?', 'Customers · Traffic'],
-  ['Where do sales happen, and who records each one?', 'Sales'],
-  ['When someone asks, who answers, and how fast?', 'Leads · Today · Chat'],
-  ['Which tools do you already use, and who holds the logins?', 'Every view'],
-  ['What do people see first, and where does it send them?', 'Ads · TV · Social · Traffic'],
-  ['What have you tried, and what did you learn?', 'Why · Notes'],
-  ['What’s coming up: launches, seasons, events?', 'Home · Email · Why'],
-] as const;
-
-/** What every first stop leaves behind. */
-const handoff = [
-  ['One goal, with the numbers that prove it.', 'Agreed, written down, with targets your team owns.'],
-  ['A map of what you already have.', 'Every touchpoint and tool, and whether it records what customers do.'],
-  ['What you can’t see yet, in order.', 'Where the trail from a click to a recorded sale breaks, and what to fix first.'],
-  ['One idea, shown on the real thing.', 'On the page, the shelf or the showroom floor, before anything gets made.'],
-  ['Rules your team can carry.', 'Voice, look, how AI imagery should look, and how every piece gets named so it can be read later.'],
-  ['What to make next.', 'Sites, films and campaigns, each with the number it has to move.'],
-] as const;
-
-const questions = faqFor('/concept');
-
-const BONE = '#efe6d2';
-const TURQUOISE = '#3a9e9a';
-const medallion = 'M-26 -4h6v-6h8v-6h24v6h8v6h6v8h-6v6h-8v6h-24v-6h-8v-6h-6Z';
-
-const grounds = [
-  {
-    name: 'Cascabel', means: 'Rattlesnake', look: 'Sage ground. A chain of stepped diamonds, one turquoise center.', className: 'cx-ground--cascabel',
-    art: (
-      <svg viewBox="0 0 240 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <path d="M0 60h240M0 120h240" stroke={BONE} strokeWidth="2" />
-        {[30, 90, 150].flatMap((y, row) => (row === 1 ? [24, 72, 120, 168, 216] : [0, 48, 96, 144, 192, 240]).map((x) => (
-          <g key={`${x}-${y}`}>
-            <path d={`M${x} ${y - 22}L${x + 20} ${y}L${x} ${y + 22}L${x - 20} ${y}Z`} fill={BONE} />
-            <path d={`M${x} ${y - 13}L${x + 12} ${y}L${x} ${y + 13}L${x - 12} ${y}Z`} fill={row === 1 && x === 120 ? TURQUOISE : '#8f3a26'} />
-          </g>
-        )))}
-      </svg>
-    ),
-  },
-  {
-    name: 'Brasa', means: 'Ember', look: 'Umber ground. Broad terraced medallions, lined in bone.', className: 'cx-ground--brasa',
-    art: (
-      <svg viewBox="0 0 240 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        {[[50, [40, 120, 200]], [120, [0, 80, 160, 240]]].flatMap(([y, xs]) => (xs as number[]).map((x) => (
-          <g key={`${x}-${y}`} transform={`translate(${x} ${y as number}) scale(1.4)`}>
-            <path d={medallion} fill="none" stroke={BONE} strokeWidth="2" />
-            <rect x="-6" y="-6" width="12" height="12" fill={BONE} />
-          </g>
-        )))}
-        {Array.from({ length: 15 }, (_, i) => <rect key={i} x={4 + i * 16} y="164" width="9" height="4" fill={TURQUOISE} />)}
-      </svg>
-    ),
-  },
-  {
-    name: 'Cauce', means: 'Riverbed', look: 'Midnight ground. Long chevrons gathered into nested fans.', className: 'cx-ground--cauce',
-    art: (
-      <svg viewBox="0 0 240 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        {[45, 135].flatMap((y) => [10, 80, 150].flatMap((x) => [0, 12, 24].map((step) => (
-          <path key={`${x}-${y}-${step}`} d={`M${x + step} ${y - 36}L${x + step + 34} ${y}L${x + step} ${y + 36}`} fill="none" stroke={BONE} strokeWidth="2.5" />
-        ))))}
-        <rect x="222" y="10" width="4" height="160" fill={TURQUOISE} />
-        <rect x="230" y="10" width="4" height="160" fill={TURQUOISE} />
-      </svg>
-    ),
-  },
-];
-
-/** Concept, the first stop and the way in. Worked backwards from Data Studio: learn where a brand wants to go and what it already has, so every later stop builds something that can be read. */
 export const Concept = () => {
-  const stop = stopBySlug('concept');
-  const path = stopPath(stop.slug);
-  usePageMeta({ ...pages[path], path });
-  const moves = useReveal<HTMLElement>();
-
+  usePageMeta({ ...metadata[path], path });
   return (
-    <Layout className="offer-site stop-page cx-page">
-      <Header crumbs={[{ label: 'Work', to: '/work' }, { label: stop.name }]} />
-      <main id="main" className="flex flex-col">
-        <StopHeader stop={stop} />
-
-        <section className="cx-section" id="start" aria-labelledby="cx-start-title">
-          <div className="cx-head">
-            <div>
-              <p className="cx-label">The way in</p>
-              <h2 id="cx-start-title">Where do you want to start?</h2>
-            </div>
-            <p>Most projects start with one of these. Pick the one that sounds like you, and we’ll take it from there.</p>
+    <div id="top" className="site-shell">
+      <div className="pf-site mx-auto w-full max-w-[1440px] px-5 md:px-10 xl:px-16">
+        <Header crumbs={[{ label: 'Work', to: '/work' }, { label: stop.name }]} />
+      </div>
+      <main className="concept-story" id="main">
+        <header className="cover">
+          <img
+            alt="A woman in blue and yellow stripes looks over her sunglasses from the window of a yellow car."
+            className="photo street"
+            fetchPriority="high"
+            height={835}
+            src="/images/concept/yellow-car.jpg"
+            width={1200}
+          />
+          <div className="wrap">
+            <p className="label" id="stop-concept-title">
+              01 / 06 &nbsp; Concept
+            </p>
+            <h1>We tell your brand’s story wherever people meet you.</h1>
+            <nav aria-label="Get started">
+              <a className="button" href="#conversation">
+                Tell me what you’re after
+              </a>
+              <a href="#collect">How I work</a>
+            </nav>
           </div>
-          <ul className="cx-starts">
-            {starts.map((start) => (
-              <li key={start.id} id={start.id} className={`cx-start ${start.plate}`}>
-                <div className="cx-start-top">
-                  <p className="cx-start-n">{start.n}</p>
-                  {start.art}
-                </div>
-                <h3>{start.quote}</h3>
-                <p className="cx-start-line">{start.line}</p>
-                <Link to={start.proof[1].startsWith('#') ? `/concept${start.proof[1]}` : start.proof[1]}>{start.proof[0]}{'\u00a0'}<span aria-hidden="true">→</span></Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="cx-section" aria-labelledby="cx-questions-title">
-          <div className="cx-head">
-            <div>
-              <p className="cx-label">Before you write</p>
-              <h2 id="cx-questions-title">Questions people ask first.</h2>
-            </div>
-            <p>Short answers to what most people want to know before they write. Anything else, just ask.</p>
+        </header>
+        <div className="lead wrap split">
+          <div>
+            <h2>People experience your brand in pieces.</h2>
+            <p>
+              A buyer watches your film. She visits your site and calls your team. A week later, she takes your
+              proposal into a meeting. You’re not there when someone asks, <strong>“Why them?”</strong>
+            </p>
           </div>
-          <dl className="cx-questions">
-            {questions.map(([q, a]) => <div key={q}><dt>{q}</dt><dd>{a}</dd></div>)}
-          </dl>
-          <FaqSchema path="/concept" />
-        </section>
-
-        <section className="cx-section" id="the-end" aria-labelledby="cx-end-title">
-          <div className="cx-head">
-            <div>
-              <p className="cx-label">Start with the end</p>
-              <h2 id="cx-end-title">Where it ends: your team sees what’s working.</h2>
-            </div>
-            <p>For Billiard Factory, the work ends in <Link to="/data-studio">Data Studio</Link>: ads, TV, email, social, the site, chat, leads and sales side by side, so the team acts on evidence. Even that finished screen lists what it can’t see yet. Concept is where that list starts: what the screen has to show, and what already feeds it.</p>
+          <div className="copy">
+            <p className="label">Joshua Semolik &nbsp; / &nbsp; Creative direction</p>
+            <p className="pull">What story have you given her to tell?</p>
+            <p>
+              Show me the slide your sales team always skips ahead to. Then let me ask your customers what made up
+              their minds. If those stories are different, I want to know why before we book a shoot or rebuild your
+              site.
+            </p>
+            <a className="jump" href="#deliverables">
+              What we’ll build together
+            </a>
           </div>
-          <div className="cx-end">
-            {endViews.map(({ area, views }) => (
-              <div key={area} className="cx-end-area">
-                <p className="cx-end-name">{area}</p>
-                <ul>{views.map(([name, q]) => <li key={name}><strong>{name}</strong> <span>{q}</span></li>)}</ul>
-                {area === 'Experience' && <p className="cx-end-note">Each source is read on its own schedule. What a platform reports stays apart from what was recorded as a sale, and a person decides what happens next.</p>}
-              </div>
-            ))}
-          </div>
-          <ol className="cx-leaves" aria-label="What each stop leaves behind for it to read">
-            {leaves.map(([n, name, line]) => <li key={n}><span className="cx-leaves-n">{n}</span><strong>{name}</strong><span>{line}</span></li>)}
-          </ol>
-        </section>
-
-        <section className="cx-section" id="first-questions" aria-labelledby="cx-asks-title">
-          <div className="cx-head">
-            <div>
-              <p className="cx-label">Where you want to go, and what you already have</p>
-              <h2 id="cx-asks-title">The questions I ask first.</h2>
-            </div>
-            <p>Each one is worked backwards from what your team will need to see. The answers become the goal, the map and the plan.</p>
-          </div>
-          <ol className="cx-asks">
-            {asks.map(([q, feeds], i) => (
-              <li key={q}>
-                <span className="cx-asks-n">{String(i + 1).padStart(2, '0')}</span>
-                <p>{q}</p>
-                <p className="cx-asks-feeds"><span>Shows up in</span> {feeds}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section className="cx-section" aria-labelledby="cx-handoff-title">
-          <div className="cx-head">
-            <div>
-              <p className="cx-label">What you walk away with</p>
-              <h2 id="cx-handoff-title">Things your team can use on Monday.</h2>
-            </div>
-            <p>Every start ends the same way: one idea everyone understands, and the pieces to make it real.</p>
-          </div>
-          <ol className="cx-handoff">
-            {handoff.map(([title, line]) => <li key={title}><strong>{title}</strong> <span>{line}</span></li>)}
-          </ol>
-        </section>
-
-        <section className="cx-moves" aria-labelledby="cx-moves-title" ref={moves}>
-          <div className="cx-head">
-            <div>
-              <p className="cx-label">How your idea gets made</p>
-              <h2 id="cx-moves-title">Four moves. Nobody makes them alone.</h2>
-            </div>
-            <p>Take stock, find what connects, choose one idea, then hand it over. AI does the first pass on research and drafts. People decide what’s true.</p>
-          </div>
-
-          <Move
-            n="01" id="collect" verb="Collect" title="Take stock of what you already have."
-            body={<><p className="cx-gain">Before anything gets made, we find out what’s true: what you already have, what it records and what it doesn’t.</p><p>Your store, CRM, email, ads, social and site already keep score. We list every touchpoint, check who records what, and find where the trail from a click to a sale breaks. AI does the first pass through the reports and reviews. People decide what’s true.</p></>}
-            link={{ to: '/data-studio', label: 'See where it ends: Data Studio' }}
-          >
-            <Inventory />
-          </Move>
-
-          <Move
-            n="02" id="connect" verb="Connect" title="Find what the pieces have in common."
-            body={<><p className="cx-gain">Your pieces already share something. We find it and build on it.</p><p>Spring Gallery began as the store’s SketchUp model. We mapped it into 34 coded stations and chose what fills each one with the Billiard Factory team: table, lighting, rug, art and walls. Online, the team turned them into 27 rooms you can shop.</p></>}
-            link={{ to: '/work/spring-stuebner-store', label: 'Spring Gallery' }}
-          >
-            <figure className="cx-shot">
-              <Img src="spring-gallery-collections-live.jpg" alt="Billiard Factory’s live Shop the Room page, opening on a dining room set for Sunday brunch beside a pool table" sizes="(min-width: 900px) 56vw, 100vw" />
-              <figcaption>The live Shop the Room page</figcaption>
+        </div>
+        <section className="wrap split rule" id="start">
+          <div className="start-head">
+            <p className="label">The way in</p>
+            <h2>Where do you want to start?</h2>
+            <figure>
+              <img
+                alt="A woman in a floral coat and pink beanie laughs outside a bright pink storefront."
+                className="photo shoot"
+                data-photographer="Laura D Vargas"
+                data-source="https://unsplash.com/photos/woman-in-white-blue-and-red-sweater-wearing-pink-knit-cap-1SdQor4_bec"
+                decoding="async"
+                height={900}
+                loading="lazy"
+                src="/images/concept/pink-street.webp"
+                width={1350}
+              />
             </figure>
-            <ul className="cx-strip">
-              <li><strong>1</strong>SketchUp model</li>
-              <li><strong>34</strong>coded stations</li>
-              <li><strong>27</strong>rooms to shop online</li>
-            </ul>
-          </Move>
+          </div>
+          <div className="folds">
+            <details id="discovery" name="start" open>
+              <summary>
+                <span aria-hidden="true" className="n">
+                  01
+                </span>
+                <span>“Something’s off. We can’t say what.”</span>
+                <i aria-hidden="true"></i>
+              </summary>
+              <div className="answer">
+                <p>
+                  Let’s put your brand statement, your last pitch and a few customer conversations side by side.
+                  Where do they disagree?
+                </p>
+                <a href="#collect">Start with discovery</a>
+              </div>
+            </details>
+            <details id="rebrand" name="start">
+              <summary>
+                <span aria-hidden="true" className="n">
+                  02
+                </span>
+                <span>“We’ve outgrown our brand.”</span>
+                <i aria-hidden="true"></i>
+              </summary>
+              <div className="answer">
+                <p>
+                  You’ve added people, capabilities, maybe entire companies. How much of the business you’ve become
+                  can anyone see from the outside?
+                </p>
+                <a href="#connect">Decide what to change</a>
+              </div>
+            </details>
+            <details id="launch" name="start">
+              <summary>
+                <span aria-hidden="true" className="n">
+                  03
+                </span>
+                <span>“We’re launching something new.”</span>
+                <i aria-hidden="true"></i>
+              </summary>
+              <div className="answer">
+                <p>
+                  What could we show someone in the first ten seconds that would make them want to see the rest?
+                </p>
+                <a href="#choose">Find the creative idea</a>
+              </div>
+            </details>
+            <details id="onboarding" name="start">
+              <summary>
+                <span aria-hidden="true" className="n">
+                  04
+                </span>
+                <span>“Every team tells it differently.”</span>
+                <i aria-hidden="true"></i>
+              </summary>
+              <div className="answer">
+                <p>
+                  Sales has a deck. Marketing has a campaign. Your partners have last year’s files. Give them one
+                  place to find the story, the words and the work.
+                </p>
+                <a href="#carry">Inside the Brand Bible</a>
+              </div>
+            </details>
+            <details id="exploring-ai" name="start">
+              <summary>
+                <span aria-hidden="true" className="n">
+                  05
+                </span>
+                <span>“Where could AI actually help us?”</span>
+                <i aria-hidden="true"></i>
+              </summary>
+              <div className="answer">
+                <p>
+                  Bring a real project. We’ll try a few approaches together and see where AI earns a place in your
+                  process.
+                </p>
+                <a href="#ai">See how I use AI</a>
+              </div>
+            </details>
+            <details id="analysis" name="start">
+              <summary>
+                <span aria-hidden="true" className="n">
+                  06
+                </span>
+                <span>“We’re putting a lot out there. What’s working?”</span>
+                <i aria-hidden="true"></i>
+              </summary>
+              <div className="answer">
+                <p>
+                  Pick a campaign. How far can we follow it from the first thing somebody saw to the conversation
+                  your team had with them?
+                </p>
+                <a href="#results">Follow the response</a>
+              </div>
+            </details>
+          </div>
+        </section>
+        <div className="process">
+          <section className="ink" id="collect">
+            <div className="wrap">
+              <div className="split discovery">
+                <figure>
+                  <img
+                    alt="A black-and-white portrait of a man with a white beard smiling at someone just out of frame."
+                    className="photo listen"
+                    data-photographer="Kuppism"
+                    data-source="https://unsplash.com/photos/a-black-and-white-photo-of-a-man-wearing-a-turban--lfN8n20fcQ"
+                    decoding="async"
+                    height={1120}
+                    loading="lazy"
+                    src="/images/concept/street-portrait.webp"
+                    width={1680}
+                  />
+                </figure>
+                <div>
+                  <p className="label">01 &nbsp; Collect &nbsp; / &nbsp; Discovery</p>
+                  <h2>I want to hear the long version.</h2>
+                  <div className="copy">
+                    <p>
+                      I learned to tell stories in an edit bay. You can spend hours going through footage for the
+                      two seconds that make the whole piece work.
+                    </p>
+                    <p>
+                      When I sit down with your people, I listen for the moment somebody says, “Oh, we do that all
+                      the time. I didn’t think it was worth mentioning.”
+                    </p>
+                    <p className="pull">That’s when I ask them to walk me through it.</p>
+                  </div>
+                </div>
+              </div>
+              <div className="inventory" id="first-questions">
+                <h3>Take stock of what you already have.</h3>
+                <div className="triples">
+                  <article>
+                    <span aria-hidden="true" className="n">
+                      01
+                    </span>
+                    <h4>The business</h4>
+                    <p>
+                      What would you love to be known for a year from now? What would that make possible for the
+                      business?
+                    </p>
+                  </article>
+                  <article>
+                    <span aria-hidden="true" className="n">
+                      02
+                    </span>
+                    <h4>The brand</h4>
+                    <p>
+                      Show me your brand statement, guidelines and internal Brand Bible, if you have one. Then show
+                      me what the team used to launch the last thing you made.
+                    </p>
+                  </article>
+                  <article>
+                    <span aria-hidden="true" className="n">
+                      03
+                    </span>
+                    <h4>Your customers</h4>
+                    <p>
+                      Who chose you? Who almost did? I want to know who else they considered, what gave them pause
+                      and what settled it.
+                    </p>
+                  </article>
+                  <article>
+                    <span aria-hidden="true" className="n">
+                      04
+                    </span>
+                    <h4>The work</h4>
+                    <p>
+                      We lay out the films, photography, ads, site and sales materials in the order somebody might
+                      see them. What would they believe about you by the end?
+                    </p>
+                  </article>
+                  <article>
+                    <span aria-hidden="true" className="n">
+                      05
+                    </span>
+                    <h4>Your people</h4>
+                    <p>
+                      Who knows the product inside out? Who makes the work? Who signs off? What lives in the head of
+                      the one person everybody calls?
+                    </p>
+                  </article>
+                  <article>
+                    <span aria-hidden="true" className="n">
+                      06
+                    </span>
+                    <h4>The numbers</h4>
+                    <p>
+                      We look at what people watched, where they went, what they asked for and what you sold. We
+                      pick a goal, put a number on it and set a date to check in.
+                    </p>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section className="wrap" id="connect">
+            <p className="label">02 &nbsp; Connect &nbsp; / &nbsp; Brand strategy</p>
+            <div className="split">
+              <div className="strategy">
+                <h2>What makes someone put their name behind yours?</h2>
+                <p>
+                  Say a customer tried you at one location. Ask if they were happy with the work and you might get a
+                  polite yes. I’d ask them to take me back to a decision.
+                </p>
+              </div>
+              <div className="copy">
+                <p className="pull">“When did you decide to trust us with the other eleven?”</p>
+                <p>
+                  Now you get a story. You hear what was at stake, who stepped in and what made that person
+                  comfortable recommending you to their boss.
+                </p>
+                <p>
+                  I take that story back to your team. Do other customers recognize the same thing in you? Can a
+                  competitor make the same claim? Can you keep that promise as you grow?
+                </p>
+              </div>
+            </div>
+            <div className="aside" id="brand">
+              <h3>How much needs to change?</h3>
+              <p>
+                Sometimes the brand is strong and the best part of it has never made it onto the page. I’ll write
+                that story in your voice. If you’ve outgrown your positioning, we’ll decide together how far a
+                rebrand needs to go, from the way you introduce yourself to the look of the whole company.
+              </p>
+            </div>
+          </section>
+          <section className="wrap rule" id="choose">
+            <div className="filmhead">
+              <div>
+                <p className="label">03 &nbsp; Choose &nbsp; / &nbsp; Creative direction</p>
+                <h2>Where do we open?</h2>
+              </div>
+              <p className="pull">Same story. Two very different films.</p>
+            </div>
+            <div className="pair">
+              <figure>
+                <img
+                  alt="A strip of aisle lights cuts through rows of empty red cinema seats."
+                  className="photo key"
+                  data-photographer="Felix Mooneeram"
+                  data-source="https://unsplash.com/photos/red-cinema-chair-evlkOfkQ5rE"
+                  decoding="async"
+                  height={867}
+                  loading="lazy"
+                  src="/images/concept/aisle.webp"
+                  width={1300}
+                />
+                <figcaption>
+                  <span aria-hidden="true">A</span>
+                  <p>
+                    We could open on the first day. A key turns. The lights come on. Your crew is still there when
+                    the doors open.
+                  </p>
+                </figcaption>
+              </figure>
+              <figure>
+                <img
+                  alt="A moviegoer in 3D glasses kicks up her feet with a tub of popcorn."
+                  className="photo send"
+                  data-photographer="mahdi chaghari"
+                  data-source="https://unsplash.com/photos/a-woman-sitting-in-the-middle-of-a-movie-theater-r90AcwsiMRs"
+                  decoding="async"
+                  height={1500}
+                  loading="lazy"
+                  src="/images/concept/popcorn.webp"
+                  width={1200}
+                />
+                <figcaption>
+                  <span aria-hidden="true">B</span>
+                  <p>
+                    Or we open six months later. Someone has typed, “I think we should give them all twelve.” Their
+                    finger hovers over Send.
+                  </p>
+                </figcaption>
+              </figure>
+            </div>
+            <div className="split direction">
+              <p>
+                I’ll bring your team a few ways to tell your story. A rough cut, a sequence of photographs, a page
+                you can try on your phone. We’ll show the strongest ideas to people you want to reach. What did they
+                remember? What did they want to do next? That helps us choose.
+              </p>
+              <div className="aside" id="ai">
+                <h3>Where AI comes in.</h3>
+                <p>
+                  I use AI to spot patterns in research, explore how a scene might look and build working
+                  prototypes. We check the details with the people who know them. I make the creative call with you.
+                </p>
+              </div>
+            </div>
+          </section>
+          <section className="reach" id="reach">
+            <div className="wrap split">
+              <div>
+                <p className="label">The story across every touchpoint</p>
+                <h2>Give them something to pass along.</h2>
+                <p>
+                  The person who finds you may have to convince five other people. What can we make that helps them
+                  do it?
+                </p>
+                <div className="ways">
+                  <article>
+                    <span aria-hidden="true" className="n">
+                      01
+                    </span>
+                    <h3>On their phone</h3>
+                    <p>
+                      A short film opens on a problem they know by heart. They stop because they’ve been in that
+                      room.
+                    </p>
+                  </article>
+                  <article>
+                    <span aria-hidden="true" className="n">
+                      02
+                    </span>
+                    <h3>On your site</h3>
+                    <p>
+                      They get the whole story. The people involved, the decision they made, what changed and the
+                      numbers behind it.
+                    </p>
+                  </article>
+                  <article>
+                    <span aria-hidden="true" className="n">
+                      03
+                    </span>
+                    <h3>In the meeting</h3>
+                    <p>
+                      They’ve forwarded a two-minute cut and a one-page brief. Now the people around the table have
+                      questions for you.
+                    </p>
+                  </article>
+                  <article>
+                    <span aria-hidden="true" className="n">
+                      04
+                    </span>
+                    <h3>After the call</h3>
+                    <p>
+                      Your team follows up with a demonstration that answers the very thing they asked about. The
+                      next conversation starts there.
+                    </p>
+                  </article>
+                </div>
+              </div>
+              <div className="rider">
+                <figure>
+                  <img
+                    alt="A woman hides her face behind a bunch of yellow flowers in a stairwell."
+                    className="photo phone"
+                    data-photographer="Ramsés Cervantes"
+                    data-source="https://unsplash.com/photos/a-woman-holding-a-bunch-of-flowers-in-front-of-her-face-ixsoP9YUHQQ"
+                    decoding="async"
+                    height={1651}
+                    loading="lazy"
+                    src="/images/concept/yellow-bouquet.webp"
+                    width={1100}
+                  />
+                </figure>
+                <p className="tail">
+                  Your audience might be buying tickets, walking into a store or looking for a local partner. I’ll
+                  map out where they meet you, what they need at each stop and what we should make for them.
+                </p>
+              </div>
+            </div>
+          </section>
+          <section className="wrap" id="carry">
+            <div className="split brandopener">
+              <div>
+                <p className="label">04 &nbsp; Carry &nbsp; / &nbsp; The internal Brand Bible</p>
+                <h2>Somebody starts Monday. What do you hand them?</h2>
+              </div>
+              <div className="copy">
+                <p>
+                  It’s their first week and you’ve asked them to introduce a new product. Can they find the right
+                  words? Pick a photograph? Tell you which promise they can stand behind?
+                </p>
+                <p>
+                  If you have a Brand Bible, we try it on that assignment. If the answers live in six different
+                  places, I can build a guide for the whole organization and walk your team through their first
+                  project with it.
+                </p>
+              </div>
+            </div>
+            <div className="split brandbook">
+              <figure>
+                <img
+                  alt="Four chefs in white T-shirts share a laugh on a break outside."
+                  className="photo guide"
+                  data-photographer="Temuujin Purevjav"
+                  data-source="https://unsplash.com/photos/four-chefs-sitting-on-ledge-tbXYKY7rYh4"
+                  decoding="async"
+                  height={1201}
+                  loading="lazy"
+                  src="/images/concept/crew-on-break.webp"
+                  width={1800}
+                />
+              </figure>
+              <div className="lines">
+                <article>
+                  <h3>What you stand for</h3>
+                  <p>
+                    Your story, who you serve, why people choose you and what backs up your promise. A brand
+                    statement your team can explain in their own words.
+                  </p>
+                </article>
+                <article>
+                  <h3>How you sound</h3>
+                  <p>
+                    What changes between a headline, a sales conversation and an apology to a customer. Real writing
+                    from your business, with notes on why it works.
+                  </p>
+                </article>
+                <article>
+                  <h3>How you look</h3>
+                  <p>
+                    Logo, type and color, right down to how we light a room, photograph a person, frame a product or
+                    cut a film.
+                  </p>
+                </article>
+                <article>
+                  <h3>How you work together</h3>
+                  <p>
+                    Approved files, templates, examples for local teams and partners, rules for AI, who signs off
+                    and who keeps the guide current.
+                  </p>
+                </article>
+              </div>
+            </div>
+          </section>
+          <section className="wrap rule" id="deliverables">
+            <div className="split scope">
+              <div>
+                <p className="label">What you leave with</p>
+                <h2>What we’ll build together.</h2>
+              </div>
+              <p>
+                I’ll walk you through a review of your brand, show you what I’d keep and tell you where I’d put the
+                first dollar. You can take the brief to your own team or ask me to direct the work.
+              </p>
+            </div>
+            <div className="outputs">
+              <article>
+                <h3>A brand story</h3>
+                <p>
+                  A positioning statement in plain English, customer stories to back it up and examples of how the
+                  same idea comes through in a pitch, on your homepage and in a campaign.
+                </p>
+              </article>
+              <article>
+                <h3>A creative direction</h3>
+                <p>
+                  See the idea in a rough cut, a photo sequence or a working page. If your team needs a Brand Bible,
+                  we’ll turn those choices into guidelines for voice, identity and imagery.
+                </p>
+              </article>
+              <article>
+                <h3>A working brief</h3>
+                <p>
+                  Who we need to reach, what we want them to do and how we’ll measure it. We’ll map the work from
+                  the first ad to the sales call and agree on what to make first and what can wait.
+                </p>
+              </article>
+            </div>
+          </section>
+        </div>
+        <section className="results" id="results">
+          <div className="wrap split" id="the-end">
+            <div>
+              <p className="label">Results &nbsp; / &nbsp; Data Studio</p>
+              <h2>Are you getting the calls you wanted?</h2>
+            </div>
+            <div className="copy">
+              <p>
+                Say you’re after bigger accounts. Inquiries double. How many came from the people you wanted to
+                reach? How many turned into a meeting, a proposal or a signed deal?
+              </p>
+              <p>
+                We follow each idea from the ad or email to your site and compare the response with what sales
+                recorded. I’ll show you which connections we can verify and where we still have questions.
+              </p>
+              <p>
+                Then we sit down with the people who took those calls. The question they keep hearing might be the
+                opening line of the next film.
+              </p>
+              <Link to="/data-studio">See how Data Studio works</Link>
+            </div>
+          </div>
+        </section>
+        <section className="wrap" id="work">
+          <p className="label">A few examples</p>
+          <h2>See the thinking at work.</h2>
+          <article className="case split">
+            <div>
+              <p className="kind">C.L. Bailey · Digital showroom</p>
+              <h3>
+                The table fits.
+                <br /> Can you take the shot?
+              </h3>
+            </div>
+            <div>
+              <p>You can fit a pool table in a room and still hit the wall every time you draw the cue back.</p>
+              <p>
+                C.L. Bailey sells through local dealers. I wanted the website to give buyers the confidence to call
+                one. So the <a href="https://clbailey.com/en/room-size">room guide</a> accounts for the length of
+                the cue as well as the size of the table.
+              </p>
+              <p>
+                When the dealer follows up, the portal has the specs and photos. The Brand Bible shows how to put
+                them together on a sales sheet in English or Spanish.
+              </p>
+              <div className="case-links">
+                <Link to="/work/c-l-bailey-portal-and-concierge">See the showroom and portal</Link>
+                <Link data-card="/work/c-l-bailey-brand-bible" to="/work/c-l-bailey-brand-bible">
+                  C.L. Bailey Brand Bible
+                </Link>
+              </div>
+            </div>
+          </article>
+          <div className="proof">
+            <Link to="/work/lalah-hathaway">
+              <span className="kind">A website</span>
+              <h3>Made in Chicago</h3>
+              <p>
+                Lalah Hathaway’s team brought the room concept and the photograph. My idea was to make the room the
+                menu. The records lead to her music. The speaker takes you to tour dates.
+              </p>
+              <span aria-hidden="true" className="out">
+                ↗
+              </span>
+            </Link>
+            <Link to="/work/holiday-gift-guide">
+              <span className="kind">A campaign</span>
+              <h3>Holiday Gift Guide</h3>
+              <p>
+                “Who’s on your list?” gave Billiard Factory a way to talk about gifts across TV, social, email and
+                showroom screens.
+              </p>
+              <span aria-hidden="true" className="out">
+                ↗
+              </span>
+            </Link>
+          </div>
 
-          <Move
-            n="03" id="choose" verb="Choose" title="One build. Three voices."
-            body={<><p className="cx-gain">You get options worth choosing between, shown on the real thing.</p><p>Tierra keeps one cue shape and gives each pattern its own voice: Cascabel, Brasa and Cauce. Three cues, one ground. Designed with AI, pitched, then drawn 1:1 for the factory. All three approved, launching February.</p></>}
-            link={{ to: '/work/tierra-cue-line', label: 'Tierra cue line' }}
-          >
-            <ul className="cx-grounds" aria-label="The three Tierra designs">
-              {grounds.map((ground) => (
-                <li key={ground.name} className={`cx-ground ${ground.className}`}>
-                  <p className="cx-ground-name">{ground.name}</p>
-                  <p className="cx-ground-means">{ground.means}</p>
-                  {ground.art}
-                  <p className="cx-ground-look">{ground.look}</p>
+          <details className="other-projects">
+            <summary>
+              More Concept projects
+              <i aria-hidden="true" />
+            </summary>
+            <ul>
+              {otherProjects.map((p) => (
+                <li key={p.projectPage} data-card={p.projectPage}>
+                  <Link to={p.projectPage}>
+                    {p.name} <span aria-hidden="true">↗</span>
+                  </Link>
+                  <p>{p.line}</p>
                 </li>
               ))}
             </ul>
-          </Move>
-
-          <Move
-            n="04" id="carry" verb="Carry" title="Say it once, so everyone can carry it."
-            body={<><p className="cx-gain">An idea is finished when other people can run with it without us in the room.</p><p>The pitch showed Tierra at home before a single cue existed. The <Link to="/work/c-l-bailey-brand-bible">C.L. Bailey Brand Bible</Link> gives every dealer eleven modules, in English and Spanish. The <Link to="/work/brand-hub">Brand Hub</Link> gives web, campaign and showroom teams one set of tokens.</p></>}
-          >
-            <figure className="cx-shot cx-shot--ink">
-              <Img src="tierra-pitch-in-the-room.png" alt="A pitch slide titled In the room: Cascabel on a pool table rail, Brasa leaning on a white wall, and Cauce held by a woman beside a table" sizes="(min-width: 900px) 56vw, 100vw" />
-              <figcaption>From the Tierra pitch · concept renders, not samples · <a href="/Tierra-Cue-Line-Pitch.pdf">Open the slides (PDF)</a></figcaption>
-            </figure>
-            <ul className="cx-strip">
-              <li><strong>3</strong>designs approved from one pitch</li>
-              <li><strong>11</strong>Brand Bible modules for dealers</li>
-              <li><strong>2</strong>languages, English and Spanish</li>
-            </ul>
-          </Move>
+          </details>
         </section>
-
-        <section className="cx-start-cta plate-orange" aria-labelledby="cx-cta-title">
-          <h2 id="cx-cta-title">Start with a conversation.</h2>
-          <p>Tell me where you’re stuck. I’ll tell you where I’d start.</p>
-          <div className="cx-cta-actions">
-            <a className="pf-btn" href={CONTACT_HREF}>Email me <span aria-hidden="true">↗</span></a>
-            <Link className="pf-btn pf-btn--line" to="/contact">More ways to reach me <span aria-hidden="true">→</span></Link>
+        <section className="wrap rule split" id="questions">
+          <div>
+            <p className="label">Before we talk</p>
+            <h2>A few questions.</h2>
+          </div>
+          <div className="folds">
+            {faqFor(path).map(([question, answer]) => (
+              <details key={question} name="faq">
+                <summary>
+                  <span>{question}</span>
+                  <i aria-hidden="true" />
+                </summary>
+                <div className="answer">
+                  <p>{answer}</p>
+                </div>
+              </details>
+            ))}
+            <FaqSchema path={path} />
+          </div>
+        </section>
+        <section className="closing" id="conversation">
+          <img
+            alt="A skateboarder and board hang in midair between streaks of light at night."
+            className="photo closing"
+            data-photographer="Katherine Bandin"
+            data-source="https://unsplash.com/photos/skateboarder-in-mid-air-with-motion-blur-effect-x4YlRg8-tGM"
+            decoding="async"
+            height={2370}
+            loading="lazy"
+            src="/images/concept/skater.webp"
+            width={1580}
+          />
+          <div className="wrap">
+            <p className="label">Talk with Joshua Semolik</p>
+            <h2>What’s next for your brand?</h2>
+            <p className="pull">
+              Tell me what you want to change and what your team is still deciding. We can write the brief together.
+            </p>
+            <p>A few lines are enough. I’ll tell you where I’d start.</p>
+            <a href={brandEmail}>{EMAIL}</a>
           </div>
         </section>
 
-        <ThroughLine stop={stop} />
-
-        <section className="cx-proof" aria-labelledby="cx-proof-title">
-          <div className="cx-head">
-            <div>
-              <p className="cx-label">The proof</p>
-              <h2 id="cx-proof-title">{stop.projects.length} projects that started here.</h2>
-            </div>
-          </div>
-          <StopCards stop={stop} />
-        </section>
-        <StopNav stop={stop} />
-        <CaseNext next={null} />
+        <div className="wrap onward">
+          <a href="#top">Back to the top</a>
+          <small>Supporting photography via Unsplash</small>
+          <Link to="/studio" rel="next">
+            02 &nbsp; Next stop · Studio
+          </Link>
+        </div>
       </main>
-      <Footer />
-    </Layout>
+      <div className="pf-site mx-auto w-full max-w-[1440px] px-5 md:px-10 xl:px-16">
+        <Footer />
+      </div>
+    </div>
   );
 };

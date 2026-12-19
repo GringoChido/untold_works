@@ -38,15 +38,17 @@ const html = new Map();
 for (const route of routes) {
   try { html.set(route, await pageHtml(route)); } catch { fail(route + ': not prerendered'); }
 }
-// December 9, 2026 (Joshua: "THERE MUST BE CONSISTENCY"): all six stop pages open the same way, the stop header with its number, name, problem and how I help, before anything else in main.
+// Every stop opens with its own header. Concept puts the stop number and name above the storytelling headline.
 for (const route of STOP_ORDER) {
   const main = (html.get(route) ?? '').match(/<main\b[\s\S]*$/)?.[0] ?? '';
-  const first = main.indexOf('<header class="stop-head"');
+  const first = main.indexOf(route === '/concept' ? '<header class="cover"' : '<header class="stop-head"');
   const h1 = main.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '';
   const stop = stops.find((entry) => '/' + entry.slug === route || (entry.slug === 'data-studio' && route === '/data-studio'));
   if (first < 0) fail(route + ': the stop header is missing');
   else if (/<(section|figure|video|img)\b/.test(main.slice(0, first))) fail(route + ': something sits above the stop header');
-  if (stop && decode(h1).trim() !== stop.name) fail(route + ': the h1 must be the stop name, got ' + decode(h1));
+  const expected = route === '/concept' ? 'We tell your brand’s story wherever people meet you.' : stop?.name;
+  if (decode(h1).trim() !== expected) fail(route + ': unexpected headline ' + decode(h1));
+  if (route === '/concept') expectIn(decode(main.slice(first, main.indexOf('<h1'))), '01 / 06 Concept', route);
   if ((main.match(/<h1\b/g) ?? []).length !== 1) fail(route + ': one h1 only');
 }
 // December 9, 2026 (Joshua: "We need ONE NAV!"): the header holds one menu, the six stops in order then About and Contact, and nothing in the header repeats it.
@@ -89,6 +91,10 @@ for (const stop of stops) {
   const page = html.get('/' + stop.slug);
   if (!page) continue;
   const text = decode(page);
+  if (stop.slug === 'concept') {
+    for (const phrase of ['People experience your brand in pieces.', 'What story have you given her to tell?', 'Where AI comes in.', 'Who’s on your list?']) expectIn(text, phrase, '/concept');
+    continue;
+  }
   expectIn(text, stop.pageLine ?? stop.line, '/' + stop.slug);
   if (stop.aiLine) expectIn(text, stop.aiLine, '/' + stop.slug);
   expectIn(text, stop.thread, '/' + stop.slug);
@@ -124,49 +130,46 @@ for (const [route, page] of html) for (const phrase of ['How I lead it', 'The st
   for (const route of Object.keys(caseProblems)) if (!caseRoutes.includes(route)) fail('src/data/caseProblems.json: no case page at ' + route);
   for (const [route, page] of html) if ((page.match(/id="at-a-glance"[\s\S]*?<\/section>/)?.[0] ?? '').includes('The challenge')) fail(route + ': the opener repeats the problem as "The challenge"');
 }
-// December 2026: Concept tells the first stop as four moves, each with real work beside it, before its cards.
-// Collect opens on the NBA Entertainment logo Joshua supplied (December 9), cleaned up, in place of a tape timecode.
+// Concept, December 19. Preserve the approved discovery story, decision points, work and invitation.
 {
-  const concept = html.get('/concept') ?? '';
-  let last = -1;
-  for (const id of ['collect', 'connect', 'choose', 'carry']) { const at = concept.indexOf('id="' + id + '"'); if (at <= last) fail('/concept: move missing or out of order: ' + id); last = at; }
-  if (concept.indexOf('id="carry"') > concept.indexOf('data-card')) fail('/concept: the four moves must come before the cards');
-  for (const src of ['/images/spring-gallery-collections-live-', '/images/tierra-pitch-in-the-room-']) expectIn(concept, src, '/concept');
-  // December 9, 2026 (Joshua: "it's a link to my About Page!!! This is the First thing I'm introducing to try and get A CLIENT"; "The DATA Studio is the FINAL GOAL"):
-  // Collect is the first audit of what a brand already has, not Joshua's 1999 story, and it points to where the work ends, Data Studio.
-  const collect = concept.slice(concept.indexOf('id="collect"'), concept.indexOf('id="connect"'));
-  if (/href="\/about"/.test(collect) || /NBA|Beta tapes/.test(decode(collect))) fail('/concept: Collect must be about the client, not the About story');
-  if (!collect.includes('href="/data-studio"') || !collect.includes('class="cx-inv"')) fail('/concept: Collect takes stock of what the brand has and points to Data Studio');
-  const asks = concept.match(/<ol class="cx-asks">[\s\S]*?<\/ol>/)?.[0] ?? '';
-  const end = concept.match(/<section[^>]*id="the-end"[\s\S]*?<\/section>/)?.[0] ?? '';
-  if (!end.includes('href="/data-studio"')) fail('/concept: Start with the end must link Data Studio');
-  // The live app's own menu, read on December 9, 2026: fifteen views, Chat included.
-  const liveViews = ['Home', 'Today', 'All KPIs', 'Sales', 'Ads', 'TV', 'Email', 'Social', 'Leads', 'Chat', 'Customers', 'Traffic', 'Behaviour', 'Why', 'Notes'];
-  for (const view of liveViews) if (!end.includes('<strong>' + view + '</strong>')) fail('/concept: Start with the end is missing the ' + view + ' view');
-  for (const feed of asks.match(/class="cx-asks-feeds"[\s\S]*?<\/p>/g) ?? []) for (const name of decode(feed).replace(/^.*?Shows up in/i, '').split('·').map((n) => n.trim()).filter(Boolean)) if (name !== 'Every view' && !liveViews.includes(name)) fail('/concept: a first question feeds "' + name + '", which is not a Data Studio view');
-  if ((asks.match(/<li>/g) ?? []).length !== 8 || (asks.match(/cx-asks-feeds/g) ?? []).length !== 8) fail('/concept: eight first questions, each saying where its answer shows up');
-  // December 9, 2026 (Joshua: "i HATE the Hero Image!"; "this is the DOORWAY to getting the Client"): the AI artwork hero is gone. Concept opens on the
-  // stop header, then six starting points in the visitor's words, each linked to its proof, what you walk away with, the moves, questions and one ask.
-  if (/untold-idea-form|Loose threads in\./.test(concept)) fail('/concept: the AI artwork hero is back');
-  const starts = ['discovery', 'analysis', 'exploring-ai', 'brand', 'rebrand', 'onboarding'];
-  for (const id of starts) {
-    const card = concept.match(new RegExp('<li[^>]*id="' + id + '"[\\s\\S]*?</li>'))?.[0] ?? '';
-    if (!card) fail('/concept: starting point missing: ' + id);
-    else if (!/<h3>“[^<]+”<\/h3>/.test(card) || !/href="\/(work\/|data-studio|concept#)/.test(card)) fail('/concept: ' + id + ' needs the visitor’s words and its proof');
+  const route = '/concept';
+  const concept = mainOf(html.get(route) ?? '');
+  const sections = ['start', 'collect', 'connect', 'choose', 'reach', 'carry', 'deliverables', 'results', 'work', 'questions', 'conversation'];
+  let previous = -1;
+  for (const id of sections) {
+    const at = concept.indexOf('id="' + id + '"');
+    if (at <= previous) fail('/concept: missing or misplaced ' + id);
+    previous = at;
   }
-  const at = (needle) => concept.indexOf(needle);
-  // Joshua: "Questions people ask first. this needs to be Higher".
-  const order = [at('class="stop-head"'), at('id="cx-start-title"'), at('id="cx-questions-title"'), at('id="cx-end-title"'), at('id="cx-asks-title"'), at('id="cx-handoff-title"'), at('id="collect"'), at('id="cx-cta-title"'), at('data-card')];
-  if (order.some((n, i) => n < 0 || (i && n < order[i - 1]))) fail('/concept: stop header, starting points, questions people ask, the end, the questions I ask, what you walk away with, the moves, the ask, then the cards');
-  for (const phrase of ['Where do you want to start?', 'Questions people ask first.', 'The questions I ask first.', 'Things your team can use on Monday.', 'Start with a conversation.']) expectIn(decode(concept), phrase, '/concept');
-  // December 9, 2026: each move opens on what the visitor gets; the story behind it follows, nothing removed.
-  for (const phrase of ['How your idea gets made', 'Before anything gets made, we find out what’s true', 'Your pieces already share something.', 'You get options worth choosing between', 'An idea is finished when other people can run with it', '27 rooms you can shop', 'All three approved, launching February.']) expectIn(decode(concept), phrase, '/concept');
-  const ids = ['collect', 'connect', 'choose', 'carry'];
-  ids.forEach((id, i) => {
-    const move = concept.slice(concept.indexOf('id="' + id + '"'), i < ids.length - 1 ? concept.indexOf('id="' + ids[i + 1] + '"') : undefined);
-    const first = move.slice(move.indexOf('</h3>')).match(/<p\b[^>]*>/)?.[0] ?? '';
-    if (!first.includes('cx-gain')) fail('/concept: the ' + id + ' move must open on what the visitor gets');
+  const between = (from, to) => concept.slice(concept.indexOf('id="' + from + '"'), concept.indexOf('id="' + to + '"'));
+  const startingPoints = between('start', 'collect').match(/<details\b[\s\S]*?<\/details>/g) ?? [];
+  const targets = ['collect', 'connect', 'choose', 'carry', 'ai', 'results'];
+  if (startingPoints.length !== targets.length) fail('/concept: expected six starting points');
+  targets.forEach((target, i) => {
+    const item = startingPoints[i] ?? '';
+    if (!item.includes('<summary>') || !/<span>“[^<]+”<\/span>/.test(item) || !item.includes('href="#' + target + '"'))
+      fail('/concept: missing client question or link to ' + target);
   });
+  const collect = between('collect', 'connect');
+  if (/href="\/about"|NBA|Beta tapes/.test(collect)) fail('/concept: discovery starts with the client');
+  for (const phrase of ['Take stock of what you already have.', 'The business', 'The brand', 'brand statement, guidelines and internal Brand Bible', 'Your customers', 'The work', 'Your people', 'The numbers'])
+    expectIn(decode(collect), phrase, route);
+  for (const phrase of ['A brand story', 'A creative direction', 'A working brief'])
+    expectIn(decode(between('deliverables', 'results')), phrase, route);
+  expectIn(between('results', 'work'), 'href="/data-studio"', route);
+  const examples = between('work', 'questions');
+  for (const link of ['https://clbailey.com/en/room-size', '/work/c-l-bailey-portal-and-concierge', '/work/c-l-bailey-brand-bible', '/work/lalah-hathaway', '/work/holiday-gift-guide'])
+    expectIn(examples, 'href="' + link + '"', route);
+  for (const project of stops[0].projects) expectIn(examples, 'href="' + project.projectPage + '"', route);
+  if (decode(concept).split('Holiday Gift Guide').length !== 2) fail('/concept: the gift guide stays a single example');
+  for (const link of ['#conversation', '#deliverables', '#collect', '/studio']) expectIn(concept, 'href="' + link + '"', route);
+  expectIn(concept, 'mailto:joshua@untold.works?subject=', route);
+  expectIn(decode(concept), 'We can write the brief together.', route);
+  const photos = ['yellow-car.jpg', 'pink-street.webp', 'street-portrait.webp', 'aisle.webp', 'popcorn.webp', 'yellow-bouquet.webp', 'crew-on-break.webp', 'skater.webp'];
+  const images = concept.match(/<img\b[^>]*>/g) ?? [];
+  if (images.length !== photos.length || images.some((tag, i) => !tag.includes('src="/images/concept/' + photos[i] + '"') || !/alt="[^"]+"/.test(tag)))
+    fail('/concept: keep the eight approved photographs in order with descriptions');
+  if (/untold-idea-form|Private preview|Private design preview|data:image\//i.test(concept)) fail('/concept: draft or retired artwork');
 }
 // Lead cards appear on home (each stop's first lead) and only there besides stop pages, /work and next-case links.
 const home = html.get('/') ?? '';
