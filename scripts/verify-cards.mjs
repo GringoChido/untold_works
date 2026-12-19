@@ -95,12 +95,13 @@ for (const stop of stops) {
     for (const phrase of ['People experience your brand in pieces.', 'What story have you given her to tell?', 'Where AI comes in.', 'Who’s on your list?']) expectIn(text, phrase, '/concept');
     continue;
   }
-  expectIn(text, stop.pageLine ?? stop.line, '/' + stop.slug);
+  const pageLine = (stop.pageLine ?? stop.line).replace(/\s+/g, ' ');
+  expectIn(text, pageLine, '/' + stop.slug);
   if (stop.aiLine) expectIn(text, stop.aiLine, '/' + stop.slug);
   expectIn(text, stop.thread, '/' + stop.slug);
   if (stop.slug !== 'studio') {
     expectIn(text, 'How I help', '/' + stop.slug); expectIn(text, stop.lead, '/' + stop.slug);
-    const [problem, help, ai] = [stop.pageLine ?? stop.line, 'How I help', stop.aiLine].map((needle) => text.indexOf(needle));
+    const [problem, help, ai] = [pageLine, 'How I help', stop.aiLine].map((needle) => text.indexOf(needle));
     if (!(problem < help && help < ai)) fail('/' + stop.slug + ': the stop must open on the problem, then how I help, then the AI line');
   }
 }
@@ -462,7 +463,7 @@ for (const route of ['/work', '/about', '/contact', '/resume', '/data-studio', '
     const nav = page.match(/<nav aria-label="Primary"[\s\S]*?<\/nav>/)?.[0] ?? '';
     if (!/<a[^>]*aria-current="(page|true)"[^>]*href="\/websites"|<a[^>]*href="\/websites"[^>]*aria-current="(page|true)"/.test(nav)) fail(to + ': the menu must mark Websites as current');
   }
-  // Start with the scope of the work. Reserve industry scenarios and client proof for after the process and tools.
+  // Keep each introduction broad. The Websites overview brings one checkout result forward.
   for (const route of ['/websites', ...doors.map(([, , to]) => to)]) {
     const body = mainOf(html.get(route) ?? '');
     const exampleId = route === '/websites' ? 'bilingual' : route.split('/').pop() + '-example';
@@ -477,8 +478,10 @@ for (const route of ['/work', '/about', '/contact', '/resume', '/data-studio', '
       !scope.includes(`aria-controls="sample-sheet-${index} sample-scope-${index}"`))) {
       fail(route + ': prerender three build details per priority and show just the first priority initially');
     }
-    // Allow only the short, verified project credits on the starting photos.
-    const opening = decode(body.slice(0, offsets[3]).replace(/<span class="wd-credit" aria-hidden="true">[^<]+<\/span>/g, ''));
+    const withoutCredits = body.slice(0, offsets[3]).replace(/<span class="wd-credit" aria-hidden="true">[^<]+<\/span>/g, '');
+    const opening = decode(route === '/websites'
+      ? withoutCredits.replace('<p class="ws-kicker">Billiard Factory · Checkout</p>', '')
+      : withoutCredits);
     if (/construction|hospital|franchise|industrial manufacturer|choose an industry|retail platform|festival|after a merger|billiard factory|lalah hathaway|coca-cola femsa/i.test(opening)) fail(route + ': lead with what clients can build across industries');
     expectIn(decode(body.slice(offsets[3], offsets[4])), 'One example ·', route + ' illustrative scope');
     if (beforeProof.includes('href="/work/')) fail(route + ': project link before the service walkthrough');
@@ -521,6 +524,21 @@ for (const route of ['/work', '/about', '/contact', '/resume', '/data-studio', '
   // the doors "need LIFE"): doors with a distinct project screen each, everything it takes to run, the AI site, English and Spanish, then the cases.
   const doorsAt = web.indexOf('id="web-doors-title"'), hoodAt = web.indexOf('id="web-hood-title"'), aiAt = web.indexOf('id="web-ai-title"'), langAt = web.indexOf('id="web-lang-title"'), casesAt = web.indexOf('Lead projects');
   if (doorsAt < 0 || hoodAt < doorsAt || aiAt < hoodAt || langAt < aiAt || casesAt < langAt) fail('/websites: the doors, under the hood, what makes it an AI site, English and Spanish, then the cases');
+  const checkout = web.match(/<section id="checkout"[\s\S]*?<\/section>/)?.[0] ?? '';
+  const checkoutAt = web.indexOf('id="checkout"');
+  if (!grid || checkoutAt < web.indexOf(grid) + grid.length || checkoutAt >= web.indexOf('class="ws-sample ')) fail('/websites: checkout proof belongs between the four starting points and the platform example');
+  expectIn(checkout, 'Billiard Factory · Checkout', '/websites checkout');
+  expectIn(checkout, 'Which campaign brought in the order?', '/websites checkout');
+  expectIn(checkout, 'href="/data-studio#change-shipped"', '/websites checkout');
+  if ((web.match(/href="\/data-studio#change-shipped"/g) ?? []).length !== 1) fail('/websites: show the checkout example once');
+  for (const [section, image] of [[checkout, 'addison-cart-story'], [web, 'front-row'], [ai, 'on-the-line']]) {
+    expectIn(section, 'src="/images/websites/' + image + '.webp"', '/websites photography');
+  }
+  const neighbours = web.match(/<nav class="stop-nav"[\s\S]*?<\/nav>/)?.[0] ?? '';
+  for (const [rel, route] of [['prev', '/studio'], ['next', '/campaign']]) {
+    const link = neighbours.match(/<a\b[^>]*>/g)?.find(tag => tag.includes('rel="' + rel + '"'));
+    if (!link?.includes('href="' + route + '"')) fail('/websites: missing ' + rel + ' link to ' + route);
+  }
   const build = mainOf(web).split('class="ws-sample ')[1]?.split('id="process"')[0] ?? '';
   checkDevice(build, 'desktop', 'web-view-color-of-noize');
   expectIn(build, 'Derrick Hodge · Artist site preview', '/websites public site');
@@ -536,7 +554,7 @@ for (const route of ['/work', '/about', '/contact', '/resume', '/data-studio', '
   const evidence = mainOf(web).split('id="proof"')[1]?.split('class="ws-questions"')[0] ?? '';
   if (/wd-grid|wd-projects|devices-title|The work, on screen|Six projects · Device mockups/i.test(web)) fail('/websites: no separate device gallery');
   if (!evidence.includes('aria-labelledby="proof-title"') || !evidence.includes('Retail, from the storefront to sales.')) fail('/websites: lead proof with the storefront rebuild');
-  for (const to of ['/work/off-storis', '/work/lalah-hathaway', '/work/succabone-supper-club', '/data-studio#change-shipped']) if (!evidence.includes('href="' + to + '"')) fail('/websites: needs proof from ' + to);
+  for (const to of ['/work/off-storis', '/work/lalah-hathaway', '/work/succabone-supper-club']) if (!evidence.includes('href="' + to + '"')) fail('/websites: needs proof from ' + to);
   // December 9, 2026 (Joshua: sell bilingual EN/ES sites outright, "YES").
   for (const phrase of ['In English, Spanish or both.', 'Encuentra un equipo cerca de ti', 'hablar en español con el equipo local']) expectIn(webText, phrase, '/websites');
   const lang = web.match(/<section[^>]*id="bilingual"[\s\S]*?<\/section>/)?.[0] ?? '';

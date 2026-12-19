@@ -62,16 +62,29 @@ export const Websites = () => {
           </ul>
         </section>
 
+        <section id="checkout" className="web-checkout" aria-labelledby="checkout-title">
+          <div>
+            <p className="ws-kicker">Billiard Factory · Checkout</p>
+            <h2 className="ws-heading" id="checkout-title">Which campaign brought in the order?</h2>
+            <p>The order came through. The campaign name didn’t. Checkout gave the homepage the credit.</p>
+            <p>I directed the storefront rebuild. The web team fixed checkout to keep the first and most recent campaign sources with each order, honoring visitor opt-outs. Marketing could then match campaigns to purchases.</p>
+            <Link to="/data-studio#change-shipped" className="pf-link">See the checkout change <span aria-hidden="true">→</span></Link>
+          </div>
+          <img src="/images/websites/addison-cart-story.webp" width="1620" height="1080" loading="lazy" decoding="async" alt="The black Addison pool table in a sunlit room, alongside the same table in Billiard Factory’s shopping cart." />
+        </section>
+
         <WebsitePlatform />
 
         <WebsiteMethod
           title="From the brand to the back end."
-          intro="I bring marketing, sales, design and IT together around a customer decision. What does someone need to see before they buy? What happens inside your company when they do?"
+          intro="I bring marketing, sales, design and IT to the same table. What does a customer need to see before they buy? What happens on your end when they do?"
+          photo={<img src="/images/websites/front-row.webp" className="web-front-row" width="1360" height="907" alt="A man in the front row grins and raises his fist while the crowd sings along." loading="lazy" decoding="async" />}
           takeaway={{
             title: 'A brief for your leadership team',
             label: 'Copy the website brief',
             lines: [
               'Which brands, divisions, regions and audiences are in scope?',
+              'What do customers learn from us in person that we could show them online?',
               'What will we need to launch next year that’s hard to do today?',
               'What should customers, staff and partners be able to do?',
               'Which systems and records must stay connected?',
@@ -81,23 +94,24 @@ export const Websites = () => {
           steps={[
             {
               title: 'Decide what belongs together.',
-              work: 'I map how buyers find you, compare options and get an answer. We look at where they lose time and where your teams repeat work. Then we decide what to share across brands, markets and departments.',
-              output: 'A site map, a list of audiences and integrations, and a phased plan for design, content production and development.',
+              work: 'I follow a customer from their first question to a decision. We look for gaps, repeated work and places your brands or regions can share a page.',
+              output: 'A site map, a list of audiences and integrations, and a plan for design, content and development.',
             },
             {
               title: 'Design for page 200.',
-              work: 'I design the homepage and a few of the toughest pages deeper in the site. Then your team builds a new page from those same parts. If the layout falls apart with a longer headline or a different photo, I fix the system.',
-              output: 'A working prototype, reusable page sections and a guide to type, imagery, spacing and motion.',
+              work: 'A fan opens your tour page. The date and venue tell them when and where. Beside the ticket link, I’d put ten seconds of the crowd singing the chorus back. Now they can picture themselves there.',
+              follow: 'I design that page alongside the homepage. Your team builds the next one from the same parts. If a longer headline breaks the layout, I fix the system.',
+              output: 'A working prototype, reusable sections and a guide to type, imagery, spacing and motion.',
             },
             {
               title: 'Connect the site to the business.',
-              work: 'I connect the public site, editing tools and private portals to the systems your teams use every day. We test how fast key pages load, where inquiries land and what people can see when they sign in.',
-              output: 'A working site, back end and integrations that your teams can review with their own material.',
+              work: 'I connect your site to the tools your team uses. We trace inquiries to sales, check page speed and sign in as a partner to test permissions.',
+              output: 'A working site and private portals connected to your business systems.',
             },
             {
               title: 'Put your team at the controls.',
-              work: 'We check redirects, search, accessibility and reporting. Your editors publish a real page with me there to help. After launch, we look at how long it took to get that page live and what customers did when they got there.',
-              output: 'A launch plan, training, documentation and a schedule for reviewing results together.',
+              work: 'Your editors publish a page with me. We check redirects, search, accessibility and reporting. After launch, we look at how long publishing took and what visitors did next.',
+              output: 'A launch plan, training, documentation and a date to review results.',
             },
           ]}
         />
@@ -108,7 +122,7 @@ export const Websites = () => {
               <p className="ws-kicker">Tools and skills · Under the hood</p>
               <h2 id="web-hood-title">What keeps it running.</h2>
             </div>
-            <p>If your sales team switches CRMs next year, why rebuild your store? With composable architecture, I can connect your forms and portals to the new system and leave checkout alone.</p>
+            <p>If your sales team switches CRMs, why rebuild your store? I can connect your forms and portals to the new system and leave checkout alone.</p>
           </div>
           <ul className="web-hood-grid">
             {underTheHood.map((item) => (
@@ -121,11 +135,15 @@ export const Websites = () => {
           </ul>
         </section>
 
-        <section className="web-section" aria-labelledby="web-ai-title">
+        <section className="web-section web-ai-story" id="ai" aria-labelledby="web-ai-title">
           <div className="web-head">
             <h2 id="web-ai-title">Where does AI help?</h2>
-            <p>We agree up front on what AI can see. I use it to test more ideas early, then check the design and code myself. Your team has the final word on the facts.</p>
+            <p>We agree on what AI can see. I use it to test ideas early, then review the design and code myself. You sign off on the facts.</p>
           </div>
+          <figure>
+            <img src="/images/websites/on-the-line.webp" width="1360" height="1813" alt="A woman in a laundromat holds out a red telephone receiver." loading="lazy" decoding="async" />
+            <figcaption>“Can I talk to someone?” <span>That’s one of the first questions I test.</span></figcaption>
+          </figure>
           {aiSite.map(({ label, items }) => (
             <div className="web-ai-group" key={label}>
               <h3 className="ws-kicker">{label}</h3>
@@ -170,9 +188,8 @@ export const Websites = () => {
             </div>
             <div>
               <h3>The operation behind it</h3>
-              <p>I built Engine Room to organize campaigns, creative assets, dates and approvals. Campaign pages connect inquiries to sales through GoHighLevel. The web team also carried the first and latest campaign sources into the order, respecting visitor opt-outs.</p>
+              <p>I built Engine Room to organize campaigns, creative assets, dates and approvals. Campaign pages connect inquiries to sales through GoHighLevel.</p>
               <Link to="/work/engine-room" className="pf-link">See how the team runs campaigns <span aria-hidden="true">→</span></Link>
-              <Link to="/data-studio#change-shipped" className="pf-link">See the checkout change <span aria-hidden="true">→</span></Link>
             </div>
           </div>
           <div className="ws-evidence">

@@ -44,19 +44,19 @@ export const aiSite = [
     items: [
       {
         title: 'Planning and scope.',
-        line: 'I use ChatGPT to compare briefs, page lists and interview notes. If two teams describe the same service differently, we settle that question before I draw the site map.',
+        line: 'ChatGPT compares briefs and interview notes. If two teams describe a service differently, we settle it before I map the site.',
       },
       {
         title: 'Design and UX.',
-        line: 'AI helps me try different layouts and flag accessibility issues. I choose the design and check that people can use it on a phone, with a keyboard and at high zoom.',
+        line: 'AI flags possible accessibility issues. I test the layout on a phone, with a keyboard and at high zoom.',
       },
       {
         title: 'Code and testing.',
-        line: 'I use Claude Code to draft components, simplify code and write tests. I review the changes and follow a test inquiry from the form to the right person in sales.',
+        line: 'Claude Code helps me draft components and tests. I review the code and trace a test inquiry all the way to sales.',
       },
       {
         title: 'Content migration.',
-        line: 'I use AI to find duplicate pages and match old content to new fields. I build a review queue so your editors can check the move, fix errors and approve what goes live.',
+        line: 'AI flags duplicates and matches old pages to new fields. Your editors check each move before publishing.',
       },
     ],
   },
@@ -65,24 +65,24 @@ export const aiSite = [
     items: [
       {
         title: 'Answers with limits.',
-        line: 'I can build an assistant around material you approve. We test it with real customer questions and conflicting information. When a question needs a person, the customer gets a way to reach one.',
+        line: 'I build the assistant around material you approve. When a customer needs a quote, it puts them in touch with your team.',
       },
       {
         id: 'search-and-ai',
         title: 'Search and AI discovery.',
-        line: 'I turn the questions your sales team hears every week into useful pages. I link each answer to the work that backs it up and check that search engines can read what visitors see.',
+        line: 'I build pages around questions your sales team hears, link the evidence and check that search engines can read it.',
       },
     ],
   },
 ] as const;
 
 export const underTheHood = [
-  { id: 'creative', title: 'Creative', line: 'I bring your brand into the details, from the way a headline breaks on a phone to how a film, photograph or illustration explains the offer.' },
-  { id: 'code', title: 'Code and integrations', line: 'I build reusable components in React and TypeScript. I connect your site to the catalog, CRM and other business systems through APIs.' },
-  { id: 'hosting', title: 'Hosting', line: 'I use Netlify to share previews before launch. I check loading speed on key pages and keep a previous release available in case we need to roll back.' },
-  { id: 'domains', title: 'Domains and email', line: 'I check domain ownership and DNS records before a switch. Then we test the site address, business email and form alerts.' },
-  { id: 'security', title: 'Security', line: 'I check HTTPS, form validation, spam controls and who can publish. Each person gets the access their role needs.' },
-  { id: 'payments', title: 'Commerce and payments', line: 'I plan product catalogs, availability by location, Shopify checkout, fulfillment and the order information that operations needs.' },
-  { id: 'merch', title: 'Sales and partner portals', line: 'I build private libraries, account views and publishing tools around your people, territories and rules for sharing material.' },
-  { id: 'care', title: 'Maintenance', line: 'I can run updates and backups or train your team. You get a guide to the code, accounts and connections the next developer will need.' },
+  { id: 'creative', title: 'Creative', line: 'I carry your brand from the way a headline breaks on a phone to the opening shot of a film.' },
+  { id: 'code', title: 'Code and integrations', line: 'I build reusable components in React and TypeScript. APIs connect your catalog, CRM and other systems.' },
+  { id: 'hosting', title: 'Hosting', line: 'I share Netlify previews, test page speed and keep the previous release ready to restore.' },
+  { id: 'domains', title: 'Domains and email', line: 'I verify ownership and DNS, then test the new address, email and form alerts.' },
+  { id: 'security', title: 'Security', line: 'I check HTTPS, form validation, spam protection and publishing permissions for each role.' },
+  { id: 'payments', title: 'Commerce and payments', line: 'I connect local stock, Shopify checkout and fulfillment so each order reaches the right team.' },
+  { id: 'merch', title: 'Sales and partner portals', line: 'Dealers sign in to find the files, accounts and offers available in their territory.' },
+  { id: 'care', title: 'Maintenance', line: 'I handle updates and backups or train your team. You keep the code, account details and documentation.' },
 ] as const;

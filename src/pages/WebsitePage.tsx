@@ -61,10 +61,11 @@ export function WebsiteClose({ path, email, questions }: { path: WebPath; email:
 }
 
 type Method = {
+  photo?: ReactNode;
   title: string;
   intro: string;
   takeaway: { title: string; label: string; lines: string[] };
-  steps: { title: string; work: string; output: string }[];
+  steps: { title: string; work: string; follow?: string; output: string }[];
 };
 
 function Takeaway({ title, label, lines }: Method['takeaway']) {
@@ -96,7 +97,7 @@ function Takeaway({ title, label, lines }: Method['takeaway']) {
   );
 }
 
-export function WebsiteMethod({ title, intro, steps, takeaway }: Method) {
+export function WebsiteMethod({ title, intro, steps, takeaway, photo }: Method) {
   return (
     <section className="ws-method" id="process" aria-labelledby="process-title">
       <div>
@@ -105,11 +106,13 @@ export function WebsiteMethod({ title, intro, steps, takeaway }: Method) {
         <p className="ws-intro">{intro}</p>
         <Link className="pf-link" to="#tools">Tools and skills <span aria-hidden="true">↓</span></Link>
       </div>
-      <ol>
-        {steps.map(({ title, work, output }) => (
+      {photo}
+      <ol role="list">
+        {steps.map(({ title, work, output, follow }) => (
           <li key={title}>
             <h3>{title}</h3>
             <p>{work}</p>
+            {follow && <p>{follow}</p>}
             <p className="ws-output"><strong>You get</strong> {output}</p>
           </li>
         ))}

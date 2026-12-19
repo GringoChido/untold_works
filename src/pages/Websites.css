@@ -73,3 +73,72 @@
   .web-door h3 { font-size: clamp(25px, 7.7vw, 36px); }
   .web-door-action { padding-top: 12px; }
 }
+
+/* Checkout proof, design example and AI workflow on the Websites overview. */
+.web-checkout {
+  display:grid;
+  grid-template-columns:minmax(0, .92fr) minmax(0, 1.08fr);
+  gap:26px var(--ws-gutter);
+  align-items:center;
+  margin-top:var(--section-space);
+  padding-top:clamp(24px,3.4vw,50px);
+  border-top:2px solid var(--ink);
+}
+.web-checkout h2{font-size:clamp(42px,4.75vw,72px);max-width:17ch}
+.web-checkout p:not(.ws-kicker){margin:16px 0 0;max-width:55ch;font-size:clamp(17px,1.35vw,20px);line-height:1.47;text-wrap:pretty}
+.web-checkout .pf-link{margin-top:20px}
+.web-checkout img,.web-front-row,.web-ai-story img{display:block;width:100%;height:auto;object-fit:cover}
+.web-checkout + .ws-sample{margin-top:var(--section-space)}
+.ws-method:has(.web-front-row) li p+p:not(.ws-output){margin-top:.75em}
+.web-front-row{aspect-ratio:1.7;object-position:56% 51%}
+.ws-method:has(.web-front-row) .ws-takeaway{max-width:none}
+.web-ai-story{
+  display:grid;
+  grid-template-columns:minmax(0,1.56fr) minmax(0,1fr);
+  gap:0 var(--ws-gutter);
+  align-items:start;
+  padding-top:var(--section-space)
+}
+.web-ai-story .web-head{grid-column:1/-1;margin-bottom:clamp(28px,3.6vw,54px)}
+.web-ai-story figure{grid-column:2;grid-row:2/4;margin:0}
+.web-ai-story img{aspect-ratio:4/5;object-position:50% 51%}
+.web-ai-story figcaption{margin:12px 0 0;font-size:16px;line-height:1.45;font-weight:740;text-wrap:pretty}
+.web-ai-story figcaption span{font-weight:470}
+.web-ai-story .web-ai-group{grid-column:1;margin:0}
+.web-ai-story .web-ai-group+.web-ai-group{margin-top:34px}
+.web-ai-story .web-ai-group .web-ai-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(18px,2vw,32px)}
+@media(min-width:761px){
+ .ws-method:has(.web-front-row){grid-template-rows:auto auto 1fr}
+ .ws-method:has(.web-front-row) ol{grid-row:1/4;display:flex;flex-direction:column;justify-content:space-between}
+ .web-front-row{grid-column:1;grid-row:2}
+ .ws-method:has(.web-front-row) .ws-takeaway{grid-row:3;grid-column:1}
+}
+@media(min-width:761px) and (max-width:1050px){
+ .web-checkout{grid-template-columns:1fr 1fr;gap:30px}
+ .web-ai-story{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);column-gap:30px}
+ .web-ai-story img{aspect-ratio:2/3}
+}
+@media(min-width:761px) and (max-width:900px){
+ .web-ai-story figure{grid-row:2}
+ .web-ai-story .web-ai-group+.web-ai-group{grid-column:1/-1}
+ .web-ai-story img{aspect-ratio:3/4}
+}
+@media(max-width:760px){
+ .web-checkout,.web-ai-story{display:flex;flex-direction:column;align-items:stretch}
+ .web-checkout h2{max-width:20ch}
+ .web-ai-story figure{margin-bottom:32px}
+ .web-ai-story img{aspect-ratio:1;object-position:50% 53%}
+}
+@media(max-width:540px){
+ .web-ai-story .web-ai-group .web-ai-grid{grid-template-columns:minmax(0,1fr);gap:19px}
+ .web-ai-story img{aspect-ratio:10/11;object-position:50% 52%}
+ .web-ai-story .web-ai-grid li{gap:8px}
+}
+
+@media(max-width:760px){
+ .ws-method:has(.web-front-row) ol{display:contents}
+ .ws-method:has(.web-front-row) li:first-child{grid-row:2}
+ .ws-method:has(.web-front-row) .web-front-row{grid-row:3}
+ .ws-method:has(.web-front-row) li + li{margin-top:0}
+ .ws-method:has(.web-front-row) li:nth-child(2){border-top:none;padding-top:0}
+}
