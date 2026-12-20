@@ -303,13 +303,13 @@
  },
  "/about": {
   "title": "About Joshua Semolik | Creative Direction & Integrated Marketing",
-  "description": "Joshua Semolik helps brands, businesses and artists turn ideas into sites, films and campaigns built with AI, backed by almost three decades of storytelling.",
+  "description": "Meet Joshua Semolik, founder of Untold.works. See how a start in the NBA edit bay shaped the way he leads brand strategy, films, websites and campaigns.",
   "type": "ProfilePage",
   "image": {
-   "src": "/images/about/joshua-thinking-1200.webp",
-   "alt": "Joshua Semolik smiling with his hand on his chin against a white background",
-   "width": 1200,
-   "height": 1500,
+   "src": "/images/about-story/editor-1365.webp",
+   "alt": "Joshua Semolik smiling with a hand on his chin",
+   "width": 1365,
+   "height": 2048,
    "type": "image/webp"
   }
  },

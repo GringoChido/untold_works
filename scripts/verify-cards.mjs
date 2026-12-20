@@ -884,12 +884,18 @@ for (const needle of ['cs-page', 'Two of 28 pieces, ready to publish.', 'Credits
 const lalah = await pageText('/work/lalah-hathaway');
 ['original media, room concept and creative feedback', 'moved the subscribed contacts', 'public vinyl and T-shirt checkout remains closed'].forEach((phrase) => expectIn(lalah, phrase, 'Lalah case'));
 const about = await pageText('/about');
-// December 9, 2026 (Joshua: "Now update the About page copy too", after "I dont sit with Sales in a Strategy!"): About speaks like Home, high-level and AI-forward.
-for (const phrase of ['I help brands, businesses and artists turn ideas into sites, films and campaigns, built with AI and made to sell.', 'Clear strategy, built with AI, run by your team.', 'Start from the goal.', 'AI drafts the analysis for the team to review']) expectIn(about, phrase, '/about');
+// About leads directly into the client relationship and keeps credits available.
+const aboutMain = mainOf(await pageHtml('/about'));
+for (const phrase of ['I still think like an editor.', 'What you can expect from me.', 'How I got here.', 'The best stories are usually already there.', 'What’s been on your mind?']) expectIn(about, phrase, '/about');
+for (const target of ['/concept', '/campaign', '/websites#checkout', '/systems', '/data-studio', '/resume', '#path', 'mailto:joshua@untold.works']) expectIn(aboutMain, 'href="' + target, '/about');
+const archiveShots = [...aboutMain.matchAll(/<img\b[^>]*\ssrc="\/images\/about-story\/([a-z]+)-\d+\.webp"/g)].map(match => match[1]);
+if (archiveShots.length !== 7 || new Set(archiveShots).size !== 7) fail('/about: expected 7 unique archive photographs and stills');
+for (const retired of ['Where would you open?', 'How I use AI', 'We can see the idea sooner.', 'id="opening-shot"', 'id="practice"']) if (aboutMain.includes(retired)) fail('/about: removed section ' + retired);
+for (const needle of ['id="toolkit"', 'Photo by Todd Cooper', 'AI film still']) expectIn(aboutMain, needle, '/about');
 for (const gone of ['Shoulder to shoulder with Sales', 'Sit with Sales', 'sales team was in the CRM', 'the sales team’s CRM']) if (about.includes(gone)) fail('/about: retired line "' + gone + '"');
 if (about.includes('stay to build the work')) fail('/about: old wording: stay to build the work');
 if (about.includes('Austin')) fail('/about: shows a location');
-for (const phrase of ['The path.', 'Imagine it.', 'Education']) expectIn(about, phrase, '/about');
+for (const phrase of ['Education & recognition', 'Two regional Emmy nominations', 'Project details & credits', 'MIT Sloan School of Management']) expectIn(about, phrase, '/about');
 if (/When this site says “we,”/.test(about)) fail('/about: the "we" sentence remains');
 
 // 6. Contact and résumé.
