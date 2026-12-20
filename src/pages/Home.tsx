@@ -5,48 +5,64 @@ import { Header } from '../components/Header';
 import { HeroLoop } from '../components/HeroLoop';
 import { HiringClose } from '../components/HiringClose';
 import { Layout } from '../components/Layout';
-import { CardArt } from '../components/ProjectCard';
-import { THREAD_LABEL } from '../components/ThroughLine';
-import { leads, stopPath, stops } from '../data/categories';
+import { stopPath, stops } from '../data/categories';
+import type { StopSlug } from '../data/types';
 import metadata from '../data/seo.json';
 import { usePageMeta } from '../hooks/usePageMeta';
 import './ConnectedOffer.css';
 import './CreativeDirection.css';
 import './HomePortfolio.css';
 
-const howILead = [
-  { half: 'The strategy', items: [
-    { title: 'Start from the goal.', line: 'Every plan starts with the growth you need, then picks the channels.' },
-    { title: 'Build systems, not one-off posts.', line: 'Creator programs and daily publishing that run as a system.' },
-    { title: 'Approve, challenge, improve.', line: 'I’ve sat on both sides of agency work, so I know what a clear brief does.' },
-  ] },
-  { half: 'The build', items: [
-    { title: 'Make with AI.', line: 'Images and films made with AI, finished by hand.' },
-    { title: 'Design for the next launch.', line: 'I prototype websites with AI. Your team gets a design system they can build on.' },
-    { title: 'Put your team in charge.', line: 'I teach your team to publish a page, run a campaign and read the results.' },
-  ] },
-] as const;
+const photographs = {
+  poolside: [1440, 1788, 'A woman in a cowboy hat laughs with a friend over a game of pool beside a glowing jukebox'],
+  harvest: [960, 1299, 'An armful of squash blossoms from the Succabone Supper Club series'],
+  brass: [960, 1440, 'Chief Adjuah in a gold suit against a yellow backdrop'],
+  discovery: [1080, 608, 'Two festivalgoers lean together to look at a phone in the afternoon sun'],
+  transit: [1080, 757, 'A passerby in front of three C.L. Bailey Factory Event posters in a subway ad concept'],
+  session: [1080, 716, 'Musicians sharing a laugh at the keyboard during an Elena Pinderhughes recording session'],
+  response: [1080, 608, 'A festival guest in mirrored sunglasses sings along at the Black Radio Experience'],
+  sizzle: [960, 540, 'A scallop browning in a pan in IDW Studio’s footage for Savor'],
+  bottler: [568, 568, 'A model bottling plant with a rooftop Coca-Cola sign from the company history page'],
+  airborne: [990, 743, 'An off-road vehicle airborne above the dunes in OMI’s brand guide'],
+  joshua: [1200, 1428, 'Black and white portrait of Joshua Semolik, smiling with his arms folded'],
+} as const;
+type Photo = keyof typeof photographs;
 
-/** The six stops on one grid: three across, two across on tablets, one on phones. Each card names the problem, shows the lead case and lists what a visitor comes for, every item linked to its proof. */
-const ChainGrid = () => (
-  <ol className="home-chain-row">
-    {stops.map((stop) => {
-      const first = leads(stop)[0];
-      return (
-        <li key={stop.slug} className="home-stop">
-          <p className="home-stop-n">{stop.index}</p>
-          <h3 className="home-stop-name"><Link to={stopPath(stop.slug)}>{stop.name}</Link></h3>
-          <p className="home-stop-line">{stop.homeLine ?? stop.line}</p>
-          {first && <Link className="home-stop-art" to={stopPath(stop.slug)} data-card-art={first.projectPage} aria-label={stop.name}><CardArt project={first} /></Link>}
-          <p className="home-stop-label">How I help</p>
-          <ul className="home-stop-help">
-            {stop.help.map((item) => <li key={item.label}><Link to={item.to}>{item.label}{'\u00a0'}<span aria-hidden="true">→</span></Link></li>)}
-          </ul>
-        </li>
-      );
-    })}
-  </ol>
-);
+function Photograph({ name, sizes }: { name: Photo; sizes: string }) {
+  const [width, height, alt] = photographs[name];
+  const path = '/images/home-story/' + name + '-';
+  const widths = width >= 1200 ? [480, 800, width] : [480, width];
+  return <img src={path + width + '.webp'} alt={alt} width={width} height={height}
+    srcSet={widths.map(w => path + w + '.webp ' + w + 'w').join(', ')}
+    sizes={sizes} loading="lazy" decoding="async" />;
+}
+
+const invitations = {
+  concept: { photo: 'harvest', question: 'What should people know about you?', line: 'Find the story your customers tell when they recommend you.' },
+  studio: { photo: 'brass', question: 'What should they feel?', line: 'Turn that feeling into a photograph or a film they’ll remember.' },
+  websites: { photo: 'discovery', question: 'What happens when they come looking?', line: 'Give visitors the answers they need to book, buy or get in touch.' },
+  campaign: { photo: 'transit', question: 'Why choose you now?', line: 'Give people a reason to act, from the first ad to the last click.' },
+  systems: { photo: 'session', question: 'Can your team keep that promise?', line: 'Give your team a brand guide, shared tools and a clear way to work together.' },
+  'data-studio': { photo: 'response', question: 'What changed because of the work?', line: 'Follow the response through to sales. Use what you learn to shape the next idea.' },
+} as const satisfies Record<StopSlug, { photo: Photo; question: string; line: string }>;
+
+const examples = [
+  {
+    name: 'Savor', photo: 'sizzle', to: '/work/savor',
+    question: 'How do you make carbon sound delicious?',
+    answer: 'Start in the kitchen. Working with IDW Studio, I helped tell the story of fats made from carbon by showing what a chef could do with them.',
+  },
+  {
+    name: 'Coca-Cola FEMSA', photo: 'bottler', to: '/work/coca-cola-femsa',
+    question: 'Who’s the homepage for?',
+    answer: 'A journalist, an investor and a job seeker need three different things. At Ingenia, I led the redesign that gave each a way in.',
+  },
+  {
+    name: 'OMI Growth', photo: 'airborne', to: '/work/omi-lead-intake',
+    question: 'Who follows up after the film?',
+    answer: 'I directed the brand film. We also connected OMI’s inquiry form to its sales software so the team could assign each request and follow up.',
+  },
+] as const;
 
 export const Home = () => {
   usePageMeta({ ...metadata['/'], path: '/' });
@@ -55,38 +71,83 @@ export const Home = () => {
       <h1 id="home-title" className="pf-giant">Joshua Semolik</h1>
       <div className="pf-masthead-grid">
         <div className="pf-masthead-copy">
-          <p className="pf-title">Director of Integrated Marketing | Creative Direction &amp; Applied AI</p>
-          <p className="pf-lede">Stuck somewhere between the idea and the sale? I get you from one to the other: the concept, the site, the films and the campaign, made with AI. Then I teach your team to keep it going.</p>
-          <p className="home-intro-actions"><Link to="/contact">Let’s talk <span aria-hidden="true">→</span></Link><Link to="/resume">Leadership roles / Résumé <span aria-hidden="true">→</span></Link></p>
+          <p className="home-label">Creative direction &amp; integrated marketing</p>
+          <h2>What do your best customers know about you that everyone else is missing?</h2>
+          <p className="pf-lede">I help you find the story that makes people choose your brand. Then I bring it to life through film, photography, websites and campaigns, and follow what people do next.</p>
+          <div className="home-intro-actions">
+            <Link className="pf-btn" to="/contact">Let’s talk about your brand <span aria-hidden="true">↗</span></Link>
+            <Link className="pf-link" to="#work">See the work <span aria-hidden="true">↓</span></Link>
+          </div>
         </div>
         <HeroLoop />
       </div>
     </section>
 
-    <section className="home-chain" id="chain" aria-labelledby="chain-title">
-      <header className="home-chain-head">
-        <h2 id="chain-title">Start where you’re stuck. <span>Concept to Results.</span></h2>
-      </header>
-      <ChainGrid />
-      <Link className="home-thread-label" to="/work/holiday-gift-guide">{THREAD_LABEL} <span aria-hidden="true">→</span></Link>
-    </section>
-
     <div className="home-logos"><CollaboratorLogos /></div>
 
-    <section className="home-lead" id="how-i-lead" aria-labelledby="lead-title">
-      <h2 id="lead-title">Clear strategy.<br /><em>Built with AI.</em></h2>
-      <p className="home-lead-intro">Clear on the goal, curious about what’s next, and close to the work. That’s how a plan turns into something people buy.</p>
-      <div className="home-lead-halves">
-        {howILead.map((half, h) => <div key={half.half} className="home-lead-half">
-          <p className="home-lead-label">{half.half}</p>
-          <ol className="home-lead-list" start={h * 3 + 1}>
-            {half.items.map((item, i) => <li key={item.title}><span className="home-lead-n" aria-hidden="true">{String(h * 3 + i + 1).padStart(2, '0')}</span><strong>{item.title}</strong><span>{item.line}</span></li>)}
-          </ol>
-        </div>)}
+    <section className="home-story home-ink" id="story" aria-labelledby="story-title">
+      <div className="home-story-art"><Photograph name="poolside" sizes="(max-width: 760px) 100vw, 49vw" /></div>
+      <div className="home-copy">
+        <h2 id="story-title" className="pf-print">Why does it take a conversation to understand how good you are?</h2>
+        <p>Think about the last time a customer said, “Oh, <em>now</em> I get it.” What did you just show them?</p>
+        <p>That’s where I start. I listen to your customers, look at how you tell your story today and find the moment worth sharing with the next person.</p>
+        <Link className="pf-link" to="/concept">Explore Concept <span aria-hidden="true">→</span></Link>
       </div>
-      <p className="home-lead-links"><Link className="pf-link" to="/about">More about me <span aria-hidden="true">→</span></Link><Link className="pf-link" to="/work/billiard-factory-and-c-l-bailey">Now: Billiard Factory &amp; C.L. Bailey <span aria-hidden="true">→</span></Link></p>
     </section>
 
+    <section className="home-chain" id="chain" aria-labelledby="chain-title">
+      <header className="home-section-head">
+        <h2 id="chain-title" className="pf-print">One brand.<br />Every place people meet it.</h2>
+        <p>Start with the question your team is asking.</p>
+      </header>
+      <ol className="home-chain-row">
+        {stops.map(({ slug, name, index }) => {
+          const { photo, question, line } = invitations[slug];
+          return <li key={slug} className="home-stop">
+            <Link to={stopPath(slug)} aria-labelledby={'home-' + slug} className="home-entry">
+              <div className="home-frame"><Photograph name={photo} sizes="(max-width: 639px) 94vw, (max-width: 999px) 46vw, (max-width: 1440px) 30vw, 420px" /></div>
+              <h3 id={'home-' + slug}>
+                <span className="home-label">{index} · {name}<span className="home-arrow" aria-hidden="true">→</span></span>
+                {question}
+              </h3>
+              <p>{line}</p>
+            </Link>
+          </li>;
+        })}
+      </ol>
+    </section>
+
+    <section id="work" className="home-work home-ink" aria-labelledby="work-title">
+      <header className="home-section-head">
+        <h2 id="work-title" className="pf-print">Different businesses.<br />Different problems.</h2>
+        <Link to="/work" className="pf-link">All projects <span aria-hidden="true">→</span></Link>
+      </header>
+      <ul>
+        {examples.map(({ name, question, photo, answer, to }) => <li key={to}>
+          <Link to={to} className="home-entry" aria-labelledby={'home-' + photo}>
+            <div className="home-frame"><Photograph name={photo} sizes="(max-width: 639px) 94vw, (max-width: 999px) 33vw, 302px" /></div>
+            <h3 id={'home-' + photo}><span className="home-label">{name}</span>{question}</h3>
+            <p>{answer}</p>
+            <span className="home-arrow" aria-hidden="true">→</span>
+          </Link>
+        </li>)}
+      </ul>
+    </section>
+
+    <section className="home-lead" id="how-i-lead" aria-labelledby="lead-title">
+      <div className="home-copy">
+        <h2 id="lead-title" className="pf-print">I’ve been on both sides of the brief.</h2>
+        <p>I’ve asked for the budget, directed the shoot and stood in front of the people who wanted to know if it worked.</p>
+        <p>Bring me in while you’re still deciding what to make. I use AI to sketch out a film or build a working prototype so we can try the idea with your customers before you commit to production.</p>
+        <div className="home-lead-links">
+          <Link className="pf-link" to="/about">More about me <span aria-hidden="true">→</span></Link>
+          <Link className="pf-link" to="/resume">Leadership roles / Résumé <span aria-hidden="true">↗</span></Link>
+        </div>
+      </div>
+      <figure>
+        <Photograph name="joshua" sizes="(max-width: 760px) 87vw, (max-width: 1440px) 36vw, 510px" />
+      </figure>
+    </section>
     <HiringClose />
   </main><Footer /></Layout>;
 };

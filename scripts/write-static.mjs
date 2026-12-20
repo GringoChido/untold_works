@@ -60,7 +60,7 @@ const describe = (project) => {
 
 const llms = `# Untold.works
 
-> Untold.works is the studio of Joshua Semolik, Director of Integrated Marketing | Creative Direction & Applied AI, founded in 2017 and based in Austin, Texas. It helps brands, businesses and artists get from the idea to the sale: brand strategy and concepts, photo and film made with AI, websites built with AI, integrated campaigns, marketing systems and results, in English and Spanish, then teaches their teams to keep it going. Joshua is also Head of Brand & Concept (contract) at Billiard Factory and C.L. Bailey, since June 2026, and is open to full-time leadership roles.
+> Untold.works is the studio of Joshua Semolik, Director of Integrated Marketing | Creative Direction & Applied AI, founded in 2017 and based in Austin, Texas. Joshua helps clients uncover why people choose their brand, tells that story through photography, film, websites and campaigns, and works with their teams to measure the response. His work includes brand strategy, creative direction, applied AI, marketing systems and team training in English and Spanish. Joshua is also Head of Brand & Concept (contract) at Billiard Factory and C.L. Bailey, since June 2026, and is open to full-time leadership roles.
 
 The site is organized as one chain of six stops: ${stops.slice(0, -1).map((stop) => stop.name).join(', ')} and ${stops.at(-1).name}. Every project is filed once, under its home stop, and marks every stop it reached. AI is a major tool across the work; creative direction, judgment and accountability stay human. Project pages credit what Joshua led, personally made, built with AI or directed others to implement.
 
@@ -70,7 +70,7 @@ This file is a supplementary content index. The linked pages are the primary sou
 
 ## Pages
 
-- [Home](${SITE}/): Joshua Semolik and Untold.works: where a visitor is stuck and how he helps at each of the six stops, from Concept to Results, how he leads, and contact.
+- [Home](${SITE}/): Joshua Semolik’s approach to brand storytelling from Concept to Results, decisions behind Savor, Coca-Cola FEMSA and OMI Growth, and how to start a conversation before a brief is written.
 - [Work](${SITE}/work): All ${stops.reduce((total, stop) => total + stop.projects.length, 0)} projects on the chain, stop by stop.
 - [Billiard Factory & C.L. Bailey](${SITE}/work/billiard-factory-and-c-l-bailey): An overview of Joshua's current role, since June 2026: the first six months, the projects at each stop, and the decisions, tradeoffs and open work. He directed the storefront rebuild and Shopify transition, which Brady Stick and the Billiard Factory web team built. Shopify checkout launched October 16, 2026; the XoroERP migration continues.
 - [About](${SITE}/about): Joshua's path from NBA Entertainment and broadcast production (two regional Emmy nominations) through global product launches, brand and growth roles and agency strategy to integrated marketing and applied AI. MIT Sloan Executive Education.

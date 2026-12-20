@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 /** Browsers keep /video/ files for a week (netlify.toml), so bump this whenever the loop or its poster changes. */
 const VERSION = '2026-12-09c';
 
-/** A silent loop of cuts from films I made. Muted, inline, with a visible pause control; poster only under reduced motion. Its caption sits beside it on Home (#hero-loop-note). */
+/** A silent loop of cuts from films I made. Muted, inline, with a visible pause control; poster only under reduced motion. */
 export const HeroLoop = () => {
   const video = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
@@ -44,7 +44,6 @@ export const HeroLoop = () => {
           <span>{playing ? 'Pause' : 'Play'}</span>
         </button>}
       </div>
-      <figcaption>AI-made films alongside camera work I directed, shot or contributed to.</figcaption>
     </figure>
   );
 };

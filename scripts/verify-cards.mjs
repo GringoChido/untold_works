@@ -172,21 +172,16 @@ for (const [route, page] of html) for (const phrase of ['How I lead it', 'The st
     fail('/concept: keep the eight approved photographs in order with descriptions');
   if (/untold-idea-form|Private preview|Private design preview|data:image\//i.test(concept)) fail('/concept: draft or retired artwork');
 }
-// Lead cards appear on home (each stop's first lead) and only there besides stop pages, /work and next-case links.
+// The homepage uses its own editorial photographs, including each of the six stop links.
 const home = html.get('/') ?? '';
-// December 2026: What's next? closes on the London grand opening marquee, credited to its photographer.
 expectIn(home, '/images/blue-note-london-storefront-1600.webp', 'home close');
-// December 9, 2026 (Joshua: Home stop cards show "what Potential Clients are looking for", not the project): each stop keeps
-// its first lead's own art, marked data-card-art. The art may sit nowhere else but Home. Later on December 9 (Joshua: "When I click
-// on these card Images, they shouldnt go to the Project, they should go to the category Page"): the art opens its stop page.
-const homeArt = new Map([...mainOf(home).matchAll(/<a\b[^>]*data-card-art="([^"]+)"[\s\S]*?<\/a>/g)].map((m) => [m[1], m[0]]));
-for (const stop of stops) {
-  const first = stop.projects.find((project) => project.tier === 'lead');
-  const art = first && homeArt.get(first.projectPage);
-  if (first && (!art || !art.includes('href="/' + stop.slug + '"'))) fail('home: first lead art missing or not linked to its stop page for ' + stop.name);
-  if (art && first.projectPage !== '/' + stop.slug && art.includes('href="' + first.projectPage + '"')) fail('home: the ' + stop.name + ' art must open the stop page, not the project');
+const homePhotos = [...mainOf(home).matchAll(/<img\b[^>]*src="\/images\/home-story\/([^"]+)"[^>]*>/g)];
+const homeSeries = ['poolside', 'harvest', 'brass', 'discovery', 'transit', 'session', 'response', 'sizzle', 'bottler', 'airborne', 'joshua'];
+if (homePhotos.map(m => m[1].replace(/-\d+\.webp$/, '')).join() !== homeSeries.join()) fail('home: editorial photographs missing or out of order');
+for (const [image, name] of homePhotos) {
+  if (!/alt="[^"]+"/.test(image) || !/srcset=/i.test(image) || !/sizes=/.test(image)) fail('home: missing alt text or responsive sources for ' + name);
 }
-for (const [route, page] of html) if (route !== '/' && page.includes('data-card-art=')) fail(route + ': lead art outside a card belongs on Home only');
+for (const [route, page] of html) if (page.includes('data-card-art=')) fail(route + ': retired home artwork reference');
 for (const [route, page] of html) {
   if (route === '/work' || stopRoutes.includes(route)) continue;
   const records = cardsOn(page).filter((card) => projects.find((project) => project.projectPage === card)?.tier === 'record');
@@ -230,9 +225,7 @@ for (const [route, page] of html) {
 // page, and every other image appears on one page. Collaborator logos are the one shared set.
 // Linked tiles may share art with their destinations, except for the Studio service concepts checked below.
 const tileOwner = new Map();
-for (const [target, link] of homeArt) for (const names of imagesIn(link)) for (const name of names) {
-  if (owner.get(name) !== target) fail(`home lead art: ${name} is not the card art of ${target}`);
-}
+for (const [, name] of homePhotos) if (owner.has(base(name))) fail('home: reused card art ' + name);
 for (const [route, page] of html) {
   for (const tile of mainOf(page).match(/<a\b[^>]*data-tile="[^"]+"[\s\S]*?<\/a>/g) ?? []) {
     const target = tile.match(/data-tile="([^"]+)"/)[1];
@@ -398,10 +391,24 @@ for (let i = 0; i < looks.length; i += 1) {
 // 4. Home: identity, sections in order, no location, the hero loop.
 if (!/<h1[^>]*>\s*Joshua Semolik\s*<\/h1>/.test(home)) fail('home: the h1 must be "Joshua Semolik"');
 const homeText = decode(home);
+for (const section of ['home-title', 'lead-title']) {
+  const block = mainOf(home).split('aria-labelledby="' + section + '"')[1]?.split('</section>')[0] ?? '';
+  if (!block.includes('<figure') || block.includes('<figcaption')) fail('home: expected an uncaptioned figure for ' + section);
+}
 if (homeText.includes('Austin')) fail('home: shows a location');
-['Director of Integrated Marketing | Creative Direction & Applied AI', 'Concept to Results.', 'One campaign, start to finish: Holiday Gift Guide 2026', 'Employers, clients, artists & collaborators', 'Clear strategy.', 'Built with AI.', 'Start from the goal.', 'What’s', 'Stuck somewhere between the idea and the sale? I get you from one to the other', 'Clear on the goal, curious about what’s next, and close to the work.', 'Start where you’re stuck.', 'Tell me what you’re working on.'].forEach((phrase) => expectIn(homeText, phrase, 'home'));
+[
+  'Creative direction & integrated marketing',
+  'What do your best customers know about you that everyone else is missing?',
+  'Employers, clients, artists & collaborators',
+  'Why does it take a conversation to understand how good you are?',
+  'One brand. Every place people meet it.', 'Different businesses. Different problems.',
+  'I’ve been on both sides of the brief.', 'What are you still deciding', 'We can write the brief together.',
+].forEach((phrase) => expectIn(homeText, phrase, 'home'));
+const homeProof = home.match(/<section id="work"[\s\S]*?<\/section>/)?.[0] ?? '';
+for (const project of ['savor','coca-cola-femsa','omi-lead-intake']) expectIn(homeProof, 'href="/work/' + project + '"', 'home examples');
+expectIn(home, 'href="/#work"', 'home work shortcut');
 if ((home.match(/<section[^>]*id="contact"[\s\S]*?<\/section>/)?.[0] ?? '').includes(encodeURIComponent('Senior leadership opportunity'))) fail('home close: the email must open a general subject, for brands and hiring teams alike');
-{ let last = -1; for (const id of ['chain', 'collaborator-title', 'how-i-lead', 'contact']) { const at = home.indexOf('id="' + id + '"'); if (at <= last) fail('home: section missing or out of order: ' + id); last = at; } }
+{ let last = -1; for (const id of ['home-title', 'collaborator-title', 'story', 'chain', 'work', 'how-i-lead', 'contact']) { const at = home.indexOf('id="' + id + '"'); if (at <= last) fail('home: section missing or out of order: ' + id); last = at; } }
 // December 2026 review: no availability banner on Home or the case closes.
 if (homeText.includes('Open to full-time') || home.includes('id="first-six-months"')) fail('home: shows the availability line or the six-months strip');
 for (const [route, page] of html) if (decode(page).includes('exploring full-time leadership roles')) fail(route + ': repeats the availability line');
@@ -429,7 +436,7 @@ if (/we-were-here-street/.test(html.get('/studio') ?? '') || /we-were-here-stree
 const loop = home.match(/<video\b[^>]*>[\s\S]*?<\/video>/)?.[0] ?? '';
 if (!loop.includes('/video/home-loop.mp4') || !/\bmuted\b/.test(loop) || !/\bloop\b/.test(loop) || !/playsinline/i.test(loop)) fail('home: hero loop must be muted, looping and inline');
 if (/\bcontrols\b/.test(loop.match(/<video\b[^>]*>/)?.[0] ?? '')) fail('home: hero loop shows native controls');
-for (const route of ['/work', '/about', '/contact', '/resume', '/data-studio', '/work/billiard-factory-and-c-l-bailey']) expectIn(home, 'href="' + route + '"', 'homepage journey');
+for (const route of ['/work', '/about', '/contact', '/resume', '/data-studio']) expectIn(home, 'href="' + route + '"', 'homepage journey');
 
 // December 9, 2026 (Joshua: "Websites, build or rebuild is the most important... all of the visitors need a site"): stop 03 is the website door.
 {
@@ -585,33 +592,34 @@ for (const route of ['/work', '/about', '/contact', '/resume', '/data-studio', '
   for (const phrase of ['manage the catalog, reach fans directly', 'How I help', 'What you get.', 'A site that feels like the record.', 'A list you own.', 'Films for the release.', 'Live shows and ticketing.', 'The festival between festivals.', 'Tell me what you’re working on.']) expectIn(muText, phrase, '/websites/musicians');
   for (const to of ['/work/lalah-hathaway', '/work/robert-glasper-blue-note', '/work/black-radio-experience']) if (!mu.includes('data-card="' + to + '"')) fail('/websites/musicians: missing the card for ' + to);
   // December 9, 2026 (Joshua: "remove this Block from Home page"; "I dont sit with Sales in a Strategy!"): no websites band, no Sit with Sales, no handoff heading.
-  if (/home-web|Built your website years ago\?/.test(home)) fail('home: the websites band was removed');
+  if (/\bhome-web\b|Built your website years ago\?/.test(home)) fail('home: the websites band was removed');
   for (const gone of ['Sit with Sales', 'Plans get lost in the handoff', 'So I stay for the build']) if (homeText.includes(gone)) fail('home: retired line "' + gone + '"');
   // December 9, 2026 (Joshua: "Remove it"): the orange "Why landing pages matter" block with the Sales CRM hinge is off Home.
   if (/home-pages|is-hinge/.test(home) || ['Why landing pages matter', 'The ad gets the click', 'The hinge'].some((line) => homeText.includes(line))) fail('home: the landing pages block was removed');
   // December 9, 2026 (Joshua: "there is NO reference to stuff being built out in AI these offerings"): most How I help items name the AI, and only where the linked case shows it.
   const aiItems = stops.flatMap((stop) => stop.help ?? []).filter((item) => /\bAI\b/.test(item.label));
-  if (aiItems.length < 12) fail('home chain: only ' + aiItems.length + ' How I help items name AI');
+  if (aiItems.length < 12) fail('service links: only ' + aiItems.length + ' How I help items name AI');
   for (const item of aiItems) {
     const page = html.get(item.to.split('#')[0]) ?? '';
-    if (!/\bAI\b|Claude Code|ChatGPT|Higgsfield/.test(decode(mainOf(page)))) fail('home chain: "' + item.label + '" claims AI but ' + item.to + ' never mentions it');
+    if (!/\bAI\b|Claude Code|ChatGPT|Higgsfield/.test(decode(mainOf(page)))) fail('service links: "' + item.label + '" claims AI but ' + item.to + ' never mentions it');
   }
-// December 9, 2026 (Joshua: "I NEED PEOPLE TO SEE WHAT THEY NEED... all of those should be clickable to bring them to proof"): each Home stop card lists what a visitor comes for, not one project.
+  // Each client question and its photograph form a single link to the appropriate service.
   const chainGrid = home.match(/<ol class="home-chain-row"[\s\S]*?<\/ol>/)?.[0] ?? '';
-  const cards = chainGrid.match(/<li class="home-stop">[\s\S]*?<\/ul><\/li>/g) ?? [];
+  const cards = chainGrid.match(/<li class="home-stop">[\s\S]*?<\/li>/g) ?? [];
   if (cards.length !== stops.length) fail('home chain: expected ' + stops.length + ' stop cards, found ' + cards.length);
-  if (/class="pc"|class="home-stop-more"|class="pc-client"/.test(chainGrid) || /\d+ projects?/.test(decode(chainGrid))) fail('home chain: cards show what visitors need, not project titles, clients or counts');
   stops.forEach((stop, i) => {
     const card = cards[i] ?? '';
-    if (stop.help?.length !== 3) fail('home chain: ' + stop.name + ' needs three How I help items, one size for every card');
-    if (!decode(card).includes('How I help')) fail('home chain: ' + stop.name + ' card needs its How I help label');
+    if ((card.match(/<a\b/g) ?? []).length !== 1 || !card.includes('href="/' + stop.slug + '"')) fail('home chain: incorrect destination for ' + stop.name);
+    expectIn(card, 'aria-labelledby="home-' + stop.slug + '"', 'home chain');
+    expectIn(card, '<h3 id="home-' + stop.slug + '"', 'home chain');
+    expectIn(card, '/images/home-story/' + homeSeries[i + 1] + '-', 'home chain');
+    if (!decode(card).includes(stop.name) || !card.includes('?</h3>') || !/<p>[^<]+<\/p>/.test(card)) fail('home chain: missing question or explanation for ' + stop.name);
     for (const item of stop.help ?? []) {
-      if (!card.includes('href="' + item.to + '"') || !decode(card).includes(item.label)) fail('home chain: ' + stop.name + ' must link "' + item.label + '" to ' + item.to);
-      if (!/^\/(work\/|studio|websites|concept|data-studio)/.test(item.to)) fail('home chain: ' + item.label + ' must lead to proof, not ' + item.to);
-      if (/[–—]|\b(small|let|lets|dead)\b/i.test(item.label)) fail('home chain: copy rules in "' + item.label + '"');
+      if (!/^\/(work\/|studio|websites|concept|data-studio)/.test(item.to)) fail('service links: ' + item.label + ' must lead to proof, not ' + item.to);
+      if (/[–—]|\b(small|let|lets|dead)\b/i.test(item.label)) fail('service links: copy rules in "' + item.label + '"');
     }
   });
-  for (const route of ['/websites', '/']) if (!html.get(route)?.includes('href="/work/succabone-supper-club"')) fail(route + ': Succabone Supper Club must be shown');
+  expectIn(html.get('/websites') ?? '', 'href="/work/succabone-supper-club"', '/websites');
   for (const [route, page] of html) {
     if (!(page.match(/<nav aria-label="Primary"[\s\S]*?<\/nav>/)?.[0] ?? '').includes('href="/websites"')) fail(route + ': the menu must offer Websites');
     if (page.includes('href="/experience"')) fail(route + ': links to the retired /experience');
