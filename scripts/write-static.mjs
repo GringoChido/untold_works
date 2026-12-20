@@ -75,7 +75,7 @@ This file is a supplementary content index. The linked pages are the primary sou
 - [Billiard Factory & C.L. Bailey](${SITE}/work/billiard-factory-and-c-l-bailey): An overview of Joshua's current role, since June 2026: the first six months, the projects at each stop, and the decisions, tradeoffs and open work. He directed the storefront rebuild and Shopify transition, which Brady Stick and the Billiard Factory web team built. Shopify checkout launched October 16, 2026; the XoroERP migration continues.
 - [About](${SITE}/about): Joshua Semolik, founder of Untold.works, brings an editor’s eye to brand strategy, films, websites and campaigns. His work spans NBA Entertainment, the Sacramento Kings, global launches and creative leadership on both the agency and client side. Two regional Emmy nominations and MIT Sloan Executive Education.
 - [Résumé](${SITE}/resume): Roles, dates and responsibilities.
-- [Contact](${SITE}/contact): Tell Joshua what you are working on, a project or a full-time leadership role. Email, phone, LinkedIn and résumé.
+- [Contact](${SITE}/contact): Email or call Joshua Semolik about your brand, a project or a creative or marketing leadership role. A few lines are enough to start. LinkedIn and résumé.
 - [Privacy](${SITE}/privacy) ${metadata['/privacy'].description}
 
 ## The chain

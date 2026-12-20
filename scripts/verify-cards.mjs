@@ -901,10 +901,18 @@ if (/When this site says “we,”/.test(about)) fail('/about: the "we" sentence
 // 6. Contact and résumé.
 const contact = await pageHtml('/contact');
 for (const needle of ['href="mailto:joshua@untold.works', 'href="/resume"', 'linkedin.com/in/semolik']) expectIn(contact, needle, 'contact page');
-// December 9, 2026 (Joshua: "now update the Contact page copy too"): Contact speaks like Home and About, and asks for what a visitor needs, the win and the date.
-for (const phrase of ['What are you working on?', 'Tell me where you’re stuck. I’ll start from your goal, build it with AI and teach your team to keep it going.', 'What you need.', 'What a win looks like.', 'When you need it.', 'A few lines are enough to start.']) expectIn(decode(contact), phrase, '/contact');
-for (const gone of ['I work with brands and teams on creative direction', 'Based in Austin.', 'The conversation starts here.']) if (decode(contact).includes(gone)) fail('/contact: retired line "' + gone + '"');
-{ const say = contact.match(/<div class="pf-contact-say">[\s\S]*?<\/dl>/)?.[0] ?? ''; if (!say.includes('What a win looks like.') || contact.indexOf('pf-contact-say') > contact.indexOf('pf-contact-channels')) fail('/contact: the three prompts sit beside the channels, in the opening'); }
+const contactMain = mainOf(contact);
+for (const phrase of ['What’s the conversation your team keeps having?', 'Copy email', 'Sometimes it starts with a single sentence.', 'You don’t need a finished brief.', 'I’ll tell you where I’d start.', 'Looking for someone to lead?']) expectIn(decode(contactMain), phrase, '/contact');
+for (const gone of ['I work with brands and teams on creative direction', 'Based in Austin.', 'The conversation starts here.', 'build it with AI and teach your team', 'What are you working on?']) if (decode(contact).includes(gone)) fail('/contact: retired line "' + gone + '"');
+for (const needle of ['href="mailto:joshua@untold.works', 'href="tel:+19176651221"', 'href="/resume"', 'linkedin.com/in/semolik']) expectIn(contactMain, needle, 'contact content');
+if (contactMain.indexOf('tel:+19176651221') > contactMain.indexOf('id="start-title"')) fail('/contact: direct contact options should precede the examples');
+const contactDrafts = Array.from(contactMain.matchAll(/href="mailto:joshua@untold[.]works[^"]*?&(?:amp;)?body=([^"]+)"[^>]*>(.*?)<\/a>/gs), m => {
+  const line = decodeURIComponent(m[1]).trim();
+  expectIn(decode(m[2].replaceAll('<!-- -->', '')), '“' + line + '”', '/contact: draft must match its visible opening line');
+  return line;
+});
+if (contactDrafts.length !== 4 || new Set(contactDrafts).size !== 4) fail('/contact: expected four distinct draft links');
+if (/<(?:img|figure|picture|video)\b/.test(contactMain.split('class="ct-start"')[0])) fail('/contact: keep the opening text-only');
 for (const route of ['/about']) if (/full-time leadership role|Exploring full-time|open to the right full-time/.test(decode(html.get(route) ?? ''))) fail(route + ': job-hunting line');
 for (const route of ['/', '/work', '/about', '/data-studio', '/contact', '/resume', '/work/billiard-factory-and-c-l-bailey', '/work/lalah-hathaway', '/work/robert-glasper-blue-note', '/work/succabone-supper-club']) expectIn(html.get(route) ?? '', 'href="/resume"', 'résumé reachable from ' + route);
 const resume = await pageText('/resume');
@@ -980,7 +988,7 @@ for (const file of await walk(DIST)) {
 // December 10: approved dual client/hiring paths and a downloadable résumé.
 expectIn(html.get('/') ?? '', 'Leadership roles / Résumé', 'home hiring path');
 expectIn(html.get('/resume') ?? '', 'href="/Joshua-Semolik-Resume.pdf"', 'résumé PDF');
-expectIn(decode(contact), 'Hiring for a full-time leadership role?', 'contact hiring path');
+expectIn(contactMain, encodeURIComponent('Senior leadership opportunity'), 'contact hiring path');
 
 if (failures.length) {
   console.error('\n' + failures.length + ' problem(s):\n' + failures.map((failure) => '  ✗ ' + failure).join('\n'));
