@@ -364,16 +364,16 @@
   }
  },
  "/data-studio": {
-  "title": "Results: Marketing Analytics and Sales in One View | Joshua Semolik",
-  "description": "Spending, but can’t see what’s working? Data Studio puts ads, email, social, the site, the CRM and sales side by side, so your team sees who acts next.",
+  "title": "Results | Campaign Measurement & Marketing Analytics | Untold.works",
+  "description": "Joshua Semolik connects campaigns with customer inquiries, visits and sales. See how the results shape your next creative brief and marketing decisions.",
   "type": "WebPage",
   "image": {
-   "src": "/images/joshua-semolik-portfolio-og.png",
-   "alt": "Untold.works portfolio of Joshua Semolik, Director of Integrated Marketing, Creative Direction and Applied AI",
-   "width": 1200,
-   "height": 630,
-   "type": "image/png",
-   "socialOnly": true
+   "src": "/images/results-story/applause-1127.webp",
+   "alt": "Guests applauding around a candlelit table in an image for Succabone Supper Club",
+   "width": 1127,
+   "height": 1396,
+   "cropY": 0.54,
+   "type": "image/webp"
   }
  },
  "/work": {

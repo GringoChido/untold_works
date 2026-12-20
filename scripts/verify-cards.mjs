@@ -624,16 +624,34 @@ for (const route of ['/work', '/about', '/contact', '/resume', '/data-studio', '
 const studio = html.get('/data-studio') ?? '';
 const studioText = decode(studio);
 // December 9, 2026 (Joshua: "I dont want all the Project details & credits to collapse ... I want the information visible on the Page"):
-// nothing on the page folds or hides behind tabs, and the story runs problem, what it looks like, what you get, the views, the system, then proof.
+// keep the full walkthrough and all project credits visible below the client story.
 if (/<details|<summary|role="tab|role="tabpanel"|\shidden(=|>|\s)/.test(studio.slice(studio.indexOf('<main'), studio.indexOf('</main>')))) fail('/data-studio: everything stays on the page, nothing collapsed or tabbed');
 {
   const at = (needle) => studio.indexOf(needle);
-  const order = [at('class="stop-head"'), at('id="dsc-title"'), at('id="studio-shipped-title"'), at('id="system-title"'), at('id="screen-title"'), at('id="views-title"'), at('id="how-title"'), at('id="compare-title"'), at('id="trace-title"'), at('id="rules-title"')];
-  if (order.some((n, i) => n < 0 || (i && n < order[i - 1]))) fail('/data-studio: the problem, the shipped change, the system, screen, views, workflows, trace and rules');
+  const sections = ['work', 'conversation', 'how-title', 'dsc-title', 'screen', 'change-shipped', 'system', 'views', 'compare', 'trace', 'method', 'brief'];
+  const order = [at('class="stop-head"'), ...sections.map(id => at('id="' + id + '"'))];
+  if (order.some((n, i) => n < 0 || (i && n <= order[i - 1]))) fail('/data-studio: client story, handoff, dashboard, walkthrough and invitation order');
+  const opening = studio.slice(order[0],order[2]);
+  if (opening.includes('href="/work/') || /Succabone|Lalah Hathaway|Savor|OMI Growth/.test(decode(opening))) fail('/data-studio: reserve project details for the proof below the client goals');
+  for (const goal of ['Recognition', 'Preference', 'Growth']) expectIn(decode(opening), goal, '/data-studio client goals');
+  if ((opening.match(/<article>/g) ?? []).length !== 3 || (opening.match(/<img /g) ?? []).length !== 4) fail('/data-studio: keep the opening photo and three illustrated goals');
+  const invitation = studio.slice(at('id="brief"'), at('</main>'));
+  for (const link of ['href="mailto:', 'href="/concept"']) expectIn(invitation, link, '/data-studio close');
+  const resultPhotos = artwork.filter(item => item.route === '/data-studio' && item.url.startsWith('/images/results-story/'));
+  if (resultPhotos.length !== 6 || new Set(resultPhotos.map(image => image.name)).size !== 6) fail('/data-studio: six distinct project images expected');
+  for (const image of resultPhotos) {
+    const look = await pictureHash(image.url);
+    if (!look) { fail('/data-studio: unreadable photo ' + image.url); continue; }
+    for (const other of artwork) {
+      if (other === image) continue;
+      const match = await pictureHash(other.url);
+      if (other.url === image.url || (match && distance(look,match) <= 12 && colourGap(look,match) <= 16)) fail('/data-studio: ' + image.name + ' repeats ' + other.url + ' on ' + other.route);
+    }
+  }
   // December 9, 2026 (Joshua: "Put all the cards smaller and together, like all the Marketing together, all the Sales together"):
   // one panel per area holding its own views, each view a name and its question. Replaces the fifteen separate cards.
-  const open = studio.slice(at('<section class="dsc-open"'), at('id="screen-title"'));
-  if (!open.includes('id="system-title"') || !open.includes('class="dsc-loop-art"')) fail('/data-studio: the system sits at the top, inside the opener');
+  const tools = studio.slice(at('id="system"'), at('id="views"'));
+  if (!tools.includes('id="system-title"') || !tools.includes('class="dsc-loop-art"')) fail('/data-studio: the team and tools diagram is missing');
   const panels = [...studio.matchAll(/<div class="dsc-area" data-area="([a-z]+)">([\s\S]*?)<\/ul><\/div>/g)].map(([, area, body]) => area + ':' + (body.match(/id="view-/g) ?? []).length);
   if (panels.join(' ') !== 'marketing:4 sales:4 experience:3 leadership:4') fail('/data-studio: four area panels with their own views, got ' + panels.join(' '));
   if ((studio.match(/<li id="view-[a-z-]+"><h4>[^<]+<\/h4><p>[^<]+\?<\/p><\/li>/g) ?? []).length !== 15) fail('/data-studio: all fifteen views on the page, each with its name and question');
@@ -648,11 +666,10 @@ expectIn(studioText, 'I direct Data Studio. It is built through Untold.works for
 // December 9, 2026 (Joshua: "Data Studio headline next"): the headline names the visitor's problem, not the work.
 if (!/<h2[^>]*>Clicks in one place\. Sales in another\.<\/h2>/.test(studio)) fail('/data-studio: the Data Studio headline must name the problem: Clicks in one place. Sales in another.');
 {
-  const [gets, evidence, role] = ['What your team gets after launch.', 'Evidence in the brief, a clear handoff to sales and a next step after every review.', 'I lead the strategy and stay close to what customers do once the work is live.'].map((needle) => studioText.indexOf(needle));
-  if (gets < 0 || evidence < 0 || role < 0 || !(gets < evidence && evidence < role)) fail('/data-studio: the how-I-work section must open on what the team gets, then my role');
+  const handoff = studio.slice(studio.indexOf('id="after-launch"'), studio.indexOf('id="data-studio"'));
+  for (const phrase of ['What your team gets after launch.', 'The goal', 'The evidence', 'The decision', 'The next brief']) expectIn(decode(handoff), phrase, '/data-studio team handoff');
+  if ((handoff.match(/<li>/g) ?? []).length !== 4) fail('/data-studio: keep the four review questions together');
 }
-// December 2026: the four how-I-work points appear once (Joshua kept the short version).
-if (studioText.split('Start from a decision someone has to make.').length !== 2 || studioText.includes('How I work, in full')) fail('/data-studio: how-I-work points must appear once');
 for (const phrase of ['source', 'incomplete records', 'illustrative scenarios', 'first human reply', 'CRM', 'recorded', 'Fifteen', 'Synthetic example']) expectIn(studioText, phrase, 'data studio evidence boundaries');
 for (const phrase of ['Fifteen views. Four areas.', 'What are people asking, and did anyone answer?']) expectIn(studioText, phrase, '/data-studio: the Chat view');
 expectIn(studio, 'class="dsc-loop', 'data studio system map');

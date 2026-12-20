@@ -39,7 +39,7 @@ const pageServices: Record<string, { name: string; serviceType: string; descript
   '/systems': { name: 'Brand and marketing systems', serviceType: 'Marketing operations',
     description: metadata['/systems'].description },
   '/data-studio': { name: 'Marketing and sales results', serviceType: 'Marketing analytics',
-    description: 'Ads, email, social, the site, the CRM and the store read side by side, with a target on every number and an owner on every decision, so every test shapes the next brief.' },
+    description: metadata['/data-studio'].description },
 };
 const serviceNode = (path: string) => ({ '@type': 'Service', '@id': `${SITE_URL}${path}#service`, ...pageServices[path],
   url: SITE_URL + path, provider: { '@id': studioId },

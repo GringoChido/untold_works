@@ -86,9 +86,9 @@
   ["Where would you start?", "Pick a recent problem that cost you a sale, a day or a customer’s trust. Bring the people who touched it. We’ll trace what happened and choose one change we can test."]
  ],
  "/data-studio": [
-  ["How do I know which marketing is working?", "Put the ads, email, social, site, CRM and store side by side, with a target on every number. Data Studio does that for Billiard Factory, so the team sees what’s working and who acts next."],
-  ["Does AI make the decisions?", "No. AI drafts the analysis and the proposals. People decide, and every decision has an owner."],
-  ["Is a platform’s reported conversion the same as a sale?", "No. A sale and an attributed conversion are different, so what a platform reports stays apart from what was recorded as a sale."],
-  ["Do we need every source connected first?", "No. Missing connections are listed, not hidden, so your team knows what it can’t see yet. A gap is not a zero."]
+  ["How do you know which marketing is working?", "Start with the goal. For a store opening, I’d compare campaign traffic with showroom appointments and recorded purchases."],
+  ["Do we need new software?", "Start with your reports. I flag incomplete records and show you which gaps could change a decision."],
+  ["Can you tell which ad caused a sale?", "A tag connects a campaign to an order. Finding out whether the buyer would have purchased anyway takes a separate test."],
+  ["Where does AI help?", "AI can suggest why a number changed. Your team and I check the evidence and decide what to test."]
  ]
 }

@@ -5,19 +5,19 @@ import { useLive } from '../hooks/useReveal';
 type Tool = { name: string; plate: 'orange' | 'oxblood' | 'ink'; role: string; credit: string; hub?: boolean; link?: { to: string; label: string } };
 
 const tools: readonly Tool[] = [
-  { name: 'Engine Room', plate: 'orange', role: 'Campaign briefs, assets, owners, approvals and schedules.',
+  { name: 'Engine Room', plate: 'orange', role: 'Briefs and approvals.',
     credit: 'I designed and built it with Claude Code.', link: { to: '/work/engine-room', label: 'Case' } },
-  { name: 'Content Factory', plate: 'oxblood', role: 'Social publishing. A post goes out only after a person approves it.',
-    credit: 'I designed and directed it. The team built it.', link: { to: '/work/content-factory', label: 'Case' } },
-  { name: 'Websites & commerce', plate: 'orange', role: 'Landing pages, inquiry forms and the Shopify store.',
-    credit: 'I directed the rebuild and the Shopify transition. The team implemented it.', link: { to: '/work/off-storis', label: 'Case' } },
-  { name: 'CRM', plate: 'oxblood', role: 'Relationships, owners, conversations and recorded sales status.',
-    credit: 'The sales team, in GoHighLevel.', link: { to: '/work/landing-pages', label: 'Case' } },
-  { name: 'Data Studio', plate: 'ink', role: 'Reads what the others record, each on its own schedule, and puts the evidence side by side.',
-    credit: 'Built through Untold.works for the Billiard Factory team.', hub: true },
-  { name: 'People act', plate: 'orange', role: 'In their own tools: sales in the CRM, marketing in the brief, page or send.',
-    credit: 'The team. Data Studio does not act for them.' },
-  { name: 'Review', plate: 'oxblood', role: 'Expected against actual: keep, change or stop. The next brief goes back to Engine Room.',
+  { name: 'Content Factory', plate: 'oxblood', role: 'Approved posts.',
+    credit: 'I directed and designed it. Our team built it.', link: { to: '/work/content-factory', label: 'Case' } },
+  { name: 'Websites & commerce', plate: 'orange', role: 'Forms and online orders.',
+    credit: 'I directed the web team.', link: { to: '/work/off-storis', label: 'Case' } },
+  { name: 'CRM', plate: 'oxblood', role: 'Replies and sales.',
+    credit: 'Sales in GoHighLevel.', link: { to: '/work/landing-pages', label: 'Case' } },
+  { name: 'Data Studio', plate: 'ink', role: 'Compares the records.',
+    credit: 'I direct it through Untold.works.', hub: true },
+  { name: 'People act', plate: 'orange', role: 'Reply or revise.',
+    credit: 'Sales and marketing.' },
+  { name: 'Review', plate: 'oxblood', role: 'Check the goal.',
     credit: 'Marketing, sales and leadership.' },
 ];
 
@@ -33,8 +33,8 @@ export function StudioRoute() {
   const [active, setActive] = useState<number | null>(null);
   return <div className="dsc-system" id="system" ref={loop}>
     <div className="dsc-system-head">
-      <h3 id="system-title" className="pf-print">One part of the system, <em>not the whole system.</em></h3>
-      <p>Each tool has a job and a person who runs it. Data Studio reads what they record and hands a priority to a person. The work happens back in the tools.</p>
+      <h3 id="system-title" className="pf-print">Back to the brief.</h3>
+      <p>Who does what at Billiard Factory.</p>
     </div>
     <div className="dsc-loop-art" aria-hidden="true">
       <svg viewBox="0 0 600 600" focusable="false" data-active={active ?? undefined}>

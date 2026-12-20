@@ -6,16 +6,14 @@
 .pf-site .dsc [data-area='sales'], .pf-site .dsc [data-area='leadership'] { --area: var(--riso-oxblood); }
 .pf-site .dsc :is([data-area='marketing'], [data-area='sales']) { --area-swatch: linear-gradient(var(--area), var(--area)); }
 .pf-site .dsc :is([data-area='experience'], [data-area='leadership']) { --area-swatch: radial-gradient(circle, var(--area) 34%, transparent 40%) 0 0 / 4px 4px; }
-.pf-site :where(.dsc-open, .dsc-screen, .dsc-views, .dsc-system, .dsc-trace, .dsc-wf-rows, .dsc-rules, .dsc-how) :is(p, p + p) { margin: 0; }
+.pf-site :where(.dsc-open, .dsc-screen, .dsc-views, .dsc-system, .dsc-trace, .dsc-wf-rows, .dsc-how) :is(p, p + p) { margin: 0; }
 .pf-site .dsc-dot { flex: none; display: inline-block; width: 12px; height: 12px; background: var(--area-swatch); }
 
 /* Display headings: condensed, with opened word spaces */
-.pf-site .dsc :where(.dsc-head, .dsc-rules-head, .dsc-how-head) h2 {
+.pf-site .dsc :where(.dsc-head, .dsc-how-head) h2 {
   font-weight: 800; font-stretch: 78%; line-height: .93; letter-spacing: -.03em; word-spacing: .08em; text-wrap: balance;
 }
-.pf-site .dsc :where(.dsc-area-name, .dsc-wf-name, .dsc-rhythm, .dsc-how-list) h3 { word-spacing: .08em; }
-/* Full-width (100%) headings keep their natural word spaces */
-.pf-site .dsc .dsc-rule-rows h3 { word-spacing: normal; }
+.pf-site .dsc :where(.dsc-area-name, .dsc-wf-name, .dsc-how-list) h3 { word-spacing: .08em; }
 
 /* The classic head: heading left, context right */
 .pf-site .dsc-head {
@@ -47,12 +45,9 @@
 .pf-site .dsc-open-body { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr); gap: 24px clamp(32px, 6vw, 112px); align-items: start; margin-top: clamp(22px, 2.6vw, 36px); }
 .pf-site .dsc-open-lead { max-width: 44ch; font-size: clamp(20px, 1.75vw, 25px); line-height: 1.42; letter-spacing: -.01em; }
 .pf-site .dsc-open-copy p + p { max-width: 58ch; margin-top: 18px; font-size: 17px; line-height: 1.6; }
-.pf-site .dsc-open-ai { display: flex; gap: 10px; align-items: baseline; max-width: 52ch; margin-top: 14px; font-size: 17px; line-height: 1.5; }
-.pf-site .dsc-open-ai::before { content: ''; flex: none; width: 10px; height: 10px; background: var(--orange); transform: translateY(-1px); }
 .pf-site .dsc-open-aside { padding-top: 14px; border-top: 2px solid var(--ink); }
 .pf-site .dsc .thread { margin-top: clamp(48px, 5vw, 72px); }
 .pf-site .dsc-open-credit { font-size: 15px; font-weight: 700; line-height: 1.45; }
-.pf-site .dsc-open-note { margin-top: 6px; font-size: 14px; line-height: 1.45; color: var(--pf-muted); }
 
 
 /* 1a. The system, inside the opener: a ring of overlapping inks beside one ruled line per tool. Only Data Studio prints in black. */
@@ -176,7 +171,6 @@
 .pf-site .dsc-how { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 40px clamp(32px, 5vw, 88px); align-items: start; margin-top: clamp(80px, 10vw, 144px); padding-top: 22px; border-top: 6px solid var(--ink); }
 .pf-site .dsc-how h2 { font-size: clamp(44px, 5.4vw, 80px); }
 .pf-site .dsc-how-head > p { max-width: 46ch; margin-top: 22px; font-size: clamp(18px, 1.45vw, 21px); line-height: 1.5; }
-.pf-site .dsc-how-links { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 14px; }
 .pf-site .dsc-how-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px clamp(24px, 3vw, 48px); margin: 0; padding: 0; list-style: none; }
 .pf-site .dsc-how-list li { padding-top: 14px; border-top: 1px solid var(--pf-rule); }
 .pf-site .dsc-how-list h3 { max-width: 20ch; font-size: clamp(24px, 2.2vw, 32px); font-weight: 800; font-stretch: 85%; line-height: 1.02; letter-spacing: -.025em; text-wrap: balance; }
@@ -217,45 +211,6 @@
 .pf-site .pf-trace-tags .pf-badge { margin: 0; }
 
 .pf-site .dsc > .studio-shipped { margin-top: clamp(72px, 9vw, 128px); }
-.pf-site .dsc-about { max-width: 80ch; margin-top: clamp(48px, 5vw, 72px); padding-top: 14px; border-top: 1px solid var(--pf-rule); font-size: 14px; line-height: 1.5; color: var(--pf-muted); }
-.pf-site .dsc-about + .faq-band { margin-top: clamp(48px, 5vw, 72px); }
-
-/* 6. Evidence rules: the heading beside three ruled rows, then the working rhythm on the same columns */
-.pf-site .dsc-rules { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); gap: 0 clamp(28px, 4.4vw, 72px); align-items: start; padding-top: clamp(72px, 9vw, 128px); }
-.pf-site .dsc-rules-head { padding-top: 16px; border-top: 2px solid var(--ink); }
-.pf-site .dsc-rules-head h2 { font-size: clamp(40px, 4.4vw, 64px); line-height: .94; }
-.pf-site .dsc-rules-head p { max-width: 34ch; margin-top: 18px; font-size: 17px; line-height: 1.55; }
-.pf-site .dsc-rule-rows { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--ink); }
-.pf-site .dsc-rule-rows > li {
-  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); grid-template-rows: auto 1fr; gap: 10px clamp(24px, 3.4vw, 56px);
-  padding-block: clamp(22px, 2.4vw, 32px); border-bottom: 1px solid var(--pf-rule);
-}
-.pf-site .dsc-rule-rows h3 { font-size: clamp(22px, 1.9vw, 27px); font-weight: 750; font-stretch: 100%; line-height: 1.15; letter-spacing: -.015em; text-wrap: balance; }
-.pf-site .dsc-rule-rows li > p:not(.dsc-rule-mark) { max-width: 50ch; font-size: 16px; line-height: 1.55; }
-.pf-site .dsc-rule-mark { grid-column: 2; grid-row: 1 / span 2; align-self: start; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding-top: 4px; }
-.pf-site .dsc-rule-mark .pf-badge { margin: 0; font-size: 13px; }
-.pf-site .dsc-rule-mark b { font-size: 26px; font-weight: 800; line-height: 1; }
-.pf-site .dsc-rule-mark.dsc-rule-chain { flex-direction: column; align-items: flex-start; gap: 6px; }
-.pf-site .dsc-rule-chain > span { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
-.pf-site .dsc-rule-chain i { padding: 4px 10px; border: 1.5px solid var(--ink); font-size: 13px; font-style: normal; font-weight: 700; line-height: 1.3; white-space: nowrap; }
-.pf-site .dsc-rule-chain .is-last { background: var(--orange); border-color: var(--orange); }
-.pf-site .dsc-rule-chain b { font-size: 18px; }
-.pf-site .dsc-rule-fresh { display: block; width: 100%; }
-.pf-site .dsc-rule-fresh ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--pf-rule); }
-.pf-site .dsc-rule-fresh li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border-bottom: 1px solid var(--pf-rule); font-size: 13px; line-height: 1.35; }
-.pf-site .dsc-rule-fresh li span:last-child { font-weight: 700; font-variant-numeric: tabular-nums; }
-.pf-site .dsc-rule-fresh .is-gap span:last-child { color: var(--orange-text); }
-.pf-site .dsc-rule-fresh p { margin-top: 6px; font-size: 12px; color: var(--pf-muted); }
-
-.pf-site .dsc-rhythm { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; row-gap: 20px; margin-top: clamp(56px, 6vw, 88px); padding-top: 18px; border-top: 1px solid var(--pf-rule); }
-.pf-site .dsc-rhythm > h3 { font-size: clamp(26px, 2.4vw, 34px); font-weight: 800; font-stretch: 85%; line-height: 1; letter-spacing: -.02em; }
-.pf-site .dsc-rhythm ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px clamp(20px, 2.6vw, 40px); margin: 0; padding: 0; list-style: none; }
-.pf-site .dsc-rhythm li { padding-top: 14px; border-top: 6px solid var(--riso-orange); }
-.pf-site .dsc-rhythm li:nth-child(2) { border-top-color: var(--riso-oxblood); }
-.pf-site .dsc-rhythm li:last-child { border-top-color: var(--ink); }
-.pf-site .dsc-rhythm h4 { margin: 0; font-size: 19px; font-weight: 750; line-height: 1.2; letter-spacing: -.01em; }
-.pf-site .dsc-rhythm li p { max-width: 40ch; margin-top: 8px; font-size: 15px; line-height: 1.55; }
-
 
 /* Responsive */
 @media (max-width: 1100px) {
@@ -265,10 +220,6 @@
   .pf-site .dsc-wf-rows > li { grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); }
   .pf-site .dsc-wf-name { grid-row: span 2; }
   .pf-site .dsc-wf-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pf-site .dsc-rules { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); }
-  .pf-site .dsc-rule-rows > li { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
-  .pf-site .dsc-rule-mark { grid-column: 1; grid-row: auto; padding-top: 8px; }
-  .pf-site .dsc-rule-fresh { max-width: 340px; }
   .pf-site .dsc-how { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 900px) {
@@ -278,9 +229,6 @@
   .pf-site .dsc-screen-rail > div + div { margin-top: 0; }
   .pf-site .pf-trace-step { grid-template-columns: minmax(0, 150px) minmax(0, 1fr); }
   .pf-site .pf-trace-tags { grid-column: 2; }
-  .pf-site .dsc-rules { grid-template-columns: 1fr; }
-  .pf-site .dsc-rules-head { margin-bottom: 28px; }
-  .pf-site .dsc-rhythm { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
   .pf-site .dsc-system { grid-template-columns: 1fr; grid-template-areas: 'head' 'art' 'list'; }
@@ -299,6 +247,5 @@
   .pf-site .dsc-wf-rows > li { grid-template-columns: 1fr; }
   .pf-site .dsc-wf-name { grid-row: auto; }
   .pf-site .dsc-wf-steps { grid-template-columns: 1fr; }
-  .pf-site .dsc-rhythm ol { grid-template-columns: 1fr; gap: 24px; }
   .pf-site .dsc-how-list { grid-template-columns: 1fr; }
 }

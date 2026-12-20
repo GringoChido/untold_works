@@ -3,7 +3,7 @@ import { attributionLabels, evidenceTrace } from '../data/dataStudio';
 /** A synthetic example traced from attention to the next check: one ruled line per step, with the views it comes from and how its evidence is labeled. */
 export function EvidenceTrace() {
   return <div className="pf-trace pf-trace--all">
-    <p className="pf-trace-label"><span aria-hidden="true" />Synthetic example. Invented retailer and figures, no client data.</p>
+    <p className="pf-trace-label"><span aria-hidden="true" />Synthetic example · Invented figures</p>
     <ol className="pf-trace-list">
       {evidenceTrace.map((item, i) => <li key={item.id} id={`trace-${item.id}`} className="pf-trace-step">
         <p className="pf-trace-where"><span className="pf-trace-n">{i + 1}</span><strong>{item.label}</strong></p>

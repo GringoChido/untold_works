@@ -84,7 +84,7 @@ What happens to your brand when the work changes hands? How I help: I build the 
 
 ### 06. [Results](https://untold.works/data-studio)
 
-You’re spending. What’s working? How I help: Engagement, reach, conversion and follow-up read together, so every test shapes the next brief. AI drafts the analysis and the proposals. People decide.
+What did people do next? How I help: I compare what your customers tell you with what your sales numbers show. Together we decide where to invest and what to make next. AI can suggest why a number changed.
 
 - [Data Studio](https://untold.works/data-studio): Campaigns, follow-up and sales, read in one place. Billiard Factory · C.L. Bailey, 2026. Client: Billiard Factory · C.L. Bailey; Views: Fifteen, in four areas; Credit: I direct Data Studio. It is built through Untold.works for the Billiard Factory team. AI-assisted analysis. People decide. Reached: Results.
 
@@ -200,12 +200,12 @@ Answer-first questions, as each page shows them.
 - Can our team run this without you? That’s the goal. Someone on your team runs a real job from start to finish. We document how to update it, who approves changes and what to do when something breaks.
 - Where would you start? Pick a recent problem that cost you a sale, a day or a customer’s trust. Bring the people who touched it. We’ll trace what happened and choose one change we can test.
 
-### [Results: Marketing Analytics and Sales in One View](https://untold.works/data-studio)
+### [Results](https://untold.works/data-studio)
 
-- How do I know which marketing is working? Put the ads, email, social, site, CRM and store side by side, with a target on every number. Data Studio does that for Billiard Factory, so the team sees what’s working and who acts next.
-- Does AI make the decisions? No. AI drafts the analysis and the proposals. People decide, and every decision has an owner.
-- Is a platform’s reported conversion the same as a sale? No. A sale and an attributed conversion are different, so what a platform reports stays apart from what was recorded as a sale.
-- Do we need every source connected first? No. Missing connections are listed, not hidden, so your team knows what it can’t see yet. A gap is not a zero.
+- How do you know which marketing is working? Start with the goal. For a store opening, I’d compare campaign traffic with showroom appointments and recorded purchases.
+- Do we need new software? Start with your reports. I flag incomplete records and show you which gaps could change a decision.
+- Can you tell which ad caused a sale? A tag connects a campaign to an order. Finding out whether the buyer would have purchased anyway takes a separate test.
+- Where does AI help? AI can suggest why a number changed. Your team and I check the evidence and decide what to test.
 
 ## Credits
 

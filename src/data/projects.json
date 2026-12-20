@@ -1507,9 +1507,10 @@
     "index": "06",
     "name": "Results",
     "line": "You’re spending. What’s working?",
-    "aiLine": "AI drafts the analysis and the proposals. People decide.",
-    "lead": "Engagement, reach, conversion and follow-up read together, so every test shapes the next brief.",
-    "thread": "Email, social, TV, page behavior, follow-up and recorded sales, read together.",
+    "pageLine": "What did people do next?",
+    "aiLine": "AI can suggest why a number changed.",
+    "lead": "I compare what your customers tell you with what your sales numbers show. Together we decide where to invest and what to make next.",
+    "thread": "What we learn changes what we make.",
     "help": [
       {
         "label": "Campaigns tied to sales",

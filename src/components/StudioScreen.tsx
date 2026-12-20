@@ -12,12 +12,12 @@ const tiles: readonly { name: string; value: string; target: string; zone: Zone 
   { name: 'First reply to a lead', value: '11 min', target: 'Target under 15', zone: 'green' },
 ];
 
-const blind = ['Showroom visits nobody logged', 'Where 1 in 3 online buyers first came from', 'Search terms: not connected yet'];
+const blind = ['Showroom visits nobody logged', 'First source for 1 in 3 buyers', 'Search terms'];
 
 const reads = [
-  ['Every number has a target.', 'So it turns green, amber or red, and nobody argues about what “good” means.'],
-  ['Every decision has an owner.', 'Each call says who owns it and how sure the numbers are. Nothing changes on its own.'],
-  ['It says what it can’t see.', 'Missing connections are listed, not hidden. A gap is not a zero.'],
+  ['The target.', 'Which stores need attention?'],
+  ['The owner.', 'Sales verifies the purchase.'],
+  ['The gaps.', 'Missing data can hide visits.'],
 ] as const;
 
 const areaOrder = ['Leadership', 'Marketing', 'Sales', 'Experience'] as const;
@@ -26,8 +26,8 @@ const areaOrder = ['Leadership', 'Marketing', 'Sales', 'Experience'] as const;
 export function StudioScreen() {
   return <section className="dsc-screen" id="screen" aria-labelledby="screen-title">
     <div className="dsc-head">
-      <h2 id="screen-title">What your team sees.</h2>
-      <p>An illustrative screen built from what the real views show: what came in, what’s on target, a decision waiting and what it can’t see yet. Every number is invented.</p>
+      <h2 id="screen-title">Inside Data Studio.</h2>
+      <p>Every number is invented. Client figures stay private.</p>
     </div>
     <figure className="dsc-screen-frame">
       <div className="dsc-screen-bar">
@@ -42,7 +42,7 @@ export function StudioScreen() {
           </div>)}
         </nav>
         <div className="dsc-screen-main">
-          <p className="dsc-screen-lede">The last 7 days brought in $48,200 online from 31 orders, up 12% on the week before.</p>
+          <p className="dsc-screen-lede">31 orders online. Showrooms below target.</p>
           <div className="dsc-screen-mark-wrap">
             <span className="dsc-screen-mark" aria-hidden="true">1</span>
             <ul className="dsc-screen-tiles">
@@ -57,8 +57,8 @@ export function StudioScreen() {
             <div className="dsc-screen-decision">
               <span className="dsc-screen-mark" aria-hidden="true">2</span>
               <p className="dsc-screen-label">Decision to make</p>
-              <p className="dsc-screen-call">Move the gift-guide email to Wednesday.</p>
-              <dl><div><dt>Owner</dt><dd>Email lead</dd></div><div><dt>How sure</dt><dd>Low. Test it for two weeks.</dd></div></dl>
+              <p className="dsc-screen-call">Check purchases before sending reminders.</p>
+              <dl><div><dt>Owner</dt><dd>Sales lead</dd></div><div><dt>Check</dt><dd>Buyer and order</dd></div></dl>
             </div>
             <div className="dsc-screen-blind">
               <span className="dsc-screen-mark" aria-hidden="true">3</span>
@@ -68,7 +68,7 @@ export function StudioScreen() {
           </div>
         </div>
       </div>
-      <figcaption>Illustrative. Every number is invented; the real screens and figures stay with the team.</figcaption>
+      <figcaption>Sample data</figcaption>
     </figure>
     <ol className="dsc-screen-reads">
       {reads.map(([title, line], i) => <li key={title}><span aria-hidden="true">{i + 1}</span><h3>{title}</h3><p>{line}</p></li>)}
