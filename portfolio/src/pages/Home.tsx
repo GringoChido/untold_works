@@ -926,7 +926,7 @@ function About({ actions }: { actions: PanelActions }) {
           </div>
           <div className="ubio">
             <p>
-              <strong>Billiard Factory &amp; C.L. Bailey</strong>Head of Brand &amp; Concept (contract)
+              <strong>Billiard Factory &amp; C.L. Bailey</strong>AI Transformation Lead (contract)
               leading AI adoption across marketing, sales and commerce.
             </p>
             <p>

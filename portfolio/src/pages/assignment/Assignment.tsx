@@ -77,7 +77,7 @@ export function Assignment() {
           <div className="eg-kicker">
             <span>
               Billiard Factory &amp; C.L. Bailey <i />
-              <span>Joshua Semolik · Head of Brand &amp; Concept (Contract)</span>
+              <span>Joshua Semolik · AI Transformation Lead (Contract)</span>
             </span>
             <a href="#july">
               Try the review tool <Arrow direction="se" />
