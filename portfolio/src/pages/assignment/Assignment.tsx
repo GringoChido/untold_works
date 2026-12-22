@@ -93,7 +93,7 @@ export function Assignment() {
           </div>
           <div className="eg-lead">
             <p>
-              Billiard Factory hired me in June 2026 to bring AI into marketing and ecommerce.
+              Billiard Factory hired me in January 2025 to bring AI into marketing and ecommerce.
               The four-month assignment grew to include dealer support, showroom design and
               product development.
             </p>
