@@ -25,3 +25,10 @@ CLAUDE-CODE-PROMPT-*.md
 !.env.example
 _proposals/
 .claude/worktrees/
+
+# Production snapshot and local render checks
+!/site/**/*.mp4
+!/site/*.pdf
+/portfolio/dist/
+/portfolio/review/
+/portfolio/node_modules/

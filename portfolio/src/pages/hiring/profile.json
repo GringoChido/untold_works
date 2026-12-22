@@ -1,0 +1,69 @@
+{
+  "name": "Joshua Semolik",
+  "role": "AI Transformation Lead",
+  "email": "joshua@untold.works",
+  "phone": "+1 (917) 665-1221",
+  "linkedin": "https://www.linkedin.com/in/semolik/",
+  "url": "https://untold.works",
+  "summary": "I help marketing, sales and ecommerce teams adopt AI. My work spans business strategy, digital product development and the rollout of software that teams can run independently.",
+  "positions": [
+    {
+      "company": "Billiard Factory",
+      "title": "Head of Brand & Concept (Contract)",
+      "period": "Jun 2026 to Present",
+      "points": [
+        "Lead AI adoption across Billiard Factory and C.L. Bailey. Built Data Studio to connect campaigns, leads and sales. Sales managers now run their own reviews and can ask Claude to record decisions for follow-up.",
+        "Built Engine Room for campaign planning. Designed Content Factory and led its development team. Marketing published 786 posts across both brands in 79 days using a workflow with AI drafting and human review.",
+        "Directed the headless Shopify Plus rebuild and the redesign of a 34-station showroom. Negotiated trade agreements for three of five new product categories."
+      ],
+      "work": [["Data Studio", "data-studio"], ["Business transformation", "work/billiard-factory-and-c-l-bailey"]]
+    },
+    {
+      "company": "Untold Works",
+      "title": "Founder & Principal",
+      "period": "Jan 2017 to Present",
+      "note": "Independent practice alongside other roles",
+      "points": [
+        "Built an interactive album site and merchandise store for Lalah Hathaway. Used AI to flag duplicate and conflicting subscription records across 11 files before migrating the mailing list.",
+        "Served as Content Director for four years of Blue Note’s Napa festival. Directed release films with Second Son Productions and covered five years of Robert Glasper’s Robtober residency."
+      ],
+      "work": [["Lalah Hathaway", "work/lalah-hathaway"], ["Black Radio Experience", "work/black-radio-experience"]]
+    },
+    {
+      "company": "Ingenia Agency",
+      "title": "Global Marketing & Growth Strategy Lead",
+      "period": "Mar 2020 to Nov 2023",
+      "points": ["Led the Coca-Cola FEMSA website redesign, including the handoff to staff publishers. Developed go-to-market strategies and executive reporting for clients entering the U.S. market."],
+      "work": [["Coca-Cola FEMSA", "work/coca-cola-femsa"]]
+    },
+    {
+      "company": "NorCal Cannabis Company",
+      "title": "Senior Brand & Growth Manager",
+      "period": "Jun 2016 to Dec 2019",
+      "points": ["Led brand launches in a regulated market and directed We Were Here, the company’s 2019 launch film."],
+      "work": [["We Were Here", "studio", "we-were-here"]]
+    },
+    {
+      "company": "Lowepro / DayMen",
+      "period": "Oct 2010 to May 2016",
+      "points": ["Led global product launches with creative, product and regional teams. Supported the JOBY and Acme Made acquisitions on the marketing side."]
+    },
+    {
+      "company": "Sacramento Kings / Maloof Sports & Entertainment",
+      "title": "Broadcast Producer",
+      "period": "2004 to 2010",
+      "points": ["Received two regional Emmy nominations for Peja in Greece (2006, Production Supervisor) and The College Years: Kevin Martin (2007, Producer/Field Producer)."]
+    },
+    {
+      "company": "NBA Entertainment / National Basketball Association",
+      "title": "Senior Producer & Editor",
+      "period": "1999 to 2004",
+      "points": ["Produced and edited broadcast stories and campaigns for the NBA."]
+    }
+  ],
+  "education": [
+    ["MIT Sloan School of Management", "Executive Education, Artificial Intelligence: Implications for Business Strategy", "Oct 2025 to Jan 2026"],
+    ["Arizona State University", "Broadcasting and Music", ""]
+  ],
+  "languages": "English and Spanish"
+}

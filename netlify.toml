@@ -1,73 +1,12 @@
-"$schema" = "https://open-api.netlify.com/netlify.schema.json"
-
+# The published directory is the reviewed static snapshot.
+# Rebuild from the matching React sources and catch any drift before publishing.
 [build]
-  command = "npm run build && npm run verify"
-  publish = "dist"
+  command = "npm run build:publish"
+  publish = "site"
+  functions = "portfolio/functions"
 
 [build.environment]
-  PUPPETEER_CACHE_DIR = "/opt/build/cache/puppeteer"
+  NODE_VERSION = "24"
+  PUPPETEER_SKIP_DOWNLOAD = "true"
 
-# Redirects for known old URLs live in public/_redirects.
-# Unknown URLs use public/404.html and retain their 404 status.
-
-# The primary-domain redirect is first in public/_redirects, before path rules.
-
-[[headers]]
-  for = "/*"
-  [headers.values]
-    X-Frame-Options = "DENY"
-    X-Content-Type-Options = "nosniff"
-    Referrer-Policy = "strict-origin-when-cross-origin"
-    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
-    Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
-    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://i.ytimg.com; connect-src 'self'; frame-src https://www.youtube-nocookie.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
-
-[[headers]]
-  for = "/assets/*"
-  [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
-
-[[headers]]
-  for = "/fonts/archivo/*.woff2"
-  [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
-
-[[headers]]
-  for = "/images/*"
-  [headers.values]
-    Cache-Control = "public, max-age=604800"
-
-[[headers]]
-  for = "/video/*"
-  [headers.values]
-    Cache-Control = "public, max-age=604800"
-
-[[headers]]
-  for = "/og/*"
-  [headers.values]
-    Cache-Control = "public, max-age=86400"
-
-[[headers]]
-  for = "/site.webmanifest"
-  [headers.values]
-    Content-Type = "application/manifest+json"
-
-[[headers]]
-  for = "/sitemap.xml"
-  [headers.values]
-    Content-Type = "application/xml; charset=utf-8"
-
-[[headers]]
-  for = "/video-sitemap.xml"
-  [headers.values]
-    Content-Type = "application/xml; charset=utf-8"
-
-[[headers]]
-  for = "/404.html"
-  [headers.values]
-    X-Robots-Tag = "noindex"
-
-[[headers]]
-  for = "/llms.txt"
-  [headers.values]
-    Content-Type = "text/plain; charset=utf-8"
+# Headers and redirects are part of the site snapshot.

@@ -1,0 +1,157 @@
+[
+  {
+    "id": "cl-bailey-factory-event",
+    "name": "The Factory Event, C.L. Bailey campaign film",
+    "description": "A 1:05 campaign film Joshua Semolik created with AI for C.L. Bailey's Factory Event: a city, a newspaper, a train and finally the game room. The outdoor and transit advertising scenes are creative visualizations, not booked placements.",
+    "contentUrl": "/video/cl-bailey-factory-event.mp4",
+    "thumbnailUrl": "/images/cl-bailey-storefront-poster.jpg",
+    "duration": "PT1M5S",
+    "uploadDate": "2026-10-04T06:18:18Z",
+    "creator": true,
+    "pages": [
+      "/work/c-l-bailey-factory-event"
+    ],
+    "watchPath": "/films/factory-event",
+    "title": "The Factory Event",
+    "client": "C.L. Bailey",
+    "format": "Campaign film",
+    "credit": "Created and directed with AI by Joshua Semolik.",
+    "notes": "Once you’ve got your heart set on something, it follows you around. I took that feeling and gave it a morning paper, a commute and a dog named Enzo. The outdoor and transit ads were imagined for the film.",
+    "scenes": "Over coffee, a man turns the page and finds a pool table. The same offer turns up on the waterfront and on the train. He starts picking finishes on his phone. By the time the truck arrives, even the dog knows what’s coming. The last table has red felt, and it’s his.",
+    "story": "See the Factory Event campaign"
+  },
+  {
+    "id": "bf-black-friday-tv",
+    "name": "Black Friday Gift Guide, 30-second spot",
+    "description": "Billiard Factory's Black Friday Gift Guide as a 30-second spot, made with AI and directed by Joshua Semolik. A split-flap board counts up the savings, then the guide's gifts for grandparents, Dad, teenagers, the host and the whole family.",
+    "contentUrl": "/video/bf-black-friday-tv.mp4",
+    "thumbnailUrl": "/images/bf-black-friday-tv-title.webp",
+    "duration": "PT30S",
+    "uploadDate": "2026-12-10T05:27:50Z",
+    "creator": true,
+    "pages": [
+      "/studio/every-month"
+    ],
+    "watchPath": "/films/black-friday",
+    "title": "Black Friday Gift Guide",
+    "client": "Billiard Factory",
+    "format": "TV spot",
+    "credit": "Directed by Joshua Semolik. Made with AI.",
+    "notes": "The sound of the board flipping buys us a second of attention. Then we spend it on the people you’re buying for. I cut the spot like a roll call, with a gift for each name.",
+    "scenes": "Numbers flip across a navy and orange board. A family leans in over a pool table. The spot works through grandparents, Dad, teenagers and the host before everyone comes together for the last gift. The original Black Friday offer closes the spot.",
+    "story": "See the full gift guide campaign",
+    "storyPath": "/work/holiday-gift-guide"
+  },
+  {
+    "id": "bf-holiday-tv",
+    "name": "Holiday Gift Guide, 30-second streaming TV spot",
+    "description": "Billiard Factory's Holiday Gift Guide cut for streaming TV, made with AI and directed by Joshua Semolik. It follows the guide's shopping lists, from a new cue for Dad to a game room rug for Mom.",
+    "contentUrl": "/video/bf-holiday-tv.mp4",
+    "thumbnailUrl": "/images/bf-holiday-tv-title.webp",
+    "duration": "PT30S",
+    "uploadDate": "2026-11-10T17:22:36Z",
+    "creator": true,
+    "pages": [
+      "/studio/every-month"
+    ],
+    "watchPath": "/films/holiday-gift-guide",
+    "title": "Holiday Gift Guide",
+    "client": "Billiard Factory",
+    "format": "Streaming TV spot",
+    "credit": "Directed by Joshua Semolik. Made with AI.",
+    "notes": "“Who’s on your list?” gave the holiday guide its opening line. I kept the guide’s green pages in the frame so the spot would feel familiar when you went online to shop.",
+    "scenes": "Gift wrap gives way to a grid of presents. A family plays checkers. The guide turns from stocking stuffers to a cue for Dad, a rug for Mom and finally a room the family can share. The closing card carries the holiday offer.",
+    "story": "See the full gift guide campaign",
+    "storyPath": "/work/holiday-gift-guide"
+  },
+  {
+    "id": "glasper-r-r-now",
+    "name": "Robert Glasper, R+R=NOW release film (preview)",
+    "description": "A silent 27-second preview of the R+R=NOW release film, which Joshua Semolik directed, shot and edited. The full film with sound is on YouTube.",
+    "contentUrl": "/video/glasper-r-r-now.mp4",
+    "thumbnailUrl": "/images/glasper-film-poster.jpg",
+    "duration": "PT27S",
+    "uploadDate": "2026-10-04T06:18:18Z",
+    "creator": true,
+    "pages": [
+      "/work/robert-glasper-blue-note"
+    ],
+    "watchPath": "/films/robert-glasper",
+    "title": "R+R=NOW",
+    "client": "Robert Glasper · Blue Note",
+    "format": "Release film",
+    "credit": "Directed, shot and edited by Joshua Semolik.",
+    "notes": "When you’re that close to the band, the best part of a solo can be the look it gets from the other side of the stage. I kept the camera moving between the player and the people listening.",
+    "scenes": "A hand works the valves of a trumpet. Drumsticks, a saxophone and a flash of brass fill the frame. At the keys, Robert Glasper looks across the stage. Close shots of the players give way to the glances and smiles they trade between phrases.",
+    "story": "See the work with Robert Glasper",
+    "storyPath": "/work/robert-glasper-blue-note#release-films",
+    "full": {
+      "embedUrl": "https://www.youtube-nocookie.com/embed/xxGPdk9Yj_U",
+      "uploadDate": "2024-10-20T18:11:13-07:00",
+      "duration": "PT51S"
+    }
+  },
+  {
+    "id": "paperboy-final",
+    "name": "PaperBoy, final launch film",
+    "description": "A 56-second AI-assisted launch film directed by Joshua Semolik: an arcade opening leads into a neighborhood delivery adventure.",
+    "contentUrl": "/video/photo-video/paperboy-final.mp4",
+    "thumbnailUrl": "/images/photo-video/paperboy-character.webp",
+    "duration": "PT56S",
+    "uploadDate": "2026-11-30T19:45:59Z",
+    "creator": true,
+    "pages": [
+      "/work/paperboy"
+    ],
+    "watchPath": "/films/paperboy",
+    "title": "PaperBoy",
+    "client": "Big Al’s",
+    "format": "Launch film",
+    "credit": "Directed by Joshua Semolik. Made with AI.",
+    "notes": "The old arcade game gave us a delivery route. Big Al’s gave us the package. I built a rider and a whole neighborhood around what might happen if he missed the mailbox.",
+    "scenes": "A guitar track gives way to arcade sounds as a quarter drops. A rider in a yellow cap sets off with a basket full of green packs. One delivery hits glass. Another lands right in the mailbox. The Daily Sun gets the last word.",
+    "story": "Go inside the PaperBoy launch"
+  },
+  {
+    "id": "custom-built",
+    "name": "Custom Built, Billiard Factory product film",
+    "description": "A 53-second AI-created film for Billiard Factory's Custom Built page: from the timber yard and the shop floor to a finished table, built to the customer's spec. It plays on the page between Spec it and Deliver it.",
+    "contentUrl": "/video/custom-built.mp4",
+    "thumbnailUrl": "/images/custom-built-workshop-1280.webp",
+    "duration": "PT53S",
+    "uploadDate": "2026-12-03T07:34:18Z",
+    "creator": true,
+    "pages": [
+      "/work/product-films"
+    ],
+    "watchPath": "/films/custom-built",
+    "title": "Custom Built",
+    "client": "Billiard Factory",
+    "format": "Product film",
+    "credit": "Created with AI by Joshua Semolik.",
+    "notes": "On the website, this film sits between “Spec it” and “Deliver it.” I wanted the person picking a finish to see what happens to the wood in between. The strings carry the whole piece.",
+    "scenes": "From the timber yard we move in close on hands, tools and sawdust. A router traces an edge. Finish settles over the grain. Two legs cross to form the base, and the cut opens out to the finished pool table in a sunlit room.",
+    "story": "Explore the product films"
+  },
+  {
+    "id": "content-factory-reel",
+    "name": "One room, three evenings, a C.L. Bailey reel from Content Factory",
+    "description": "A 16-second C.L. Bailey reel from Content Factory, approved by a person before it ran: the Viking table set for play, then dinner, then a gathering, in one room.",
+    "contentUrl": "/video/content-factory-reel.mp4",
+    "thumbnailUrl": "/images/content-factory-reel-poster-1080.webp",
+    "duration": "PT16S",
+    "uploadDate": "2026-12-03T07:34:18Z",
+    "creator": false,
+    "pages": [
+      "/work/content-factory"
+    ],
+    "watchPath": "/films/one-room-three-evenings",
+    "title": "One room, three evenings",
+    "client": "C.L. Bailey",
+    "format": "Social reel",
+    "credit": "Produced through Content Factory for C.L. Bailey. Reviewed by a person before publication.",
+    "notes": "Would you give up your dining room for a pool table? We held the camera in one spot and let the same room answer that question three times.",
+    "scenes": "A quick beat and brass carry three changes of scene. “Play” shows the Viking ready for a game. “Dine” brings the table settings out. “Gather” brings the evening to a close. The last line reads “One table. Every evening.”",
+    "story": "See how Content Factory works"
+  }
+]

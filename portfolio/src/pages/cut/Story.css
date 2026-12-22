@@ -1,0 +1,163 @@
+.cut-stories .cut-title h1 { font-size: 9.05vw }
+.cut-stories .cut-lead {
+  font: 445 clamp(20px,2.02vw,42px)/1.19 var(--display);
+  letter-spacing: -.031em;
+  max-width: 56ch;
+}
+.cut-stories #motion-test { margin-top: 3.8vw }
+.cut-stories .cut-corner { margin-top: 2.5vw }
+.cut-stories .cut-decision { align-items: center }
+.cut-stories .cut-decision h2 {
+  font-size: clamp(31px,3.72vw,86px);
+  line-height: 1.02;
+  text-wrap: pretty;
+}
+.cut-stories .cut-decision p,
+.cut-stories .cut-source p + p,
+.cut-stories .cut-production p { margin-top: 1.04em; max-width: 43ch }
+.cut-stories #photo-title { font-size:5.05vw }
+.cut-review {
+  display: grid;
+  grid-template-columns: 0.76fr 1.65fr;
+  gap: 5vw;
+  align-items: start;
+}
+.cut-source figure {margin-top: 2vw; width:80%}
+.cut-source img {mix-blend-mode:multiply}
+.cut-source figcaption {font-size:var(--small); margin-top:.65em}
+.cut-frames {position:relative; isolation:isolate; overflow:hidden; aspect-ratio:3/2; background:#e6e2db}
+.cut-frames img {position:absolute; width:100%; height:100%; object-fit:cover; inset:0}
+.cut-pass {clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.cut-divider {
+  position:absolute; top:0; bottom:0;
+  left:var(--split); transform:translateX(-50%);
+  width:2px; background:var(--orange);
+  display:grid; align-items:center; justify-content:center;
+}
+.cut-divider span {
+  display: grid;
+  place-items:center;
+  width:clamp(42px,4vw,68px);
+  aspect-ratio:1;
+  border-radius:50%;
+  background:var(--orange);
+}
+.cut-divider svg {width:54%}
+.cut-frames input {
+  margin:0; padding:0; position:absolute; inset:0; height:100%; width:100%;
+  opacity:0; cursor:ew-resize; touch-action:pan-y;
+}
+.cut-frames:focus-within {outline:3px solid #3571ee; outline-offset:3px}
+.cut-compare figcaption {
+  display:flex; justify-content:space-between; align-items:baseline;
+  gap:.35em; border-bottom:1px solid var(--ink);
+  font:500 clamp(14px,1.34vw,26px)/1.2 var(--display);
+}
+.cut-compare button {
+  padding:.94em 0; min-height:46px; position:relative;
+}
+.cut-compare [aria-pressed=true] {color:var(--rust)}
+.cut-compare [aria-pressed=true]::after {
+  content:""; position:absolute; bottom:-1px; left:0; width:100%; height:3px; background:var(--orange);
+}
+.cut-compare button:hover {color:var(--rust)}
+.cut-production {
+  display:grid; align-items:center; grid-template-columns:minmax(0,1.78fr) minmax(0,1fr);
+  gap:6vw; margin-top:3vw;
+}
+.cut-production h2 {font-size:5.2vw;max-width:19ch;text-wrap:pretty}
+.cut-production h3 {font:560 clamp(24px,2.1vw,48px)/1.06 var(--display);letter-spacing:-.035em;margin-top:1.4em}
+.cut-production .cut-textlink {margin-top:1.6em}
+.cut-production .cut-film {max-width:30vw; justify-self:center; width:100%}
+.cut-production .cut-film .cut-poster {aspect-ratio:9/16}
+.cut-production .cut-film .cut-line a {font-size:clamp(20px,1.76vw,36px)}
+.cut-stories .cut-program {grid-template-columns: repeat(4, minmax(0,1fr)); margin-top:3.4vw}
+.cut-stories .cut-program .cut-film .cut-line a {font-size:clamp(21px,1.85vw,46px)}
+.cut-background {margin-top:5.4vw;border-top:1px solid var(--ink)}
+.cut-background summary {
+  width:100%; justify-content:space-between; padding:1em 0;
+  font:550 clamp(22px,2.35vw,50px)/1.1 var(--display); letter-spacing:-.042em;
+}
+.cut-background summary::after {color:var(--rust)}
+.cut-archive {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:var(--gap); align-items:start;
+}
+.cut-archive video, .cut-archive .cut-poster {aspect-ratio:16/9; background:#151515}
+.cut-archive p,.cut-archive .cut-textlink {font-size:var(--small); margin-top:.65em}
+.cut-archive figure:not(.cut-film) figcaption {
+  margin-top:1.15vw; font:555 2.14vw/1.05 var(--display); letter-spacing:-.046em;
+}
+.cut-archive figure {scroll-margin-top:2em}
+.cut-stories footer {margin-top:2.75vw}
+@media(max-width:960px) {
+  .cut-stories .cut-program {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cut-stories .cut-program .cut-film .cut-line a {font-size:clamp(20px,3.15vw,32px)}
+  .cut-review {grid-template-columns:1fr 1.65fr;gap:3vw}
+  .cut-source figure {width:84%}
+  .cut-production {gap:3vw;grid-template-columns:1.4fr 1fr}
+  .cut-production .cut-film {max-width:36vw}
+  .cut-production .cut-film .cut-line {align-items:start; flex-wrap:wrap}
+  .cut-production h2 {font-size:4.65vw}
+  .cut-archive figure:not(.cut-film) figcaption,.cut-stories .cut-archive .cut-film .cut-line a {font-size:clamp(18px,2.4vw,26px)}
+}
+@media(max-width:760px) {
+  .cut-review {grid-template-columns:1fr;gap:4vw}
+  .cut-source {display:grid;grid-template-columns:1fr 32%;gap:.86em 4vw;align-items:center}
+  .cut-source figure {grid-row:1/3;grid-column:2;width:100%;margin:0}
+  .cut-stories .cut-source p+p {margin:0}
+  .cut-source figcaption {font-size:clamp(12px,2.5vw,15px)}
+}
+@media(max-width:680px) {
+  .cut-stories .cut-title h1 {font-size:15.4vw}
+  .cut-stories .cut-lead {font-size:clamp(18px,4.8vw,26px)}
+  .cut-stories #motion-test {margin-top:9vw}
+  .cut-stories .cut-corner {margin-top:5vw}
+  .cut-stories .cut-take {aspect-ratio:1.66}
+  .cut-stories .cut-take img {height:100%;object-fit:cover}
+  .cut-stories .cut-decision h2, .cut-stories #photo-title, .cut-production h2 {font-size:9.1vw}
+  .cut-stories .cut-decision p, .cut-stories .cut-production p {margin-top:.84em}
+  .cut-production {display:flex;flex-direction:column;gap:7vw;margin-top:7.4vw}
+  .cut-production h3 {margin-top:1.2em}
+  .cut-production .cut-film {max-width:min(100%,370px)}
+  .cut-production .cut-film .cut-line a {font-size:clamp(19px,5vw,28px)}
+  .cut-stories .cut-program {margin-top:7vw}
+  .cut-stories .cut-program .cut-film .cut-line a {font-size:clamp(19px,4.95vw,28px)}
+  .cut-review {gap:6vw}
+  .cut-source {grid-template-columns:1fr 30%;align-items:start}
+  .cut-source figure {grid-row:1;margin:0}
+  .cut-source p+p {grid-column:1/-1}
+  .cut-compare figcaption {font-size:clamp(13px,3.55vw,17px)}
+  .cut-archive {grid-template-columns:1fr;gap:7vw}
+  .cut-archive figure:not(.cut-film) figcaption,.cut-stories .cut-archive .cut-film .cut-line a {font-size:clamp(22px,5.6vw,32px)}
+  .cut-background {margin-top:11vw}
+  .cut-background summary {letter-spacing:-.04em; font-size:clamp(20px,5.5vw,32px)}
+  .cut-stories footer {margin-top:6vw}
+}
+.cut-stories .cut-corner figcaption {justify-content:flex-start;gap:3vw;padding-right:0}
+.cut-stories .cut-corner .cut-feature {margin-left:auto; padding-inline:2vw; background:var(--ink); color:var(--paper); align-self:stretch}
+.cut-feature .ua {color:var(--orange)}
+.cut-stories .cut-corner .cut-feature:hover {color:var(--orange)}
+.cut-stories .cut-review {row-gap:1.45em}
+.cut-stories .cut-source {grid-row:1/3}
+.cut-stories .cut-cue {justify-self:start;grid-column:2}
+.cut-stories .cut-frames input {appearance:none; background:none}
+.cut-stories .cut-frames input::-webkit-slider-thumb {appearance:none;width:1px;height:100%}
+.cut-stories .cut-frames input::-moz-range-thumb {border:0;width:1px;height:100%}
+@media(max-width:760px) {
+  .cut-stories .cut-cue {grid-column:1}
+  .cut-stories .cut-review {row-gap:1.15em}
+}
+@media(max-width:680px) {
+  .cut-stories .cut-corner figcaption {gap:4vw}
+  .cut-stories .cut-corner figcaption button {font-size:clamp(12px,3.4vw,16px)}
+  .cut-stories .cut-corner .cut-feature {gap:.3em;padding-inline:3.5vw}
+  .cut-stories .cut-title h1 {font-size:15vw}
+}
+@media(max-width:360px) {
+  .cut-stories .cut-corner figcaption {gap:3vw}
+  .cut-stories .cut-corner .cut-feature {padding-inline:2.6vw}
+  .cut-stories .cut-feature .ua {display:none}
+}
+.cut-stories .cut-divider[hidden] {display:none}
+.cut-stories .cut-info button .ua {color:var(--orange)}

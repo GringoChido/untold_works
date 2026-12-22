@@ -1,0 +1,1284 @@
+.ds-page {
+  --paper: #f8f8f5;
+  --ink: #101010;
+  --vermilion: #ff4a20;
+  --accent: #c53312;
+  --edge: 4.55vw;
+  --sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --display: UWArchivo, 'Arial Narrow', sans-serif;
+  --body: clamp(17px, 1.57vw, 36px);
+  --caption: clamp(13px, 1.11vw, 25px);
+  font: 400 var(--body) / 1.29 var(--sans);
+  letter-spacing: -0.028em;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  color-scheme: light;
+}
+.ds-page *,
+.ds-page {
+  box-sizing: border-box;
+}
+.ds-page :is(h1, h2, h3, p, figure, dl, dd) {
+  margin: 0;
+}
+.ds-page a,
+.ds-page button,
+.ds-page summary {
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  text-decoration: none;
+}
+.ds-page [hidden] {
+  display: none !important;
+}
+.ds-page [tabindex='-1']:focus,
+.ds-page:focus {
+  outline: none;
+}
+.ds-page :focus-visible {
+  outline: 3px solid #337eff;
+  outline-offset: 3px;
+}
+.ds-page img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ds-page .ua {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  transition: transform 0.2s ease;
+}
+.ds-margin {
+  margin-inline: var(--edge);
+}
+.ds-page :is(h1, h2) {
+  font: 715 6.99vw/0.95 var(--display);
+  font-variation-settings: 'wdth' 92;
+  letter-spacing: -0.061em;
+  margin-left: -0.045em;
+  text-wrap: balance;
+}
+.ds-page :is(h1, h2) span {
+  color: var(--vermilion);
+}
+.ds-kicker,
+.ds-kicker > span,
+.ds-caption,
+.ds-out,
+.ds-out a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ds-kicker {
+  font: 500 clamp(16px, 1.5vw, 36px) / 1.12 var(--sans);
+  letter-spacing: -0.038em;
+  border-top: 1px solid;
+  padding-top: 1.5vw;
+}
+.ds-kicker > span {
+  gap: 0.62em;
+}
+.ds-kicker b {
+  font: 620 1em var(--display);
+  color: var(--accent);
+  letter-spacing: -0.04em;
+}
+.ds-kicker i {
+  display: block;
+  width: 2em;
+  border-top: 1px solid;
+}
+.ds-kicker .ds-slash {
+  color: #878782;
+  margin-right: 0.42em;
+}
+.ds-kicker > span:last-child,
+.ds-caption {
+  font: 500 var(--caption) / 1.2 var(--sans);
+  letter-spacing: -0.022em;
+}
+.ds-intro .ds-kicker {
+  border: 0;
+  padding-top: 2vw;
+}
+.ds-intro .ds-kicker a {
+  font: 500 var(--caption) / 1.25 var(--sans);
+  letter-spacing: -0.022em;
+  display: flex;
+  gap: 1.25em;
+  align-items: center;
+}
+.ds-intro .ds-kicker a:hover .ua {
+  transform: translateY(3px);
+}
+.ds-page h1 {
+  margin-top: 4.25vw;
+  font-size: 15.1vw;
+  line-height: 0.88;
+  font-weight: 690;
+  letter-spacing: -0.066em;
+  word-spacing: 0.038em;
+}
+.ds-credit {
+  display: grid;
+  font: 400 var(--caption) / 1.4 var(--sans);
+  letter-spacing: -0.018em;
+  gap: 0.18em;
+}
+.ds-credit strong {
+  font-weight: 550;
+}
+.ds-credit span {
+  color: #565650;
+}
+
+.ds-deck {
+  display: grid;
+  grid-template-columns: 39% 1fr;
+  align-items: end;
+  margin: 3.25vw 0 3.8vw;
+  justify-items: start;
+}
+.ds-deck p {
+  font-size: clamp(20px, 1.92vw, 43px);
+  letter-spacing: -0.038em;
+  line-height: 1.18;
+  text-wrap: pretty;
+}
+
+.ds-page .ds-print {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  width: 100%;
+  height: 37.5vw;
+  background: var(--vermilion);
+  cursor: zoom-in;
+}
+.ds-page .ds-print:focus-visible {
+  outline-offset: -6px;
+}
+.ds-print img {
+  position: absolute;
+  left: 6.7%;
+  top: 13%;
+  width: 86.6%;
+  transform: rotate(-3.5deg);
+  box-shadow: 0 1vw 2.4vw rgba(76, 14, 0, 0.26);
+  transition: transform 0.55s cubic-bezier(0.24, 0.75, 0.4, 1);
+}
+.ds-print:hover img {
+  transform: translateY(-1.5%) rotate(-2.8deg);
+}
+.ds-print span {
+  position: absolute;
+  right: 2vw;
+  top: 1.65vw;
+  font: 350 clamp(28px, 3vw, 69px) / 1 var(--display);
+}
+.ds-caption {
+  padding-block: 0.6vw;
+}
+.ds-caption div {
+  display: flex;
+  gap: 1.7em;
+}
+.ds-caption button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.46em;
+  min-height: 44px;
+  color: #60605c;
+}
+.ds-caption button:hover,
+.ds-caption button[aria-pressed='true'] {
+  color: inherit;
+}
+.ds-caption button[aria-pressed='true']::before {
+  content: '';
+  width: 0.52em;
+  height: 0.52em;
+  background: var(--vermilion);
+}
+.ds-caption span:last-child {
+  color: #50504c;
+}
+html:has(.ds-zoom[open]) {
+  overflow: hidden;
+}
+.ds-zoom {
+  padding: 0;
+  border: 0;
+  max-width: none;
+  max-height: 96dvh;
+  width: min(94vw, 1900px);
+  margin: auto;
+  color: var(--paper);
+  background: #0b0b0c;
+}
+.ds-zoom::backdrop {
+  background: rgba(0, 0, 0, 0.86);
+}
+.ds-zoom-head {
+  font-size: var(--caption);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.2em;
+  border-bottom: 1px solid #3b3b3b;
+}
+.ds-zoom-head button {
+  display: flex;
+  align-items: center;
+  gap: 1ch;
+  min-height: 52px;
+}
+.ds-zoom-head button span {
+  font-size: 1.7em;
+}
+.ds-pan {
+  overflow: auto;
+  max-height: calc(96dvh - 57px);
+}
+.ds-pan img {
+  min-width: min(1180px, max(1000px, 90vw));
+}
+.ds-pan:focus-visible {
+  outline-offset: -4px;
+}
+.ds-meeting {
+  margin-top: 7.2vw;
+  scroll-margin-top: 2vw;
+}
+.ds-meeting .ds-pair p {
+  font: 400 clamp(19px, 1.75vw, 40px) / 1.19 var(--sans);
+  letter-spacing: -0.033em;
+  text-wrap: pretty;
+}
+.ds-meeting {
+  margin-bottom: 8vw;
+}
+.ds-meeting .ds-pair {
+  margin-bottom: 4.25vw;
+  align-items: end;
+}
+.ds-walk {
+  display: grid;
+  grid-template-columns: 48% 46%;
+  justify-content: space-between;
+  align-items: start;
+  overflow-anchor: none;
+}
+.ds-frame {
+  aspect-ratio: 1.32;
+  width: 100%;
+  container-type: inline-size;
+  background: #0b0b0c;
+  color: #f9f9f7;
+  overflow: hidden;
+}
+.ds-frame > * {
+  height: 100%;
+}
+.ds-walk .ds-frame {
+  grid-column: 1;
+  grid-row: 1/6;
+  align-self: center;
+}
+.ds-row {
+  grid-column: 2;
+  border-top: 1px solid #a3a39e;
+}
+.ds-row[data-current='true'] {
+  border-color: var(--ink);
+}
+.ds-row h3 {
+  font: 570 clamp(21px, 2.07vw, 48px) / 1.05 var(--display);
+  letter-spacing: -0.041em;
+}
+.ds-row h3 button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.45em 1fr 1em;
+  align-items: center;
+  padding-block: 1.42vw;
+  min-height: 54px;
+}
+.ds-row h3 button[aria-disabled='true'] {
+  cursor: default;
+}
+.ds-row h3 span {
+  font: 500 0.61em/1.02 var(--display);
+  letter-spacing: -0.035em;
+  color: var(--accent);
+}
+.ds-row .ua {
+  justify-self: center;
+  width: 0.7em;
+  height: 0.7em;
+  color: #767671;
+  transform: rotate(45deg);
+}
+.ds-row[data-current='true'] .ua,
+.ds-row h3 button:hover .ua {
+  color: var(--vermilion);
+  transform: rotate(135deg);
+}
+.ds-row p {
+  font: 400 clamp(16px, 1.38vw, 32px) / 1.29 var(--sans);
+  letter-spacing: -0.02em;
+  margin: 0 2vw 1.6vw max(31px, 3vw);
+  text-wrap: pretty;
+}
+.ds-row:nth-last-child(2) {
+  border-bottom: 1px solid #a3a39e;
+}
+.ds-frame :is(.ds-clock, .ds-roster, .ds-ratio) {
+  padding: 5.45cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.ds-subtitle,
+.ds-photo figcaption > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 530 4.15cqw/1.1 var(--sans);
+  letter-spacing: -0.035em;
+}
+.ds-subtitle span,
+.ds-photo figcaption > div span {
+  font-size: max(12px, 2.65cqw);
+  letter-spacing: -0.018em;
+  color: #bcbdc0;
+}
+.ds-photo {
+  display: flex;
+  flex-direction: column;
+}
+.ds-photo img {
+  height: 53%;
+  object-fit: cover;
+}
+.ds-photo figcaption {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  padding-inline: 5cqw;
+}
+.ds-location dl {
+  font-size: max(12px, 3.05cqw);
+  letter-spacing: -0.021em;
+}
+.ds-location dl div {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #404044;
+  padding: 1.5cqw 0;
+  line-height: 1.14;
+}
+.ds-location dl div:last-child dd {
+  color: #ff8567;
+}
+.ds-inquiry img {
+  height: 60%;
+}
+.ds-inquiry figcaption > div {
+  font-size: 3.4cqw;
+  color: #ff8567;
+}
+.ds-inquiry p {
+  font: 500 5.8cqw/1.02 var(--sans);
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.ds-roster .ds-subtitle {
+  font:
+    500 5.4cqw/1 Georgia,
+    serif;
+}
+.ds-roster .ds-subtitle span {
+  font-family: var(--sans);
+}
+.ds-roster table {
+  border-collapse: collapse;
+  font-size: max(11px, 3.1cqw);
+  letter-spacing: -0.02em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.ds-roster th {
+  font-weight: 500;
+}
+.ds-roster th:first-child {
+  text-align: left;
+}
+.ds-roster td,
+.ds-roster th {
+  height: 8.1cqw;
+  padding: 0;
+  border-bottom: 1px solid #3b3b3e;
+}
+.ds-roster thead {
+  font-size: max(10px, 2.75cqw);
+  color: #c7c7c8;
+}
+.ds-roster thead button {
+  min-height: 36px;
+  width: 100%;
+  text-align: right;
+}
+.ds-roster thead span {
+  margin-left: 0.15em;
+  color: #959598;
+}
+.ds-roster [aria-sort]:not([aria-sort='none']) span {
+  color: #ff8567;
+}
+.ds-roster p {
+  color: #c1c1c1;
+  font-size: max(11px, 2.7cqw);
+  letter-spacing: -0.012em;
+}
+.ds-clock {
+  background: #141414;
+}
+.ds-display strong {
+  font: 560 27.5cqw/0.95 var(--display);
+  letter-spacing: -0.068em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  margin-left: -0.045em;
+}
+.ds-display strong[data-late='true'] {
+  color: #ff6038;
+}
+.ds-display p {
+  font: 400 4.15cqw/1.1 var(--sans);
+  letter-spacing: -0.026em;
+  margin-top: 1.4cqw;
+  min-height: 2.25em;
+  max-width: 21em;
+  text-wrap: pretty;
+}
+.ds-times {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #656565;
+  padding-top: 1.4cqw;
+}
+.ds-times button {
+  display: flex;
+  gap: 0.2em;
+  align-items: baseline;
+  font: 500 max(11px, 3.18cqw) / 1 var(--sans);
+  letter-spacing: -0.03em;
+  padding: 2cqw 0.1cqw;
+  min-height: 40px;
+  align-items: center;
+  color: #c6c6c6;
+}
+.ds-times button small {
+  font-size: 0.73em;
+}
+.ds-times button[aria-pressed='true'],
+.ds-times button:hover {
+  color: #ff8567;
+}
+.ds-times .ds-play {
+  width: 7.5cqw;
+  color: #fff;
+}
+.ds-play svg {
+  width: 4.8cqw;
+  fill: currentColor;
+}
+.ds-ratio {
+  color: var(--ink);
+  background: var(--vermilion);
+}
+.ds-ratio span {
+  color: inherit;
+}
+.ds-ratio strong {
+  font: 610 35cqw/0.92 var(--display);
+  letter-spacing: -0.084em;
+  margin-left: -0.04em;
+}
+.ds-ratio strong span {
+  font-weight: 220;
+  padding-inline: 0.085em;
+}
+.ds-ratio p {
+  font-size: 4.4cqw;
+  letter-spacing: -0.032em;
+}
+.ds-ratio b {
+  border-top: 1px solid;
+  padding-top: 2.5cqw;
+  font-size: max(12px, 3.2cqw);
+  letter-spacing: -0.025em;
+  font-weight: 500;
+}
+.ds-out {
+  border-top: 1px solid;
+  padding: 2vw 0 3vw;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.ds-out a {
+  font-size: clamp(16px, 1.55vw, 34px);
+  font-weight: 500;
+  gap: 0.5em;
+  min-height: 40px;
+}
+@media (max-width: 980px) {
+  .ds-credit {
+    max-width: 21vw;
+  }
+  .ds-pan img {
+    min-width: 1050px;
+  }
+}
+@media (max-width: 820px) {
+  .ds-walk {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 670px;
+    margin-inline: auto;
+  }
+  .ds-walk .ds-frame {
+    grid-area: auto;
+    margin-block: 0 5vw;
+  }
+  .ds-walk .ds-frame:last-child {
+    margin-top: 3vw;
+  }
+  .ds-row {
+    grid-column: 1;
+  }
+  .ds-row h3 {
+    font-size: clamp(21px, 4.1vw, 34px);
+  }
+  .ds-row h3 button {
+    padding-block: 2.35vw;
+  }
+  .ds-row p {
+    margin: 0 1vw 3.5vw 0;
+    max-width: 38em;
+    font-size: clamp(16px, 2.4vw, 21px);
+  }
+  .ds-deck {
+    grid-template-columns: 30% 1fr;
+  }
+  .ds-meeting .ds-pair {
+    align-items: start;
+  }
+  .ds-meeting .ds-pair p {
+    font-size: 18px;
+  }
+}
+@media (max-width: 630px) {
+  .ds-page {
+    --edge: 5vw;
+    --caption: 12px;
+  }
+  .ds-intro .ds-kicker {
+    padding-top: 5vw;
+  }
+  .ds-kicker {
+    padding-top: 4vw;
+  }
+  .ds-kicker > span:first-child {
+    gap: 0.45em;
+  }
+  .ds-kicker i {
+    width: 1.5em;
+  }
+  .ds-intro .ds-field {
+    display: none;
+  }
+  .ds-intro .ds-kicker > a {
+    gap: 0.55em;
+    min-height: 44px;
+    margin-block: -10px;
+  }
+  .ds-intro .ds-kicker > span {
+    font-size: clamp(13px, 4.1vw, 18px);
+  }
+  .ds-page h1 {
+    margin-top: 10vw;
+    font-size: 19vw;
+    line-height: 0.89;
+    letter-spacing: -0.066em;
+    word-spacing: 0.038em;
+    text-wrap: balance;
+  }
+  .ds-page h1 br,
+  .ds-meeting br,
+  .ds-pair h2 br {
+    display: none;
+  }
+  .ds-deck {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column-reverse;
+    gap: 4.5vw;
+    margin: 6.5vw 0 9vw;
+  }
+  .ds-deck p {
+    font-size: clamp(18px, 5.05vw, 26px);
+    line-height: 1.2;
+    letter-spacing: -0.031em;
+  }
+  .ds-credit {
+    max-width: 100%;
+    font-size: clamp(13px, 3.35vw, 16px);
+  }
+  .ds-caption div {
+    gap: 4vw;
+  }
+  .ds-page .ds-print {
+    height: 61vw;
+  }
+  .ds-print img {
+    top: 17%;
+    left: -19%;
+    width: 118%;
+  }
+  .ds-print span {
+    top: 0.3vw;
+    right: 2vw;
+  }
+  .ds-caption {
+    padding-block: 3vw;
+  }
+  .ds-meeting {
+    margin-top: 14vw;
+    scroll-margin-top: 4vw;
+  }
+  .ds-meeting .ds-pair {
+    margin-bottom: 8vw;
+  }
+  .ds-meeting .ds-pair p {
+    font-size: clamp(18px, 5vw, 24px);
+  }
+  .ds-meeting {
+    margin-bottom: 15vw;
+  }
+  .ds-row h3 {
+    font-size: clamp(20px, 5vw, 29px);
+  }
+  .ds-row h3 button {
+    padding-block: 4.2vw;
+  }
+  .ds-row p {
+    margin-block: 0 5vw;
+    font-size: clamp(16px, 4.4vw, 21px);
+  }
+  .ds-walk .ds-frame {
+    margin-bottom: 7vw;
+  }
+  .ds-walk .ds-row .ua {
+    transform: rotate(45deg);
+  }
+  .ds-walk .ds-row[data-current='true'] .ua {
+    transform: rotate(-135deg);
+  }
+  .ds-frame {
+    aspect-ratio: 1.26;
+  }
+  .ds-times button {
+    flex-direction: column;
+    justify-content: center;
+    min-width: 40px;
+    min-height: 42px;
+    font-size: 3.85cqw;
+  }
+  .ds-times button small {
+    font-size: 0.76em;
+  }
+  .ds-times .ds-play {
+    align-items: flex-start;
+    min-width: 8cqw;
+  }
+  .ds-out {
+    gap: 0 1em;
+    padding-block: 4vw 7vw;
+  }
+  .ds-out a {
+    font-size: clamp(14px, 3.75vw, 21px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds-page *,
+  .ds-page *::before,
+  .ds-page *::after {
+    transition: none !important;
+  }
+  .ds-print:hover img {
+    transform: rotate(-3.5deg);
+  }
+}
+
+/* The work leading up to Data Studio */
+.ds-pair,
+.ds-scene,
+.ds-brief,
+.ds-standard {
+  display: grid;
+  grid-template-columns: 48% 46%;
+  justify-content: space-between;
+  align-items: start;
+  margin-top: 4.3vw;
+}
+.ds-build {
+  padding-block: 5.75vw 7.2vw;
+  scroll-margin-top: -4vw;
+}
+.ds-begin h2 {
+  font-size: 5.62vw;
+  text-wrap: pretty;
+}
+.ds-begin p,
+.ds-count p,
+.ds-story p,
+.ds-outcome p,
+.ds-brief p,
+.ds-standard p {
+  text-wrap: pretty;
+}
+.ds-begin p + p,
+.ds-story p + p,
+.ds-brief p + p {
+  margin-top: 0.95em;
+}
+.ds-begin p:last-child {
+  font-size: 1.23em;
+  letter-spacing: -0.04em;
+  line-height: 1.14;
+  font-weight: 500;
+}
+.ds-scope {
+  padding-top: 2.4vw;
+  border-top: 1px solid #acaca7;
+  margin-top: 4.7vw;
+}
+.ds-count h3,
+.ds-brief h3 {
+  font: 580 3.9vw/0.99 var(--display);
+  letter-spacing: -0.05em;
+  text-wrap: pretty;
+}
+.ds-count h3 {
+  max-width: 11.2em;
+  text-wrap: balance;
+}
+.ds-count h3 span,
+.ds-leadership blockquote span {
+  color: var(--vermilion);
+}
+.ds-count p {
+  max-width: 24em;
+  margin-top: 1.5em;
+  font-size: 0.95em;
+}
+.ds-page details {
+  border-top: 1px solid #acaca7;
+}
+.ds-page summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  gap: 0.65em;
+  list-style: none;
+  min-height: 48px;
+  padding-block: max(0.95vw, 10px);
+  font-size: clamp(16px, 1.37vw, 30px);
+  letter-spacing: -0.027em;
+}
+.ds-page summary::-webkit-details-marker {
+  display: none;
+}
+.ds-page summary:after {
+  content: '+';
+  font: 400 1.5em/1 var(--display);
+}
+.ds-page details[open] summary:after {
+  content: '−';
+}
+.ds-page summary:hover,
+.ds-out a:hover {
+  color: var(--accent);
+}
+.ds-page details p {
+  font-size: clamp(15px, 1.22vw, 28px);
+  line-height: 1.39;
+  letter-spacing: -0.016em;
+  padding-bottom: 1.1em;
+  text-wrap: pretty;
+}
+.ds-method details:first-child {
+  border: 0;
+}
+.ds-method details:first-child summary {
+  padding-top: 0;
+}
+.ds-method details:last-child {
+  border-bottom: 1px solid #acaca7;
+}
+.ds-method summary b {
+  display: block;
+  font: 500 var(--caption) / 1.2 var(--sans);
+  margin-bottom: 0.25em;
+  letter-spacing: -0.018em;
+  color: #595956;
+}
+/* Three moments. Chapter numbers stay in the margins used on Home. */
+.ds-moment {
+  border-top: 2px solid currentColor;
+  padding-top: 2.45vw;
+  display: flex;
+  align-items: center;
+  gap: 2.1vw;
+  font: 500 3vw/1.02 var(--sans);
+  letter-spacing: -0.049em;
+}
+.ds-number {
+  color: #f04419;
+  font: 560 7.35vw/0.8 var(--display);
+  font-variation-settings: 'wdth' 63;
+  letter-spacing: -0.058em;
+  margin-left: -0.027em;
+}
+.ds-moment i {
+  width: 3.6vw;
+  border-top: 1px solid;
+}
+.ds-moment small {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 1.6vw;
+  font-size: clamp(15px, 1.7vw, 36px);
+  letter-spacing: -0.03em;
+}
+.ds-moment small span {
+  font-size: 1.45em;
+  font-weight: 400;
+}
+.ds-monday,
+.ds-review,
+.ds-meeting {
+  scroll-margin-top: 1.2vw;
+}
+.ds-scene {
+  grid-template-columns: 38% 56%;
+  align-items: center;
+}
+.ds-story h2 {
+  font-size: 7.95vw;
+  margin-bottom: 2.1vw;
+  line-height: 0.91;
+}
+.ds-story p {
+  max-width: 21em;
+}
+.ds-calendar figcaption,
+.ds-walk-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--caption);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.05vw;
+}
+.ds-calendar figcaption span:last-child,
+.ds-walk-label span:last-child {
+  color: #545450;
+}
+.ds-calendar figcaption span:last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65em;
+}
+.ds-calendar [role='group'] {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid;
+}
+.ds-calendar button {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2vw;
+  padding: 1.9vw 0.12em;
+  background: #eeeee9;
+  line-height: 1.05;
+  transition: background-color 0.18s;
+}
+.ds-calendar button + button {
+  border-left: 1px solid var(--ink);
+}
+.ds-calendar button:hover {
+  background: #deded8;
+}
+.ds-calendar button[aria-pressed='true'] {
+  background: var(--vermilion);
+}
+.ds-calendar button:focus-visible {
+  outline-offset: -5px;
+  outline-color: #1648d4;
+}
+.ds-calendar button span {
+  font-weight: 500;
+  font-size: clamp(15px, 1.57vw, 35px);
+}
+.ds-calendar time {
+  display: block;
+  font: 540 12.7vw/0.82 var(--display);
+  font-variation-settings: 'wdth' 62;
+  letter-spacing: -0.032em;
+  padding-right: 0.03em;
+}
+.ds-calendar small {
+  font-size: clamp(12px, 1.07vw, 26px);
+  font-weight: 500;
+  letter-spacing: -0.017em;
+  line-height: 1.2;
+}
+.ds-calendar p {
+  display: flex;
+  align-items: baseline;
+  gap: 0.85em;
+  font-size: clamp(15px, 1.34vw, 31px);
+  margin-top: 1.24vw;
+  line-height: 1.23;
+}
+.ds-calendar .ua {
+  align-self: start;
+  flex: none;
+  margin-top: 0.08em;
+}
+.ds-brief {
+  padding-top: 2.45vw;
+  border-top: 1px solid #acaca7;
+  margin-top: 5.3vw;
+}
+.ds-brief p {
+  font-size: 0.95em;
+}
+.ds-brief details {
+  margin-top: 1.65vw;
+  border-bottom: 1px solid #acaca7;
+}
+.ds-brief summary {
+  font-weight: 500;
+}
+.ds-review {
+  margin-top: 6.5vw;
+  padding: 4.3vw var(--edge) 5.4vw;
+  background: var(--ink);
+  color: var(--paper);
+  scroll-margin-top: 0;
+}
+.ds-review .ds-moment {
+  border-top: 0;
+  padding-top: 0;
+}
+.ds-review .ds-number {
+  color: var(--vermilion);
+}
+.ds-outcome {
+  margin-top: 5vw;
+}
+.ds-outcome h2 {
+  font-size: 5.45vw;
+  text-wrap: pretty;
+  line-height: 1;
+}
+.ds-outcome h3 {
+  font: 530 12.05vw/0.9 var(--display);
+  font-variation-settings: 'wdth' 62;
+  text-transform: uppercase;
+  white-space: nowrap;
+  letter-spacing: -0.022em;
+  word-spacing: 0.073em;
+  color: var(--vermilion);
+  margin-left: -0.025em;
+}
+.ds-outcome time {
+  display: block;
+  border-top: 1px solid #737370;
+  padding-top: 1.45vw;
+  margin-top: 3vw;
+  color: #ff8767;
+  font-size: var(--caption);
+  font-weight: 500;
+  letter-spacing: -0.018em;
+}
+.ds-outcome p {
+  font-size: clamp(17px, 1.6vw, 36px);
+  margin-top: 1.05vw;
+  max-width: 25em;
+}
+.ds-standard {
+  border-top: 1px solid #737370;
+  padding-top: 2.4vw;
+}
+.ds-standard > p {
+  font: 500 clamp(23px, 2.45vw, 58px) / 1.09 var(--sans);
+  letter-spacing: -0.039em;
+}
+.ds-standard details {
+  border: 0;
+  border-bottom: 1px solid #737370;
+}
+.ds-standard summary {
+  padding-top: 0;
+  font-weight: 500;
+}
+.ds-standard summary:hover {
+  color: #ff7952;
+}
+.ds-standard details p {
+  color: #e6e6df;
+}
+.ds-meeting .ds-pair {
+  margin-bottom: 3.7vw;
+}
+.ds-meeting h2 {
+  font-size: 6.9vw;
+}
+.ds-leadership {
+  border-top: 1px solid var(--ink);
+  margin-top: 6.5vw;
+  padding-top: 2.2vw;
+}
+.ds-leadership p {
+  font: 500 var(--caption) / 1.22 var(--sans);
+  letter-spacing: -0.018em;
+}
+.ds-leadership p span {
+  margin: 0 0.56em;
+  color: #676760;
+}
+.ds-leadership a {
+  display: inline-flex;
+  gap: 0.4em;
+  align-items: center;
+  padding-block: 0.7em;
+  margin-block: -0.7em;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.ds-leadership a:hover {
+  color: var(--accent);
+}
+.ds-leadership blockquote {
+  font: 570 4.72vw/1.02 var(--display);
+  margin: 3vw 0 0 -0.033em;
+  letter-spacing: -0.052em;
+  max-width: 18em;
+  text-wrap: balance;
+}
+@media (max-width: 980px) {
+  .ds-number {
+    font-size: 8.4vw;
+  }
+  .ds-scope,
+  .ds-begin {
+    grid-template-columns: 44% 51%;
+  }
+  .ds-scene {
+    grid-template-columns: 39% 56%;
+  }
+  .ds-calendar small {
+    font-size: clamp(11px, 1.43vw, 14px);
+  }
+  .ds-calendar p {
+    min-height: 2.5em;
+  }
+  .ds-standard > p {
+    font-size: 2.94vw;
+  }
+}
+@media (max-width: 760px) {
+  .ds-build {
+    padding: 12vw 0 14vw;
+    scroll-margin-top: -7vw;
+  }
+  .ds-pair,
+  .ds-scene,
+  .ds-brief,
+  .ds-standard {
+    display: block;
+    margin-top: 8.2vw;
+  }
+  .ds-page .ds-pair h2,
+  .ds-story h2 {
+    font-size: clamp(38px, 10.3vw, 78px);
+    margin-bottom: 6vw;
+    line-height: 0.98;
+    text-wrap: pretty;
+  }
+  .ds-pair h2 br,
+  .ds-story h2 br,
+  .ds-count h3 br {
+    display: none;
+  }
+  .ds-page .ds-begin h2 {
+    font-size: clamp(32px, 9.05vw, 62px);
+  }
+  .ds-begin,
+  .ds-count p,
+  .ds-brief p,
+  .ds-story p,
+  .ds-outcome p,
+  .ds-meeting .ds-pair p {
+    font-size: clamp(17px, 4.56vw, 23px);
+    line-height: 1.26;
+    max-width: none;
+  }
+  .ds-begin p:last-child {
+    font-size: 1.18em;
+  }
+  .ds-scope,
+  .ds-brief,
+  .ds-standard {
+    margin-top: 9.5vw;
+    padding-top: 7vw;
+  }
+  .ds-count h3,
+  .ds-brief h3 {
+    font-size: clamp(29px, 7.7vw, 52px);
+    max-width: none;
+    margin-bottom: 5vw;
+  }
+  .ds-count p {
+    margin: 0 0 8vw;
+  }
+  .ds-page summary {
+    font-size: clamp(16px, 4.35vw, 23px);
+    min-height: 53px;
+    padding-block: 3.5vw;
+  }
+  .ds-page details p {
+    font-size: clamp(15px, 4vw, 21px);
+  }
+  .ds-method summary b {
+    margin-bottom: 0.35em;
+  }
+  .ds-moment {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 4vw;
+    row-gap: 1.55vw;
+    padding-top: 5.45vw;
+    font-size: clamp(22px, 5.65vw, 37px);
+  }
+  .ds-moment .ds-number {
+    grid-row: 1/3;
+    font-size: 16vw;
+    align-self: center;
+  }
+  .ds-moment i {
+    display: none;
+  }
+  .ds-moment small {
+    margin-left: 0;
+    font-size: clamp(14px, 3.7vw, 20px);
+    gap: 0.52em;
+    line-height: 1.1;
+  }
+  .ds-moment small span {
+    font-size: 1em;
+  }
+  .ds-monday {
+    scroll-margin-top: 4vw;
+  }
+  .ds-scene .ds-calendar {
+    margin-top: 9vw;
+  }
+  .ds-calendar figcaption,
+  .ds-walk-label {
+    margin-bottom: 3vw;
+    font-size: clamp(13px, 3.1vw, 18px);
+  }
+  .ds-calendar button {
+    gap: 4.6vw;
+    padding: 4.75vw 0;
+  }
+  .ds-calendar button span {
+    font-size: clamp(14px, 3.3vw, 23px);
+  }
+  .ds-calendar time {
+    font-size: 21vw;
+  }
+  .ds-calendar small {
+    font-size: clamp(10px, 2.85vw, 16px);
+  }
+  .ds-calendar p {
+    margin-top: 4vw;
+    font-size: clamp(15px, 3.95vw, 21px);
+  }
+  .ds-brief details {
+    margin-top: 6vw;
+  }
+  .ds-review {
+    margin-top: 14vw;
+    padding-block: 8vw 11vw;
+  }
+  .ds-outcome time {
+    margin: 0 0 3vw 0;
+    padding-top: 0;
+    border: 0;
+    font-size: clamp(14px, 3.55vw, 18px);
+  }
+  .ds-outcome h3 {
+    font-size: 23.8vw;
+    margin: 11vw 0 5vw -0.02em;
+  }
+  .ds-standard > p {
+    font-size: clamp(23px, 6.1vw, 39px);
+    line-height: 1.14;
+  }
+  .ds-standard details {
+    margin-top: 5vw;
+  }
+  .ds-meeting {
+    margin-top: 13vw;
+    margin-bottom: 12vw;
+  }
+  .ds-meeting .ds-pair {
+    margin-bottom: 8vw;
+  }
+  .ds-leadership {
+    margin-top: 14vw;
+    padding-top: 5vw;
+  }
+  .ds-leadership blockquote {
+    font-size: 8.05vw;
+    margin-top: 7vw;
+    text-wrap: pretty;
+  }
+}

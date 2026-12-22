@@ -1,0 +1,641 @@
+.cf {
+  --paper: #f8f8f5;
+  --ink: #101010;
+  --orange: #ff4a20;
+  --rust: #be350f;
+  --edge: 4.55vw;
+  --gutter: 2.15vw;
+  --display: UWArchivo, 'Arial Narrow', sans-serif;
+  --body: clamp(17px, 1.51vw, 36px);
+  --small: clamp(14px, 1.1vw, 27px);
+  padding-inline: var(--edge);
+  color: var(--ink);
+  background: var(--paper);
+  font:
+    400 var(--body) / 1.29 'Helvetica Neue',
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.025em;
+  color-scheme: light;
+  -webkit-font-smoothing: antialiased;
+}
+.cf,
+.cf * {
+  box-sizing: border-box;
+}
+.cf :is(figure, h1, h2, h3, p) {
+  margin: 0;
+}
+.cf :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  text-decoration: none;
+  font: inherit;
+  text-align: left;
+  letter-spacing: inherit;
+}
+.cf:focus {
+  outline: none;
+}
+.cf :focus-visible {
+  outline: 3px solid #3562eb;
+  outline-offset: 4px;
+}
+.cf img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.cf .ua {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.7;
+}
+.cf-kicker,
+.cf-kicker > span {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.cf-kicker {
+  font:
+    500 clamp(16px, 1.41vw, 32px) / 1.12 'Helvetica Neue',
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.032em;
+  padding-top: 1.55vw;
+}
+.cf-kicker > span {
+  gap: 0.78em;
+}
+.cf-kicker i {
+  width: 2.25em;
+  height: 1.5px;
+  background: var(--orange);
+}
+.cf-kicker > span:last-child {
+  font-size: var(--small);
+  letter-spacing: -0.02em;
+}
+.cf h1,
+.cf h2,
+.cf h3 {
+  font-family: var(--display);
+  font-weight: 595;
+  line-height: 0.97;
+  letter-spacing: -0.047em;
+  margin-left: -0.047em;
+}
+.cf p {
+  text-wrap: pretty;
+}
+.cf-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 3.1vw 0 2.5vw;
+}
+.cf h1 {
+  font-size: 8.3vw;
+  line-height: 0.94;
+  letter-spacing: -0.059em;
+  white-space: nowrap;
+}
+.cf-title a {
+  color: var(--orange);
+  margin: 0 -0.65vw 0 0;
+}
+.cf-title .ua {
+  width: 7.78vw;
+  height: 7.78vw;
+  stroke-width: 1.46;
+}
+.cf-lead,
+.cf-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5.1vw;
+  align-items: start;
+}
+.cf-lead {
+  font-size: clamp(19px, 1.84vw, 42px);
+  line-height: 1.18;
+  letter-spacing: -0.035em;
+  margin-bottom: 3.3vw;
+}
+.cf-brand {
+  white-space: nowrap;
+}
+.cf-lead p + p {
+  max-width: 37ch;
+}
+.cf section {
+  border-top: clamp(1.5px, 0.16vw, 3px) solid;
+  scroll-margin: 1.75vw;
+}
+.cf-intro {
+  align-items: center;
+  padding: 3.25vw 0;
+}
+.cf h2 {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 7.1vw 3.55vw minmax(0, 1fr);
+  gap: 1.95vw;
+  letter-spacing: -0.054em;
+  font-size: 4.25vw;
+  font-weight: 545;
+  line-height: 1.015;
+  text-wrap: balance;
+}
+.cf h2 span:first-child {
+  color: #f04419;
+  font: 560 8.6vw/0.77 var(--display);
+  font-variation-settings:
+    'wdth' 65,
+    'wght' 570;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.047em;
+  white-space: nowrap;
+}
+.cf h2 i {
+  background: currentColor;
+  height: clamp(1.6px, 0.21vw, 4.5px);
+}
+.cf-questions {
+  display: grid;
+  grid-template-columns: 1.33fr 1fr 1fr;
+  gap: var(--gutter);
+}
+.cf-interactive[data-choice='1'] .cf-questions {
+  grid-template-columns: 1fr 1.33fr 1fr;
+}
+.cf-interactive[data-choice='2'] .cf-questions {
+  grid-template-columns: 1fr 1fr 1.33fr;
+}
+.cf .cf-question {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: start;
+  gap: 0;
+  position: relative;
+}
+.cf-picture {
+  overflow: hidden;
+  display: block;
+  height: 25.7vw;
+}
+.cf-picture img {
+  height: 100%;
+  object-fit: cover;
+}
+.cf-question:nth-child(2) img {
+  object-position: 42% 15%;
+}
+.cf-question:last-child img {
+  object-position: 50% 32%;
+}
+.cf-prompt {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.1vw;
+  font: 530 2.22vw/1.06 var(--display);
+  letter-spacing: -0.043em;
+  text-wrap: balance;
+  padding: 1.3vw 0 1.7vw;
+}
+.cf-prompt > span {
+  max-width: 21vw;
+}
+.cf-prompt .ua {
+  width: 1.18em;
+  height: 1.18em;
+  stroke-width: 1.55;
+}
+.cf-question[aria-selected='true'] .ua {
+  color: var(--orange);
+}
+.cf-question[aria-selected='true']::after {
+  content: '';
+  height: 0.49vw;
+  background: var(--orange);
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+}
+.cf-answers {
+  scroll-margin-bottom: 3.5vw;
+  border-top: 1px solid var(--ink);
+}
+.cf-answer:not([hidden]) {
+  display: grid;
+  grid-template-columns: 19% 34% 1fr;
+  align-items: center;
+  padding: 1.93vw 2vw;
+  gap: 1.2vw;
+  background: var(--orange);
+  min-height: 9.2vw;
+}
+.cf-answer h3 {
+  font-size: 3.55vw;
+  letter-spacing: -0.053em;
+  font-weight: 565;
+}
+.cf-visitor {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: clamp(15px, 1.43vw, 36px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+.cf-visitor .ua {
+  transform: rotate(45deg);
+  width: 1.75em;
+  height: 1.75em;
+  stroke-width: 1.32;
+}
+.cf-answer p {
+  font-size: clamp(16px, 1.4vw, 32px);
+  line-height: 1.23;
+  max-width: 40ch;
+}
+.cf .cf-credit,
+.cf figcaption,
+.cf footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: max(44px, 3.64vw);
+  font-size: var(--small);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.18;
+}
+.cf .cf-credit,
+.cf figcaption span {
+  font-weight: 400;
+  color: #575750;
+}
+.cf #publishing {
+  margin-top: 2.3vw;
+  padding-top: 3.35vw;
+}
+.cf-handoff {
+  display: grid;
+  grid-template-columns: 37.66vw minmax(0, 1fr);
+  gap: 5.45vw;
+  align-items: center;
+  margin-top: 3.1vw;
+}
+.cf-handoff h3 {
+  font-size: 3.65vw;
+  line-height: 0.99;
+  text-wrap: balance;
+  letter-spacing: -0.053em;
+  font-weight: 550;
+  margin-top: 2vw;
+}
+.cf-handoff p + p {
+  margin-top: 0.85em;
+}
+.cf .cf-product {
+  display: block;
+  position: relative;
+}
+.cf-product span {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: max(44px, 4.3vw);
+  aspect-ratio: 1;
+  background: var(--orange);
+}
+.cf-product .ua {
+  width: 66%;
+  height: 66%;
+  stroke-width: 1.6;
+}
+.cf .cf-view {
+  color: var(--paper);
+  background: #111;
+  border: none;
+  padding: 0;
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100vw;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+}
+.cf-view[open] {
+  display: grid;
+  place-items: center;
+}
+.cf-view::backdrop {
+  background: #111;
+}
+.cf-view img {
+  width: min(100vw, 2224px);
+  max-height: 100dvh;
+  object-fit: contain;
+}
+.cf-view button {
+  position: absolute;
+  top: max(env(safe-area-inset-top), 14px);
+  right: max(env(safe-area-inset-right), 14px);
+  width: max(44px, 3.8vw);
+  aspect-ratio: 1;
+  justify-content: center;
+  background: var(--orange);
+  color: var(--ink);
+}
+.cf-view svg {
+  width: 60%;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+html:has(.cf-view[open]) {
+  overflow: hidden;
+}
+.cf footer {
+  border-top: 1px solid;
+  margin-top: 3.25vw;
+  padding-block: 1.5vw 2.3vw;
+}
+.cf footer .ua {
+  width: 1.3em;
+  height: 1.3em;
+}
+.cf footer a {
+  min-height: 44px;
+}
+@media (hover: hover) {
+  .cf-question:hover .ua,
+  .cf footer a:hover {
+    color: var(--rust);
+  }
+  .cf-product:hover span,
+  .cf-view button:hover {
+    color: var(--paper);
+    background: var(--ink);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cf-questions {
+    transition: grid-template-columns 0.42s cubic-bezier(0.22, 0.72, 0.2, 1);
+  }
+  .cf-picture img,
+  .cf .ua {
+    transition: transform 0.35s cubic-bezier(0.22, 0.72, 0.2, 1);
+  }
+  .cf-title a:hover .ua {
+    transform: translate(0.28vw, 0.28vw);
+  }
+  .cf-question:hover img {
+    transform: scale(1.035);
+  }
+  .cf-answer:not([hidden]) > * {
+    animation: cf-in 0.28s ease-out both;
+  }
+  @keyframes cf-in {
+    from {
+      transform: translateY(6px);
+      opacity: 0.1;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+}
+@media (min-width: 701px) and (max-width: 950px) {
+  .cf-visitor .ua {
+    width: 1.4em;
+    height: 1.4em;
+  }
+  .cf-answer:not([hidden]) {
+    grid-template-columns: 21% 32% 1fr;
+    min-height: 15vw;
+  }
+  .cf-prompt {
+    font-size: 2.22vw;
+  }
+}
+@media (max-width: 700px) {
+  .cf {
+    --edge: 5vw;
+    --gutter: 5.4vw;
+    --small: clamp(13px, 3.5vw, 16px);
+  }
+  .cf-kicker {
+    padding-top: 18px;
+    font-size: clamp(14px, 4vw, 20px);
+  }
+  .cf-kicker > span {
+    gap: 0.7em;
+  }
+  .cf-kicker i {
+    width: 1.5em;
+  }
+  .cf-kicker > span:last-child {
+    display: none;
+  }
+  .cf-title {
+    margin: 6.75vw 0 5.6vw;
+    position: relative;
+  }
+  .cf h1 {
+    font-size: 13.46vw;
+    line-height: 0.93;
+    letter-spacing: -0.058em;
+  }
+  .cf h1 span {
+    display: block;
+  }
+  .cf-title a {
+    position: absolute;
+    right: -0.6vw;
+    bottom: -0.5vw;
+    margin: 0;
+  }
+  .cf-title .ua {
+    width: 11.4vw;
+    height: 11.4vw;
+  }
+  .cf-lead,
+  .cf-intro,
+  .cf-handoff {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cf-lead {
+    font-size: clamp(18px, 4.85vw, 25px);
+    line-height: 1.22;
+    gap: 0.7em;
+    margin-bottom: 7.2vw;
+  }
+  .cf-lead p + p {
+    max-width: none;
+  }
+  .cf section {
+    border-top-width: 2px;
+    scroll-margin-top: 3vw;
+  }
+  .cf-intro {
+    padding: 6.45vw 0 5.8vw;
+    gap: 5.45vw;
+  }
+  .cf h2 {
+    grid-template-columns: 13.4vw 5.6vw minmax(0, 1fr);
+    gap: 2.5vw;
+    font-size: 7.12vw;
+  }
+  .cf h2 span:first-child {
+    font-size: 16.7vw;
+  }
+  .cf-questions {
+    display: block;
+    position: relative;
+    padding-top: 40vw;
+    --space: 1.1vw;
+    --side: 23vw;
+    --big: calc(100% - 2 * (var(--side) + var(--space)));
+  }
+  .cf .cf-question {
+    position: static;
+    width: 100%;
+  }
+  .cf-picture {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--side);
+    height: 39vw;
+    aspect-ratio: auto;
+  }
+  .cf-question[aria-selected='true'] .cf-picture {
+    width: var(--big);
+  }
+  .cf-question:nth-child(2) .cf-picture {
+    left: calc(var(--side) + var(--space));
+  }
+  .cf-interactive[data-choice='0'] .cf-question:nth-child(2) .cf-picture {
+    left: calc(var(--big) + var(--space));
+  }
+  .cf-question:last-child .cf-picture {
+    left: calc(100% - var(--side));
+  }
+  .cf-question:last-child[aria-selected='true'] .cf-picture {
+    left: calc(100% - var(--big));
+  }
+  .cf-question[aria-selected='true'] .cf-picture {
+    box-shadow: 0 3px var(--orange);
+  }
+  .cf-question[aria-selected='true']::after {
+    display: none;
+  }
+  .cf-prompt {
+    width: 100%;
+    align-items: center;
+    padding: 3.6vw 0;
+    min-height: 54px;
+    gap: 4vw;
+    font-size: clamp(19px, 5.3vw, 30px);
+    letter-spacing: -0.036em;
+    line-height: 1.09;
+    text-wrap: pretty;
+  }
+  .cf-question + .cf-question .cf-prompt {
+    border-top: 1px solid #b9b9b2;
+  }
+  .cf-prompt > span {
+    max-width: none;
+  }
+  .cf-prompt .ua {
+    width: 1.25em;
+    height: 1.25em;
+  }
+  .cf-answers {
+    border: 0;
+  }
+  .cf-answer:not([hidden]) {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 2.4vw;
+    min-height: clamp(176px, 43vw, 252px);
+    padding: 5vw;
+  }
+  .cf-visitor .ua {
+    transform: rotate(90deg);
+  }
+  .cf-visitor {
+    font-size: var(--small);
+    justify-content: flex-start;
+    gap: 0.6em;
+  }
+  .cf-answer h3 {
+    font-size: clamp(29px, 8.4vw, 50px);
+  }
+  .cf-answer p {
+    font-size: clamp(16px, 4.3vw, 22px);
+  }
+  .cf .cf-credit {
+    font-size: clamp(12px, 3.25vw, 16px);
+  }
+  .cf-view img {
+    max-height: calc(100dvh - 130px);
+  }
+  .cf #publishing {
+    margin-top: 6vw;
+    padding-top: 6.45vw;
+  }
+  .cf-handoff {
+    gap: 6.2vw;
+    margin-top: 6.1vw;
+  }
+  .cf-handoff h3 {
+    margin-top: 5.5vw;
+    font-size: 8vw;
+  }
+  .cf footer {
+    margin-top: 6vw;
+    flex-wrap: wrap;
+    padding-block: 3vw 6vw;
+  }
+  .cf footer a {
+    gap: 0.4em;
+  }
+}
+@media (max-width: 369px) {
+  .cf footer {
+    font-size: 12px;
+    letter-spacing: -0.025em;
+  }
+}
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+  .cf-picture {
+    transition:
+      left 0.38s cubic-bezier(0.22, 0.72, 0.2, 1),
+      width 0.38s cubic-bezier(0.22, 0.72, 0.2, 1);
+  }
+}

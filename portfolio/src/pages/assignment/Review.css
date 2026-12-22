@@ -1,0 +1,221 @@
+/* Keep the franchise review tool's paper, felt and gold inside the case study. */
+.eg-review {
+  --pine: #123e2d;
+  --gold: #c8a24b;
+  --line: #c9c9be;
+  --pad: clamp(14px, 1.45vw, 36px);
+  min-width: 0;
+  container-type: inline-size;
+  scroll-margin-block: calc(var(--rail) + 14px) 18px;
+}
+.eg .eg-review figcaption {
+  margin: 0 0 0.7em;
+  align-items: center;
+}
+.eg-review .jr-site {
+  display: block;
+  width: 100%;
+  position: relative;
+  cursor: crosshair;
+  background: #d7dfda;
+}
+.eg-review .jr-site:disabled {
+  cursor: default;
+}
+.eg .jr-site img {
+  width: 100%;
+  height: auto;
+  min-height: 114px;
+  object-fit: cover;
+  object-position: 50% 15%;
+}
+.jr-pin {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: clamp(28px, 5.2cqw, 52px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -100%) rotate(-45deg);
+  border-radius: 50% 50% 50% 4px;
+  border: 2px solid #fffefb;
+  outline: 1px solid #a98430;
+  box-shadow: 0 3px 12px #123e2d55;
+  background: var(--gold);
+  color: var(--pine);
+  transition:
+    left 0.2s ease,
+    top 0.2s ease;
+  pointer-events: none;
+}
+.jr-pin b {
+  font-size: clamp(14px, 2.5cqw, 27px);
+  transform: rotate(45deg);
+}
+.jr-panel {
+  padding: var(--pad);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--gold);
+  background: #fffefb;
+  color: #1f2421;
+  font-size: clamp(16px, 2.6cqw, 28px);
+  letter-spacing: -0.014em;
+}
+.jr-top,
+.jr-controls,
+.jr-controls label,
+.jr-top [role='group'] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4em;
+}
+.jr-top {
+  color: var(--pine);
+  font-weight: 600;
+}
+.jr-top [role='group'] {
+  gap: 0.28em;
+}
+.eg-review .jr-top button {
+  font-size: clamp(13px, 2.1cqw, 23px);
+  border: 1px solid var(--line);
+  min-height: 2.35em;
+  padding: 0 0.82em;
+  border-radius: 3em;
+  color: #1f2421;
+  font-weight: 500;
+}
+.eg-review .jr-top button[aria-pressed='true'] {
+  background: var(--gold);
+  border-color: #a98430;
+  color: #112d21;
+  font-weight: 650;
+}
+.eg-review .jr-top button:hover {
+  border-color: var(--pine);
+}
+.jr-editor textarea,
+.jr-controls select {
+  font: inherit;
+  font-size: max(16px, 1em);
+  letter-spacing: inherit;
+  color: #1f2421;
+  background: #faf8f3;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.jr-editor textarea {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  line-height: 1.26;
+  min-height: 4.05em;
+  padding: 0.65em 0.72em;
+  margin: 0.8em 0;
+}
+.jr-controls select {
+  padding: 0.5em 0.68em;
+  min-height: 44px;
+}
+.jr-controls label,
+.jr-controls span,
+.jr-top span,
+.jr-task dt {
+  font-size: clamp(14px, 2.25cqw, 24px);
+  font-weight: 500;
+}
+.jr-controls label {
+  gap: 0.7em;
+}
+.jr-controls .jr-action {
+  justify-content: center;
+  padding: 0.67em 1.1em;
+  gap: 1.15em;
+  font-weight: 550;
+  min-height: 44px;
+  color: white;
+  background: var(--pine);
+  border-radius: 4px;
+}
+.jr-action:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.jr-action:enabled:hover {
+  background: #185f43;
+}
+.eg-review .jr-task p {
+  font-size: 1.08em;
+  font-weight: 500;
+  line-height: 1.2;
+  margin: 0.66em 0 0.85em;
+  overflow-wrap: anywhere;
+}
+.eg-review .jr-task dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4em;
+  border-block: 1px solid var(--line);
+  padding-block: 0.6em;
+  margin-bottom: 0.75em;
+}
+.jr-task dt {
+  color: #605f59;
+}
+.jr-task dd {
+  font: 560 1.35em/1.25 var(--display);
+  letter-spacing: -0.04em;
+}
+.jr-task dl div:last-child dd {
+  color: var(--rust);
+}
+@container (max-width: 488px) {
+  .jr-editor .jr-top {
+    display: grid;
+    gap: 0.6em;
+  }
+  .jr-editor .jr-top [role='group'] {
+    justify-content: flex-start;
+  }
+  .eg-review .jr-top button {
+    min-height: 36px;
+  }
+  .jr-controls .jr-action {
+    padding: 0.6em 0.85em;
+    gap: 0.7em;
+  }
+  .jr-controls label {
+    gap: 0.42em;
+  }
+  .jr-controls select {
+    padding: 0.4em;
+  }
+  .jr-task dd {
+    font-size: 1.19em;
+  }
+  .jr-editor textarea {
+    min-height: 4.1em;
+  }
+}
+@container (max-width: 340px) {
+  .eg-review .jr-top button {
+    font-size: clamp(12px, 4.5cqw, 14px);
+    padding-inline: 0.54em;
+  }
+}
+@container (max-width: 309px) {
+  .jr-editor .jr-controls label,
+  .jr-controls .jr-action {
+    width: 100%;
+  }
+  .jr-editor .jr-controls select {
+    flex: 1;
+  }
+  .jr-task dd {
+    font-size: 1.04em;
+  }
+  .jr-editor textarea {
+    min-height: 5.3em;
+  }
+}

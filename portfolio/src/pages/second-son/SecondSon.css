@@ -1,0 +1,235 @@
+#uw-covers .son {
+  --thin: 1px solid var(--rule);
+  --strong: clamp(1.5px,.15cqw,3px) solid;
+  --body: clamp(17px,1.56cqw,34px);
+  --small: clamp(14px,1.18cqw,28px);
+  --pair-gap: 1.2cqw;
+  --sleeve: 10cqw;
+  --height: 29cqw;
+  font-size: var(--body);
+  letter-spacing: -.025em;
+}
+#uw-covers .son:focus {outline:none}
+#uw-covers .son-meta, #uw-covers .son-base {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1em;
+  font-size: var(--small);
+  font-weight: 500;
+  padding: 1.75cqw 0;
+}
+#uw-covers .son-meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: .72em;
+  font: 540 clamp(18px,1.63cqw,36px)/1 var(--narrow);
+  letter-spacing: -.032em;
+}
+#uw-covers .son-meta b {font-variant-numeric:tabular-nums; color:#c73510; font-weight:550}
+#uw-covers .son-meta i {width: 2.1em; height: 2px; background: currentColor}
+#uw-covers .son :is(.son-meta,.son-note,.son-artist,.son-sites,.son-film,nav,.son-base) .ua {color:#d7390f}
+#uw-covers .son h1 {
+  font: 580 11.15cqw/.95 var(--narrow);
+  letter-spacing: -.066em;
+  margin: 1.25cqw 0 2.3cqw -.045em;
+}
+#uw-covers .son p {text-wrap:pretty}
+#uw-covers .son .son-intro {
+  font: 440 clamp(20px,2.1cqw,44px)/1.19 var(--face);
+  letter-spacing:-.036em;
+  max-width: 56ch;
+  margin-bottom:3.15cqw;
+}
+#uw-covers .son-live {margin-bottom:3.45cqw}
+#uw-covers .son-stage {
+  display:grid;
+  grid-template-columns:1fr 1.85fr 1fr;
+  grid-template-rows:minmax(0,1fr);
+  gap:var(--pair-gap);
+  height:33cqw;
+}
+#uw-covers .son-stage > a {display:block;min-width:0;min-height:0}
+#uw-covers .son-stage img {
+  object-position:50% 24%;
+}
+#uw-covers .son-stage a:nth-child(2) img {object-position:15% 15%}
+#uw-covers .son-stage a:last-child img {object-position:50% 32%}
+#uw-covers .son-live figcaption {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:.5em 1em;
+  margin-top:1.15cqw;
+}
+#uw-covers .son-live figcaption > div {display:grid;justify-items:start;gap:.36em}
+#uw-covers .son-live figcaption > div:last-child {justify-items:end}
+#uw-covers .son-live figcaption a {
+  font:535 clamp(21px,2.25cqw,46px)/1.08 var(--narrow);
+  letter-spacing:-.04em;
+  gap:.3em;
+}
+#uw-covers .son-live figcaption a .ua {color:#d7390f;width:.73em;height:.73em}
+#uw-covers .son-live figcaption a:is(:hover,:focus-visible) {text-decoration:underline;text-underline-offset:.12em;text-decoration-thickness:1px}
+#uw-covers .son-live figcaption span {
+  font-size:var(--small);color:#555550;letter-spacing:-.018em;text-wrap:balance;
+}
+#uw-covers .son-record {
+  display:grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: var(--pair-gap);
+  position:relative;
+  align-self:start;
+}
+#uw-covers .son-record .son-artist {
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  align-items:flex-start;
+  gap:0;
+}
+#uw-covers .son-record .son-artist:nth-child(2) {align-items:flex-end;text-align:right}
+#uw-covers .son-photo {display:block; width:100%; height:var(--height); overflow:hidden}
+#uw-covers .son-photo img {object-position:50% 26%; transition: transform .65s cubic-bezier(.17,.67,.28,1)}
+#uw-covers .son-artist:nth-child(2) img {object-position:50% 0%}
+#uw-covers .son-artist-name {
+  display:inline-flex; align-items:center; gap:.38em;
+  font: 540 clamp(16px,1.6cqw,34px)/1.08 var(--narrow); letter-spacing:-.043em;
+  margin: 1.22cqw 0 .32em;
+}
+#uw-covers .son-artist-name .ua {width:.73em;height:.73em}
+#uw-covers .son-credit {font-size:var(--small);letter-spacing:-.018em; color:#555550}
+#uw-covers .son-record figcaption {
+  position:absolute;
+  top:calc(var(--height) - var(--sleeve) - 1cqw);
+  left:50%;
+  transform: translateX(-50%);
+  width:var(--sleeve);
+  pointer-events:none;
+}
+#uw-covers .son-record figcaption img {
+  aspect-ratio:1;
+  height:auto;
+  display:block;
+  box-shadow:0 .4cqw 1.8cqw #0003;
+}
+#uw-covers .son :is(.son-note,#selected-work) {border-top:var(--strong);padding:3.5cqw 0 5.4cqw;scroll-margin-top:1.5cqw}
+#uw-covers .son .son-note {display:grid;grid-template-columns:50% 44%;gap:6%}
+#uw-covers .son h2 {
+  font: 560 5.05cqw/1.02 var(--narrow);
+  letter-spacing:-.055em;
+  margin-left:-.04em;
+  text-wrap:balance;
+}
+#uw-covers .son-note p {max-width:49ch}
+#uw-covers .son-note h2 + p {margin-top:1.8cqw;font-size:1.36em;letter-spacing:-.038em;line-height:1.15;}
+#uw-covers .son-note p + p { margin:1em 0 1.35em}
+#uw-covers .son nav {margin-top:3.15cqw}
+#uw-covers .son nav a {
+  display:grid;
+  grid-template-columns: 1fr 32% auto;
+  gap:1.4cqw;
+  border-top:var(--thin);
+  padding:1.9cqw 0;
+  font:535 3.35cqw/1.08 var(--narrow);
+  letter-spacing:-.045em;
+}
+#uw-covers .son nav small {font:410 clamp(16px,1.52cqw,33px)/1.12 var(--face);letter-spacing:-.027em}
+#uw-covers .son nav .ua {width:.84em;height:.84em;stroke-width:1.4}
+#uw-covers .son-sites {
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:1em;
+  border-top:var(--thin);
+  padding-top:2.2cqw;
+  font-weight:500;
+}
+#uw-covers :is(.son-sites,.son-film) h3 {font:535 1.9cqw/1.04 var(--narrow);letter-spacing:-.035em}
+#uw-covers .son-sites small {font-size:.78em; color:#555550;font-weight:400}
+#uw-covers .son .son-next {
+  display:flex; justify-content:space-between;
+  margin-inline:calc(-1 * var(--edge));
+  background:var(--verm);
+  padding:3.3cqw var(--edge);
+  font:565 7.2cqw/1 var(--narrow);
+  letter-spacing:-.055em;
+}
+#uw-covers .son-base {padding-block:2.7cqw}
+#uw-covers .son .son-next .ua {stroke-width:1.3}
+#uw-covers .son a:is(:hover,:focus-visible) .ua {transform:translate(.055em,-.055em)}
+#uw-covers .son a:is(:hover,:focus-visible) .son-artist-name,
+#uw-covers .son nav a:is(:hover,:focus-visible) span,
+#uw-covers .son :is(.son-meta,.son-sites,.son-base) a:is(:hover,:focus-visible) {
+  text-decoration:underline;
+  text-underline-offset:.16em;
+  text-decoration-thickness:1px;
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  #uw-covers .son-artist:hover img {transform:scale(1.035)}
+}
+@container uw (max-width:900px){
+  #uw-covers .son-sites {flex-wrap:wrap}
+  #uw-covers .son .son-note {display:block}
+  #uw-covers .son-record {margin-bottom:5cqw}
+  #uw-covers .son {--height:40cqw;--sleeve:17cqw}
+  #uw-covers .son-artist-name {font-size:2.7cqw}
+  #uw-covers :is(.son-sites,.son-film) h3 {width:100%;font-size:23px}
+  #uw-covers .son nav a {padding-block:2.8cqw}
+}
+@container uw (max-width:680px){
+  #uw-covers .son {--height:45cqw;--sleeve:19cqw;--pair-gap:1cqw}
+  #uw-covers .son-meta {padding:4cqw 0;gap:0}
+  #uw-covers .son-meta > span {font-size:clamp(15px,4.1cqw,21px);gap:.5em}
+  #uw-covers .son-meta i {width:1.55em}
+  #uw-covers .son-meta a {min-height:44px}
+  #uw-covers .son h1 {font-size:17.1cqw;line-height:.89;letter-spacing:-.06em;text-wrap:balance;margin:2cqw 0 6cqw -.045em}
+  #uw-covers .son .son-intro {font-size:clamp(19px,4.85cqw,26px);margin-bottom:6cqw}
+  #uw-covers .son-live {margin-bottom:7cqw}
+  #uw-covers .son-stage {height:auto;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:52cqw 48cqw}
+  #uw-covers .son-stage a:nth-child(2) {grid-column:1/-1;grid-row:2}
+  #uw-covers .son-stage a:nth-child(2) img {object-position:50% 25%}
+  #uw-covers .son-live figcaption {margin-top:3cqw;display:grid;gap:3.6cqw}
+  #uw-covers .son-live figcaption > div:last-child {justify-items:start}
+  #uw-covers .son-live figcaption a {font-size:clamp(19px,5.85cqw,30px)}
+  #uw-covers .son-live figcaption span {font-size:clamp(13px,3.55cqw,17px)}
+  #uw-covers .son-record {margin-bottom:7cqw}
+  #uw-covers .son-artist-name {font-size:clamp(16px,4.42cqw,25px);margin:3cqw 0 .45em;gap:.22em}
+  #uw-covers .son-credit {font-size:clamp(13px,3.52cqw,19px)}
+  #uw-covers .son :is(.son-note,#selected-work) {padding:6.5cqw 0 10cqw}
+  #uw-covers .son .son-note {display:block}
+  #uw-covers .son h2 {font-size:9cqw;margin-bottom:5cqw}
+  #uw-covers .son-note h2 + p {font-size:clamp(21px,5.36cqw,29px)}
+  #uw-covers .son nav a {grid-template-columns:1fr auto;gap:.22em .75em;font-size:clamp(24px,6.15cqw,38px);padding:5cqw 0}
+  #uw-covers .son nav small {grid-column:1}
+  #uw-covers .son nav .ua {grid-column:2;grid-row:1/3;width:1em;height:1em}
+  #uw-covers .son-sites {display:block;padding-top:6cqw;}
+  #uw-covers :is(.son-sites,.son-film) h3 {font-size:clamp(23px,6.15cqw,36px);margin-bottom:.45em}
+  #uw-covers .son-sites a {display:flex;min-height:44px}
+  #uw-covers .son-sites small {font-size:14px}
+  #uw-covers .son .son-next {font-size:9.2cqw;padding-block:7cqw}
+  #uw-covers .son-base {padding:4cqw 0; gap:1em .6em}
+  #uw-covers .son-base a {min-height:44px}
+}
+@container uw (max-width:390px){
+  #uw-covers .son-meta a {display:none}
+  #uw-covers .son-meta {padding:6cqw 0}
+}
+
+#uw-covers .son-film {display:flex;align-items:baseline;gap:1em;border-top:var(--thin);padding:2.2cqw 0}
+#uw-covers .son-film h3,#uw-covers .son-sites h3 {flex:0 0 20%}
+#uw-covers .son-film a {flex:1;justify-content:space-between;gap:1em;font-weight:500}
+#uw-covers .son-film small {font-weight:400;color:#555550;font-size:var(--small)}
+#uw-covers .son-film a span:last-child {display:inline-flex;align-items:center;gap:.45em;font-size:var(--small)}
+#uw-covers .son-film a:is(:hover,:focus-visible) span:first-child {text-decoration:underline;text-underline-offset:.16em}
+@container uw (max-width:900px){
+  #uw-covers .son-sites h3 {flex:0 0 100%}
+  #uw-covers .son-film {display:grid;gap:1em}
+}
+@container uw (max-width:680px){
+  #uw-covers .son-film {gap:0;padding:6cqw 0}
+  #uw-covers .son-film a {display:grid;gap:.28em;margin-top:.42em}
+  #uw-covers .son-film a span:last-child {margin-top:.5em}
+}

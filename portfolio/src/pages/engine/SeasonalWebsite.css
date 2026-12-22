@@ -1,0 +1,195 @@
+.me-look {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  grid-template-areas: 'scene issue' 'scene story' 'strip strip';
+  grid-template-rows: auto 1fr auto;
+  column-gap: 3.45vw;
+  margin-top: 2.25vw;
+}
+.me-scene {
+  grid-area: scene;
+  width: 100%;
+  aspect-ratio: 1920/1071;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  align-self: center;
+  touch-action: pan-y pinch-zoom;
+}
+.me-scene[data-multiple='true'] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.68vw;
+}
+.me-scene .me-print {
+  height: 100%;
+}
+.me-scene[data-season='Fall'] img {
+  object-position: right center;
+}
+.me-issue,
+.me-issue > span,
+.me-issue > div {
+  display: flex;
+  align-items: center;
+}
+.me-issue {
+  grid-area: issue;
+  justify-content: space-between;
+  font-size: var(--small);
+  padding-bottom: 0.6vw;
+  border-bottom: 1px solid #a7a7a1;
+}
+.me-issue > span {
+  gap: 0.18em 0.8em;
+  flex-wrap: wrap;
+  line-height: 1.24;
+}
+.me-issue b {
+  font-weight: 500;
+  color: var(--rust);
+}
+.me-issue > span > span {
+  color: #5a5a53;
+}
+.me-issue button {
+  width: max(44px, 3.55vw);
+  height: max(44px, 3.55vw);
+  font-size: max(24px, 2vw);
+  justify-content: center;
+}
+.me-issue > div {
+  margin-right: min(-10px, -0.775vw);
+}
+.me-issue .ua,
+.me-read:has([href='#uw-d']) .ua {
+  transform: rotate(-90deg);
+}
+.me-story {
+  grid-area: story;
+  align-self: center;
+  padding: 1.65vw 0 1vw;
+  font-size: clamp(16px, 1.36vw, 32px);
+}
+.me-story h4 {
+  text-wrap: balance;
+  margin-bottom: 0.4em;
+}
+.me-story p {
+  max-width: 32em;
+}
+.me .me-read {
+  min-height: 44px;
+  font-weight: 500;
+  margin-top: 0.85em;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.23em;
+}
+.me-read .ua {
+  color: var(--orange);
+}
+.me-seasons {
+  grid-area: strip;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(10, minmax(94px, 1fr));
+  gap: max(11px, 1.1vw);
+  margin-top: 2.15vw;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #aaa9a3 transparent;
+}
+.me-seasons button {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.62em;
+  font-size: clamp(13px, 1.06vw, 26px);
+  letter-spacing: -0.017em;
+  padding-bottom: 0.63em;
+  border-bottom: 3px solid transparent;
+}
+.me-seasons button:focus-visible {
+  outline-offset: -3px;
+}
+.me-seasons button[aria-pressed='true'] {
+  color: var(--rust);
+  border-bottom-color: var(--orange);
+}
+.me-seasons img {
+  aspect-ratio: 1.42;
+  object-fit: cover;
+}
+@media (hover: hover) {
+  .me-issue button:hover,
+  .me .me-read:hover,
+  .me-seasons button:hover {
+    color: var(--rust);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .me-scene img {
+    animation: me-turn 0.24s ease-out;
+  }
+  @keyframes me-turn {
+    from {
+      opacity: 0.7;
+    }
+  }
+}
+@media (max-width: 1050px) {
+  .me-look {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    column-gap: 3vw;
+  }
+  .me-issue {
+    font-size: 13px;
+  }
+  .me-story {
+    padding-block: 1.6vw 0;
+  }
+  .me .me-read {
+    margin-top: 0.4em;
+  }
+}
+@media (max-width: 860px) {
+  .me-look {
+    grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+    grid-template-areas: 'issue issue' 'scene story' 'strip strip';
+  }
+  .me-issue {
+    margin-bottom: 1.8vw;
+  }
+  .me-story {
+    padding: 0;
+  }
+}
+@media (max-width: 700px) {
+  .me-look {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'issue' 'scene' 'story' 'strip';
+    grid-template-rows: auto auto auto auto;
+    margin-top: 5vw;
+  }
+  .me-issue {
+    font-size: 14px;
+    padding: 0;
+    margin: 0 0 1.35vw;
+    border: 0;
+  }
+  .me-story {
+    padding-top: 5.5vw;
+    font-size: 17px;
+  }
+  .me-story h4 {
+    font-size: min(7.8vw, 44px);
+  }
+  .me-story p {
+    max-width: none;
+  }
+  .me-seasons {
+    margin-top: 4.5vw;
+    grid-template-columns: repeat(10, max(92px, 22vw));
+    gap: 3vw;
+  }
+}

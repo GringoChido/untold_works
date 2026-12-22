@@ -1,0 +1,403 @@
+@font-face {
+  font-family: 'Lalah Magic Vintage';
+  src: url('./magic-vintage.woff') format('woff');
+  font-weight: 400;
+  font-display: swap;
+}
+.lr {
+  --album: 'Lalah Magic Vintage', Georgia, serif;
+  --cream: #fff3dc;
+  --amber: #d88b45;
+  scroll-margin-block-start: 1.4vw;
+}
+.lr-frame {
+  position: relative;
+  isolation: isolate;
+  color: var(--cream);
+  background: #071710;
+  container-type: inline-size;
+  font: 400 1em/1.25 var(--album);
+  letter-spacing: 0;
+  overflow: hidden;
+}
+.lr-frame :is(a, button):focus-visible {
+  outline-color: var(--cream);
+}
+.lr-top {
+  position: absolute;
+  z-index: 8;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  top: 0;
+  width: 100%;
+  padding: 2.2cqw 3.6cqw;
+  pointer-events: none;
+  font-size: 2.45cqw;
+  background: linear-gradient(#02130b91, transparent);
+}
+.lr .lr-top button {
+  justify-content: space-between;
+  min-height: 44px;
+  border: 1px solid #fff3dc80;
+  padding: 0.6em 1.04em;
+  background: #071710b8;
+  pointer-events: auto;
+  font:
+    500 clamp(14px, 1.28cqw, 30px) / 1.1 'Helvetica Neue',
+    Arial,
+    sans-serif;
+  letter-spacing: -0.018em;
+  gap: 1.6em;
+}
+.lr-top b {
+  font:
+    300 1.55em/0.95 'Helvetica Neue',
+    Arial,
+    sans-serif;
+}
+.lr-scene {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 3/2;
+  width: 100%;
+}
+.lr .lr-photo,
+.lr-portrait {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  pointer-events: none;
+}
+.lr-scene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #03140ed9, #03140e91 24%, transparent 41%);
+  pointer-events: none;
+}
+.lr-heading {
+  position: absolute;
+  z-index: 1;
+  top: 32.5%;
+  left: 4.5%;
+  pointer-events: none;
+  text-shadow: 0 2px 20px #06140f88;
+  transition:
+    opacity 0.18s ease,
+    transform 0.48s ease-out;
+}
+.lr-heading span {
+  display: block;
+  font-size: 1.45cqw;
+}
+.lr-heading span:first-child {
+  font-size: 1.17cqw;
+  letter-spacing: 0.075em;
+  margin-bottom: 0.8cqw;
+}
+.lr-heading strong {
+  display: block;
+  font-size: 5.1cqw;
+  line-height: 1.35;
+  font-weight: 400;
+  letter-spacing: 0.025em;
+}
+.lr-heading em {
+  font-size: 7.5cqw;
+  line-height: 1.12;
+  font-style: normal;
+  letter-spacing: -0.015em;
+}
+.lr-heading span:last-child {
+  margin-top: 1.3cqw;
+}
+.lr-portrait {
+  z-index: 2;
+}
+.lr-actions {
+  position: absolute;
+  left: 4.5%;
+  top: 70%;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 1.8cqw;
+  font-size: 1.43cqw;
+}
+.lr .lr-actions a {
+  padding: 0.88em 1.35em;
+  min-height: 44px;
+  color: #3b2417;
+  background: var(--cream);
+}
+.lr .lr-actions button {
+  min-height: 44px;
+  border-bottom: 1px solid #fff3dc80;
+  font-size: 0.86em;
+}
+.lr-actions button svg {
+  width: 1em;
+  height: 1em;
+}
+.lr .lr-object {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  outline: 0;
+}
+.lr-target {
+  pointer-events: auto;
+  position: absolute;
+  display: block;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.lr-target svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  opacity: 0;
+  pointer-events: none;
+  filter: blur(clamp(4px, 0.63cqw, 13px));
+  transition: opacity 0.23s;
+}
+.lr-target path {
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 15;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.lr-object:focus-visible .lr-target {
+  outline: 2px solid #ffe0a5;
+  outline-offset: 3px;
+}
+.lr-leader {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--amber);
+  fill: #ffe29a;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  opacity: 0;
+  filter: drop-shadow(0 1px 2px #00160d);
+}
+.lr-tag {
+  position: absolute;
+  transform: translateY(-50%);
+  font:
+    500 clamp(12px, 1.18cqw, 26px) / 1.15 Arial,
+    sans-serif;
+  letter-spacing: -0.01em;
+  background: #10251cf7;
+  color: #ffebba;
+  border: 1px solid var(--amber);
+  width: fit-content;
+  max-width: 14.9cqw;
+  min-width: 10.6cqw;
+  min-height: max(36px, 3.45cqw);
+  padding: 0.4em 0.6em;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  opacity: 0;
+}
+.lr-left {
+  transform: translate(-100%, -50%);
+}
+.lr-object[data-item='playlist'] .lr-tag {
+  max-width: 11.7cqw;
+}
+.lr-object:is(:focus-visible, :hover) .lr-target svg,
+.lr[data-show='true'] .lr-target svg {
+  opacity: 1;
+}
+.lr-list {
+  display: none;
+}
+.lh-film {
+  color: #fff3dc;
+  background: #071710;
+  width: min(94vw, 138vh, 1520px);
+  max-height: 95dvh;
+  border: 0;
+  padding: 0;
+  margin: auto;
+}
+.lh-film[data-film='album-inspiration'] {
+  width: min(94vw, max(260px, calc(50dvh - 32px)));
+}
+.lh-film::backdrop {
+  background: #03100aeb;
+}
+body:has(.lh-film[open]) {
+  overflow: hidden;
+}
+.lh-film .lh-bar {
+  padding: 0.2em 1em;
+}
+.lh-film video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(95dvh - 72px);
+  background: #000;
+}
+@media (min-width: 761px) {
+  .lr[data-show='true'] .lr-heading {
+    opacity: 0.13;
+  }
+  .lr[data-show='true'] .lr-actions {
+    visibility: hidden;
+  }
+  .lr-object:is(:focus-visible, :hover) :is(.lr-leader, .lr-tag),
+  .lr[data-show='true'] :is(.lr-leader, .lr-tag) {
+    opacity: 1;
+  }
+  .lr[data-show='true'] .lr-tag {
+    pointer-events: auto;
+  }
+  .lr-object:is(:hover, :focus-visible) .lr-tag {
+    background: #fff3dc;
+    color: #092016;
+  }
+}
+@media (hover: hover) {
+  .lr .lr-top button:hover,
+  .lr .lr-actions a:hover {
+    color: #11281f;
+    background: #ffdda1;
+  }
+  .lr-actions button:hover {
+    color: #ffe0a5;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (min-width: 761px) {
+  .lr-heading {
+    transform: translate(var(--drift-x, 0), var(--drift-y, 0));
+  }
+}
+@media (max-width: 760px) {
+  .lr-top {
+    position: relative;
+    font-size: clamp(15px, 4.7cqw, 27px);
+    padding: 2.25cqw 4cqw;
+    gap: 1cqw;
+  }
+  .lr .lr-top button {
+    border: none;
+    background: none;
+    padding: 0;
+    font-size: clamp(13px, 3.6cqw, 18px);
+    gap: 0.55em;
+  }
+  .lr-scene {
+    width: 145%;
+    margin-left: -30%;
+  }
+  .lr-scene::after {
+    background: linear-gradient(transparent 70%, #03140eaa 94%, #071710);
+  }
+  .lr-heading {
+    top: auto;
+    bottom: 2.5%;
+    left: 23.5%;
+    z-index: 5;
+    right: 14.3%;
+  }
+  .lr-heading strong {
+    font-size: 6.75cqw;
+    letter-spacing: -0.012em;
+  }
+  .lr-heading br,
+  .lr-heading span {
+    display: none;
+  }
+  .lr-heading em {
+    font-size: inherit;
+  }
+  .lr-heading em::before {
+    content: ' ';
+  }
+  .lr-actions {
+    position: relative;
+    justify-content: space-between;
+    padding: 1.5cqw 4cqw 5cqw;
+    font-size: clamp(14px, 4.35cqw, 22px);
+    gap: 1.5cqw;
+    inset: auto;
+  }
+  .lr .lr-actions a {
+    padding: 0.74em 1.06em;
+  }
+  .lr-object:focus-visible .lr-target svg,
+  .lr[data-show='true'] .lr-target svg {
+    opacity: 0.85;
+  }
+  .lr-list:not([hidden]) {
+    display: grid;
+    margin-inline: 4cqw;
+    padding-bottom: 4cqw;
+    font:
+      400 clamp(14px, 3.55cqw, 20px) / 1.12 'Helvetica Neue',
+      Arial,
+      sans-serif;
+    letter-spacing: -0.02em;
+  }
+  .lr .lr-list a,
+  .lr .lr-list button {
+    display: grid;
+    grid-template-columns: 1fr 1.18fr auto;
+    align-items: center;
+    padding-block: 0.65em;
+    min-height: 46px;
+    border-top: 1px solid #fff3dc44;
+  }
+  .lr-row span {
+    color: #e9bb85;
+  }
+  .lr-row span::first-letter {
+    text-transform: uppercase;
+  }
+  .lr-row strong {
+    font-weight: 500;
+  }
+  .lr-leader,
+  .lr-tag {
+    display: none;
+  }
+}
+
+.lr:focus {
+  outline: none;
+}
+.lr .lr-list .lr-return {
+  grid-template-columns: 1fr auto;
+  color: var(--cream);
+}
+.lr .lr-object {
+  width: 100%;
+  height: 100%;
+}
+.lr-object:focus-visible .lr-target {
+  outline-color: var(--cream);
+}
+@media (max-width: 760px) {
+  .lr-target::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: max(100%, 26px);
+    height: max(100%, 26px);
+  }
+}

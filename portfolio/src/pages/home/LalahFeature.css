@@ -1,0 +1,11 @@
+/* Keep the artist and both routes clear at narrow widths. */
+#uw-covers .ulisten .uspot {
+  left: 76%;
+}
+#uw-covers .umerch {
+  flex-wrap: wrap;
+  gap: 0.65em;
+}
+#uw-covers .umerch .ulink {
+  gap: 0.7em;
+}

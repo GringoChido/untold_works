@@ -1,0 +1,977 @@
+.cut {
+  --orange: #ff4a20;
+  --ink: #101010;
+  --paper: #f8f8f5;
+  --rust: #bc330b;
+  --edge: 4.55vw;
+  --gap: 1.85vw;
+  --small: clamp(14px, 1.12vw, 26px);
+  --body: clamp(17px, 1.53vw, 34px);
+  --display: UWArchivo, 'Arial Narrow', sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  padding-inline: var(--edge);
+  font:
+    400 var(--body) / 1.28 'Helvetica Neue',
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.026em;
+  -webkit-font-smoothing: antialiased;
+  color-scheme: light;
+}
+.cut,
+.cut * {
+  box-sizing: border-box;
+}
+.cut :is(h1, h2, h3, p, figure, figcaption) {
+  margin: 0;
+}
+.cut :is(a, button, summary) {
+  background: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  cursor: pointer;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  text-align: left;
+  text-decoration: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+.cut summary {
+  list-style: none;
+}
+.cut summary::-webkit-details-marker {
+  display: none;
+}
+.cut summary::after {
+  content: '+';
+  font: 400 1.55em/1 var(--display);
+  width: 0.6em;
+  text-align: center;
+}
+.cut details[open] summary::after {
+  content: '−';
+}
+.cut:focus {
+  outline: none;
+}
+.cut :focus-visible {
+  outline: 3px solid #3571ee;
+  outline-offset: 4px;
+}
+.cut img,
+.cut video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.cut .ua {
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  fill: none;
+  transition: transform 0.23s ease;
+}
+.cut :is(h1, h2, h3) {
+  font: 570 5.8vw/0.99 var(--display);
+  letter-spacing: -0.056em;
+  margin-left: -0.045em;
+  text-wrap: balance;
+}
+.cut em {
+  font-style: normal;
+}
+.cut p {
+  text-wrap: pretty;
+}
+.cut a.cut-textlink,
+.cut button.cut-textlink {
+  padding: 0 0 0.26em;
+  gap: 1.1em;
+  border-bottom: 1px solid;
+  font-size: clamp(15px, 1.28vw, 26px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+.cut .cut-title,
+.cut .cut-line,
+.cut .cut-kicker,
+.cut footer,
+.cut .cut-tech {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.3em;
+}
+.cut .cut-kicker {
+  font-size: clamp(16px, 1.41vw, 32px);
+  letter-spacing: -0.033em;
+  font-weight: 500;
+  line-height: 1.1;
+  padding-top: 1.52vw;
+}
+.cut .cut-kicker > span,
+.cut .cut-kicker > a {
+  display: inline-flex;
+  gap: 0.82em;
+  align-items: center;
+}
+.cut .cut-kicker > :nth-child(2) {
+  font-size: var(--small);
+  letter-spacing: -0.02em;
+}
+.cut .cut-kicker i,
+.cut footer i {
+  display: block;
+  width: 2.2em;
+  height: 1.5px;
+  background: var(--orange);
+}
+.cut .cut-kicker b {
+  font: 565 4.8vw/0.79 var(--display);
+  font-variation-settings: 'wdth' 65;
+  color: #ed431c;
+  letter-spacing: -0.055em;
+  font-variant-numeric: tabular-nums;
+}
+.cut section .cut-kicker {
+  padding-top: 2.4vw;
+}
+.cut section .cut-kicker > span:first-child {
+  font: 525 2.48vw/1 var(--display);
+  letter-spacing: -0.047em;
+  gap: 0.64em;
+}
+.cut section .cut-kicker i {
+  height: 1.5px;
+  width: 1.16em;
+  background: currentColor;
+}
+.cut .cut-title {
+  margin: 2.95vw 0 2.45vw;
+}
+.cut .cut-title h1 {
+  font-size: 8.82vw;
+  line-height: 0.95;
+  font-weight: 595;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+}
+.cut .cut-title a {
+  color: var(--orange);
+  margin-right: -0.65vw;
+}
+.cut .cut-title .ua {
+  width: 7.8vw;
+  height: 7.8vw;
+  stroke-width: 1.45;
+}
+.cut .cut-reel,
+.cut .cut-take,
+.cut .cut-poster,
+.cut .cut-photos button {
+  display: block;
+  position: relative;
+  background: #151515;
+  overflow: hidden;
+  width: 100%;
+}
+.cut .cut-reel video {
+  width: 100%;
+  aspect-ratio: 2.05;
+  object-fit: cover;
+  object-position: 50% 18%;
+}
+.cut button.cut-playframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  justify-content: end;
+  align-items: end;
+  padding: 1.9vw;
+}
+.cut button.cut-playframe:focus-visible {
+  outline-offset: -5px;
+}
+.cut .cut-disc {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: clamp(50px, 5.1vw, 108px);
+  aspect-ratio: 1;
+  background: var(--orange);
+  color: var(--ink);
+  flex: none;
+  transition: transform 0.23s ease;
+}
+.cut .cut-disc svg {
+  width: 48%;
+  height: 48%;
+}
+.cut .cut-direct {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  padding: 1em;
+  background: var(--orange);
+}
+.cut .cut-line,
+.cut .cut-creditline summary {
+  font-size: var(--small);
+  font-weight: 500;
+  letter-spacing: -0.018em;
+}
+.cut .cut-creditline b {
+  font-variant-numeric: tabular-nums;
+  color: var(--rust);
+}
+.cut .cut-creditline {
+  align-items: baseline;
+  margin: 1.1vw 0 3.6vw;
+}
+.cut .cut-creditline details {
+  text-align: right;
+  max-width: 49%;
+}
+.cut .cut-creditline details > div {
+  display: grid;
+  gap: 1em;
+  margin-top: 1.1em;
+  text-align: left;
+}
+.cut .cut-creditline strong {
+  display: block;
+  margin-bottom: 0.35em;
+}
+.cut .cut-intro,
+.cut .cut-photohead,
+.cut .cut-watchcopy {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+}
+.cut .cut-intro p:first-child,
+.cut .cut-decision h3 {
+  font: 535 2.98vw/1.045 var(--display);
+  letter-spacing: -0.046em;
+  max-width: 22ch;
+  text-wrap: pretty;
+}
+.cut .cut-intro p + p {
+  max-width: 38ch;
+  align-self: end;
+}
+.cut section,
+.cut footer {
+  margin-top: 6.65vw;
+  border-top: clamp(1.5px, 0.16vw, 3px) solid;
+  scroll-margin-top: 2vw;
+}
+.cut section > h2,
+.cut .cut-photohead {
+  margin: 3vw 0 3.25vw;
+}
+.cut .cut-photohead {
+  align-items: flex-end;
+  grid-template-columns: 1.36fr 1fr;
+  column-gap: 4vw;
+}
+.cut .cut-photohead h2 {
+  max-width: 13ch;
+}
+.cut .cut-photohead p {
+  max-width: 30ch;
+  font-size: clamp(19px, 1.92vw, 40px);
+  line-height: 1.17;
+  letter-spacing: -0.036em;
+}
+.cut button.cut-play {
+  margin-top: 2.25vw;
+  gap: 0.75em;
+  padding: 0;
+  border: 0;
+}
+.cut .cut-play .cut-disc {
+  width: 2em;
+}
+.cut .cut-photos {
+  display: grid;
+  grid-template-columns: 5297fr 5447fr;
+  gap: 2.5vw var(--gap);
+  align-items: end;
+}
+.cut .cut-photos figure:last-child {
+  grid-column: 1/-1;
+}
+.cut .cut-photos button {
+  background: transparent;
+}
+.cut .cut-photos figcaption {
+  padding-top: 0.92vw;
+}
+.cut .cut-photos time,
+.cut .cut-film time,
+.cut .cut-darkline {
+  font-variant-numeric: tabular-nums;
+}
+.cut .cut-expand {
+  display: grid;
+  place-items: center;
+  background: var(--orange);
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: clamp(42px, 4.1vw, 85px);
+  aspect-ratio: 1;
+}
+.cut .cut-expand .ua {
+  width: 65%;
+  height: 65%;
+  stroke-width: 1.25;
+}
+.cut .cut-tech {
+  margin-top: 2vw;
+  border-top: 1px solid #aaa;
+  padding-top: 1.25vw;
+  color: #575750;
+  font-weight: 400;
+}
+.cut .cut-take video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cut .cut-take video.is-still {
+  opacity: 0;
+}
+.cut .cut-meter {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: #fff;
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+  transition: transform 0.2s linear;
+}
+.cut .cut-corner figcaption {
+  background: var(--orange);
+  padding: 0 2vw;
+  gap: 0.9em;
+}
+.cut .cut-corner figcaption button {
+  padding: 1.1em 0;
+  min-height: 52px;
+  letter-spacing: -0.021em;
+  font-size: clamp(15px, 1.37vw, 28px);
+}
+.cut .cut-corner button[aria-pressed='true'] {
+  text-decoration: underline;
+  text-underline-offset: 0.29em;
+}
+.cut .cut-decision {
+  display: grid;
+  align-items: start;
+  grid-template-columns: 1fr 1.38fr;
+  gap: 5.2vw;
+  margin-top: 4vw;
+}
+.cut .cut-decision p {
+  margin-top: 1.5vw;
+  max-width: 34ch;
+}
+.cut .cut-study {
+  margin-top: 4.2vw;
+  border-top: 1px solid #999;
+}
+.cut .cut-study summary {
+  display: flex;
+  gap: 1.45vw;
+  padding-top: 1.7vw;
+  font-weight: 500;
+}
+.cut .cut-study summary span:first-child {
+  font: 545 clamp(23px, 2.42vw, 56px) / 1.04 var(--display);
+  letter-spacing: -0.05em;
+}
+.cut .cut-study summary span + span {
+  margin-left: auto;
+  font-size: var(--small);
+}
+.cut .cut-study summary::after {
+  color: var(--rust);
+  font-size: 1.75em;
+}
+.cut .cut-study > div {
+  display: grid;
+  grid-template-columns: 0.72fr 1fr;
+  align-items: end;
+  gap: var(--gap);
+  padding-top: 2vw;
+}
+.cut .cut-study figcaption {
+  font-size: var(--small);
+  margin-top: 0.8vw;
+}
+.cut .cut-norcal {
+  display: grid;
+  grid-template-columns: 1.78fr 1fr;
+  column-gap: 4vw;
+  align-items: center;
+}
+.cut .cut-norcal h3 {
+  font-size: 3.9vw;
+  margin: 1vw 0 1.6vw;
+}
+.cut .cut-norcal p + p {
+  margin: 1em 0 1.6em;
+}
+.cut .cut-poster .cut-disc {
+  position: absolute;
+  right: 1.5vw;
+  bottom: 1.5vw;
+}
+.cut .cut-film .cut-poster {
+  aspect-ratio: 16/9;
+  background: #181818;
+}
+.cut .cut-film img {
+  height: 100%;
+  object-fit: cover;
+}
+.cut .cut-film figcaption {
+  display: grid;
+  gap: 0.33em;
+  margin-top: 1.15vw;
+  font-size: var(--small);
+}
+.cut .cut-film .cut-line {
+  align-items: baseline;
+  gap: 0.45em;
+}
+.cut .cut-film .cut-line a {
+  display: inline;
+  font: 555 2.14vw/1.05 var(--display);
+  letter-spacing: -0.046em;
+}
+.cut .cut-film .ua {
+  width: 0.65em;
+  height: 0.65em;
+  vertical-align: 0.06em;
+  color: var(--rust);
+}
+.cut .cut-program {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3.65vw var(--gap);
+  margin-top: 4.45vw;
+}
+.cut .cut-program .cut-poster {
+  aspect-ratio: 4/5;
+}
+.cut .cut-program .cut-disc {
+  width: clamp(46px, 4.2vw, 94px);
+}
+.cut .cut-program #show-one-room-three-evenings img {
+  object-fit: cover;
+  object-position: 50% 51%;
+}
+.cut .cut-film .cut-line a span {
+  white-space: nowrap;
+}
+.cut footer {
+  padding: 2.2vw 0 3.3vw;
+  font-size: clamp(15px, 1.31vw, 30px);
+  font-weight: 500;
+}
+.cut footer .ua {
+  width: 1.35em;
+  height: 1.35em;
+  color: var(--rust);
+}
+.cut .cut-dialog {
+  font:
+    500 var(--small) / 1.2 'Helvetica Neue',
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.02em;
+  border: none;
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: max(12px, 1.2vw) var(--edge);
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-height: none;
+  max-width: none;
+  background: #101010;
+  color: var(--paper);
+}
+.cut .cut-dialog[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  row-gap: 12px;
+}
+.cut .cut-dialog::backdrop {
+  background: #101010;
+}
+html:has(.cut-dialog[open]) {
+  overflow: hidden;
+}
+.cut .cut-darkline,
+.cut .cut-info,
+.cut .cut-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25em;
+}
+.cut .cut-darkline > span:nth-child(2) {
+  margin-left: auto;
+}
+.cut .cut-close,
+.cut .cut-step {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+}
+.cut .cut-close {
+  margin-right: -8px;
+}
+.cut .cut-info {
+  min-height: 45px;
+  flex-wrap: wrap;
+  gap: 1em;
+}
+.cut .cut-info a {
+  font-size: inherit;
+}
+.cut .cut-info a .ua {
+  color: var(--orange);
+}
+.cut .cut-stage {
+  position: relative;
+  touch-action: pan-y pinch-zoom;
+}
+.cut .cut-stage > div {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.cut .cut-stage > div[data-current='true'] {
+  opacity: 1;
+}
+.cut .cut-stage img,
+.cut .cut-screen video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  min-height: 0;
+}
+.cut .cut-controls {
+  justify-content: center;
+  gap: clamp(24px, 4vw, 70px);
+  padding: 4px 0;
+}
+.cut .cut-advance .cut-disc {
+  width: clamp(46px, 3.8vw, 68px);
+}
+.cut.cut-watch h1 {
+  margin-block: 2.75vw;
+  font-size: 6.85vw;
+}
+.cut .cut-view {
+  display: grid;
+  place-items: center;
+  background: #101010;
+}
+.cut .cut-view video {
+  width: 100%;
+  height: min(51vw, 72vh);
+  object-fit: contain;
+}
+.cut .cut-view video.cut-portrait {
+  height: min(136vw, 72vh);
+}
+.cut .cut-watchcopy {
+  margin-top: 2.25vw;
+}
+.cut .cut-watchcopy h2 {
+  font-size: clamp(26px, 2.8vw, 61px);
+  margin-bottom: 0.35em;
+}
+.cut .cut-watchcopy div p {
+  font-size: var(--small);
+}
+.cut .cut-watchcopy a {
+  margin-top: 1.33em;
+}
+.cut .cut-watchcopy > p {
+  max-width: 39ch;
+}
+@media (hover: hover) {
+  .cut .cut-playframe:hover .cut-disc,
+  .cut .cut-poster:hover .cut-disc,
+  .cut .cut-play:hover .cut-disc {
+    transform: scale(1.085);
+  }
+  .cut :is(.cut-textlink, .cut-film a, .cut-photos button, footer a):hover .ua {
+    transform: translate(2px, -2px);
+  }
+  .cut .cut-title a:hover .ua {
+    transform: translate(0.25vw, 0.25vw);
+  }
+  .cut :is(summary, .cut-textlink, .cut-close, .cut-step, footer a, .cut-film figcaption a):hover {
+    color: var(--rust);
+  }
+  .cut .cut-dialog :is(.cut-close, .cut-step, .cut-textlink):hover {
+    color: var(--orange);
+  }
+}
+@media (max-width: 960px) {
+  .cut .cut-intro p:first-child,
+  .cut .cut-decision h3 {
+    font-size: clamp(25px, 3.4vw, 33px);
+  }
+  .cut .cut-norcal {
+    grid-template-columns: 1.22fr 1fr;
+    gap: 3.3vw;
+  }
+  .cut .cut-decision {
+    grid-template-columns: 1fr 1.08fr;
+    gap: 3vw;
+  }
+  .cut .cut-program {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 5vw;
+  }
+  .cut .cut-film .cut-line a {
+    font-size: clamp(22px, 3.15vw, 38px);
+  }
+  .cut .cut-kicker {
+    min-height: 44px;
+  }
+  .cut .cut-kicker b {
+    font-size: 6.2vw;
+  }
+  .cut section .cut-kicker > span:first-child {
+    font-size: 3.2vw;
+  }
+}
+@media (max-width: 680px) {
+  .cut {
+    --edge: 5.1vw;
+    --gap: 3vw;
+    --small: clamp(13px, 3.32vw, 16px);
+    --body: clamp(17px, 4.42vw, 21px);
+  }
+  .cut .cut-kicker {
+    padding-top: 1vw;
+    min-height: 55px;
+    gap: 8px;
+    font-size: clamp(14px, 3.7vw, 18px);
+  }
+  .cut .cut-kicker > span,
+  .cut .cut-kicker > a {
+    gap: 0.53em;
+  }
+  .cut .cut-kicker i {
+    width: 1.3em;
+  }
+  .cut .cut-title {
+    position: relative;
+    margin: 3vw 0 6vw;
+  }
+  .cut .cut-title h1 {
+    font-size: 14.35vw;
+    line-height: 0.925;
+  }
+  .cut .cut-title h1 em {
+    display: block;
+  }
+  .cut .cut-title a {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+  }
+  .cut .cut-title .ua {
+    width: 12vw;
+    height: 12vw;
+  }
+  .cut .cut-reel video {
+    object-position: 50% 50%;
+  }
+  .cut .cut-reel video {
+    aspect-ratio: 1.55;
+  }
+  .cut button.cut-playframe {
+    padding: 3vw;
+  }
+  .cut .cut-disc,
+  .cut .cut-program .cut-disc {
+    width: 44px;
+  }
+  .cut .cut-creditline,
+  .cut .cut-creditline summary {
+    font-size: var(--small);
+  }
+  .cut .cut-creditline {
+    margin: 1.2vw 0 6vw;
+    flex-wrap: wrap;
+    gap: 0;
+    position: relative;
+  }
+  .cut .cut-creditline summary {
+    min-height: 44px;
+  }
+  .cut .cut-creditline details {
+    max-width: none;
+  }
+  .cut .cut-creditline details[open] {
+    width: 100%;
+  }
+  .cut .cut-creditline details[open] summary {
+    position: absolute;
+    right: 0;
+    top: 0;
+  }
+  .cut .cut-creditline:has(details[open]) > span {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .cut .cut-creditline details[open] > div {
+    margin-top: 0;
+    font-size: 15px;
+  }
+  .cut .cut-intro,
+  .cut .cut-photohead,
+  .cut .cut-decision,
+  .cut .cut-norcal,
+  .cut .cut-watchcopy {
+    grid-template-columns: 1fr;
+    gap: 5vw;
+  }
+  .cut .cut-intro p:first-child,
+  .cut .cut-decision h3 {
+    font-size: clamp(26px, 6.6vw, 40px);
+    max-width: 23ch;
+  }
+  .cut section,
+  .cut footer {
+    margin-top: 13vw;
+  }
+  .cut section .cut-kicker {
+    padding-top: 5vw;
+  }
+  .cut section .cut-kicker > span:first-child {
+    font-size: clamp(20px, 5.18vw, 27px);
+    gap: 0.45em;
+  }
+  .cut .cut-kicker b {
+    font-size: 10.2vw;
+  }
+  .cut section .cut-kicker i {
+    width: 0.86em;
+  }
+  .cut section > h2,
+  .cut .cut-photohead {
+    margin: 7.4vw 0 6.15vw;
+  }
+  .cut h2 {
+    font-size: 10.8vw;
+    line-height: 0.975;
+  }
+  .cut h2 em {
+    display: block;
+  }
+  .cut .cut-photohead p {
+    font-size: var(--body);
+    line-height: 1.28;
+    max-width: 36ch;
+  }
+  .cut .cut-photohead > div {
+    display: contents;
+  }
+  .cut .cut-photohead .cut-play {
+    grid-row: 3;
+    margin-top: 0;
+    min-height: 44px;
+  }
+  .cut .cut-photos {
+    grid-template-columns: 1fr;
+    gap: 6.75vw;
+  }
+  .cut .cut-photos figcaption,
+  .cut .cut-tech,
+  .cut .cut-study figcaption,
+  .cut .cut-film figcaption {
+    padding-top: 2.5vw;
+  }
+  .cut .cut-tech {
+    margin-top: 4vw;
+    gap: 1em;
+    flex-wrap: wrap;
+  }
+  .cut .cut-take {
+    margin-inline: calc(-1 * var(--edge));
+    width: 100vw;
+  }
+  .cut .cut-corner figcaption {
+    margin-inline: calc(-1 * var(--edge));
+    padding: 0 var(--edge);
+  }
+  .cut .cut-corner figcaption button {
+    font-size: clamp(13px, 3.55vw, 16px);
+    min-height: 48px;
+  }
+  .cut .cut-take .cut-disc {
+    width: 40px;
+  }
+  .cut .cut-decision {
+    margin-top: 8vw;
+    gap: 6.5vw;
+  }
+  .cut .cut-decision p {
+    margin-top: 4vw;
+  }
+  .cut .cut-study {
+    margin-top: 7vw;
+  }
+  .cut .cut-study summary {
+    padding-top: 4vw;
+    justify-content: space-between;
+  }
+  .cut .cut-study summary span + span {
+    display: none;
+  }
+  .cut .cut-study > div {
+    grid-template-columns: 1fr;
+    gap: 5vw;
+    padding-top: 5vw;
+  }
+  .cut .cut-study figure:first-child {
+    width: 72%;
+  }
+  .cut .cut-norcal h3 {
+    font-size: 8.8vw;
+    margin: 4vw 0;
+  }
+  .cut .cut-norcal p + p {
+    margin: 0.7em 0 1em;
+  }
+  .cut .cut-norcal .cut-poster .cut-disc,
+  .cut .cut-film .cut-disc {
+    right: 3vw;
+    bottom: 3vw;
+  }
+  .cut .cut-program {
+    gap: 7vw 3vw;
+    margin-top: 9vw;
+  }
+  .cut .cut-program .cut-film .cut-line {
+    flex-direction: column;
+    gap: 0.45em;
+  }
+  .cut .cut-program .cut-film .cut-line a {
+    font-size: clamp(20px, 5vw, 28px);
+  }
+  .cut .cut-program .cut-film figcaption {
+    position: relative;
+    padding-top: 2vw;
+  }
+  .cut .cut-program .cut-film time {
+    position: absolute;
+    bottom: calc(100% + 4vw);
+    left: 2vw;
+    background: #101010;
+    color: white;
+    padding: 0.28em 0.43em;
+  }
+  .cut .cut-program .cut-film .cut-disc {
+    width: 38px;
+  }
+  .cut footer {
+    padding: 5vw 0 8vw;
+    font-size: clamp(13px, 3.45vw, 18px);
+    gap: 0.8em;
+    align-items: start;
+  }
+  .cut footer .ua {
+    width: 1.04em;
+    height: 1.04em;
+  }
+  .cut .cut-darkline {
+    gap: 0.85em;
+  }
+  .cut .cut-info > span {
+    width: 100%;
+  }
+  .cut .cut-info {
+    padding-bottom: 2vw;
+  }
+  .cut.cut-watch h1 {
+    font-size: 11vw;
+    margin: 4vw 0 6vw;
+  }
+  .cut .cut-watchcopy {
+    margin-top: 6vw;
+  }
+  .cut.cut-watch footer a {
+    flex-wrap: wrap;
+    max-width: 47%;
+    gap: 0.5em;
+  }
+  .cut.cut-watch footer i {
+    display: none;
+  }
+}
+@media (max-width: 350px) {
+  .cut .cut-kicker {
+    flex-wrap: wrap;
+  }
+  .cut section .cut-kicker > span:nth-child(2) {
+    font-size: 11px;
+  }
+  .cut .cut-study summary span:first-child {
+    font-size: 20px;
+  }
+  .cut .cut-kicker > a {
+    min-height: 42px;
+  }
+  .cut .cut-creditline,
+  .cut .cut-creditline summary {
+    font-size: 12px;
+  }
+  .cut .cut-kicker {
+    font-size: 13px;
+  }
+  .cut .cut-kicker > :nth-child(2) {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cut *,
+  .cut *::before,
+  .cut *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -1,0 +1,134 @@
+.skip:not(:focus) {
+  clip-path: inset(50%);
+}
+#uw-covers .uw-directory:focus {
+  outline: none;
+}
+#uw-covers .uw-directory > header,
+#uw-covers .uw-directory footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#uw-covers .uw-directory > header {
+  padding-block: 4.4cqw;
+}
+#uw-covers .uw-directory > header a {
+  font-size: 9cqw;
+  margin-right: -0.11em;
+  color: var(--verm);
+}
+#uw-covers .uw-directory > header .ua {
+  stroke-width: 1.45;
+}
+#uw-covers .uw-directory section {
+  scroll-margin-top: 2cqw;
+  border-top: clamp(1.5px, 0.14cqw, 3px) solid;
+  display: grid;
+  grid-template-columns: 36% minmax(0, 1fr);
+  gap: 5%;
+  padding: 1.75cqw 0 2.4cqw;
+}
+#uw-covers .uw-directory h2 {
+  display: grid;
+  align-self: start;
+  align-items: center;
+  grid-template-columns: 4.95cqw 2.7cqw 1fr;
+  gap: 1.26cqw;
+  font: 560 2.75cqw/0.99 var(--narrow);
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+#uw-covers .uw-directory .uordinal {
+  font-size: 6.1cqw;
+}
+#uw-covers .uw-directory section a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 15cqw auto;
+  gap: 1.1cqw;
+  align-items: center;
+  min-height: max(48px, 4.8cqw);
+  font: 480 clamp(17px, 1.92cqw, 48px) / 1.06 var(--narrow);
+  letter-spacing: -0.04em;
+  padding: 0.54em 0;
+  scroll-margin-top: 2em;
+}
+#uw-covers .uw-directory section a + a {
+  border-top: 1px solid var(--rule);
+}
+#uw-covers .uw-directory small {
+  color: #555550;
+  font: 400 clamp(14px, 1.25cqw, 32px) / 1.15 var(--face);
+  letter-spacing: -0.022em;
+}
+#uw-covers .uw-directory section a:is(:hover, :focus-visible) span {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+#uw-covers .uw-directory section a:is(:hover, :focus-visible) .ua,
+#uw-covers .uw-directory section a:target .ua {
+  color: var(--verm);
+  transform: translateY(-0.08em);
+}
+#uw-covers .uw-directory footer {
+  margin: 3cqw calc(-1 * var(--edge)) 0;
+  padding: max(26px, 3.6cqw) var(--edge);
+  background: var(--verm);
+  font: 520 clamp(16px, 1.55cqw, 36px) / 1.1 var(--face);
+  letter-spacing: -0.03em;
+}
+@container uw (max-width: 960px) {
+  #uw-covers .uw-directory section a {
+    grid-template-columns: 1fr auto;
+    gap: 0.3em 0.65em;
+    font-size: clamp(18px, 2.45cqw, 23px);
+    padding-block: 0.74em;
+  }
+  #uw-covers .uw-directory section a:first-child {
+    padding-top: 0;
+  }
+  #uw-covers .uw-directory small {
+    grid-row: 2;
+  }
+  #uw-covers .uw-directory section .ua {
+    grid-column: 2;
+    grid-row: 1/3;
+  }
+  #uw-covers .uw-directory section {
+    padding-block: 3.5cqw;
+  }
+}
+@container uw (max-width: 630px) {
+  #uw-covers .uw-directory > header {
+    padding-block: 8cqw;
+  }
+  #uw-covers .uw-directory > header a {
+    font-size: 15cqw;
+  }
+  #uw-covers .uw-directory section {
+    display: block;
+    padding-block: 7cqw;
+  }
+  #uw-covers .uw-directory h2 {
+    grid-template-columns: 9.8cqw 5cqw 1fr;
+    font-size: 5.85cqw;
+    gap: 2.2cqw;
+    margin-bottom: 6cqw;
+  }
+  #uw-covers .uw-directory .uordinal {
+    font-size: 12cqw;
+  }
+  #uw-covers .uw-directory section a {
+    font-size: clamp(18px, 5cqw, 24px);
+  }
+  #uw-covers .uw-directory small {
+    font-size: clamp(14px, 3.65cqw, 19px);
+  }
+}
+#uw-covers .uw-privacy h2 { display: block }
+#uw-covers .uw-privacy p { max-width: 51ch; font-size:clamp(17px,1.62cqw,32px); line-height:1.32; letter-spacing:-.022em }
+#uw-covers .uw-privacy footer { gap:10px; flex-wrap:wrap }
+@container uw (max-width:630px) {
+  #uw-covers .uw-privacy section { display:grid; grid-template-columns:1fr; gap:1em; padding-block:7cqw }
+  #uw-covers .uw-privacy footer { font-size:clamp(14px,3.6cqw,19px) }
+}

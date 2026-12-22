@@ -1,0 +1,12 @@
+#uw-covers :is(#uw-glasper, #uw-pb-title) a {
+  gap: 0.25em;
+}
+#uw-covers :is(#uw-glasper, #uw-pb-title) .ua {
+  width: 0.69em;
+  height: 0.69em;
+  stroke-width: 1.7;
+}
+#uw-covers :is(#uw-glasper, #uw-pb-title) a:hover .ua,
+#uw-covers :is(#uw-glasper, #uw-pb-title) a:focus-visible .ua {
+  color: var(--verm);
+}

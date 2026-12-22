@@ -1,0 +1,22 @@
+#uw-covers a.umarker {width:100%}
+#uw-covers .umarker .uclient .ua {
+  display:inline-block;
+  font-size:.57em;
+  stroke-width:1.7;
+  color:var(--verm);
+  vertical-align:.29em;
+  margin-left:.05em;
+}
+#uw-covers .umarker:is(:hover,:focus-visible) .uclient {
+  text-decoration:underline;
+  text-decoration-thickness:1.5px;
+  text-underline-offset:.145em;
+}
+#uw-covers .umarker:is(:hover,:focus-visible) .ua {transform:translate(.07em,-.07em)}
+@container uw (max-width:630px) {
+  #uw-covers a.umarker .uclient {
+    font-size:5.85cqw;
+    white-space:nowrap;
+  }
+}
+#uw-covers .urecord .uphotos figure > a {display:block}
