@@ -32,9 +32,9 @@ function About() {
         </p>
         <p>
           I work with business leaders to identify where AI is worth the investment,
-          build working software and help teams adopt it. I also continue to work with
-          some of the world’s most accomplished musicians, including Robert Glasper
-          and Lalah Hathaway.
+          build working software and help teams adopt it.
+        </p>
+        <p>My ongoing creative work with some of the world’s most accomplished musicians continues to shape how I think about technology, creativity and human judgment.
         </p>
         <p>
           Lowepro hired me because I was becoming the customer they needed to understand.

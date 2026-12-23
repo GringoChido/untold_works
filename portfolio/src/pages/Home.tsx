@@ -64,7 +64,7 @@ function Identity() {
             </a>
           </div>
           <div className="uposition">
-            <p>I lead AI transformation across marketing, sales and ecommerce. My ongoing creative work with artists including Robert Glasper and Lalah Hathaway informs how I approach technology and human judgment.</p>
+            <p>I lead AI transformation across marketing, sales and ecommerce. My ongoing creative work with some of the world’s most accomplished musicians continues to shape how I think about technology, creativity and human judgment.</p>
             <p>At Billiard Factory, the sales team now runs its own reviews in software I built.</p>
             <a className="ulink" href="#uw-billiard">
               Explore Data Studio <Arrow direction="d" />
