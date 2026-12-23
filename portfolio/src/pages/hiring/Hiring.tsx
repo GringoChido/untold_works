@@ -48,6 +48,12 @@ function About() {
           myself and watch people use it before a business commits to a larger investment.
         </p>
         <p>
+          I’ve learned how generative AI fits into modern application architectures
+          by building software myself. When I work with LLMs and AI agents, I want to
+          know which enterprise data they can access, when to use RAG to ground an
+          answer in those records and what they can do through APIs without asking first.
+        </p>
+        <p>
           That’s the part of my work I enjoy most. Figuring out what’s worth building,
           building it and seeing what people do with it.
         </p>
@@ -76,6 +82,10 @@ function Resume() {
           <a href={linkedin} rel="me">LinkedIn <Arrow direction="ne" /></a>
         </div>
         <p className="hire-intro">{profile.summary}</p>
+        <div className="hire-technical">
+          <h2>Technical knowledge</h2>
+          <p>{profile.technical}</p>
+        </div>
       </header>
       <section aria-labelledby="resume-experience" className="hire-history">
         <h2 id="resume-experience">Experience</h2>

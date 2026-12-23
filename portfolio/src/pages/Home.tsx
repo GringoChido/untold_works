@@ -30,7 +30,7 @@ export function Home() {
             <h2 className="uopening" id="uw-method">Where does AI belong?</h2>
           </div>
           <div className="ubackstory">
-            <p>Before handing a task to AI, decide what it can do on its own, what a person needs to check and when to leave it out.</p>
+            <p>I look at how generative AI fits into modern application architectures. Which enterprise data should LLMs draw on through RAG? What can AI agents do through APIs, and when should they ask a person first?</p>
             <a className="ulink" href="./how-i-work/index.html">
               See how I work <Arrow direction="ne" />
             </a>

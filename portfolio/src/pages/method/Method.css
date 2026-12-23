@@ -142,6 +142,12 @@
 }
 .hw section p { max-width: 51ch; }
 .hw aside { border-top: 1.5px solid; }
+.hw .hw-knowledge {padding:3.5vw 0;display:grid;grid-template-columns:1fr 1.1fr;gap:5vw;border-bottom:var(--rule)}
+.hw .hw-knowledge h2 {font:565 clamp(29px,3.65vw,94px)/1.04 var(--display);letter-spacing:-.045em}
+.hw .hw-knowledge p+p {margin-top:.85em}
+@media (max-width:700px) {
+  .hw .hw-knowledge {grid-template-columns:1fr;padding:7vw 0}
+}
 .hw .hw-toggle {
   width: 100%;
   display: flex;

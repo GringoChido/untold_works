@@ -5,15 +5,16 @@
   "phone": "+1 (917) 665-1221",
   "linkedin": "https://www.linkedin.com/in/semolik/",
   "url": "https://untold.works",
-  "summary": "I help marketing, sales and ecommerce teams adopt AI. My work spans business strategy, digital product development and the rollout of software that teams can run independently.",
+  "summary": "I lead AI transformation across marketing, sales and ecommerce. I recognize when technology is changing how people work because I’m often one of the first to use it myself. My ongoing creative work with Robert Glasper and Lalah Hathaway shapes how I decide what to automate and where human judgment matters most. I work with business leaders to choose where to invest in AI, build the tools and train teams to run them.",
+  "technical": "Generative AI, large language models (LLMs), AI agents, retrieval-augmented generation (RAG), APIs, enterprise data and modern application architectures.",
   "positions": [
     {
       "company": "Billiard Factory",
       "title": "AI Transformation Lead (Contract)",
       "period": "Jan 2025 to Present",
       "points": [
-        "Lead AI adoption across Billiard Factory and C.L. Bailey. Built Data Studio to connect campaigns, leads and sales. Sales managers now run their own reviews and can ask Claude to record decisions for follow-up.",
-        "Built Engine Room for campaign planning. Designed Content Factory and led its development team. Marketing published 786 posts across both brands in 79 days using a workflow with AI drafting and human review.",
+        "Built Data Studio to connect campaigns, leads and sales online and in showrooms. Sales managers now run daily and weekly reviews independently and can ask Claude to record their decisions.",
+        "Built Engine Room for campaign planning. Designed Content Factory and led its development team. Marketing published 786 posts across two brands in 79 days using AI drafts and human approval.",
         "Directed the headless Shopify Plus rebuild and the redesign of a 34-station showroom. Negotiated trade agreements for three of five new product categories."
       ],
       "work": [["Data Studio", "data-studio"], ["Business transformation", "work/billiard-factory-and-c-l-bailey"]]
@@ -24,8 +25,8 @@
       "period": "Jan 2017 to Present",
       "note": "Independent practice alongside other roles",
       "points": [
-        "Built an interactive album site and merchandise store for Lalah Hathaway. Used AI to flag duplicate and conflicting subscription records across 11 files before migrating the mailing list.",
-        "Served as Content Director for four years of Blue Note’s Napa festival. Directed release films with Second Son Productions and covered five years of Robert Glasper’s Robtober residency."
+        "Built an interactive album site and merchandise store for Lalah Hathaway. Used AI to flag duplicate and conflicting subscriber records across 11 files before migrating the mailing list.",
+        "Served as Content Director for four years of Blue Note’s Napa festival. Directed release films and covered five years of Robert Glasper’s Robtober residency."
       ],
       "work": [["Lalah Hathaway", "work/lalah-hathaway"], ["Black Radio Experience", "work/black-radio-experience"]]
     },
@@ -46,24 +47,27 @@
     {
       "company": "Lowepro / DayMen",
       "period": "Oct 2010 to May 2016",
-      "points": ["Led global product launches with creative, product and regional teams. Supported the JOBY and Acme Made acquisitions on the marketing side."]
+      "points": [
+        "Identified a growing market of creators who, like me, shot stills and video on a single DSLR.",
+        "Created Loweprofessionals, Lowepro’s first creator ambassador program. Led global product launches with creative, product and regional teams."
+      ]
     },
     {
       "company": "Sacramento Kings / Maloof Sports & Entertainment",
       "title": "Broadcast Producer",
       "period": "2004 to 2010",
-      "points": ["Received two regional Emmy nominations for Peja in Greece (2006, Production Supervisor) and The College Years: Kevin Martin (2007, Producer/Field Producer)."]
+      "points": ["Earned two regional Emmy nominations for Peja in Greece and The College Years: Kevin Martin."]
     },
     {
       "company": "NBA Entertainment / National Basketball Association",
       "title": "Senior Producer & Editor",
       "period": "1999 to 2004",
-      "points": ["Produced and edited broadcast stories and campaigns for the NBA."]
+      "points": ["Produced and edited broadcast features and campaigns under NBA brand standards and editorial review."]
     }
   ],
   "education": [
     ["MIT Sloan School of Management", "Executive Education, Artificial Intelligence: Implications for Business Strategy", "Oct 2025 to Jan 2026"],
-    ["Arizona State University", "Broadcasting and Music", ""]
+    ["Arizona State University", "Bachelor of Arts, Broadcasting and Music", ""]
   ],
   "languages": "English and Spanish"
 }

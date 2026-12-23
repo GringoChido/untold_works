@@ -56,6 +56,18 @@ export function Method() {
           </section>
         ))}
         <aside id="tools" aria-label="Technical experience">
+          <div className="hw-knowledge">
+            <h2>How does the technology fit?</h2>
+            <div>
+              <p>When I evaluate generative AI for a business, I look at how its applications share
+                enterprise data. In modern application architectures, APIs can let AI agents read
+                records, update them or both. Those permissions are separate decisions.</p>
+              <p>For example, a sales manager might ask what the team agreed to last week.
+                Retrieval-augmented generation (RAG) gives large language models (LLMs) the
+                relevant meeting notes to work from. Recording a new decision should still
+                take the manager’s say-so.</p>
+            </div>
+          </div>
           <button type="button" className="hw-toggle" aria-controls="platforms"
             aria-expanded={showTools} onClick={() => setShowTools(!showTools)}>
             Tools &amp; platforms <span aria-hidden="true">{showTools ? '−' : '+'}</span>
