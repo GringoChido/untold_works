@@ -28,7 +28,7 @@ function About() {
           people doing the job to build the software and put it into daily use.
         </p>
         <p>
-          I started in television more than 25 years ago. Storytelling took me from the edit
+          I started at NBA Entertainment more than 25 years ago. Storytelling took me from the edit
           room to leading creative teams and launching products around the world.
         </p>
         <p>
