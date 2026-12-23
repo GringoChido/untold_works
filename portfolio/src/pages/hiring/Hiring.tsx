@@ -24,17 +24,32 @@ function About() {
       </div>
       <div className="hire-bio">
         <p className="hire-intro">
-          I help business leaders decide where to invest in AI. Then I work with the
-          people doing the job to build the software and put it into daily use.
+          My first job was at NBA Entertainment. I was learning how to tell stories,
+          but I was also learning how a global business works.
         </p>
         <p>
-          I started at NBA Entertainment more than 25 years ago. Storytelling took me from the edit
-          room to leading creative teams and launching products around the world.
+          More than 25 years later, I still move between those two worlds.
         </p>
         <p>
-          As a creative director, I often had to wait for a developer to test an idea.
-          With AI, I can build the first version myself and watch people use it before
-          the company commits to a rollout.
+          I work with business leaders to identify where AI is worth the investment,
+          build working software and help teams adopt it. I also continue to work with
+          some of the world’s most accomplished musicians, including Robert Glasper
+          and Lalah Hathaway.
+        </p>
+        <p>
+          Lowepro hired me because I was becoming the customer they needed to understand.
+          I needed to shoot stills and video as a crew of one. When DSLR cameras made
+          that possible, the distinction between two of Lowepro’s traditional customers
+          began to disappear.
+        </p>
+        <p>
+          I see something similar happening today. As a creative director, I used to
+          wait for a developer to test an idea. With AI, I can build the first version
+          myself and watch people use it before a business commits to a larger investment.
+        </p>
+        <p>
+          That’s the part of my work I enjoy most. Figuring out what’s worth building,
+          building it and seeing what people do with it.
         </p>
         <div className="hire-actions">
           <Link href="../how-i-work/index.html">How I Work</Link>

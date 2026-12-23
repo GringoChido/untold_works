@@ -5,6 +5,7 @@ import { Globe } from './home/Globe';
 import { usePanels, type PanelActions } from './home/usePanels';
 import { FilmLink } from './home/FilmLink';
 import './HomePortfolio.css';
+import './home/Identity.css';
 import './home/LalahFeature.css';
 import './home/GlasperFeature.css';
 import './home/ChapterLinks.css';
@@ -63,7 +64,8 @@ function Identity() {
             </a>
           </div>
           <div className="uposition">
-            <p>I lead AI adoption across marketing, sales and commerce. At Billiard Factory, the sales team runs its own reviews in software I built.</p>
+            <p>I lead AI transformation across marketing, sales and ecommerce. My ongoing creative work with artists including Robert Glasper and Lalah Hathaway informs how I approach technology and human judgment.</p>
+            <p>At Billiard Factory, the sales team now runs its own reviews in software I built.</p>
             <a className="ulink" href="#uw-billiard">
               Explore Data Studio <Arrow direction="d" />
             </a>

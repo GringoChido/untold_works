@@ -1,0 +1,13 @@
+#uw-covers .uposition p + p {
+  margin-top: .65em;
+}
+
+@container uw (min-width:631px) {
+  #uw-covers .uposition {
+    max-width: 31.25cqw;
+  }
+  #uw-covers .uposition p {
+    font-size: 1.9cqw;
+    line-height: 1.13;
+  }
+}
